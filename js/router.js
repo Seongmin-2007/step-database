@@ -5,13 +5,13 @@
 
 import { state } from "./state.js";
 import { showMessage } from "./dom.js";
-import { findById, searchUrl } from "./questions.js";
+import { findById, searchUrl, slugOf } from "./questions.js";
 import { showArchive } from "./views/archive.js";
 import { showPaper } from "./views/paper.js";
 import { showQuestion } from "./views/question.js";
 import { showWorksheet } from "./views/worksheet.js";
-
-const slugOf = name => name.toLowerCase().replace(/ and /g, " ").replace(/[^a-z0-9]+/g, "-");
+import { showTopics } from "./views/topics.js";
+import { countPage } from "./analytics.js";
 
 /** Go to a page of this site without reloading. */
 export function navigate(url) {
@@ -22,6 +22,7 @@ export function navigate(url) {
 /** Show whatever page the URL names. */
 export function route() {
   if (redirectOldLink()) return;
+  countPage();
   const path = decodeURIComponent(location.pathname.slice(1)).replace(/\/$/, "");
 
   if (!path || path === "index.html") {
@@ -30,6 +31,13 @@ export function route() {
   }
   if (path === "print") return showWorksheet(new URLSearchParams(location.search).get("q") ?? "");
   if (/^\d{4}-S[1-3]$/.test(path)) return showPaper(path);
+  if (path === "topics") return showTopics();
+  if (path.startsWith("topics/")) {
+    const topic = state.topics.find(t => slugOf(t) === path.slice("topics/".length));
+    if (!topic) return showMessage(`There is no topic called “${path.slice("topics/".length)}”.`);
+    state.query = topic.toLowerCase();
+    return showArchive({ topic });
+  }
 
   const q = findById(path);
   if (!q) return showMessage(`There is no page called “${path}”.`);

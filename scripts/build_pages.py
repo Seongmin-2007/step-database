@@ -48,6 +48,16 @@ def pid(q):
     return f"{q['year']}-S{q['paper']}"
 
 
+def slug(name):
+    """As slugOf in js/questions.js: "Algebra and polynomials" → "algebra-polynomials"."""
+    return re.sub(r"[^a-z0-9]+", "-", name.lower().replace(" and ", " "))
+
+
+def search_name(year, paper):
+    """As searchName in js/questions.js: "STEP 2 2021", how people search for it."""
+    return f"STEP {paper} {year}"
+
+
 def e(text):
     return html.escape(str(text), quote=True)
 
@@ -72,7 +82,7 @@ def page(template, title, description, path, main):
     return out
 
 
-def question_main(q, info, topics, related, by_id, paper_list, solution=None):
+def question_main(q, info, topics, related, by_id, paper_list, solution=None, examiners=None):
     parts = [f'<article class="question">',
              f'<p class="crumbs"><a href="/">All questions</a> / {q["year"]} / '
              f'<a href="/{pid(q)}">Paper {ROMAN[q["paper"]]}</a></p>',
@@ -81,7 +91,7 @@ def question_main(q, info, topics, related, by_id, paper_list, solution=None):
         parts.append(f'<p class="question__summary">{e(info["summary"])}</p>')
     if topics:
         parts.append('<p class="question__topics">' + ", ".join(
-            f'<a href="/?q={e(t.lower().replace(" ", "+"))}">{e(t)}</a>' for t in topics) +
+            f'<a href="/topics/{slug(t)}">{e(t)}</a>' for t in topics) +
             (f' · Difficulty {solution["difficulty"]} of 5' if solution else "") + "</p>")
     alt = f"STEP {q['year']} Paper {ROMAN[q['paper']]}, Question {q['question']}"
     if info.get("summary"):
@@ -100,6 +110,10 @@ def question_main(q, info, topics, related, by_id, paper_list, solution=None):
             if para.strip():
                 parts.append(f"<p>{e(para.strip())}</p>")
         parts.append("</details></section>")
+    if examiners:
+        parts.append('<details class="examiners"><summary>What the examiners said</summary><ul class="examiners__points">')
+        parts += [f"<li>{e(readable(point))}</li>" for point in examiners]
+        parts.append("</ul></details>")
     others = [by_id[r] for r in related.get(qid(q), []) if r in by_id]
     if others:
         parts.append('<section class="similar"><h2 class="similar__title">Similar questions</h2><ul class="similar__list">')
@@ -111,6 +125,30 @@ def question_main(q, info, topics, related, by_id, paper_list, solution=None):
         f"<strong>{o['question']}</strong>" if o is q else f'<a href="/{qid(o)}">{o["question"]}</a>'
         for o in paper_list) + "</p>")
     parts.append("</article>")
+    return "\n".join("    " + p for p in parts)
+
+
+def topic_main(topic, entries, solutions):
+    years = [q["year"] for q, _ in entries]
+    parts = ['<article class="topic">',
+             '<p class="crumbs"><a href="/">All questions</a> / <a href="/topics">Topics</a></p>',
+             f'<h1 class="page__title">{e(topic)}</h1>',
+             f'<p class="topic__intro">All {len(entries)} STEP questions on {e(topic.lower())} '
+             f'from {min(years)} to {max(years)}, newest first.</p>', "<ul>"]
+    for q, info in entries:
+        difficulty = solutions.get(qid(q), {}).get("difficulty")
+        rating = f" · difficulty {difficulty} of 5" if difficulty else ""
+        parts.append(f'<li><a href="/{qid(q)}">{qid(q)}</a> {e(info.get("summary", ""))}{rating}</li>')
+    parts += ["</ul>", "</article>"]
+    return "\n".join("    " + p for p in parts)
+
+
+def topics_main(counts):
+    parts = ['<article>', '<p class="crumbs"><a href="/">All questions</a></p>',
+             '<h1 class="page__title">Topics</h1>', '<ul class="topics">']
+    parts += [f'<li><a href="/topics/{slug(t)}">{e(t)}</a> <span class="topics__count">{n} questions</span></li>'
+              for t, n in counts if n]
+    parts += ["</ul>", "</article>"]
     return "\n".join("    " + p for p in parts)
 
 
@@ -135,6 +173,7 @@ def main():
     related = load("related.json", {})
     tags_by_file = load("question_tags.json", {})
     solutions = load("solutions_generated.json", {})
+    examiners = load("examiners.json", {})
     topic_groups = {k: v for k, v in load("topics.json", {}).items() if not k.startswith("_")}
     topic_of = {tag: name for name, tags in topic_groups.items() for tag in tags}
     order = list(topic_groups)
@@ -146,27 +185,50 @@ def main():
     for lst in papers.values():
         lst.sort(key=lambda q: q["question"])
 
-    os.makedirs(out_dir, exist_ok=True)
+    os.makedirs(os.path.join(out_dir, "topics"), exist_ok=True)
     written = 0
+    by_topic = {}
     for q in questions:
         info = texts.get(qid(q), {})
         topics = sorted({topic_of[t] for t in tags_by_file.get(q["file"], []) if t in topic_of}, key=order.index)
-        name = f"STEP {q['year']} Paper {ROMAN[q['paper']]}, Question {q['question']}"
+        name = f"{search_name(q['year'], q['paper'])} Question {q['question']}"
         title = f"{name} ({qid(q)}) · STEP Questions"
-        description = f"{name}: {info['summary']}" if info.get("summary") else f"{name}."
+        description = (f"{search_name(q['year'], q['paper'])} (Paper {ROMAN[q['paper']]}), Question {q['question']}" +
+                       (f": {info['summary']}." if info.get("summary") else ".") +
+                       (" Worked solution and difficulty rating." if qid(q) in solutions else ""))
         main_html = question_main(q, info, topics, related, by_id, papers[(q["year"], q["paper"])],
-                                  solutions.get(qid(q)))
+                                  solutions.get(qid(q)), examiners.get(qid(q)))
+        for t in topics:
+            by_topic.setdefault(t, []).append((q, info))
         with open(os.path.join(out_dir, f"{qid(q)}.html"), "w", encoding="utf-8") as f:
             f.write(page(template, title, description, f"/{qid(q)}", main_html))
         written += 1
 
     for (year, paper), lst in sorted(papers.items()):
-        name = f"STEP {year} Paper {ROMAN[paper]}"
+        name = f"{search_name(year, paper)} (Paper {ROMAN[paper]})"
         description = f"All {len(lst)} questions of {name}, each with a one-line summary."
         with open(os.path.join(out_dir, f"{year}-S{paper}.html"), "w", encoding="utf-8") as f:
             f.write(page(template, f"{name} · STEP Questions", description, f"/{year}-S{paper}",
                          paper_main(year, paper, lst, texts)))
         written += 1
+
+    # /topics/integration and /topics: the pages people searching for a topic land on.
+    for topic in order:
+        entries = sorted(by_topic.get(topic, []), key=lambda qi: (-qi[0]["year"], qi[0]["paper"], qi[0]["question"]))
+        if not entries:
+            continue
+        years = [q["year"] for q, _ in entries]
+        description = (f"All {len(entries)} STEP questions on {topic.lower()} from {min(years)} to {max(years)}, "
+                       f"each with a summary, a difficulty rating and a worked solution.")
+        with open(os.path.join(out_dir, "topics", f"{slug(topic)}.html"), "w", encoding="utf-8") as f:
+            f.write(page(template, f"STEP {topic} questions ({len(entries)}) · STEP Questions", description,
+                         f"/topics/{slug(topic)}", topic_main(topic, entries, solutions)))
+        written += 1
+    with open(os.path.join(out_dir, "topics.html"), "w", encoding="utf-8") as f:
+        f.write(page(template, "STEP questions by topic · STEP Questions",
+                     f"Every STEP maths question by topic: {', '.join(order)}.", "/topics",
+                     topics_main([(t, len(by_topic.get(t, []))) for t in order])))
+    written += 1
 
     print(f"wrote {written} pages to {os.path.relpath(out_dir, ROOT) or '.'}")
 

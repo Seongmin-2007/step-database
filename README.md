@@ -48,10 +48,20 @@ Then open http://localhost:8000.
   `scripts/split_solutions.py` splits it into `data/solutions/{year}-S{paper}.json`, which
   a question page loads when its solution is opened, and `data/difficulty.json`. The deploy
   runs it; run it yourself to see the solutions locally. Not committed.
+- `data/examiners.json`: for each question from 2008 to 2022, 1 to 3 points on what the
+  examiners' report said (common mistakes, what good answers did), summarised in our own
+  words so the reports themselves are not republished; the site links to the full report.
+  `scripts/examiners_text.py` cuts each question's text out of the reports (into
+  `scripts/.examiners_raw.json`, not committed); the summaries were written from that
+  with Claude Haiku. `scripts/split_solutions.py` puts them in each paper's file.
+- `js/analytics.js`: visitor counts with GoatCounter (no cookies, so no cookie banner).
+  Off until `GOATCOUNTER` is set to the site's code; the counts are then at
+  `https://<code>.goatcounter.com`.
 - A plain HTML page per question and paper (`2021-S2-Q8.html`, `2021-S2.html`), so
   search engines see the content without running JavaScript. Written by
   `scripts/build_pages.py` in the deploy workflow and not committed; run it
-  locally to put them in `pages/`, where `scripts/serve.py` finds them.
+  locally to put them in `pages/`, where `scripts/serve.py` finds them. It also makes a
+  page per topic (`/topics/integration`) and `/topics`, which the sitemap lists.
 - `data/paper_links.json`: for each paper, the examiners' report, mark scheme and worked
   solutions (2008–2022, as hosted by Physics & Maths Tutor), the report and mark-scheme page
   where each question starts, grade boundaries (2008–2016 from the reports, 2019–2025 from

@@ -1,17 +1,21 @@
 /**
  * The home page: the search box, the sentence saying how it was understood,
- * the browse index, and the table of matching questions.
+ * the browse index, and the table of matching questions. A topic's page
+ * (/topics/integration) is the same, searched for that topic, with a heading:
+ * the page search engines find for "STEP integration questions".
  */
 
 import { state } from "../state.js";
 import { el, link, textButton, setPage, mainEl, introEl } from "../dom.js";
-import { ROMAN, questionId, paperId, paperName, searchUrl, results } from "../questions.js";
+import { ROMAN, questionId, paperId, paperName, searchUrl, topicUrl, results } from "../questions.js";
 import { navigate } from "../router.js";
+import { BAND_NAMES } from "../search.js";
 
-export function showArchive() {
-  state.archiveUrl = searchUrl(state.query);
-  setPage(state.query.trim() ? `${state.query.trim()} · STEP Questions` : "STEP Questions", undefined, "/");
-  introEl.hidden = false;
+export function showArchive({ topic } = {}) {
+  state.archiveUrl = topic ? topicUrl(topic) : searchUrl(state.query);
+  let landing = topic ? topicHeading(topic) : null;
+  if (!topic) setPage(state.query.trim() ? `${state.query.trim()} · STEP Questions` : HOME_TITLE, undefined, "/");
+  introEl.hidden = Boolean(topic);
 
   const input = el("input", "search__input");
   input.type = "search";
@@ -39,7 +43,12 @@ export function showArchive() {
     if (!fromInput) input.value = text;
     state.archiveUrl = searchUrl(state.query);
     history.replaceState(null, "", state.archiveUrl);
-    setPage(state.query.trim() ? `${state.query.trim()} · STEP Questions` : "STEP Questions", undefined, "/");
+    setPage(state.query.trim() ? `${state.query.trim()} · STEP Questions` : HOME_TITLE, undefined, "/");
+    if (landing) {   // a changed search is no longer the topic's page
+      landing.remove();
+      landing = null;
+      introEl.hidden = false;
+    }
     refresh();
   }
 
@@ -118,7 +127,7 @@ export function showArchive() {
 
   const box = el("div", "search");
   box.append(input, readback, notes);
-  mainEl.replaceChildren(box, index, tableHolder);
+  mainEl.replaceChildren(...(landing ? [landing] : []), box, index, tableHolder);
   refresh();
 
   // Coming back from a question: put it back in view.
@@ -129,6 +138,26 @@ export function showArchive() {
   } else {
     window.scrollTo(0, 0);
   }
+}
+
+export const HOME_TITLE = "STEP Questions: every STEP maths question, searchable, with solutions";
+
+/** Heading, title and description for a topic's page. */
+function topicHeading(topic) {
+  const list = state.questions.filter(q => q.tags.includes(topic));
+  const years = list.map(q => q.year);
+  const span = list.length ? ` from ${Math.min(...years)} to ${Math.max(...years)}` : "";
+  const sentence = `All ${list.length} STEP questions on ${topic.toLowerCase()}${span}`;
+  setPage(`STEP ${topic} questions (${list.length}) · STEP Questions`,
+          `${sentence}, each with a summary, a difficulty rating and a worked solution.`, topicUrl(topic));
+
+  const header = el("header", "topic");
+  const crumbs = el("p", "crumbs");
+  crumbs.append(link("/", "All questions"), " / ", link("/topics", "Topics"));
+  header.append(crumbs, el("h1", "page__title", topic),
+                el("p", "topic__intro", `${sentence}, newest first. Narrow them down with the search box, ` +
+                                        `or open one to see its solution.`));
+  return header;
 }
 
 /** "All questions", or what sentenceFor says: for headings outside the archive. */
@@ -164,8 +193,21 @@ function sentenceFor(parsed) {
   const notTerms = parsed.notWords.map(w => `“${w.label}”`);
   if (notTerms.length) parts.push(`not mentioning ${notTerms.join(" or ")}`);
 
-  const subject = topicText ? `Questions on ${topicText}` : "Questions";
-  return [subject, parts.join(", ")].filter(Boolean).join(" ");
+  // "Hard questions on Integration from Paper I (difficulty 4–5 of 5)"
+  const { band, numbers } = difficultyText([...(parsed.difficulty ?? [])].sort());
+  if (numbers && !band) parts.push(`with difficulty ${numbers} of 5`);
+  const subject = `${band ?? "Questions"}${band ? " questions" : ""}${topicText ? ` on ${topicText}` : ""}`;
+  return [subject, parts.join(", "), band ? `(difficulty ${numbers} of 5)` : ""].filter(Boolean).join(" ");
+}
+
+/** { band: "Hard" when the levels are exactly a band, numbers: "4–5" / "4" / "1 or 4" }. */
+function difficultyText(levels) {
+  if (!levels.length) return {};
+  const band = BAND_NAMES.find(([, b]) => b.join() === levels.join())?.[0];
+  const contiguous = levels.at(-1) - levels[0] === levels.length - 1;
+  const numbers = levels.length === 1 ? String(levels[0])
+    : contiguous ? `${levels[0]}–${levels.at(-1)}` : levels.join(" or ");
+  return { band, numbers };
 }
 
 /**
@@ -221,6 +263,12 @@ function browseRows(parsed, list, addWords) {
     const years = [...new Set(list.map(q => q.year))].sort();
     row("Years", years.map(y => ({ text: String(y), words: String(y) })));
   }
+
+  if (!parsed.difficulty?.size && list.some(q => q.difficulty != null)) {
+    row("Difficulty", BAND_NAMES.map(([name, levels]) => ({
+      text: name, words: name.toLowerCase(), count: list.filter(q => levels.includes(q.difficulty)).length,
+    })));
+  }
   return rows;
 }
 
@@ -229,7 +277,10 @@ function archiveTable(list, highlight) {
   const table = el("table", "archive__table");
   const head = el("thead");
   const headRow = el("tr");
-  for (const [label, cls] of [["Question", "col-code"], [state.hasText ? "About" : "Topics", "col-topics"]]) {
+  const hasDifficulty = state.questions.some(q => q.difficulty != null);
+  const columns = [["Question", "col-code"], [state.hasText ? "About" : "Topics", "col-topics"]];
+  if (hasDifficulty) columns.push(["Difficulty", "col-diff"]);
+  for (const [label, cls] of columns) {
     headRow.append(el("th", cls, label));
   }
   head.append(headRow);
@@ -241,7 +292,7 @@ function archiveTable(list, highlight) {
       body = el("tbody");
       const label = el("tr", "archive__paper");
       const th = el("th");
-      th.colSpan = 2;
+      th.colSpan = columns.length;
       th.scope = "rowgroup";
       if (q.year !== year) th.append(el("span", "archive__year", String(q.year)));
       th.append(link(`/${paperId(q)}`, paperName(q.paper)));
@@ -261,6 +312,12 @@ function archiveTable(list, highlight) {
       code,
       aboutCell(q, highlight),
     );
+    if (hasDifficulty) {
+      // The column heading is hidden on phones, so the cell says what the number is there.
+      const diff = el("td", "col-diff");
+      if (q.difficulty != null) diff.append(el("span", "col-diff__label", "Difficulty "), String(q.difficulty));
+      row.append(diff);
+    }
     body.append(row);
   }
   return table;

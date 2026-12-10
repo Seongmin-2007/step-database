@@ -2,7 +2,7 @@
 
 import { state } from "../state.js";
 import { el, link, textButton, plural, setPage, mainEl, introEl, showMessage } from "../dom.js";
-import { questionId, paperId, paperName, officialFor } from "../questions.js";
+import { questionId, paperId, paperName, searchName, officialFor } from "../questions.js";
 import { questionFigure } from "./question.js";
 import { startTimer } from "../timer.js";
 
@@ -21,8 +21,8 @@ export function showPaper(id) {
   const paper = state.questions.filter(q => paperId(q) === id);
   if (!paper.length) return showMessage(`There is no paper called “${id}”.`);
   const { year, paper: number } = paper[0];
-  setPage(`STEP ${year} ${paperName(number)} · STEP Questions`,
-          `All ${paper.length} questions of STEP ${year} ${paperName(number)} on one page, ready to print.`);
+  setPage(`${searchName(year, number)} (${paperName(number)}) · STEP Questions`,
+          `All ${paper.length} questions of ${searchName(year, number)} (${paperName(number)}) on one page, ready to print.`);
   introEl.hidden = true;
 
   const crumbs = el("p", "crumbs");

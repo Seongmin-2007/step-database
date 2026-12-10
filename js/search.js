@@ -11,6 +11,8 @@
  *   integration or inequalities   either topic
  *   no / without mechanics        leave a topic out
  *   pure                          leave out mechanics and probability
+ *   easy, medium, hard            difficulty 1–2, 3 or 4–5 (of 5)
+ *   difficulty 4, difficulty 2-3  exact difficulty
  *   with solution                 ignored: every question has a worked solution
  *   matrices, cauchy, "show that" words or "quoted phrases" in the question text
  *   no collisions                 leave out questions whose text mentions it
@@ -66,6 +68,13 @@ const NEGATE = new Set(["no", "not", "without", "except", "excluding", "nor"]);
 const SOLUTION = new Set([   // "with solution": every question has one now, so these do nothing
   "solution", "solutions", "solved", "answer", "answers"]);
 const ROMAN = { i: 1, ii: 2, iii: 3 };
+/** Plain words for difficulty bands (no question's text uses any of them). */
+const BANDS = {
+  easy: [1, 2], easier: [1, 2], easiest: [1, 2],
+  medium: [3], moderate: [3],
+  hard: [4, 5], harder: [4, 5], hardest: [4, 5], difficult: [4, 5], challenging: [4, 5], tough: [4, 5],
+};
+export const BAND_NAMES = [["Easy", [1, 2]], ["Medium", [3]], ["Hard", [4, 5]]];
 
 const words = text => text.toLowerCase().split(/[^a-z0-9]+/).filter(w => w && w !== "and");
 
@@ -159,6 +168,7 @@ export function createSearch(topicGroups) {
       years: new Set(), ranges: [], yearMin: null, yearMax: null,
       papers: new Set(), numbers: new Set(),
       groups: [], excluded: new Set(), pure: false,
+      difficulty: new Set(),   // 1 to 5; empty means any
       words: [],      // [{ terms, label }] the text must mention one of the terms
       notWords: [],   // [{ terms, label }] the text must mention none of them
       phrases: [],    // "quoted phrases", searched for as they are
@@ -218,6 +228,19 @@ export function createSearch(topicGroups) {
         result.papers.add(paperNumber(w));
       } else if ((m = w.match(/^q(\d{1,2})$/))) {
         result.numbers.add(Number(m[1]));
+      } else if (BANDS[w]) {
+        for (const d of BANDS[w]) result.difficulty.add(d);
+      } else if (w === "difficulty" || (w === "level" && /^[1-5](-[1-5])?$/.test(t[i + 1] ?? ""))) {
+        // "difficulty 4", "difficulty 2-3", "difficulty 4 or 5"; on its own it adds nothing
+        while ((m = (t[i + 1] ?? "").match(/^([1-5])(?:-([1-5]))?$/))) {
+          const [a, b] = [Number(m[1]), Number(m[2] ?? m[1])].sort((x, y) => x - y);
+          for (let d = a; d <= b; d++) result.difficulty.add(d);
+          i++;
+          if (["or", "and", "to"].includes(t[i + 1]) && /^[1-5]$/.test(t[i + 2] ?? "")) {
+            if (t[i + 1] === "to") for (let d = Number(m[1]); d <= Number(t[i + 2]); d++) result.difficulty.add(d);
+            i++;
+          }
+        }
       } else if (w === "question" && /^\d{1,2}$/.test(t[i + 1] ?? "")) {
         result.numbers.add(Number(t[++i]));
       } else if (SOLUTION.has(w)) {
@@ -299,6 +322,7 @@ export function createSearch(topicGroups) {
     if (s.numbers.size && !s.numbers.has(q.question)) return false;
     if (!s.groups.every(group => group.some(topic => q.tags.includes(topic)))) return false;
     if (q.tags.some(topic => s.excluded.has(topic))) return false;
+    if (s.difficulty?.size && !s.difficulty.has(q.difficulty)) return false;
     const has = term => q.searchText.includes(` ${term}`);
     if (s.words.length || s.phrases.length) {
       if (!q.searchText) return false;
@@ -312,7 +336,7 @@ export function createSearch(topicGroups) {
   function isEmpty(s) {
     return !s.code && !s.years.size && !s.ranges.length && s.yearMin === null &&
       s.yearMax === null && !s.papers.size && !s.numbers.size && !s.groups.length &&
-      !s.excluded.size && !s.words.length && !s.phrases.length &&
+      !s.excluded.size && !s.difficulty?.size && !s.words.length && !s.phrases.length &&
       !s.notWords.length;
   }
 

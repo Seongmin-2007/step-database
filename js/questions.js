@@ -20,6 +20,11 @@ export function paperName(paper) {
 
 /** Has a worked solution: the AI-written ones, which every question with a
  *  difficulty rating has. (My scanned solutions, q.solutions, are hidden for now.) */
+/** "STEP 2 2021": how people search for a paper (the papers themselves say "Paper II"). */
+export function searchName(year, paper) {
+  return `STEP ${paper} ${year}`;
+}
+
 export function hasSolution(q) {
   return q.difficulty != null;
 }
@@ -37,8 +42,17 @@ export function searchUrl(text) {
   return text.trim() ? `/?q=${encodeURIComponent(text.trim()).replace(/%20/g, "+")}` : "/";
 }
 
+/** "Algebra and polynomials" → "algebra-polynomials", as in /topics/algebra-polynomials. */
+export function slugOf(name) {
+  return name.toLowerCase().replace(/ and /g, " ").replace(/[^a-z0-9]+/g, "-");
+}
+
+export function topicUrl(name) {
+  return `/topics/${slugOf(name)}`;
+}
+
 export function topicLink(name) {
-  return link(searchUrl(name.toLowerCase()), name);
+  return link(topicUrl(name), name);
 }
 
 /** The questions the current search lets through, and the parsed search. */

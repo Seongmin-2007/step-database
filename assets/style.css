@@ -231,6 +231,9 @@ kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); b
 }
 
 .col-code { width: 144px; white-space: nowrap; }
+.col-diff { width: 96px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* "Difficulty" before the number: for screen readers here, shown on phones where the heading is hidden. */
+.col-diff__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .about__summary { display: block; color: var(--ink); }
 .about__match { font-weight: bold; }
 .about__topics { color: var(--quiet); }
@@ -317,6 +320,23 @@ kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); b
 }
 
 .examiners { margin-top: var(--space-4); }
+/* What the examiners said: folded like the question's text, a solution's neighbour. */
+details.examiners { border-top: 1px solid var(--rule); }
+.examiners summary { padding-top: var(--space-3); color: var(--link); cursor: pointer; }
+.examiners summary:hover { text-decoration: underline; }
+.examiners__points { margin: var(--space-3) 0 0; padding-left: 1.2em; }
+.examiners__points li + li { margin-top: var(--space-2); }
+.examiners__source { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--quiet); }
+.examiners__links { margin-top: var(--space-3); }
+
+/* A topic's page: a heading over the usual search. */
+.topic { margin-bottom: var(--space-4); }
+.topic__intro { margin-top: var(--space-2); }
+
+/* /topics */
+.topics { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
+.topics li { padding: var(--space-2) 0; border-top: 1px solid var(--rule); }
+.topics__count { color: var(--quiet); }
 
 .similar { margin-top: var(--space-5); }
 .similar__title { font-size: var(--text-md); font-weight: bold; margin: 0 0 var(--space-2); }
@@ -409,7 +429,9 @@ body:has(.timer:not([hidden])) { padding-bottom: var(--space-7); }
     padding: var(--space-2) 0;
   }
   .archive__table td { padding: 0; }
-  .col-code { width: auto; }
+  .col-code, .col-diff { width: auto; }
+  .col-diff { color: var(--quiet); }
+  .col-diff__label { position: static; width: auto; height: auto; clip-path: none; }
   .browse__row { grid-template-columns: 1fr; gap: 0; }
   .archive__table td.col-topics { grid-column: 1 / -1; grid-row: 2; }
 }

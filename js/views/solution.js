@@ -3,19 +3,21 @@
  * can check part (i) without seeing part (ii).
  *
  * The solutions are AI-written (data/solutions_generated.json, split per paper
- * into data/solutions/2021-S2.json by scripts/split_solutions.py). A paper's
+ * into data/solutions/2021-S2.json by scripts/split_solutions.py, which also puts
+ * each question's examiners' points from data/examiners.json there). A paper's
  * file is only fetched the first time one of its solutions is opened.
  */
 
 import { el, link, textButton } from "../dom.js";
 import { questionId, paperId } from "../questions.js";
 import { renderMaths, tagEquations, textWithFormatting } from "../maths.js";
+import { countEvent } from "../analytics.js";
 
 const REPORT_TO = "overpoweredassassin325@gmail.com";
 
 const papers = new Map();   // "2021-S2" → promise of that paper's solutions
 
-function paperSolutions(id) {
+export function paperSolutions(id) {
   if (!papers.has(id)) {
     const loading = fetch(`/data/solutions/${id}.json`).then(res => {
       if (!res.ok || !res.headers.get("content-type")?.includes("json")) throw new Error(`no solutions for ${id}`);
@@ -83,6 +85,7 @@ export function solutionSection(q) {
       first.textContent = "Loading…";
       try {
         build((await paperSolutions(paperId(q)))[id]);
+        countEvent("solution-shown");
       } catch (err) {
         console.error(err);
         first.disabled = false;
@@ -111,9 +114,11 @@ export function solutionSection(q) {
     const about = el("p", "solution__about", `Difficulty ${q.difficulty} of 5: ${entry.difficulty_reason.replace(/\.?$/, ".")}`);
     const caveat = el("p", "solution__about",
       "Written and checked by AI, so it may still contain mistakes; the mark scheme is the official answer. ");
-    caveat.append(link(`mailto:${REPORT_TO}?subject=${encodeURIComponent(`Mistake in the solution to ${id}`)}` +
+    const report = link(`mailto:${REPORT_TO}?subject=${encodeURIComponent(`Mistake in the solution to ${id}`)}` +
                        `&body=${encodeURIComponent(`Question: https://steppaper.co.uk/${id}\nPart: \nWhat is wrong: `)}`,
-                       "Report a mistake"), ".");
+                       "Report a mistake");
+    report.addEventListener("click", () => countEvent("report-mistake"));
+    caveat.append(report, ".");
     body.append(about, caveat);
     renderControls();
   }

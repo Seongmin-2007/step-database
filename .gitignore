@@ -25,11 +25,15 @@ node_modules/
 404.html
 # Claude batch the extraction script is waiting for
 scripts/.text_batch.json
+# The examiners' reports' own text, cut per question by scripts/examiners_text.py: not ours to publish
+scripts/.examiners_raw.json
 __pycache__/
 
 # Static page for every question and paper: made by scripts/build_pages.py
 # (into pages/ locally, next to index.html in the deploy), not committed
 /pages/
+/topics/
+/topics.html
 
 # The AI solutions split per paper, and each question's difficulty: made by
 # scripts/split_solutions.py from data/solutions_generated.json, not committed

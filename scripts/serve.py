@@ -23,7 +23,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         path = self.translate_path(self.path)
         if not os.path.exists(path):
             name = self.path.split("?")[0].strip("/")
-            if name and "/" not in name and os.path.isfile(os.path.join(ROOT, "pages", name + ".html")):
+            if name and ".." not in name and os.path.isfile(os.path.join(ROOT, "pages", name + ".html")):
                 self.path = f"/pages/{name}.html"   # a page made by build_pages.py
             else:
                 self.path = "/index.html"  # a page of the site, not a file

@@ -6,11 +6,11 @@
 
 import { state } from "../state.js";
 import { el, link, textButton, setPage, mainEl, introEl } from "../dom.js";
-import { questionId, paperId, paperName, hasSolution, findById, officialFor, topicLink, results } from "../questions.js";
+import { questionId, paperId, paperName, searchName, hasSolution, findById, officialFor, topicLink, results } from "../questions.js";
 import { navigate } from "../router.js";
 import { renderMaths, tagEquations, textWithFormatting } from "../maths.js";
 import { openFullSize } from "../fullsize.js";
-import { solutionSection } from "./solution.js";
+import { solutionSection, paperSolutions } from "./solution.js";
 
 /**
  * The list Previous/Next walk through: the archive's current filter results
@@ -26,9 +26,11 @@ export function showQuestion(q) {
   const list = navigationList(q);
   const index = list.indexOf(q);
   state.lastViewedId = id;
-  setPage(`STEP ${q.year} ${paperName(q.paper)}, Question ${q.question} (${id}) · STEP Questions`,
-          q.summary ? `STEP ${q.year} ${paperName(q.paper)}, Question ${q.question}: ${q.summary}`
-                    : `STEP ${q.year} ${paperName(q.paper)}, Question ${q.question}, with topics${hasSolution(q) ? " and a worked solution" : ""}.`);
+  const name = `${searchName(q.year, q.paper)} Question ${q.question}`;
+  setPage(`${name} (${id}) · STEP Questions`,
+          `${searchName(q.year, q.paper)} (${paperName(q.paper)}), Question ${q.question}` +
+          (q.summary ? `: ${q.summary}.` : ".") +
+          (hasSolution(q) ? " Worked solution and difficulty rating." : ""));
   introEl.hidden = true;
 
   const crumbs = el("p", "crumbs");
@@ -105,22 +107,56 @@ function textVersion(q) {
   return details;
 }
 
-/** "For this question: what the examiners said (page 11), the mark scheme (page 27)",
- *  each opening its PDF at that page. */
+/**
+ * What the examiners said, folded away because it often gives the method away:
+ * a few points summarised from the examiners' report. Then, always in view, the
+ * report and mark scheme themselves, each opening its PDF at this question's page.
+ */
 function examinersLine(q) {
   const official = officialFor(q.year, q.paper);
-  const parts = [];
   const reportPage = official?.pages?.[q.question];
   const schemePage = official?.scheme_pages?.[q.question];
-  if (reportPage) parts.push([`${official.report}#page=${reportPage}`, "what the examiners said", reportPage]);
-  if (schemePage) parts.push([`${official.scheme}#page=${schemePage}`, "the mark scheme", schemePage]);
-  if (!parts.length) return document.createDocumentFragment();
-  const p = el("p", "examiners", "For this question: ");
-  parts.forEach(([url, label, page], i) => {
-    p.append(i ? ", " : "", link(url, label), ` (page ${page})`);
+  const sources = [];
+  if (reportPage) sources.push([`${official.report}#page=${reportPage}`, "the examiners' report", reportPage]);
+  if (schemePage) sources.push([`${official.scheme}#page=${schemePage}`, "the mark scheme", schemePage]);
+  const out = document.createDocumentFragment();
+  if (!sources.length) return out;
+
+  if (reportPage) {
+    const details = el("details", "examiners");
+    details.append(el("summary", "", "What the examiners said"));
+    const body = el("div", "examiners__body");
+    details.append(body);
+    details.addEventListener("toggle", async () => {
+      if (!details.open || body.dataset.loaded) return;
+      body.dataset.loaded = "yes";
+      let points = [];
+      try {
+        points = (await paperSolutions(paperId(q)))[questionId(q)]?.examiners ?? [];
+      } catch (err) {
+        console.error(err);
+        delete body.dataset.loaded;   // try again next time it is opened
+      }
+      const list = el("ul", "examiners__points");
+      for (const point of points) {
+        const li = el("li");
+        li.append(...textWithFormatting(point));
+        list.append(li);
+      }
+      body.replaceChildren(points.length ? list : el("p", "", "The report says nothing specific about this question."),
+                           el("p", "examiners__source", "Summarised from the examiners' report, linked below."));
+      renderMaths(body);
+    });
+    out.append(details);
+  }
+
+  const line = el("p", "examiners__links", "For this question: ");
+  sources.forEach(([url, label, page], i) => {
+    line.append(i ? " and " : "", link(url, label), ` (page ${page})`);
   });
-  p.append(`. PDFs on ${official.source}.`);
-  return p;
+  line.append(`. PDFs on ${official.source}.`);
+  out.append(line);
+  return out;
 }
 
 /** Questions on similar mathematics from other papers (data/related.json), each
