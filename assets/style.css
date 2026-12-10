@@ -1,369 +1,360 @@
 /* =============================================================================
-   STEP QUESTIONS — STYLESHEET (minimal)
+   STEP QUESTIONS
+
+   Set in Computer Modern, the font the question images are typeset in, so
+   the page and the questions read as one document. Used plainly: no small
+   caps, no letter-spacing, italics only where maths prose would use them.
+
+   Every size comes from one of two scales below. If a value is not on a
+   scale, it should not be in this file.
    ============================================================================= */
 
-/* ── Design tokens ─────────────────────────────────────────────────────────── */
 :root {
-  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+  --font: "Computer Modern Serif", "Latin Modern Roman", "CMU Serif", Georgia, serif;
 
-  --clr-bg:            #f4f3ef;
-  --clr-surface:       #ffffff;
-  --clr-surface-alt:   #f9f8f5;
-  --clr-border:        #e2e0d9;
-  --clr-border-strong: #c8c5bc;
+  /* Type scale: ratio 1.25 from a 16px base. */
+  --text-sm: 1rem;       /* 16px  tables, margin notes, footer */
+  --text-md: 1.25rem;    /* 20px  reading text */
+  --text-lg: 1.5625rem;  /* 25px  site name, year headings */
+  --text-xl: 2.4414rem;  /* 39px  question code */
 
-  --clr-text:        #1a1916;
-  --clr-text-muted:  #6b6860;
-  --clr-text-xmuted: #9c9890;
+  /* Spacing scale. Tight inside a group, wide between groups. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
 
-  --clr-accent:       #1a2744;
-  --clr-accent-hover: #0f1a30;
-  --clr-accent-soft:  #eef1f8;
+  --paper:  #fffff8;
+  --ink:    #111111;
+  --muted:  #595650;   /* 7.2:1 on paper */
+  --rule:   #d9d6c8;
+  --accent: #7a1f1f;   /* links and the current choice; 10:1 on paper */
 
-  --radius-sm: 6px;
-  --radius-lg: 14px;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
-  --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
-
-  --clr-on-accent: #ffffff;
+  /* Question images are black on white. Darken blends their white away so
+     the page's paper shows through. */
   --img-filter: none;
+  --img-blend:  darken;
 
-  --sidebar-w: 280px;
-  --topbar-h:  52px;
+  --measure: 880px;    /* question column: question images show at about
+                          the same text size as the page (1444px → 880px) */
+  --margin:  208px;    /* margin-note column on wide screens */
   color-scheme: light;
 }
 
-/* ── Dark mode (set on <html data-theme="dark"> by index.html / main.js) ──── */
+/* Dark mode: warm near-black, not pure black; off-white ink; the accent
+   lifted and desaturated so it stays readable without glowing. */
 :root[data-theme="dark"] {
-  --clr-bg:            #111110;
-  --clr-surface:       #1c1b1a;
-  --clr-surface-alt:   #242322;
-  --clr-border:        #2e2d2b;
-  --clr-border-strong: #3d3c39;
+  --paper:  #1a1a18;
+  --ink:    #e8e4d8;   /* 13:1 on paper */
+  --muted:  #a39f93;   /* 6.8:1 */
+  --rule:   #3a3934;
+  --accent: #d69a8c;   /* 7.4:1 */
 
-  --clr-text:        #e8e6e1;
-  --clr-text-muted:  #8a8780;
-  --clr-text-xmuted: #5a5855;
-
-  --clr-accent:       #7ea8e8;
-  --clr-accent-hover: #9bbcee;
-  --clr-accent-soft:  #1a2744;
-  --clr-on-accent:    #111110;
-
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
-
-  /* Question images are black on white: turn them light-on-dark.
-     invert(0.89) maps white to about #1c1c1c (the card colour). */
-  --img-filter: invert(0.89) hue-rotate(180deg);
+  /* Invert to light ink on near-black; lighten then blends that near-black
+     away into the page. */
+  --img-filter: invert(0.9) hue-rotate(180deg);
+  --img-blend:  lighten;
   color-scheme: dark;
 }
 
 /* ── Base ──────────────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
-html, body { margin: 0; height: 100%; }
+html { background: var(--paper); }
 
 body {
-  font-family: var(--font-sans);
-  font-size: 15px;
+  margin: 0 auto;
+  max-width: calc(var(--measure) + var(--space-6) + var(--margin) + 2 * var(--space-5));
+  padding: 0 var(--space-5);
+  font-family: var(--font);
+  font-size: var(--text-md);
   line-height: 1.5;
-  color: var(--clr-text);
-  background: var(--clr-bg);
-  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+  background: var(--paper);
 }
 
-h1, h2, h3 { margin: 0; }
+h1, h2, p, figure { margin: 0; }
 
-a { color: inherit; text-decoration: none; }
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover { text-decoration-thickness: 2px; }
 
 :focus-visible {
-  outline: 2px solid var(--clr-accent);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
-}
-
-/* ── Layout ────────────────────────────────────────────────────────────────── */
-.app-layout {
-  display: grid;
-  grid-template-columns: var(--sidebar-w) 1fr;
-  grid-template-rows: var(--topbar-h) 1fr;
-  grid-template-areas:
-    "topbar  topbar"
-    "sidebar viewer";
-  height: 100vh;
-}
-
-/* ── Topbar ────────────────────────────────────────────────────────────────── */
-.topbar {
-  grid-area: topbar;
-  display: flex;
-  align-items: center;
-  padding: 0 1.25rem;
-  background: var(--clr-surface);
-  border-bottom: 1px solid var(--clr-border);
-}
-
-.theme-toggle {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  color: var(--clr-text-muted);
-  background: transparent;
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: background var(--transition);
-}
-
-.theme-toggle:hover { background: var(--clr-surface-alt); }
-
-.topbar__logo {
-  font-family: var(--font-mono);
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.12em;
-  color: var(--clr-accent);
-}
-
-/* ── Sidebar: year → paper → question buttons ──────────────────────────────── */
-.sidebar {
-  grid-area: sidebar;
-  overflow-y: auto;
-  background: var(--clr-surface);
-  border-right: 1px solid var(--clr-border);
-  scrollbar-width: thin;
-  scrollbar-color: var(--clr-border) transparent;
 }
 
 [hidden] { display: none !important; }
 
-.sidebar__search {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  padding: 0.875rem 1rem;
-  background: var(--clr-surface);
-  border-bottom: 1px solid var(--clr-border);
-}
-
-.sidebar__search input {
-  width: 100%;
-  padding: 0.5rem 0.75rem;
+/* A button that behaves like a link, for the theme switch and filters. */
+.textbutton {
+  padding: 0;
   font: inherit;
-  font-size: 0.85rem;
-  color: var(--clr-text);
-  background: var(--clr-surface-alt);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-sm);
+  color: var(--accent);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
-.sidebar__search input:focus {
-  outline: none;
-  border-color: var(--clr-accent);
+.textbutton:hover { text-decoration-thickness: 2px; }
+
+/* The chosen filter reads as plain text: it is where you are, not a link. */
+.textbutton[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: bold;
+  text-decoration: none;
+  cursor: default;
 }
 
-.search-count {
-  margin: 0.5rem 0 0;
-  font-size: 0.75rem;
-  color: var(--clr-text-muted);
-}
-
-.paper-list { padding: 0.75rem 1rem 2rem; }
-
-.paper-list__year {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--clr-text);
-}
-
-.paper-list__year-group { margin-bottom: 1.25rem; }
-
-.paper-list__paper {
-  margin: 0.6rem 0 0.35rem;
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--clr-text-muted);
-}
-
-.paper-list__grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-}
-
-.paper-list__q {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 30px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--clr-text-muted);
-  background: var(--clr-surface-alt);
-  border: 1px solid var(--clr-border);
-  transition: background var(--transition), color var(--transition);
-}
-
-.paper-list__q:hover {
-  color: var(--clr-text);
-  border-color: var(--clr-border-strong);
-}
-
-.paper-list__q.active {
-  background: var(--clr-accent);
-  border-color: var(--clr-accent);
-  color: var(--clr-on-accent);
-  font-weight: 600;
-}
-
-/* ── Viewer ────────────────────────────────────────────────────────────────── */
-.viewer-area {
-  grid-area: viewer;
-  overflow-y: auto;
-}
-
-.viewer {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem;
-}
-
-.viewer__empty {
-  margin-top: 30vh;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  color: var(--clr-text-xmuted);
-}
-
-.question-title {
-  margin-bottom: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 1.35rem;
-  letter-spacing: 0.03em;
-}
-
-/* ── Tags ── */
-.tags {
+/* ── Masthead and footer ───────────────────────────────────────────────────── */
+.masthead {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 1.25rem;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-6) 0 var(--space-2);
+  border-bottom: 1px solid var(--ink);
 }
 
-.tag {
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  font-family: inherit;
-  background: var(--clr-accent-soft);
-  color: var(--clr-accent);
-  border: 1px solid transparent;
-  cursor: pointer;
-  transition: border-color var(--transition);
+.masthead__title {
+  font-size: var(--text-lg);
+  font-weight: bold;
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.tag:hover { border-color: var(--clr-accent); }
+.masthead__sub { color: var(--muted); }
 
-.question-content {
-  background: var(--clr-surface);
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-lg);
-  padding: 1.75rem;
-  box-shadow: var(--shadow-sm);
+.masthead__theme { margin-left: auto; }
+
+.colophon {
+  margin-top: var(--space-7);
+  padding: var(--space-3) 0 var(--space-6);
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-sm);
+  color: var(--muted);
 }
 
-.question-content img {
-  display: block;
+.message { margin: var(--space-6) 0; }
+.message--quiet { color: var(--muted); }
+
+/* ── Archive: filters ──────────────────────────────────────────────────────── */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.filters__search {
+  flex: 1 1 320px;
+  max-width: 448px;
+  padding: var(--space-1) 0;
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+  border-radius: 0;
+}
+
+.filters__search::placeholder { color: var(--muted); }
+
+.filters__search:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+  box-shadow: 0 1px 0 var(--accent);
+}
+
+.filters__group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.filters__label { color: var(--muted); }
+
+.filters__count {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* ── Archive: the table (booktabs: heavy rules top and bottom, none between) */
+.archive__table {
   width: 100%;
-  height: auto;
-  filter: var(--img-filter);
+  margin-top: var(--space-2);
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
 }
 
-/* ── Solution ── */
-.solution { margin-top: 1.25rem; }
-
-.solution summary {
-  cursor: pointer;
-  list-style: none;
+.archive__table thead th {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  font-weight: normal;
+  text-align: left;
+  color: var(--muted);
+  border-bottom: 1px solid var(--ink);
 }
 
-.solution summary::-webkit-details-marker { display: none; }
+.archive__table td {
+  padding: var(--space-1) var(--space-3) var(--space-1) 0;
+  vertical-align: baseline;
+}
 
+/* The year/paper label opens each group: wide space above, tight below. */
+.archive__paper th {
+  padding: var(--space-5) 0 var(--space-2);
+  text-align: left;
+  font-weight: normal;
+}
+
+.archive__table tbody:first-of-type .archive__paper th { padding-top: var(--space-3); }
+
+.archive__year {
+  margin-right: var(--space-3);
+  font-size: var(--text-md);
+  font-weight: bold;
+}
+
+.archive__paper-name { color: var(--muted); }
+
+.col-code { width: 144px; white-space: nowrap; }
+.col-topics { color: var(--muted); }
+.col-sol { width: 96px; text-align: right; white-space: nowrap; }
+
+.archive__table tr.is-last td { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+/* ── Question page ─────────────────────────────────────────────────────────── */
+.question { margin-top: var(--space-5); }
+
+/* Header group: crumbs, code, topics sit close together. */
+.crumbs { color: var(--muted); font-size: var(--text-sm); }
+
+.question__code {
+  margin-top: var(--space-2);
+  font-size: var(--text-xl);
+  font-weight: normal;
+  line-height: 1.25;
+}
+
+.question__topics {
+  margin-top: var(--space-2);
+  color: var(--muted);
+}
+
+.question__body {
+  display: grid;
+  grid-template-columns: minmax(0, var(--measure)) var(--margin);
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.question__figure img,
 .solution img {
   display: block;
   width: 100%;
   height: auto;
-  margin-top: 1rem;
-  border: 1px solid var(--clr-border);
-  border-radius: var(--radius-lg);
-  background: var(--clr-surface);
 }
 
-.solution-missing {
-  margin: 1.25rem 0 0;
-  font-size: 0.85rem;
-  font-style: italic;
-  color: var(--clr-text-xmuted);
+/* Only the printed questions are recoloured; the solutions are
+   chalkboard scans and look right as they are in both themes. */
+.question__figure img {
+  filter: var(--img-filter);
+  mix-blend-mode: var(--img-blend);
 }
 
-.question-nav {
+/* Margin note: the rest of the paper. */
+.sidenote {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.sidenote__title { margin-bottom: var(--space-2); color: var(--ink); }
+
+.sidenote__numbers {
+  display: grid;
+  grid-template-columns: repeat(5, var(--space-5));
+  row-gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidenote__numbers a { text-decoration: none; }
+.sidenote__numbers a:hover { text-decoration: underline; }
+.sidenote__numbers .has-solution a { text-decoration: underline; }
+.sidenote__numbers .is-current { font-weight: bold; color: var(--ink); }
+.sidenote__key { margin-top: var(--space-3); }
+
+/* Solution, folded under a rule. */
+.solution {
+  max-width: var(--measure);
+  margin-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+
+.solution summary {
+  padding: var(--space-3) 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.solution summary:hover { text-decoration: underline; }
+
+.solution__pages { color: var(--muted); }
+
+.solution img { margin-bottom: var(--space-4); }
+
+.solution__missing {
+  padding: var(--space-3) 0;
+  color: var(--muted);
+}
+
+.question__nav {
   display: flex;
   justify-content: space-between;
-  margin-top: 1.25rem;
+  max-width: var(--measure);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
 }
 
-/* ── Buttons ───────────────────────────────────────────────────────────────── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-sm);
-  font-size: 0.875rem;
-  font-weight: 500;
-  background: var(--clr-surface);
-  border: 1px solid var(--clr-border);
-  color: var(--clr-text);
-  transition: background var(--transition), border-color var(--transition);
+/* ── Narrow screens: one column, the margin note moves above the question ─── */
+@media (max-width: 960px) {
+  .question__body { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+  .sidenote { order: -1; }
+  .sidenote__numbers { grid-template-columns: repeat(auto-fill, var(--space-5)); }
+  .sidenote__key { display: none; }
 }
 
-.btn:hover {
-  background: var(--clr-accent-soft);
-  border-color: var(--clr-border-strong);
-}
+@media (max-width: 600px) {
+  body { padding: 0 var(--space-3); }
+  .masthead { padding-top: var(--space-5); }
+  .masthead__sub { order: 3; width: 100%; font-size: var(--text-sm); }
+  .question__code { font-size: 1.9531rem; } /* 31px: one step down the scale */
 
-.btn--disabled,
-.btn--disabled:hover {
-  color: var(--clr-text-xmuted);
-  background: transparent;
-  border-color: var(--clr-border);
-  cursor: default;
-}
-
-/* ── Small screens: sidebar on top ─────────────────────────────────────────── */
-@media (max-width: 720px) {
-  .app-layout {
-    grid-template-columns: 1fr;
-    grid-template-rows: var(--topbar-h) auto 1fr;
-    grid-template-areas: "topbar" "sidebar" "viewer";
-    height: auto;
-    min-height: 100vh;
+  /* Each question becomes two lines: code and solution, then its topics. */
+  .archive__table thead { display: none; }
+  .archive__table tr:not(.archive__paper) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: var(--space-2) 0;
   }
-
-  .sidebar {
-    max-height: 40vh;
-    border-right: none;
-    border-bottom: 1px solid var(--clr-border);
-  }
-
-  .viewer { padding: 1rem; }
-  .question-content { padding: 1rem; }
+  .archive__table td { padding: 0; }
+  .col-code, .col-sol { width: auto; }
+  .archive__table td.col-topics { grid-column: 1 / -1; grid-row: 2; }
 }

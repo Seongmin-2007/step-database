@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,33 +13,24 @@
       document.documentElement.dataset.theme = dark ? "dark" : "light";
     } catch { document.documentElement.dataset.theme = "light"; }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Computer Modern, the font the question images are typeset in. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@1.1.0/fonts.css">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <div class="app-layout">
-    <header class="topbar">
-      <span class="topbar__logo">STEP</span>
-      <button id="theme-toggle" class="theme-toggle" type="button"></button>
-    </header>
+  <header class="masthead">
+    <a class="masthead__title" href="#">STEP Questions</a>
+    <span id="masthead-sub" class="masthead__sub">Past papers, with homemade solutions</span>
+    <button id="theme-toggle" class="textbutton masthead__theme" type="button"></button>
+  </header>
 
-    <nav class="sidebar" aria-label="Questions by year and paper">
-      <div class="sidebar__search">
-        <input type="search" id="search" placeholder="Search: 2021 S2, or a topic…"
-               aria-label="Search by question or topic" autocomplete="off">
-        <p id="search-count" class="search-count" hidden></p>
-      </div>
-      <div id="paper-list" class="paper-list"></div>
-    </nav>
+  <main id="main" class="page">
+    <p class="message message--quiet">Loading the question list…</p>
+  </main>
 
-    <main class="viewer-area">
-      <div id="viewer" class="viewer">
-        <p class="viewer__empty">← Select a question to begin</p>
-      </div>
-    </main>
-  </div>
+  <footer class="colophon">
+    Question images are from the published STEP papers. Solutions are my own and may contain mistakes.
+  </footer>
 
   <script type="module" src="./js/main.js"></script>
 </body>
