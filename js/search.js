@@ -15,12 +15,14 @@
  *   matrices, cauchy, "show that" words or "quoted phrases" in the question text
  *   no collisions                 leave out questions whose text mentions it
  *
- * Every other word is looked for in the questions' text (data/question_text.json),
- * so "matrices" finds questions about matrices rather than every "Geometry and
- * vectors" question. Only a word no question uses falls back to the old, broader
- * tags ("kinematics" → Mechanics). A word that is in neither is reported back,
- * with a suggestion when it looks like a typo. This module has no DOM code, so it
- * can be tested on its own.
+ * Every other word is looked for in each question's text and one-line summary
+ * (data/question_text.json), so "matrices" finds questions about matrices rather
+ * than every "Geometry and vectors" question. Common abbreviations count as their
+ * full form ("pgf" also finds "probability generating function"). Only a word no
+ * question uses falls back to the old, broader tags ("kinematics" → Mechanics). A
+ * word that is in neither is reported back, with a suggestion when it looks like a
+ * typo of a topic or of a word the questions use. This module has no DOM code, so
+ * it can be tested on its own.
  */
 
 /** Short forms of topic names that are not the start of the name. */
@@ -38,6 +40,21 @@ const FALLBACK_WORDS = {
   particles: "Mechanics",
   recurrence: "Sequences and series",
 };
+
+/** Abbreviations and their full forms: searching for any one finds them all.
+ *  Each entry is matched the way text words are, at the start of words. */
+const SYNONYMS = [
+  ["pgf", "probability generating function"],
+  ["mgf", "moment generating function"],
+  ["pdf", "probability density"],
+  ["cdf", "cumulative distribution"],
+  ["shm", "simple harmonic"],
+  ["ode", "differential equation"],
+  ["gp", "geometric progression", "geometric series"],
+  ["ap", "arithmetic progression"],
+  ["argand", "complex plane"],
+  ["mobius", "möbius"],
+];
 
 /** Topics that "pure" leaves out. */
 const APPLIED = ["Mechanics", "Probability and statistics"];
@@ -109,15 +126,23 @@ export function createSearch(topicGroups) {
     return [...(exact.size ? exact : prefix)];
   }
 
-  /** The closest topic (by any of its words) to a misspelt word, if close enough. */
-  function suggest(word) {
+  /** The closest topic name, or word the questions use, to a misspelt word, if
+   *  close enough. A topic wins a tie, since it finds more. */
+  function suggest(word, textWords = []) {
     if (word.length < 4) return null;
     let best = null, bestDistance = word.length >= 7 ? 3 : 2;
-    for (const { topic, words: nw } of vocab) {
+    for (const { topic, words: nw, own } of vocab) {
       for (const w of nw) {
         const d = distance(word, w);
-        if (d < bestDistance) { best = topic; bestDistance = d; }
+        // An old tag ("induction") is offered as the word itself, which the text
+        // search then finds, not as the broad topic it belongs to.
+        if (d < bestDistance) { best = own ? topic : w; bestDistance = d; }
       }
+    }
+    for (const w of textWords) {
+      if (Math.abs(w.length - word.length) >= bestDistance) continue;
+      const d = distance(word, w);
+      if (d < bestDistance) { best = w; bestDistance = d; }
     }
     return best;
   }
@@ -125,15 +150,16 @@ export function createSearch(topicGroups) {
   /**
    * @param isTextWord  (word) => true if some question's text contains it.
    *                    Without it, words that aren't understood are reported.
+   * @param textWords   words the questions use, for typo suggestions.
    */
-  function parse(query, { isTextWord = () => false } = {}) {
+  function parse(query, { isTextWord = () => false, textWords = [] } = {}) {
     const result = {
       code: null,
       years: new Set(), ranges: [], yearMin: null, yearMax: null,
       papers: new Set(), numbers: new Set(),
       groups: [], excluded: new Set(), pure: false, withSolution: false,
-      words: [],      // [{ term, label }] searched for in the question text
-      notWords: [],   // [{ term, label }] the text must not mention
+      words: [],      // [{ terms, label }] the text must mention one of the terms
+      notWords: [],   // [{ terms, label }] the text must mention none of them
       phrases: [],    // "quoted phrases", searched for as they are
       unknown: [],    // [{ word, suggestion }]
       ambiguous: [],  // [{ word, topics }]
@@ -214,9 +240,17 @@ export function createSearch(topicGroups) {
           if (!phrase.length || raw[raw.length - 1] === "and") continue;
           let topics = topicsFor(phrase, true);
           if (!topics.length) {
-            const term = textTerm(raw.join(" "), isTextWord);
-            if (term) {
-              (negate ? result.notWords : result.words).push({ term, label: raw.join(" ") });
+            const terms = textTerms(raw.join(" "), isTextWord);
+            if (terms) {
+              const label = raw.join(" ");
+              const last = result.words[result.words.length - 1];
+              if (either && !negate && last) {
+                // "pdf or cdf": either word will do
+                last.terms = [...new Set([...last.terms, ...terms])];
+                last.label += ` or ${label}`;
+              } else {
+                (negate ? result.notWords : result.words).push({ terms, label });
+              }
               if (!["or", "nor"].includes(t[i + n])) negate = false;
               either = false;
               matched = true;
@@ -244,7 +278,7 @@ export function createSearch(topicGroups) {
             either = false;
           }
         }
-        if (!matched) result.unknown.push({ word: w, suggestion: suggest(w) });
+        if (!matched) result.unknown.push({ word: w, suggestion: suggest(w, textWords) });
       }
     }
 
@@ -265,11 +299,12 @@ export function createSearch(topicGroups) {
     if (!s.groups.every(group => group.some(topic => q.tags.includes(topic)))) return false;
     if (q.tags.some(topic => s.excluded.has(topic))) return false;
     if (s.withSolution && !(q.solutions ?? []).length) return false;
+    const has = term => q.searchText.includes(` ${term}`);
     if (s.words.length || s.phrases.length) {
       if (!q.searchText) return false;
-      if (![...s.words.map(w => w.term), ...s.phrases].every(term => q.searchText.includes(` ${term}`))) return false;
+      if (!s.words.every(w => w.terms.some(has)) || !s.phrases.every(has)) return false;
     }
-    if (q.searchText && s.notWords.some(w => q.searchText.includes(` ${w.term}`))) return false;
+    if (q.searchText && s.notWords.some(w => w.terms.some(has))) return false;
     return true;
   }
 
@@ -284,19 +319,27 @@ export function createSearch(topicGroups) {
   return { parse, matches, isEmpty, APPLIED };
 }
 
-/**
- * The form of a word or phrase to look for in the question text, or null if no
- * question has it. Text is matched at the start of words, so a plural is cut back
- * to what it shares with its singular: "matrices" → "matri" finds "matrix" too.
- */
-function textTerm(phrase, isTextWord) {
+/** The form of a word or phrase to match. Text is matched at the start of words,
+ *  so a plural is cut back to what it shares with its singular: "matrices" →
+ *  "matri" finds "matrix" too. */
+function stem(phrase) {
   const clean = searchableText(phrase).trim();   // "cauchy-schwarz" → "cauchy schwarz"
-  if (!clean) return null;
   const singular = clean.replace(/ices$/, "ix").replace(/ies$/, "y").replace(/(ch|sh|x|z|ss)es$/, "$1").replace(/s$/, "");
   let shared = 0;
   while (shared < clean.length && clean[shared] === singular[shared]) shared++;
   const term = shared >= 4 && shared < clean.length ? clean.slice(0, shared) : clean;
-  return isTextWord(term) ? term : null;
+  // Short words match whole words only, so "ap" doesn't find "apply".
+  return term.length < 4 ? `${term} ` : term;
+}
+
+/** What to look for in the question text for a word or phrase: its own form and
+ *  those of its synonyms, keeping only the ones some question has. Null if none. */
+function textTerms(phrase, isTextWord) {
+  const term = stem(phrase);
+  if (!term) return null;
+  const group = SYNONYMS.find(g => g.some(x => term === stem(x) || term.startsWith(`${stem(x)} `)));
+  const terms = [...new Set([term, ...(group ?? []).map(stem)])].filter(isTextWord);
+  return terms.length ? terms : null;
 }
 
 /**

@@ -10,6 +10,7 @@ export const state = {
   search: null,
   /** Every question's searchable text joined, to tell whether a word appears anywhere. */
   corpus: "",
+  textWords: [],   // words the questions use, for typo suggestions
   hasText: false,
   /** data/paper_links.json: reports, mark schemes, boundaries per paper. */
   paperLinks: {},

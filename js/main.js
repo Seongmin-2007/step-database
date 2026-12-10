@@ -90,6 +90,14 @@ async function loadData() {
   state.questions = questions;
   state.hasText = questions.some(q => q.text);
   state.corpus = questions.map(q => q.searchText ?? "").join("\n");
+  // Words used in at least two questions, for "did you mean" on a misspelt word.
+  const seen = new Map();
+  for (const q of questions) {
+    for (const w of new Set((q.searchText ?? "").split(" "))) {
+      if (w.length >= 5 && !/\d/.test(w)) seen.set(w, (seen.get(w) ?? 0) + 1);
+    }
+  }
+  state.textWords = [...seen].filter(([, n]) => n >= 2).map(([w]) => w);
   return true;
 }
 

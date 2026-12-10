@@ -42,6 +42,6 @@ export function topicLink(name) {
 /** The questions the current search lets through, and the parsed search. */
 export function results(query = state.query) {
   const { search, corpus } = state;
-  const parsed = search.parse(query, { isTextWord: word => corpus.includes(` ${word}`) });
+  const parsed = search.parse(query, { isTextWord: word => corpus.includes(` ${word}`), textWords: state.textWords });
   return { parsed, list: state.questions.filter(q => search.matches(q, parsed)) };
 }

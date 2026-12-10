@@ -55,6 +55,72 @@ SCHEMA = {
 }
 
 MATHS = re.compile(r"\$\$[\s\S]+?\$\$|\$[^$]+?\$")
+
+# A model sometimes writes a LaTeX command in its JSON without doubling the
+# backslash, so the JSON reader turns "\frac" into a form feed and "rac", "\theta"
+# into a tab and "heta", and so on. Each such character, and the backslash-letter
+# it came from:
+EATEN = {"\x0c": "\\f", "\x08": "\\b", "\t": "\\t", "\r": "\\r", "\x0b": "\\v", "\x07": "\\a"}
+# "\n" becomes a real line break. Inside maths, a line break straight before one
+# of these words was a command: "\neq", "\nu", "\not", "\nabla", "\neg", "\ne";
+# before "leqslant"/"geqslant" it was a stray "n" in front of "\leqslant".
+NEWLINE_BEFORE = re.compile(r"\n(leqslant|geqslant|eq|u|ot|abla|eg|e)(?![A-Za-z])")
+# Slanted inequality signs that arrived garbled (U+2A7D/E shifted down by 0x27EC).
+GARBLED = {"ʑ": r"\leqslant ", "ʒ": r"\geqslant "}
+
+
+INLINE_LIMITS = re.compile(r"\\(sum|prod)(?!\\limits)(?=\s*[_^])")
+
+
+DOUBLED = re.compile(r"(?<!\\)\\\\([A-Za-z]+)")
+
+
+# \tag{...} is set as text, so a command inside it shows as its raw name.
+TAG_SYMBOLS = {r"\star": "★", r"\bigstar": "★", r"\ast": "*", r"\dagger": "†", r"\ddagger": "‡"}
+TAG = re.compile(r"\\tag(\*?)\{([^{}]*)\}")
+
+
+def _tag(m):
+    inner = m.group(2)
+    for command, char in TAG_SYMBOLS.items():
+        inner = inner.replace(command, char)
+    return f"\\tag{m.group(1)}{{{inner}}}"
+
+
+def repair(text):
+    """Undo the damage above and set inline limits as the papers do. Safe to rerun."""
+    for char, command in EATEN.items():
+        text = text.replace(char, command)
+
+    def in_maths(m):
+        maths = NEWLINE_BEFORE.sub(
+            lambda n: "\\" + n.group(1) if n.group(1).endswith("slant") else "\\n" + n.group(1),
+            m.group(0))
+        for char, command in GARBLED.items():
+            maths = maths.replace(char, command)
+        # A command written with a doubled backslash ("\\\\theta") draws a line
+        # break and the word "theta". Outside a cases/aligned block a line break
+        # means nothing, so it was always meant to be one backslash.
+        if "\\begin{" not in maths:
+            maths = DOUBLED.sub(r"\\\1", maths)
+        # STEP papers set a sum's or product's limits above and below the sign
+        # even in running text; inline TeX would put them beside it.
+        if not maths.startswith("$$"):
+            maths = INLINE_LIMITS.sub(r"\\\1\\limits", maths)
+        return maths
+
+    return TAG.sub(_tag, MATHS.sub(in_maths, text))
+
+
+# Long command names a model sometimes invents ("\\thickslantcurlycurlyeq"); real
+# ones this long are rare, so anything not listed here is reported.
+LONG_COMMANDS_OK = {"blacktriangleright", "blacktriangleleft", "overrightarrow", "overleftarrow",
+                    "leftrightarrow", "Leftrightarrow", "longrightarrow", "Longrightarrow",
+                    "displaystyle", "scriptstyle", "underbrace", "overbrace", "operatorname",
+                    "textstyle", "varepsilon", "mathbb"}
+
+# Words a transcription never contains but a model "thinking aloud" does.
+CHATTER = re.compile(r"\bwait,? no\b|\bactually,? (it|that|this)\b|\blet me\b|\bhmm\b", re.I)
 ALLOWED_MARKUP = re.compile(r"\\(textit|textbf|emph)\{[^{}]*\}")
 
 
@@ -78,6 +144,41 @@ def problems(entry):
         found.append("maths outside dollar signs")
     if "$" in summary or re.search(r"\\[A-Za-z]+", summary):
         found.append("LaTeX in the summary")
+    if re.search(r"[\x00-\x08\x0b-\x1f]", text) or any(ch in text for ch in GARBLED):
+        found.append("damaged LaTeX (a command's backslash was lost)")
+    invented = [c for c in re.findall(r"\\([A-Za-z]{12,})", text) if c not in LONG_COMMANDS_OK]
+    if invented:
+        found.append(f"a LaTeX command that doesn't exist: \\{invented[0]}")
+    if any(DOUBLED.search(m.group(0)) and "\\begin{" not in m.group(0) for m in MATHS.finditer(text)):
+        found.append("a command written with a doubled backslash")
+    if CHATTER.search(text):
+        found.append("the model's own working in the text")
+    return found
+
+
+# The one-line summaries shown in the table, all written to one style:
+# at most 90 characters; what the question is about (topic, object, method), not
+# the results it asks you to prove; maths in Unicode (x², √, tₙ, ≤), never TeX or
+# ASCII (^, _, sqrt, <=); British spelling; no full stop.
+SUMMARY_MAX = 90
+ASCII_MATHS = re.compile(r"\^|_|\bsqrt\b|<=|>=|->|\*\*|\bpi\b|\blambda\b|\btheta\b|\balpha\b")
+AMERICAN = re.compile(r"\b\w*(yz|yzing|yzed|izing|ization|ized|izes|ize)\b|\bcolor|\bcenter", re.I)
+OPENERS = re.compile(r"^(this|the) question|^(show|prove|find)\b", re.I)
+
+
+def summary_problems(summary):
+    """Ways a summary breaks the house style, or [] if it follows it."""
+    found = []
+    if len(summary) > SUMMARY_MAX:
+        found.append(f"summary longer than {SUMMARY_MAX} characters ({len(summary)})")
+    if ASCII_MATHS.search(summary):
+        found.append("ASCII maths in the summary (use x², √, tₙ, ≤)")
+    if AMERICAN.search(summary) and not re.search(r"\b(size|prize|seize)s?\b", summary, re.I):
+        found.append("American spelling in the summary")
+    if OPENERS.search(summary):
+        found.append("summary starts with 'The question' or an instruction")
+    if summary.rstrip().endswith("."):
+        found.append("summary ends with a full stop")
     return found
 
 
@@ -113,4 +214,4 @@ def save_results(results):
 
 def clean(data):
     """The model's JSON answer, tidied: text trimmed, summary on one line."""
-    return {"text": data["text"].strip(), "summary": " ".join(data["summary"].split())}
+    return {"text": repair(data["text"]).strip(), "summary": " ".join(data["summary"].split())}

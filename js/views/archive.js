@@ -54,7 +54,7 @@ export function showArchive() {
     notes.replaceChildren(...explain(parsed));
     notes.hidden = !notes.childNodes.length;
     indexBody.replaceChildren(...browseRows(parsed, list, addWords));
-    tableHolder.replaceChildren(list.length ? archiveTable(list) : "");
+    tableHolder.replaceChildren(list.length ? archiveTable(list, highlighter(parsed)) : "");
   }
 
   /** The sentence under the box: how the search was understood, and the count. */
@@ -230,7 +230,7 @@ function browseRows(parsed, list, addWords) {
 }
 
 /** One table, a <tbody> per paper, with the year as a heading row. */
-function archiveTable(list) {
+function archiveTable(list, highlight) {
   const table = el("table", "archive__table");
   const head = el("thead");
   const headRow = el("tr");
@@ -264,7 +264,7 @@ function archiveTable(list) {
     code.append(link(`/${id}`, id));
     row.append(
       code,
-      aboutCell(q),
+      aboutCell(q, highlight),
       el("td", "col-sol", hasSolution(q) ? plural(q.solutions.length, "page") : ""),
     );
     body.append(row);
@@ -275,9 +275,43 @@ function archiveTable(list) {
 /** What a question is about: its one-line summary, or its topics until it has one.
  *  Not both: two lines per row made the table hard to scan, and the topics are
  *  still in the browse index and on the question's page. */
-function aboutCell(q) {
+function aboutCell(q, highlight) {
   const td = el("td", "col-topics");
-  td.append(q.summary ? el("span", "about__summary", q.summary)
-                      : el("span", "about__topics", q.tags.join(", ")));
+  if (q.summary) {
+    const span = el("span", "about__summary");
+    span.append(...highlight(q.summary));
+    td.append(span);
+  } else {
+    td.append(el("span", "about__topics", q.tags.join(", ")));
+  }
   return td;
+}
+
+/**
+ * Marks the searched-for words where a summary uses them, so a row shows why it
+ * matched. Returns (text) => [nodes]. Words found only in the full question text
+ * leave the summary as it is.
+ */
+function highlighter(parsed) {
+  const escape = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // "w.term" covers a visitor whose browser still has the previous search.js cached.
+  const terms = [...parsed.words.flatMap(w => w.terms ?? [w.term]), ...parsed.phrases]
+    .filter(t => t && t.trim().length >= 2);
+  if (!terms.length) return text => [text];
+  // A term ending in a space was a short word, matched whole; others match the
+  // start of a word ("matri" in "matrix").
+  const parts = terms.map(t =>
+    t.endsWith(" ") ? `${escape(t.trim())}\\b` : `${escape(t.trim()).replace(/ /g, "\\W+")}[\\p{L}]*`);
+  const re = new RegExp(`(?<![\\p{L}\\d])(?:${parts.join("|")})`, "giu");
+  return text => {
+    const out = [];
+    let at = 0;
+    for (const m of text.matchAll(re)) {
+      if (m.index > at) out.push(text.slice(at, m.index));
+      out.push(el("b", "about__match", m[0]));
+      at = m.index + m[0].length;
+    }
+    if (at < text.length) out.push(text.slice(at));
+    return out;
+  };
 }

@@ -232,6 +232,7 @@ kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); b
 
 .col-code { width: 144px; white-space: nowrap; }
 .about__summary { display: block; color: var(--ink); }
+.about__match { font-weight: bold; }
 .about__topics { color: var(--quiet); }
 .col-sol { width: 96px; text-align: right; white-space: nowrap; }
 
