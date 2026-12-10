@@ -111,7 +111,9 @@ export function solutionSection(q) {
       part.node.append(...paragraphs(part.paras));
       body.append(part.node);
     }
+    // Why it got its rating: only once every part is open, since it often names the later parts' methods.
     const about = el("p", "solution__about", `Difficulty ${q.difficulty} of 5: ${entry.difficulty_reason.replace(/\.?$/, ".")}`);
+    built.about = about;
     const caveat = el("p", "solution__about",
       "Written and checked by AI, so it may still contain mistakes; the mark scheme is the official answer. ");
     const report = link(`mailto:${REPORT_TO}?subject=${encodeURIComponent(`Mistake in the solution to ${id}`)}` +
@@ -153,6 +155,7 @@ export function solutionSection(q) {
 
   function showOnly(list) {
     for (const part of built.parts) part.node.hidden = !list.includes(part);
+    built.about.hidden = list.length < built.parts.length;
     body.hidden = !list.length;
     if (list.length && !body.dataset.rendered) {
       body.dataset.rendered = "yes";

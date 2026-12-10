@@ -1,0 +1,304 @@
+# STEP Questions: features and design choices
+
+Every feature on steppaper.co.uk, what it does, why it works the way it does,
+and what could still be better. The guiding rule throughout: someone who has
+never used the site should understand each page without instructions, and
+nothing should be on screen that most visitors don't need.
+
+Last reviewed: December 2026.
+
+---
+
+## Contents
+
+1. [The home page: search and the question list](#1-the-home-page-search-and-the-question-list)
+2. [Topic pages](#2-topic-pages)
+3. [A question's page](#3-a-questions-page)
+4. [A paper's page and the mock timer](#4-a-papers-page-and-the-mock-timer)
+5. [Worksheets](#5-worksheets)
+6. [Across the site](#6-across-the-site)
+7. [Behind the scenes: data, search engines, visitor counts](#7-behind-the-scenes)
+8. [Deliberately left out](#8-deliberately-left-out)
+9. [Improvements, ranked](#9-improvements-ranked)
+
+---
+
+## 1. The home page: search and the question list
+
+**What it is.** One search box, a sentence saying how the search was understood,
+a "browse" index of things you could add to the search, and a table of every
+matching question.
+
+### The search box
+
+- **Plain words, no syntax.** "integration paper III", "hard mechanics since 2015",
+  "matrices no probability", "2019 q8". Anything that isn't a year, paper, topic
+  or difficulty is looked for in the question's text and summary, so "cauchy"
+  or "pgf" find the questions that use them.
+- **It says what it understood.** Under the box: "Hard questions on Integration
+  from Paper III (difficulty 4–5 of 5): 12." A newcomer learns the search
+  language by watching this sentence, without reading any help.
+- **It never fails silently.** A word no question uses is reported, with a
+  "Did you mean …?" button for likely typos. A word that could mean two topics
+  offers both.
+- **Results update as you type.** There is no search button to press.
+- **Typing a question code goes straight there.** "2021-S2-Q8" then Enter.
+
+*Why:* a filter panel with dropdowns for topic, paper, year and difficulty would
+take more screen space than the results and need several clicks. Typing is
+faster for people who know what they want, and the browse index (below) covers
+people who don't.
+
+### The browse index
+
+Rows of clickable words: **Topics** (with "Pure only"), **Papers**, **Years**,
+**Difficulty** (Easy · Medium · Hard). Each shows how many of the current results
+it would leave, and entries that would leave none disappear. Clicking one adds
+its words to the search box, so the box is always the single source of truth.
+
+- **Open on desktop, folded on phones**, where it would push the results off
+  the first screen.
+- **Difficulty is three bands, not five numbers**, because "easy / medium /
+  hard" is a choice a beginner can make; "difficulty 2" needs the scale
+  explained. Exact numbers still work in the box ("difficulty 4", "difficulty 2-3").
+
+### The table
+
+Columns: **Question** (the code), **About** (the one-line summary), **Difficulty**
+(1 to 5). Grouped by year and paper, newest first, with each paper's heading
+linking to the whole paper.
+
+- **Summary, not topics, in the About column.** Showing both made two lines per
+  row and the table hard to scan. Topics are in the browse index and on each
+  question's page.
+- **Searched words are highlighted** in the summaries, so each row shows why it
+  matched.
+- **On phones** each row becomes two lines: the code and "Difficulty 3", then the
+  summary. The column headings are hidden there, which is why "Difficulty" is
+  written out in each row.
+- **Coming back from a question** scrolls the table to the row you opened and
+  highlights it, with your search kept.
+
+### Actions next to the count
+
+**Clear** · **Pick one for me** (a random question from the results) · **Print
+these N** (only once the search has narrowed things down; nobody prints 608).
+
+---
+
+## 2. Topic pages
+
+**What it is.** `/topics` lists the 15 topics with their counts.
+`/topics/integration` is the question list already searched for Integration,
+with a heading, a one-line introduction and a title of its own.
+
+- **For a visitor, it's just the filtered list**, so it needs no new controls to
+  learn. Changing the search turns it into an ordinary search: the heading goes
+  and the address becomes the usual `/?q=...`.
+- **For search engines, it's a proper page** ("STEP Integration questions (127)")
+  that matches what people type into Google. Topic links on every question page
+  point here, which tells Google these pages matter.
+
+---
+
+## 3. A question's page
+
+Top to bottom, in the order a student needs them:
+
+1. **Where you are:** All questions / 2019 / Paper II.
+2. **The code** as the heading (2019-S2-Q12), then the **one-line summary**.
+3. **Topics** (each linking to its topic page) and **"Difficulty 1 of 5"**, in grey
+   so it informs without shouting.
+4. **The question itself**, as the original typeset image. On a phone, tapping it
+   opens it full size to zoom and scroll around.
+5. **"Question as text"**, folded: for copying, screen readers and search
+   engines. Says it was transcribed automatically and the image wins if they differ.
+6. **The solution** (below).
+7. **"What the examiners said"**, folded (below).
+8. **The official PDFs** for this question: the examiners' report and mark scheme,
+   each opening at this question's page.
+9. **Similar questions**: four, with their summaries so you can tell which you want.
+10. **Previous / next question**, within your current search if you came from one.
+11. **The rest of the paper** as numbers 1 to 13.
+
+### The worked solution
+
+- **Revealed a part at a time.** "Show solution" opens part (i) and turns into
+  "Show part (i) (ii) (iii) · all". Each part opens and closes on its own, and
+  they always appear in order. Questions with one part just get Show / Hide.
+  *Why:* the point of a solution is to check your work or get unstuck without
+  spoiling the parts you haven't tried yet.
+- **The difficulty's reason appears only once every part is open.** The reason
+  often names a later part's method ("(iii) is the standard bound …"), so showing
+  it with part (i) gave part (iii) away. *(Fixed during this review.)*
+- **Honest about being AI-written.** "Solution, written by AI" in the heading; at
+  the end, "Written and checked by AI, so it may still contain mistakes; the mark
+  scheme is the official answer." If the solver had to assume something the
+  question leaves open, a note at the top says so.
+- **"Report a mistake"** opens an email to the site with the question code
+  already in the subject and blank lines for which part and what's wrong.
+- **Loads only when opened**, and only that paper's file (about 40 KB), so the
+  page itself stays fast.
+- **Part labels in bold** as on the printed paper, so you can see where each
+  part starts.
+- **Long equations scroll sideways** inside their own box on phones instead of
+  widening the page.
+- **Keyboard:** S shows the next part, and hides everything once all are shown.
+
+### What the examiners said
+
+- **1 to 3 short points** per question from 2008 to 2022 (536 questions): the
+  mistake most people made, the step most missed, what the best answers did.
+- **Folded**, for the same reason as the solution: it often gives the method away.
+- **In our own words, never quoted**, so the site doesn't republish Cambridge
+  Assessment's reports; the full report is one click away.
+- **The report and mark scheme links stay visible** outside the fold, because the
+  solution points to the mark scheme as the official answer.
+
+---
+
+## 4. A paper's page and the mock timer
+
+**What it is.** The whole paper on one page, ready to print or sit as a mock.
+
+- **The rules in one line:** "12 questions, 3 hours. Answer as many as you like;
+  your best six count."
+- **Grade boundaries** where they were published (not for 2017–2018; the page
+  says so rather than leaving a gap).
+- **Print this paper · Start a 3-hour timer.**
+- **The official PDFs** (report, mark scheme, worked solutions) and OCR's ZIP of
+  each year's papers where there is one.
+- **No difficulty ratings or summaries next to the questions, on purpose:** in the
+  exam you have to judge which six to attempt yourself, and the mock should feel
+  the same.
+
+**The timer** is a single line pinned to the foot of the screen
+("2019-S2 · 2:41:07 left · Pause · Stop"). It keeps running across pages, reloads
+and tabs, so you can open a question's page mid-mock and come back. It isn't
+printed.
+
+---
+
+## 5. Worksheets
+
+"Print these N" on a search opens `/print?q=…`: the matching questions, one after
+another, ready to print, with a heading saying what they are. It has its own
+address, so a teacher can share or reopen the same worksheet. Search engines are
+told not to index worksheets, since every question already has its own page.
+
+---
+
+## 6. Across the site
+
+- **Typography:** Computer Modern, the font the papers themselves are set in, so
+  the site and the question images look like one document. One accent colour
+  (links), thin rules instead of boxes, no cards, gradients or icons.
+- **Dark mode:** follows your device, with a switch in the footer that is
+  remembered. Question images are recoloured to sit on the dark page.
+- **Keyboard shortcuts** (listed in the footer only on devices with a keyboard):
+  `/` search, `←` `→` previous and next question, `S` the solution a part at a time.
+- **Links don't reload the page**, but every page has a real address you can
+  bookmark, share or open in a new tab.
+- **The footer says plainly** what was made with AI, where the examiners' points
+  come from, and that visits are counted without cookies.
+
+---
+
+## 7. Behind the scenes
+
+### Search engines
+
+- **A plain HTML page for every question, paper and topic** (672 pages), built at
+  each deploy, with the title, summary, topics, difficulty, question text, worked
+  solution and examiners' points, so Google sees the content without running
+  JavaScript. Visitors get the interactive page on top.
+- **Titles match how people search:** "STEP 2 2021 Question 4 (2021-S2-Q4)", with
+  "Paper II" in the description.
+- **sitemap.xml** lists all 673 addresses; **robots.txt** points to it and keeps
+  worksheets out.
+
+### Visitor counts
+
+GoatCounter, at steppaper.goatcounter.com. No cookies and nothing personal, so no
+cookie banner. It counts every page view (including pages reached without a
+reload), plus two actions: **solution-shown** and **report-mistake**.
+
+### The data
+
+| File | What it holds | Made by |
+|---|---|---|
+| `data/questions.json` | every question and its image | `generate_questions.py` (at each deploy) |
+| `data/question_text.json` | each question's text and one-line summary | AI transcription, checked |
+| `data/question_tags.json`, `data/topics.json` | tags per question; the 15 topics as groups of tags | AI tagging; topics edited by hand |
+| `data/related.json` | four similar questions each | `scripts/related.py` (at each deploy) |
+| `data/solutions_generated.json` | worked solution, difficulty and reason, checks, assumptions | AI, with sympy and numerical checks; 131 hardest or flagged re-checked by a second model |
+| `data/examiners.json` | 1–3 points per question from the examiners' reports | `scripts/examiners_text.py`, then summarised by AI |
+| `data/paper_links.json` | report, mark scheme and solutions links, page numbers, boundaries | `scripts/build_paper_links.py` |
+
+At each deploy, `scripts/split_solutions.py` splits the solutions and examiners'
+points into one small file per paper, and `scripts/build_pages.py` builds the
+static pages.
+
+---
+
+## 8. Deliberately left out
+
+- **Your own scanned solutions** are hidden, not deleted: the AI solutions cover
+  every question in one consistent style. The images and data are still there.
+- **"Your marks" and progress tracking** were tried and removed: the options
+  (tried / redo / done) needed explaining, and a mark-entry form added clutter for
+  a feature few would use without an account.
+- **Accounts and sign-in:** nothing on the site needs one, and requiring one would
+  stop most first-time visitors.
+- **A filter panel with dropdowns:** the search box and browse index do the same
+  job in less space.
+
+---
+
+## 9. Improvements, ranked
+
+Found while going through every feature again. The two marked **done** were fixed
+during this review; the rest are proposals.
+
+### Done during this review
+
+- **Spoiler in the solution:** the difficulty's reason showed with part (i) open
+  and could name a later part's method. It now appears only once every part is open.
+- **Maths size in the examiners' points:** it rendered larger than the text around
+  it; it now matches the solution and question text.
+
+### Worth doing (small, clear gain, no new clutter)
+
+1. **Show the part buttons from the start.** Today the first view says "Show
+   solution", and only after clicking does it become "Show part (i) (ii) (iii)".
+   Someone wanting to check just part (ii) has to open part (i) first. Storing
+   each question's part labels in the small index loaded with the page would let
+   the row appear straight away.
+2. **"Tap to enlarge" under the question image, on phones only.** On a 390px
+   screen the question is small, and nothing says tapping it opens it full size.
+3. **Order the browse rows by how often people use them:** Topics, Difficulty,
+   Papers, Years. Difficulty is currently last, below eighteen year links.
+4. **Tidy the difficulty reasons' maths.** Some use plain text such as
+   `(1+1/n)^n`, which looks rough next to the typeset solution. A cheap AI pass can
+   put them in `$…$`.
+
+### Worth considering (more work, or a judgement call)
+
+5. **Examiners' points for 2023–2025.** OCR publishes these reports in its ZIPs;
+   the same pipeline could add about 70 more questions.
+6. **A static home page for search engines.** The home page's raw HTML says only
+   "Loading the question list…". Google runs the JavaScript, so this matters less
+   than it did, but a plain list (as topic pages have) is the safe option.
+7. **Solutions at the back of a worksheet**, as an option when printing: useful
+   for teachers, invisible to everyone else.
+8. **Decide what happens to your scanned solutions:** delete them, or bring them
+   back as a small "My handwritten solution" link on the 18 questions that have one.
+
+### Probably not worth it
+
+- **Difficulty next to similar questions or on the paper page:** more numbers on
+  screen for little gain, and on the paper page it would undermine the mock.
+- **A pop-up or sound when the timer ends:** "Time is up" in the timer line is
+  enough, and a sudden sound is the kind of surprise that frustrates people.
+- **A "Report a mistake" form instead of email:** a form needs somewhere to store
+  reports and spam protection. Revisit only if emailed reports become hard to manage.

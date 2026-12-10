@@ -8,6 +8,7 @@
       "**/node_modules/**",
       "other_stuff/**",
       "scripts/**",
+      "docs/**",
       "generate_questions.py",
       "tag_generator.py",
       "migrate_question_stats.js",

@@ -326,6 +326,7 @@ details.examiners { border-top: 1px solid var(--rule); }
 .examiners summary:hover { text-decoration: underline; }
 .examiners__points { margin: var(--space-3) 0 0; padding-left: 1.2em; }
 .examiners__points li + li { margin-top: var(--space-2); }
+.examiners__points .katex { font-size: 1.05em; }
 .examiners__source { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--quiet); }
 .examiners__links { margin-top: var(--space-3); }
 

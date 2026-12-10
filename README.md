@@ -23,6 +23,7 @@ Then open http://localhost:8000.
   `js/search.js`, and small shared pieces (`state.js`, `dom.js`, `questions.js`, `router.js`,
   `timer.js`, `keys.js`, `maths.js`, `fullsize.js`, `theme.js`). A new page is a new file in
   `js/views/` plus one line in `js/router.js`.
+- `docs/features.md`: every feature, why it works the way it does, and what could be better.
 - `data/questions.json`: the questions and their solution pages, generated from the
   image folders by `generate_questions.py`. The deploy runs it again, so the live site is
   always current; after adding images, run it yourself and commit the result so your copy
