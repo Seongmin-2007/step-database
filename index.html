@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>STEP Questions</title>
+  <script>
+    // Apply the saved theme (or the system setting) before the page draws,
+    // so dark mode doesn't flash white on load. js/main.js handles the toggle.
+    try {
+      const saved = localStorage.getItem("theme");
+      const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    } catch { document.documentElement.dataset.theme = "light"; }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,6 +22,7 @@
   <div class="app-layout">
     <header class="topbar">
       <span class="topbar__logo">STEP</span>
+      <button id="theme-toggle" class="theme-toggle" type="button"></button>
     </header>
 
     <nav class="sidebar" aria-label="Questions by year and paper">

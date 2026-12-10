@@ -26,8 +26,37 @@
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
   --transition: 180ms cubic-bezier(0.4, 0, 0.2, 1);
 
+  --clr-on-accent: #ffffff;
+  --img-filter: none;
+
   --sidebar-w: 280px;
   --topbar-h:  52px;
+  color-scheme: light;
+}
+
+/* ── Dark mode (set on <html data-theme="dark"> by index.html / main.js) ──── */
+:root[data-theme="dark"] {
+  --clr-bg:            #111110;
+  --clr-surface:       #1c1b1a;
+  --clr-surface-alt:   #242322;
+  --clr-border:        #2e2d2b;
+  --clr-border-strong: #3d3c39;
+
+  --clr-text:        #e8e6e1;
+  --clr-text-muted:  #8a8780;
+  --clr-text-xmuted: #5a5855;
+
+  --clr-accent:       #7ea8e8;
+  --clr-accent-hover: #9bbcee;
+  --clr-accent-soft:  #1a2744;
+  --clr-on-accent:    #111110;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+
+  /* Question images are black on white: turn them light-on-dark.
+     invert(0.89) maps white to about #1c1c1c (the card colour). */
+  --img-filter: invert(0.89) hue-rotate(180deg);
+  color-scheme: dark;
 }
 
 /* ── Base ──────────────────────────────────────────────────────────────────── */
@@ -73,6 +102,23 @@ a { color: inherit; text-decoration: none; }
   background: var(--clr-surface);
   border-bottom: 1px solid var(--clr-border);
 }
+
+.theme-toggle {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--clr-text-muted);
+  background: transparent;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.theme-toggle:hover { background: var(--clr-surface-alt); }
 
 .topbar__logo {
   font-family: var(--font-mono);
@@ -173,7 +219,7 @@ a { color: inherit; text-decoration: none; }
 .paper-list__q.active {
   background: var(--clr-accent);
   border-color: var(--clr-accent);
-  color: #fff;
+  color: var(--clr-on-accent);
   font-weight: 600;
 }
 
@@ -239,6 +285,7 @@ a { color: inherit; text-decoration: none; }
   display: block;
   width: 100%;
   height: auto;
+  filter: var(--img-filter);
 }
 
 /* ── Solution ── */

@@ -15,6 +15,7 @@ const listEl   = document.getElementById("paper-list");
 const viewerEl = document.getElementById("viewer");
 const searchEl = document.getElementById("search");
 const countEl  = document.getElementById("search-count");
+const themeBtn = document.getElementById("theme-toggle");
 
 /** All questions, newest year first, then paper and question number ascending. */
 let questions = [];
@@ -43,6 +44,39 @@ function el(tag, className, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
+
+// ─── Theme ────────────────────────────────────────────────────────────────────
+// The starting theme is set by the inline script in index.html.
+
+function isDark() {
+  return document.documentElement.dataset.theme === "dark";
+}
+
+// Simple line icons (24×24, drawn with the current text colour).
+const ICONS = {
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+  sun:  '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+};
+
+function updateThemeButton() {
+  const dark = isDark();
+  themeBtn.innerHTML =
+    `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+          stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+       ${dark ? ICONS.sun : ICONS.moon}
+     </svg>`;
+  themeBtn.title = dark ? "Switch to light mode" : "Switch to dark mode";
+  themeBtn.setAttribute("aria-label", themeBtn.title);
+}
+
+themeBtn.addEventListener("click", () => {
+  const theme = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem("theme", theme); } catch { /* private mode: not remembered */ }
+  updateThemeButton();
+});
+
+updateThemeButton();
 
 // ─── Search ───────────────────────────────────────────────────────────────────
 
