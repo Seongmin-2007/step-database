@@ -251,6 +251,13 @@ function browseRows(parsed, list, addWords) {
   }
   row("Topics", topicEntries);
 
+  // Offered for choosing what to practise, but never shown next to a question.
+  if (!parsed.difficulty?.size && list.some(q => q.difficulty != null)) {
+    row("Difficulty", BAND_NAMES.map(([name, levels]) => ({
+      text: name, words: name.toLowerCase(), count: list.filter(q => levels.includes(q.difficulty)).length,
+    })));
+  }
+
   if (!parsed.papers.size) {
     row("Papers", [1, 2, 3].map(p => ({
       text: ROMAN[p], words: `paper ${ROMAN[p]}`, count: list.filter(q => q.paper === p).length,
@@ -263,12 +270,6 @@ function browseRows(parsed, list, addWords) {
     const years = [...new Set(list.map(q => q.year))].sort();
     row("Years", years.map(y => ({ text: String(y), words: String(y) })));
   }
-
-  if (!parsed.difficulty?.size && list.some(q => q.difficulty != null)) {
-    row("Difficulty", BAND_NAMES.map(([name, levels]) => ({
-      text: name, words: name.toLowerCase(), count: list.filter(q => levels.includes(q.difficulty)).length,
-    })));
-  }
   return rows;
 }
 
@@ -277,9 +278,7 @@ function archiveTable(list, highlight) {
   const table = el("table", "archive__table");
   const head = el("thead");
   const headRow = el("tr");
-  const hasDifficulty = state.questions.some(q => q.difficulty != null);
   const columns = [["Question", "col-code"], [state.hasText ? "About" : "Topics", "col-topics"]];
-  if (hasDifficulty) columns.push(["Difficulty", "col-diff"]);
   for (const [label, cls] of columns) {
     headRow.append(el("th", cls, label));
   }
@@ -312,12 +311,6 @@ function archiveTable(list, highlight) {
       code,
       aboutCell(q, highlight),
     );
-    if (hasDifficulty) {
-      // The column heading is hidden on phones, so the cell says what the number is there.
-      const diff = el("td", "col-diff");
-      if (q.difficulty != null) diff.append(el("span", "col-diff__label", "Difficulty "), String(q.difficulty));
-      row.append(diff);
-    }
     body.append(row);
   }
   return table;

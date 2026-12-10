@@ -231,9 +231,6 @@ kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); b
 }
 
 .col-code { width: 144px; white-space: nowrap; }
-.col-diff { width: 96px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-/* "Difficulty" before the number: for screen readers here, shown on phones where the heading is hidden. */
-.col-diff__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .about__summary { display: block; color: var(--ink); }
 .about__match { font-weight: bold; }
 .about__topics { color: var(--quiet); }
@@ -289,7 +286,7 @@ kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); b
 
 .as-text__note { font-size: var(--text-sm); color: var(--quiet); }
 
-.question__difficulty { color: var(--quiet); }
+.question__enlarge { display: none; }
 
 /* The worked solution, shown a part at a time (js/views/solution.js). */
 .solution {
@@ -430,10 +427,10 @@ body:has(.timer:not([hidden])) { padding-bottom: var(--space-7); }
     padding: var(--space-2) 0;
   }
   .archive__table td { padding: 0; }
-  .col-code, .col-diff { width: auto; }
-  .col-diff { color: var(--quiet); }
-  .col-diff__label { position: static; width: auto; height: auto; clip-path: none; }
+  .col-code { width: auto; }
   .browse__row { grid-template-columns: 1fr; gap: 0; }
+  /* Tapping opens the image full size only where it is shown small, so say so only there. */
+  .question__enlarge { display: block; margin-top: var(--space-1); font-size: var(--text-sm); color: var(--quiet); }
   .archive__table td.col-topics { grid-column: 1 / -1; grid-row: 2; }
 }
 

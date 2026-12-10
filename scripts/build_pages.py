@@ -4,7 +4,7 @@ Write a plain HTML page for every question and every paper, so search engines
 empty page that JavaScript fills in.
 
 Each page is index.html with its title, description and canonical address set,
-and <main> filled with the question: its code, summary, topics, difficulty,
+and <main> filled with the question: its code, summary, topics,
 image, text, worked solution,
 similar questions and links to the rest of its paper. The site's JavaScript
 still loads on top and replaces <main> with the full interactive page, so
@@ -91,8 +91,7 @@ def question_main(q, info, topics, related, by_id, paper_list, solution=None, ex
         parts.append(f'<p class="question__summary">{e(info["summary"])}</p>')
     if topics:
         parts.append('<p class="question__topics">' + ", ".join(
-            f'<a href="/topics/{slug(t)}">{e(t)}</a>' for t in topics) +
-            (f' · Difficulty {solution["difficulty"]} of 5' if solution else "") + "</p>")
+            f'<a href="/topics/{slug(t)}">{e(t)}</a>' for t in topics) + "</p>")
     alt = f"STEP {q['year']} Paper {ROMAN[q['paper']]}, Question {q['question']}"
     if info.get("summary"):
         alt += f": {info['summary']}"
@@ -136,9 +135,7 @@ def topic_main(topic, entries, solutions):
              f'<p class="topic__intro">All {len(entries)} STEP questions on {e(topic.lower())} '
              f'from {min(years)} to {max(years)}, newest first.</p>', "<ul>"]
     for q, info in entries:
-        difficulty = solutions.get(qid(q), {}).get("difficulty")
-        rating = f" · difficulty {difficulty} of 5" if difficulty else ""
-        parts.append(f'<li><a href="/{qid(q)}">{qid(q)}</a> {e(info.get("summary", ""))}{rating}</li>')
+        parts.append(f'<li><a href="/{qid(q)}">{qid(q)}</a> {e(info.get("summary", ""))}</li>')
     parts += ["</ul>", "</article>"]
     return "\n".join("    " + p for p in parts)
 

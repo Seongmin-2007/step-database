@@ -62,6 +62,14 @@ function paragraphs(paras) {
 export function solutionSection(q) {
   if (q.difficulty == null) return "";
   const id = questionId(q);
+  // The part labels come with the question list (data/solution_index.json), so the
+  // row of parts is on screen before the solution itself has loaded.
+  let labels = q.parts?.length >= 2 ? q.parts : [null];   // null: a question in one part
+  let shown = new Set();
+  let built = null;      // { parts: [{ label, node }], about }, once the paper's file is in
+  let loading = null;
+  let status = "";       // "Loading…" or a failure, after the buttons
+
   const section = el("section", "solution");
   section.setAttribute("aria-labelledby", "solution-title");
   const title = el("h2", "solution__title", "Solution");
@@ -72,48 +80,56 @@ export function solutionSection(q) {
   body.id = "solution-body";
   body.hidden = true;
   section.append(title, controls, body);
+  renderControls();
 
-  let built = null;   // { lead, parts: [{ label, node, button }], all }
+  function load() {
+    loading ??= paperSolutions(paperId(q)).then(solutions => {
+      build(solutions[id]);
+      countEvent("solution-shown");
+    });
+    loading.catch(() => { loading = null; });   // let a later click try again
+    return loading;
+  }
 
-  // Until the paper's file arrives there is one button; it then becomes the row of parts.
-  const first = textButton("Show solution", () => open(null));
-  controls.append(first);
-
-  async function open(label) {
+  /** Show exactly these parts, loading the solution first if need be. */
+  async function show(next) {
     if (!built) {
-      first.disabled = true;
-      first.textContent = "Loading…";
+      status = "Loading…";
+      renderControls();
       try {
-        build((await paperSolutions(paperId(q)))[id]);
-        countEvent("solution-shown");
+        await load();
       } catch (err) {
         console.error(err);
-        first.disabled = false;
-        first.textContent = "Show solution";
-        controls.append(el("span", "solution__error", " Could not load it. Try again."));
+        status = "Could not load it. Try again.";
+        renderControls();
         return;
       }
+      status = "";
     }
-    if (label === null) showOnly(built.parts.length === 1 ? built.parts : [built.parts[0]]);
-    else toggle(built.parts.find(p => p.label === label));
+    shown = new Set([...next].filter(l => labels.includes(l)));
+    for (const part of built.parts) part.node.hidden = !shown.has(part.label);
+    built.about.hidden = shown.size < built.parts.length;
+    body.hidden = !shown.size;
+    if (shown.size && !body.dataset.rendered) {
+      body.dataset.rendered = "yes";
+      renderMaths(body);   // every part at once: a few kilobytes, so quick
+    }
+    renderControls();
   }
 
   function build(entry) {
     const { lead, parts } = splitParts(entry.solution);
-    if (entry.flags.length) {
-      const note = el("p", "solution__note", `Note: ${entry.flags.join(" ")}`);
-      body.append(note);
-    }
+    labels = parts.map(p => p.label);   // the same as the index's, unless the data changed in between
+    if (entry.flags.length) body.append(el("p", "solution__note", `Note: ${entry.flags.join(" ")}`));
     body.append(...paragraphs(lead));
-    built = { parts: parts.map(p => ({ ...p, node: el("div", "solution__part") })) };
-    for (const part of built.parts) {
-      part.node.hidden = true;
-      part.node.append(...paragraphs(part.paras));
-      body.append(part.node);
-    }
+    built = { parts: parts.map(p => ({ label: p.label, node: el("div", "solution__part") })) };
+    parts.forEach((part, i) => {
+      built.parts[i].node.append(...paragraphs(part.paras));
+      body.append(built.parts[i].node);
+    });
     // Why it got its rating: only once every part is open, since it often names the later parts' methods.
-    const about = el("p", "solution__about", `Difficulty ${q.difficulty} of 5: ${entry.difficulty_reason.replace(/\.?$/, ".")}`);
-    built.about = about;
+    built.about = el("p", "solution__about", `Difficulty ${q.difficulty} of 5: `);
+    built.about.append(...textWithFormatting(entry.difficulty_reason.replace(/\.?$/, ".")));
     const caveat = el("p", "solution__about",
       "Written and checked by AI, so it may still contain mistakes; the mark scheme is the official answer. ");
     const report = link(`mailto:${REPORT_TO}?subject=${encodeURIComponent(`Mistake in the solution to ${id}`)}` +
@@ -121,55 +137,39 @@ export function solutionSection(q) {
                        "Report a mistake");
     report.addEventListener("click", () => countEvent("report-mistake"));
     caveat.append(report, ".");
-    body.append(about, caveat);
-    renderControls();
+    body.append(built.about, caveat);
   }
 
-  /** "Show part (i) (ii) (iii), all" or, with one part, "Show solution" / "Hide solution". */
+  /** "Show part (i) (ii) (iii) · all" or, with one part, "Show solution" / "Hide solution". */
   function renderControls() {
     controls.replaceChildren();
-    const { parts } = built;
-    if (parts.length === 1) {
-      const shown = !parts[0].node.hidden;
-      const b = textButton(shown ? "Hide solution" : "Show solution", () => showOnly(shown ? [] : parts));
-      b.setAttribute("aria-expanded", String(shown));
+    if (labels.length === 1) {
+      const open = shown.size > 0;
+      const b = textButton(open ? "Hide solution" : "Show solution", () => show(open ? [] : labels));
+      b.setAttribute("aria-expanded", String(open));
       b.setAttribute("aria-controls", body.id);
       controls.append(b);
-      return;
+    } else {
+      controls.append("Show part ");
+      for (const label of labels) {
+        const on = shown.has(label);
+        const b = textButton(`(${label})`, () => show(on ? [...shown].filter(l => l !== label) : [...shown, label]));
+        b.setAttribute("aria-pressed", String(on));
+        b.setAttribute("aria-label", `Part (${label})`);
+        controls.append(b, " ");
+      }
+      const all = shown.size === labels.length;
+      controls.append("· ", textButton(all ? "hide all" : "all", () => show(all ? [] : labels)));
     }
-    controls.append("Show part ");
-    for (const part of parts) {
-      const b = textButton(`(${part.label})`, () => toggle(part));
-      b.setAttribute("aria-pressed", String(!part.node.hidden));
-      b.setAttribute("aria-label", `Part (${part.label})`);
-      controls.append(b, " ");
-    }
-    const allShown = parts.every(p => !p.node.hidden);
-    controls.append("· ", textButton(allShown ? "hide all" : "all", () => showOnly(allShown ? [] : parts)));
-  }
-
-  function toggle(part) {
-    const shown = built.parts.filter(p => !p.node.hidden);
-    showOnly(part.node.hidden ? [...shown, part] : shown.filter(p => p !== part));
-  }
-
-  function showOnly(list) {
-    for (const part of built.parts) part.node.hidden = !list.includes(part);
-    built.about.hidden = list.length < built.parts.length;
-    body.hidden = !list.length;
-    if (list.length && !body.dataset.rendered) {
-      body.dataset.rendered = "yes";
-      renderMaths(body);   // every part at once: a few kilobytes, so quick
-    }
-    renderControls();
+    if (status) controls.append(el("span", "solution__error", ` ${status}`));
   }
 
   /** The S key: show the next hidden part, or hide everything once all are shown. */
-  section.revealNext = () => {
-    if (!built) return open(null);
-    const next = built.parts.find(p => p.node.hidden);
-    showOnly(next ? [...built.parts.filter(p => !p.node.hidden), next] : []);
-    if (next) next.node.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  section.revealNext = async () => {
+    const next = labels.find(l => !shown.has(l));
+    await show(next === undefined ? [] : [...shown, next]);
+    const node = built?.parts.find(p => p.label === next)?.node;
+    if (node && labels.length > 1) node.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
   return section;
 }

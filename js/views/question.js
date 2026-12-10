@@ -44,19 +44,19 @@ export function showQuestion(q) {
     if (i) topicsLine.append(", ");
     topicsLine.append(topicLink(tag));
   });
-  if (q.difficulty != null) {
-    // Just the number: the reason often gives the method away, so it is in the solution.
-    topicsLine.append(el("span", "question__difficulty", `${q.tags.length ? " · " : ""}Difficulty ${q.difficulty} of 5`));
-  }
 
   const nav = el("nav", "question__nav");
   nav.setAttribute("aria-label", "Previous and next question");
   nav.append(navLink(list[index - 1], "prev"), navLink(list[index + 1], "next"));
 
-  const summaryLine = q.summary ? el("p", "question__summary", q.summary) : "";
+  // No summary line and no difficulty here: the question is right below, and either
+  // can tell you how hard it is or how to start before you have tried. The difficulty
+  // is at the end of the solution, and the summary in the list and the page title.
+  const figure = questionFigure(q);
+  figure.append(el("figcaption", "question__enlarge", "Tap the question to enlarge it."));
 
   const article = el("article", "question");
-  article.append(crumbs, heading, summaryLine, topicsLine, questionFigure(q), textVersion(q),
+  article.append(crumbs, heading, topicsLine, figure, textVersion(q),
                  solutionSection(q), examinersLine(q), similarQuestions(q), nav, paperLinks(q));
 
   mainEl.replaceChildren(article);

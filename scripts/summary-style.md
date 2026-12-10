@@ -1,8 +1,9 @@
 # How to write a question summary
 
 Every question has a one-line summary. It appears in the archive table's
-"About" column, under the heading on the question's own page, and in the
-words that search can find. `summary_problems()` in `text_common.py` checks
+"About" column, under similar questions, in the page title and description
+search engines show, and in the words that search can find. It is read
+*before* the question is attempted, so it must never help solve it. `summary_problems()` in `text_common.py` checks
 the mechanical rules below; the rest needs judgement.
 
 ## What a summary is for
@@ -18,28 +19,36 @@ the **answers**.
 2. **A noun phrase, not a sentence.** Start with a capital letter. No full
    stop at the end. Never start with "This question", "The question",
    "Show", "Prove" or "Find".
-3. **Lead with the main object or setting**, then the method or the twist:
+3. **Lead with the main object or setting**, then what is asked or the twist:
    "Two particles on a smooth cylinder joined by a string; …", not
    "Equation of motion, contact and tension for particles on …".
-4. **Name the mathematics, not the results.** Leave out what the question
+4. **Never give the method away.** Name a technique, substitution, trick,
+   theorem or key idea only if the question itself names it ("Using the
+   substitution x = 1/u, …" allows "substitution x = 1/u"). Finding the
+   method is the student's job. Describe the objects and the setting instead:
+   "A cubic with a parameter; its turning points", not "… via the substitution
+   x = u + q/u".
+5. **Name the mathematics, not the results.** Leave out what the question
    asks you to prove or the value it asks you to find. The one exception is
    a well-known named result that the question is built around
    ("the decimal expansion of 1/89", "Hölder's inequality").
-5. **At most two parts**, separated by "; ". If a question has four parts,
+6. **At most two parts**, separated by "; ". If a question has four parts,
    summarise what ties them together, or the two most substantial.
-6. **Use the words students search for**: the standard name of the topic or
-   technique (induction, integration by parts, pgf, SHM, projectile,
-   collision, centre of mass, Poisson distribution, complex roots of unity,
-   functional equation, recurrence, sketching).
-7. **Keep maths short and in Unicode**: x², xⁿ, tₙ, √x, ≤, ≥, ≠, π, θ, Σ, ∫,
+7. **Use the words students search for** for the *setting*: the standard name
+   of the topic or object (pgf, SHM, projectile, collision, centre of mass,
+   Poisson distribution, roots of unity, functional equation, recurrence,
+   sketching). Techniques the question leaves you to find (induction,
+   integration by parts, AM–GM) go in the question's hidden `keywords`
+   instead: search finds them, the screen never shows them.
+8. **Keep maths short and in Unicode**: x², xⁿ, tₙ, √x, ≤, ≥, ≠, π, θ, Σ, ∫,
    eˣ. No TeX, no `$`, `^`, `_`, `sqrt`, `<=`, and no spelled-out Greek
    ("theta"). A formula longer than about 12 characters should become words
    ("a cubic with three real roots").
-8. **No unexplained letters.** "find g and h" or "the sum of Aₙ" mean
+9. **No unexplained letters.** "find g and h" or "the sum of Aₙ" mean
    nothing out of context. Say what the thing is instead.
-9. **No filler**: "various", "investigate", "explore", "several results",
+10. **No filler**: "various", "investigate", "explore", "several results",
    "and more".
-10. **British spelling** (analyse, generalise, behaviour, centre), an en
+11. **British spelling** (analyse, generalise, behaviour, centre), an en
     dash for ranges (1–6), × for multiplication.
 
 ## Examples

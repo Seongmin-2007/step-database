@@ -1,8 +1,8 @@
 """
 Similar questions for each question, written to data/related.json.
 
-Questions are compared by the words they use: their one-line summary (counted
-double, since it names the mathematics) and the prose of the question, plus
+Questions are compared by the words they use: their one-line summary and its
+hidden keywords (counted double, since they name the mathematics) and the prose of the question, plus
 their topics. Each word is weighted by how rare it is across all questions
 (TF-IDF), so sharing "Laplace" counts for much more than sharing "show". Maths
 inside $...$ only contributes the names of functions and operators (sin, cosh,
@@ -109,9 +109,13 @@ def summary_pairs(summary):
 
 def features(entry, topics):
     words = Counter()
-    for w in prose_words(entry["summary"]):
+    # The summary says what is asked; the hidden keywords name the methods, which
+    # the summary leaves out so as not to give them away. Both say what the
+    # question is about, so both count double.
+    about = "; ".join([entry["summary"], *entry.get("keywords", [])])
+    for w in prose_words(about):
         words[w] += 2
-    for pair in summary_pairs(entry["summary"]):
+    for pair in summary_pairs(about):
         words[pair] += 2
     prose = MATHS.sub(" ", entry["text"])
     for w in prose_words(prose):

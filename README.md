@@ -47,7 +47,8 @@ Then open http://localhost:8000.
 - `data/solutions_generated.json`: an AI-written worked solution and a difficulty (1 to 5)
   for every question, with the checks made and any assumptions (`flags`).
   `scripts/split_solutions.py` splits it into `data/solutions/{year}-S{paper}.json`, which
-  a question page loads when its solution is opened, and `data/difficulty.json`. The deploy
+  a question page loads when its solution is opened, and `data/solution_index.json` (each
+  question's difficulty and solution parts, loaded with the list). The deploy
   runs it; run it yourself to see the solutions locally. Not committed.
 - `data/examiners.json`: for each question from 2008 to 2022, 1 to 3 points on what the
   examiners' report said (common mistakes, what good answers did), summarised in our own

@@ -18,10 +18,12 @@
  *   data/question_tags.json  Gemini's tags per question (optional)
  *   data/topics.json         the site's topics, each a group of those tags
  *   data/paper_links.json    examiners' reports, mark schemes, boundaries per paper (optional)
- *   data/question_text.json  each question's text and one-line summary (optional,
+ *   data/question_text.json  each question's text, one-line summary and hidden search
+ *                            keywords naming its methods (optional,
  *                            made by scripts/extract_text.py)
  *   data/related.json        similar questions for each (optional, scripts/related.py)
- *   data/difficulty.json     each question's difficulty, 1 to 5 (optional, scripts/split_solutions.py);
+ *   data/solution_index.json each question's difficulty (1 to 5) and solution parts (optional,
+ *                            scripts/split_solutions.py);
  *                            the solutions themselves are loaded per paper by views/solution.js
  */
 
@@ -59,7 +61,7 @@ async function loadData() {
     fetchJson("/data/paper_links.json"),
     fetchJson("/data/question_text.json"),
     fetchJson("/data/related.json"),
-    fetchJson("/data/difficulty.json"),
+    fetchJson("/data/solution_index.json"),
   ]);
 
   if (questionsResult.status === "rejected") {
@@ -83,15 +85,18 @@ async function loadData() {
 
   const questions = questionsResult.value;
   const textById = textResult.value ?? {};
-  const difficulty = difficultyResult.value ?? {};
+  const solutionIndex = difficultyResult.value ?? {};
   for (const q of questions) {
     q.tags = topicsFor(tagsByFile[q.file] ?? [], topicOfTag);
-    q.difficulty = difficulty[questionId(q)];
+    q.difficulty = solutionIndex[questionId(q)]?.difficulty;
+    q.parts = solutionIndex[questionId(q)]?.parts ?? [];
     const found = textById[questionId(q)];
     if (found) {
       q.text = found.text;
       q.summary = found.summary?.trim().replace(/\.$/, "");  // some end in a full stop, most don't
-      q.searchText = searchableText(`${found.text} ${found.summary}`);
+      // The keywords name the methods, which the summary leaves out so as not to give
+      // them away: they are searched but never shown.
+      q.searchText = searchableText(`${found.text} ${found.summary} ${(found.keywords ?? []).join(" ")}`);
     }
   }
   questions.sort((a, b) => b.year - a.year || a.paper - b.paper || a.question - b.question);
