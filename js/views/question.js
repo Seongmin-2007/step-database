@@ -50,7 +50,7 @@ export function showQuestion(q) {
 
   const article = el("article", "question");
   article.append(crumbs, heading, summaryLine, topicsLine, questionFigure(q), textVersion(q),
-                 solutionSection(q), examinersLine(q), nav, paperLinks(q));
+                 solutionSection(q), examinersLine(q), similarQuestions(q), nav, paperLinks(q));
 
   mainEl.replaceChildren(article);
   window.scrollTo(0, 0);
@@ -116,6 +116,24 @@ function examinersLine(q) {
   });
   p.append(`. PDFs on ${official.source}.`);
   return p;
+}
+
+/** Questions on similar mathematics from other papers (data/related.json), each
+ *  with its summary so you can tell which one you want. */
+function similarQuestions(q) {
+  const others = (state.related[questionId(q)] ?? []).map(findById).filter(Boolean);
+  if (!others.length) return "";
+  const section = el("section", "similar");
+  section.append(el("h2", "similar__title", "Similar questions"));
+  const list = el("ul", "similar__list");
+  for (const o of others) {
+    const item = el("li");
+    item.append(link(`/${questionId(o)}`, questionId(o)));
+    if (o.summary) item.append(" ", el("span", "similar__summary", o.summary));
+    list.append(item);
+  }
+  section.append(list);
+  return section;
 }
 
 /** Under the question: the rest of its paper, then the ones with solutions. */

@@ -38,6 +38,12 @@ Then open http://localhost:8000.
   `scripts/extract_text.py`. Both share the prompt and a display check in
   `scripts/text_common.py`, and only redo questions that are missing or fail the check.
 - `sitemap.xml`: every page, for search engines; written by `generate_questions.py`.
+- `data/related.json`: four similar questions for each, by shared words and topics;
+  written by `scripts/related.py`. Rerun it after the question text changes.
+- A plain HTML page per question and paper (`2021-S2-Q8.html`, `2021-S2.html`), so
+  search engines see the content without running JavaScript. Written by
+  `scripts/build_pages.py` in the deploy workflow and not committed; run it
+  locally to see them through `scripts/serve.py`.
 - `data/paper_links.json`: for each paper, the examiners' report, mark scheme and worked
   solutions (2008–2022, as hosted by Physics & Maths Tutor), the report and mark-scheme page
   where each question starts, grade boundaries (2008–2016 from the reports, 2019–2025 from

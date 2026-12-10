@@ -1,6 +1,7 @@
 """
 Serve the site locally the way Firebase Hosting does: real files as they are,
-and index.html for every other path, so /2021-S2-Q8 works.
+/2021-S2-Q8 from 2021-S2-Q8.html when scripts/build_pages.py has made it
+("cleanUrls"), and index.html for every other path.
 
     python3 scripts/serve.py          # http://localhost:8000
     python3 scripts/serve.py 8765     # another port
@@ -20,7 +21,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def send_head(self):
         path = self.translate_path(self.path)
         if not os.path.exists(path):
-            self.path = "/index.html"  # a page of the site, not a file
+            if os.path.isfile(path + ".html"):
+                self.path = self.path.split("?")[0] + ".html"   # a page made by build_pages.py
+            else:
+                self.path = "/index.html"  # a page of the site, not a file
         return super().send_head()
 
 

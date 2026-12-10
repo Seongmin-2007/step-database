@@ -13,6 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Data files and a plain HTML page per question and paper, so they are
+      # deployed with this commit (the "Build JSON files" workflow's commit
+      # doesn't trigger a deploy). See scripts/build_pages.py.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+      - name: Build data and pages
+        run: |
+          python generate_questions.py
+          python scripts/related.py
+          python scripts/build_pages.py
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

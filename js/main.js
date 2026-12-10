@@ -20,6 +20,7 @@
  *   data/paper_links.json    examiners' reports, mark schemes, boundaries per paper (optional)
  *   data/question_text.json  each question's text and one-line summary (optional,
  *                            made by scripts/extract_text.py)
+ *   data/related.json        similar questions for each (optional, scripts/related.py)
  */
 
 import { createSearch, searchableText } from "./search.js";
@@ -49,12 +50,13 @@ function topicsFor(tags, topicOfTag) {
 /** Fill in state from the data files. False if the essential one is missing. */
 async function loadData() {
   // Only the question list is essential; the rest degrade gracefully.
-  const [questionsResult, tagsResult, topicsResult, linksResult, textResult] = await Promise.allSettled([
+  const [questionsResult, tagsResult, topicsResult, linksResult, textResult, relatedResult] = await Promise.allSettled([
     fetchJson("/data/questions.json"),
     fetchJson("/data/question_tags.json"),
     fetchJson("/data/topics.json"),
     fetchJson("/data/paper_links.json"),
     fetchJson("/data/question_text.json"),
+    fetchJson("/data/related.json"),
   ]);
 
   if (questionsResult.status === "rejected") {
@@ -74,6 +76,7 @@ async function loadData() {
   state.search = createSearch(topicGroups);
   const topicOfTag = new Map(topicGroups.flatMap(([name, tags]) => tags.map(t => [t, name])));
   state.paperLinks = linksResult.value ?? {};
+  state.related = relatedResult.value ?? {};
 
   const questions = questionsResult.value;
   const textById = textResult.value ?? {};

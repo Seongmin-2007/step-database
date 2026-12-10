@@ -14,6 +14,8 @@ export const state = {
   hasText: false,
   /** data/paper_links.json: reports, mark schemes, boundaries per paper. */
   paperLinks: {},
+  /** data/related.json: for each question ID, the IDs of similar questions. */
+  related: {},
   /** The current search. Kept when you visit a question and come back. */
   query: "",
   /** Where "All questions" goes back to, and which row to scroll to there. */

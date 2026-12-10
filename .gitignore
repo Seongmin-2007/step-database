@@ -26,3 +26,7 @@ node_modules/
 # Claude batch the extraction script is waiting for
 scripts/.text_batch.json
 __pycache__/
+
+# Static page for every question and paper: made by scripts/build_pages.py in
+# the deploy workflow, not committed
+/[0-9][0-9][0-9][0-9]-S[0-9]*.html
