@@ -1,176 +1,168 @@
 /**
- * @file main.js
- * @description Application entry point. Responsibilities:
- *   - Load question/tag data
- *   - Render and filter the question sidebar
- *   - Handle theme toggle
- *   - Handle profile dropdown
- *   - Route between main view and dashboard
- *   - Show build info
+ * Minimal STEP question browser.
  *
- * Auth and splash are side-effect imports that self-initialise.
+ * Loads data/questions.json, lists every question grouped by year and paper,
+ * and shows the selected question's image with previous/next navigation.
+ * The selected question is kept in the URL hash, e.g. #2021-S2-Q1.
  */
 
-import "./ui/auth.js";
-import "./ui/splash.js";
+const QUESTIONS_JSON = "data/questions.json";
+const ROMAN = { 1: "I", 2: "II", 3: "III" };
 
-import { on }                           from "./core/eventBus.js";
-import { loadQuestionData, getTagsFor, setFilteredQuestions, getFilteredQuestions } from "./core/questionStore.js";
-import { makeQuestionID }               from "./core/utils.js";
-import { BUILD_JSON }                   from "./core/constants.js";
-import { loadQuestion }                 from "./viewer/index.js";
-import { loadDashboard }                from "./dashboard/index.js";
-import { initImageZoom }                from "./ui/imageZoom.js";
-import { initExamLauncher, recoverExamIfNeeded } from "./exam.js";
+const listEl   = document.getElementById("paper-list");
+const viewerEl = document.getElementById("viewer");
 
-// ─── Build info ───────────────────────────────────────────────────────────────
+/** All questions, newest year first, then paper and question number ascending. */
+let questions = [];
 
-fetch(BUILD_JSON, { cache: "no-store" })
-  .then(r => r.json())
-  .then(b => {
-    const tag = document.createElement("div");
-    tag.textContent = `Deployed ${b.commit.slice(0, 7)} @ ${b.time}`;
-    Object.assign(tag.style, {
-      position: "fixed", bottom: "6px", right: "8px",
-      fontSize: "11px", opacity: "0.6", zIndex: "9999"
-    });
-    document.body.appendChild(tag);
-  })
-  .catch(() => { /* build.json missing in dev — silently ignore */ });
+// ─── Helpers ──────────────────────────────────────────────────────────────────
 
-// ─── DOM refs ─────────────────────────────────────────────────────────────────
-
-const listEl          = document.getElementById("questionList");
-const searchEl        = document.getElementById("search");
-const themeToggleBtn  = document.getElementById("theme-toggle");
-const profileBtn      = document.getElementById("profile-btn");
-const dropdown        = document.getElementById("profile-dropdown");
-const dashboardBtn    = document.getElementById("open-dashboard");
-const mainScreen      = document.getElementById("main-screen");
-const dashboardScreen = document.getElementById("dashboard-screen");
-
-// ─── Theme ────────────────────────────────────────────────────────────────────
-
-const savedTheme = localStorage.getItem("theme");
-if (savedTheme === "dark") {
-  document.body.classList.add("dark-mode");
-  themeToggleBtn.textContent = "🌙";
-} else {
-  themeToggleBtn.textContent = "🌞";
+/** "2021-S2-Q1" — the canonical ID used across the project. */
+function questionId(q) {
+  return `${q.year}-S${q.paper}-Q${q.question}`;
 }
 
-themeToggleBtn.addEventListener("click", () => {
-  document.body.classList.toggle("dark-mode");
-  const isDark = document.body.classList.contains("dark-mode");
-  localStorage.setItem("theme", isDark ? "dark" : "light");
-  themeToggleBtn.textContent = isDark ? "🌙" : "🌞";
-});
-
-// ─── Profile dropdown ─────────────────────────────────────────────────────────
-
-profileBtn.addEventListener("click", () => dropdown.classList.toggle("hidden"));
-
-document.addEventListener("click", e => {
-  if (!e.target.closest("#user-menu")) dropdown.classList.add("hidden");
-});
-
-// ─── Dashboard routing ────────────────────────────────────────────────────────
-
-dashboardBtn.addEventListener("click", () => {
-  mainScreen.classList.add("hidden");
-  dashboardScreen.classList.remove("hidden");
-  loadDashboard(allQuestions);
-});
-
-document.getElementById("close-dashboard").addEventListener("click", () => {
-  dashboardScreen.classList.add("hidden");
-  mainScreen.classList.remove("hidden");
-});
-
-// ─── Question list ────────────────────────────────────────────────────────────
-
-let allQuestions = [];
-let filter       = "";
-
-// Load data then render
-loadQuestionData().then(({ questions }) => {
-  allQuestions = questions;
-  renderList();
-
-  // Initialises Mock Exam launcher
-  initExamLauncher(allQuestions);
-  recoverExamIfNeeded();
-});
-
-// Search input
-searchEl.addEventListener("input", e => {
-  filter = e.target.value.toLowerCase();
-  renderList();
-});
-
-// Tag filter events from viewer
-on("filter:apply", tag => {
-  searchEl.value = filter = tag.toLowerCase();
-  renderList();
-
-  // Auto-load first result
-  const first = getFilteredQuestions()[0];
-  if (first) loadQuestion(first.data, first.tags, first.li);
-});
-
-/**
- * Re-render the sidebar question list based on the current filter.
- */
-function renderList() {
-  listEl.innerHTML = "";
-
-  const filtered = allQuestions
-    .filter(q => {
-      const id   = makeQuestionID(q).toLowerCase();
-      const tags = getTagsFor(q.year, q.paper, q.question).map(t => t.toLowerCase());
-      return id.includes(filter) || tags.some(t => t.includes(filter));
-    })
-    .map(q => {
-      const id   = makeQuestionID(q);
-      const tags = getTagsFor(q.year, q.paper, q.question);
-      const li   = _buildQuestionListItem(q, id, tags);
-      listEl.appendChild(li);
-      return { id, data: q, tags, li };
-    });
-
-  setFilteredQuestions(filtered);
+function imagePath(q) {
+  return `assets/images/questions/${q.year}/S${q.paper}/Q${q.question}.png`;
 }
 
-/**
- * Build a single `<li>` for the question sidebar.
- * @private
- */
-function _buildQuestionListItem(q, id, tags) {
-  const li = document.createElement("li");
-  li.textContent = id;
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
 
-  if (tags.length) {
-    const tagContainer = document.createElement("div");
-    tagContainer.className = "tag-container";
+// ─── Sidebar ──────────────────────────────────────────────────────────────────
 
-    tags.forEach(tag => {
-      const chip = document.createElement("span");
-      chip.className   = "tag-chip";
-      chip.textContent = tag;
-      chip.addEventListener("click", e => {
-        e.stopPropagation();
-        searchEl.value = filter = tag.toLowerCase();
-        renderList();
-      });
-      tagContainer.appendChild(chip);
-    });
+/** Build the year → paper → question-button list. */
+function renderSidebar() {
+  listEl.replaceChildren();
 
-    li.appendChild(tagContainer);
+  let currentYear = null;
+  let currentPaper = null;
+  let grid = null;
+
+  for (const q of questions) {
+    if (q.year !== currentYear) {
+      currentYear = q.year;
+      currentPaper = null;
+      listEl.append(el("h2", "paper-list__year", String(q.year)));
+    }
+    if (q.paper !== currentPaper) {
+      currentPaper = q.paper;
+      listEl.append(el("h3", "paper-list__paper", `Paper ${ROMAN[q.paper] ?? q.paper}`));
+      grid = el("div", "paper-list__grid");
+      listEl.append(grid);
+    }
+
+    const link = el("a", "paper-list__q", String(q.question));
+    link.href = `#${questionId(q)}`;
+    link.dataset.id = questionId(q);
+    link.title = questionId(q);
+    grid.append(link);
+  }
+}
+
+function highlightInSidebar(id) {
+  listEl.querySelector(".active")?.classList.remove("active");
+  const link = listEl.querySelector(`[data-id="${id}"]`);
+  if (link) {
+    link.classList.add("active");
+    link.scrollIntoView({ block: "nearest" });
+  }
+}
+
+// ─── Viewer ───────────────────────────────────────────────────────────────────
+
+function showQuestion(index) {
+  const q = questions[index];
+  const id = questionId(q);
+
+  const title = el("h1", "question-title",
+    `${q.year} · Paper ${ROMAN[q.paper] ?? q.paper} · Q${q.question}`);
+
+  const img = el("img");
+  img.src = imagePath(q);
+  img.alt = `STEP ${q.year} Paper ${q.paper} Question ${q.question}`;
+  const card = el("div", "question-content");
+  card.append(img);
+
+  const prev = navLink(index - 1, "← Previous");
+  const next = navLink(index + 1, "Next →");
+  const nav = el("div", "question-nav");
+  nav.append(prev, next);
+
+  viewerEl.replaceChildren(title, card, nav);
+  viewerEl.parentElement.scrollTop = 0;
+  document.title = `${id} · STEP Questions`;
+  highlightInSidebar(id);
+}
+
+/** A link to the question at `index`, or a disabled placeholder at either end. */
+function navLink(index, label) {
+  const q = questions[index];
+  if (!q) {
+    const span = el("span", "btn btn--disabled", label);
+    span.setAttribute("aria-disabled", "true");
+    return span;
+  }
+  const link = el("a", "btn", label);
+  link.href = `#${questionId(q)}`;
+  return link;
+}
+
+function showEmpty(message) {
+  viewerEl.replaceChildren(el("p", "viewer__empty", message));
+  document.title = "STEP Questions";
+  highlightInSidebar(null);
+}
+
+// ─── Routing ──────────────────────────────────────────────────────────────────
+
+/** Show whatever question the URL hash names. */
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return showEmpty("← Select a question to begin");
+
+  const index = questions.findIndex(q => questionId(q) === id);
+  if (index === -1) return showEmpty(`No question called “${id}”.`);
+  showQuestion(index);
+}
+
+function step(delta) {
+  const id = location.hash.slice(1);
+  const index = questions.findIndex(q => questionId(q) === id);
+  const target = questions[index + delta];
+  if (index !== -1 && target) location.hash = questionId(target);
+}
+
+document.addEventListener("keydown", e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === "ArrowLeft")  step(-1);
+  if (e.key === "ArrowRight") step(+1);
+});
+
+window.addEventListener("hashchange", route);
+
+// ─── Start ────────────────────────────────────────────────────────────────────
+
+async function init() {
+  try {
+    const res = await fetch(QUESTIONS_JSON);
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    questions = await res.json();
+  } catch (err) {
+    console.error("Could not load questions:", err);
+    showEmpty("Could not load the question list.");
+    return;
   }
 
-  li.addEventListener("click", () => loadQuestion(q, tags, li));
-  return li;
+  questions.sort((a, b) =>
+    b.year - a.year || a.paper - b.paper || a.question - b.question);
+
+  renderSidebar();
+  route();
 }
 
-// Initialises Image Zoom
-initImageZoom();
+init();
