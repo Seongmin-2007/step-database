@@ -65,7 +65,9 @@ Then open http://localhost:8000.
 - A plain HTML page per question and paper (`2021-S2-Q8.html`, `2021-S2.html`), so
   search engines see the content without running JavaScript. Written by
   `scripts/build_pages.py` in the deploy workflow and not committed; run it
-  locally to put them in `pages/`, where `scripts/serve.py` finds them. It also makes a
+  locally to put them in `pages/`, where `scripts/serve.py` finds them. The home page
+  gets the same treatment: at deploy, `index.html` is rewritten with every question
+  listed in its `<main>` (locally, `pages/index.html`), which the app replaces on load. It also makes a
   page per topic (`/topics/integration`) and `/topics`, which the sitemap lists.
 - `data/paper_links.json`: for each paper, the examiners' report, mark scheme and worked
   solutions (2008–2022, as hosted by Physics & Maths Tutor), the report and mark-scheme page

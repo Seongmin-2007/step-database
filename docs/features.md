@@ -294,9 +294,9 @@ during this review; the rest are proposals.
 5. ~~Examiners' points for 2023–2025.~~ **Done:** written from the reports in
    OCR's ZIPs. Those questions credit the OCR download instead of linking a report
    page, since OCR no longer publishes the reports as separate PDFs.
-6. **A static home page for search engines.** The home page's raw HTML says only
-   "Loading the question list…". Google runs the JavaScript, so this matters less
-   than it did, but a plain list (as topic pages have) is the safe option.
+6. ~~A static home page for search engines.~~ **Done:** at deploy, the home page's
+   HTML lists every question with its summary, by year and paper, instead of
+   "Loading the question list…". The app replaces it with the searchable list on load.
 7. **Solutions at the back of a worksheet**, as an option when printing: useful
    for teachers, invisible to everyone else.
 8. **Decide what happens to your scanned solutions:** delete them, or bring them

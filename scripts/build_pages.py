@@ -161,6 +161,33 @@ def paper_main(year, paper, paper_list, texts):
     return "\n".join("    " + p for p in parts)
 
 
+def home_main(papers, texts, topics):
+    """The home page as plain HTML: every question with its summary, newest first,
+    grouped by year and paper. The app replaces it with the searchable list as soon
+    as it has loaded, so this is for search engines, link previews, and anyone whose
+    JavaScript fails; it is the same content, not a different page for crawlers."""
+    years = sorted({y for y, _ in papers})
+    count = sum(len(lst) for lst in papers.values())
+    parts = ['<article class="home">',
+             f'<h1 class="page__title">Every STEP maths question, {years[0]} to {years[-1]}</h1>',
+             f'<p>All {count} questions from STEP 1, 2 and 3, each with a worked solution, what the '
+             f'examiners said, and similar questions to try next. By topic: ' +
+             ", ".join(f'<a href="/topics/{slug(t)}">{e(t)}</a>' for t, n in topics if n) + ".</p>"]
+    for year in reversed(years):
+        parts.append(f"<h2>{year}</h2>")
+        for paper in (1, 2, 3):
+            lst = papers.get((year, paper))
+            if not lst:
+                continue
+            parts.append(f'<h3><a href="/{year}-S{paper}">{search_name(year, paper)} (Paper {ROMAN[paper]})</a></h3>')
+            parts.append("<ul>")
+            parts += [f'<li><a href="/{qid(q)}">{qid(q)}</a> {e(texts.get(qid(q), {}).get("summary", ""))}</li>'
+                      for q in lst]
+            parts.append("</ul>")
+    parts.append("</article>")
+    return "\n".join("    " + p for p in parts)
+
+
 def main():
     out_dir = os.path.join(ROOT, sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "pages")
     with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
@@ -225,6 +252,17 @@ def main():
         f.write(page(template, "STEP questions by topic · STEP Questions",
                      f"Every STEP maths question by topic: {', '.join(order)}.", "/topics",
                      topics_main([(t, len(by_topic.get(t, []))) for t in order])))
+    written += 1
+
+    # The home page last: at deploy it overwrites index.html, which the pages above were made from.
+    # Its title and description are index.html's own.
+    title = re.search(r"<title>(.*?)</title>", template, re.S).group(1)
+    description = re.search(r'<meta name="description" content="([^"]*)"', template).group(1)
+    home = page(template, "", "", "/", home_main(papers, texts, [(t, len(by_topic.get(t, []))) for t in order]))
+    home = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", home, count=1, flags=re.S)
+    home = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + description + m.group(2), home, count=1)
+    with open(os.path.join(out_dir, "index.html"), "w", encoding="utf-8") as f:
+        f.write(home)
     written += 1
 
     print(f"wrote {written} pages to {os.path.relpath(out_dir, ROOT) or '.'}")
