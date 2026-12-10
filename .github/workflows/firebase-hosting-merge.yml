@@ -21,7 +21,7 @@ jobs:
         run: |
           python generate_questions.py
           python scripts/related.py
-          python scripts/build_pages.py
+          python scripts/build_pages.py .
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

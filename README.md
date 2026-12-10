@@ -45,7 +45,7 @@ Then open http://localhost:8000.
 - A plain HTML page per question and paper (`2021-S2-Q8.html`, `2021-S2.html`), so
   search engines see the content without running JavaScript. Written by
   `scripts/build_pages.py` in the deploy workflow and not committed; run it
-  locally to see them through `scripts/serve.py`.
+  locally to put them in `pages/`, where `scripts/serve.py` finds them.
 - `data/paper_links.json`: for each paper, the examiners' report, mark scheme and worked
   solutions (2008–2022, as hosted by Physics & Maths Tutor), the report and mark-scheme page
   where each question starts, grade boundaries (2008–2016 from the reports, 2019–2025 from

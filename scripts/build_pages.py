@@ -9,13 +9,15 @@ similar questions and links to the rest of its paper. The site's JavaScript
 still loads on top and replaces <main> with the full interactive page, so
 visitors see no difference.
 
-The pages are written as 2021-S2-Q8.html and 2021-S2.html next to index.html.
-Firebase serves them at /2021-S2-Q8 and /2021-S2 ("cleanUrls" in firebase.json),
-and still sends every other address to index.html. They are build output, made
-in the deploy workflow and not committed (see .gitignore).
+The pages are named 2021-S2-Q8.html and 2021-S2.html. They are build output,
+not committed (see .gitignore):
 
-    python3 scripts/build_pages.py            # into the project folder
-    python3 scripts/build_pages.py some/dir   # somewhere else
+    python3 scripts/build_pages.py            # into pages/, for scripts/serve.py
+    python3 scripts/build_pages.py .          # next to index.html (the deploy does this)
+
+On the live site they sit next to index.html, where Firebase serves them at
+/2021-S2-Q8 and /2021-S2 ("cleanUrls" in firebase.json) and still sends every
+other address to index.html.
 """
 
 import html
@@ -116,7 +118,7 @@ def paper_main(year, paper, paper_list, texts):
 
 
 def main():
-    out_dir = sys.argv[1] if len(sys.argv) > 1 else ROOT
+    out_dir = os.path.join(ROOT, sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "pages")
     with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
         template = f.read()
     questions = load("questions.json")
