@@ -1,5 +1,5 @@
 {
- "_about": "For each question with an examiners' report (2008 to 2022): 1 to 3 points on what the report said, summarised in our own words with Claude Haiku from the report text (scripts/examiners_text.py). Each point is one sentence; maths in $...$ for KaTeX. The site links to the full report for the rest.",
+ "_about": "For each question with an examiners' report (2008 to 2025): 1 to 3 points on what the report said, summarised in our own words with Claude Haiku from the report text (scripts/examiners_text.py for 2008 to 2022; for 2023 to 2025, the reports inside OCR's past papers ZIPs, cut at each \"Question N\" heading). Each point is one sentence; maths in $...$ for KaTeX. The site links to the full report for the rest.",
  "2008-S1-Q1": [
   "Many candidates could not give a precise definition of irrational, and saying it has an infinite decimal expansion is not acceptable.",
   "A single counterexample disproves a statement, but proving a statement true needs a general argument, not one numerical example.",
@@ -2391,5 +2391,361 @@
  "2022-S3-Q9": [
   "Most made a good start, but many struggled to see how the three-particle situation in part (ii) linked to part (i).",
   "Many produced long, inefficient algebra that was rarely correct, instead of using a clear diagram."
+ ],
+ "2023-S2-Q1": [
+  "Weaker candidates forgot to change the limits or differentiated $1/x$ wrongly when making the reciprocal substitution.",
+  "In part (ii)(b), the result from part (i) does not apply directly, and a final answer of zero should have signalled a problem.",
+  "In part (iii)(b), many chose an unsuitable substitution, and some did not see why the new integral was useful."
+ ],
+ "2023-S2-Q10": [
+  "In part (i), many substituted values of $\\alpha$ outside the given range; equating the coefficients to zero was far quicker.",
+  "Part (ii) was poorly answered, with few explaining why only points on the parabola can be reached, and considering 3D was often missed.",
+  "In part (iii), describing a circle or sphere in words earned nothing; a guessed centre and radius needs algebraic justification."
+ ],
+ "2023-S2-Q11": [
+  "A large number wrongly wrote $Y=pX_1+qX_2$, which undermined the work on the mean and variance of $Y$.",
+  "In part (ii), showing $Z_1$ is binomial needs more than computing $P(B=1)$; a full justification is required.",
+  "Part (iii) was a struggle, with many comparing the mean and variance incorrectly for the two required facts."
+ ],
+ "2023-S2-Q12": [
+  "In part (i), explain fully why $Y\\le t$ is equivalent to $X_i\\le t$ for every $i$.",
+  "In part (ii), finding $m(n)$ was fine, but saying it increases without considering the limit gained little credit.",
+  "In part (iii)(b), choose the correct square root and consider what squaring an inequality does."
+ ],
+ "2023-S2-Q2": [
+  "In part (i), the half-angle formula runs the logic in the wrong direction; the double-angle formula is the one to use.",
+  "In part (i), shift each angle by multiples of $\\pi$ to bring it into range; forcing $\\alpha$, $2\\alpha$ and $4\\alpha$ into one interval loses solutions.",
+  "In part (ii), discard $x=\\pm\\frac{\\pi}{2}$, where $\\tan x$ is undefined; keeping them gives 27 instead of 25."
+ ],
+ "2023-S2-Q3": [
+  "In part (i)(a), a contradiction argument must justify the sign of the leading coefficient before claiming $p(x)$ tends to $-\\infty$.",
+  "In part (ii)(a), many argued the wrong direction of an implication; check whether you are proving $A\\Rightarrow B$ or $B\\Rightarrow A$.",
+  "In part (ii)(c), explain why the end term of the integration by parts is zero, rather than leaving it as $+\\dots$."
+ ],
+ "2023-S2-Q4": [
+  "Algebraic errors stopped many candidates reaching the correct polynomial in part (ii), so check each expansion carefully.",
+  "In part (iii), a translation of the graph gives the required cubic, and most who saw this could finish with integer coefficients.",
+  "Many did not attempt the final part, though those who did usually adapted earlier methods successfully."
+ ],
+ "2023-S2-Q5": [
+  "In part (i)(a), do not claim the sequence always increases; when using $x_{n+2}>x_{n+1}$, note that the denominator is positive.",
+  "In part (i)(b), keep absolute value signs when bounding $|x_{n+1}^2-2|$, as dropping them gives false inequalities for odd $n$.",
+  "In part (i)(c), justify why $4^{10}>10^6$ before concluding the bound is small enough."
+ ],
+ "2023-S2-Q6": [
+  "Check the order of multiplication in matrix products, as calculating $AB$ instead of $BA$ was a common slip.",
+  "In part (iii), most reached $Q^2=I+Q$, but many could not progress much beyond it.",
+  "Several answers to parts (i) and (ii) gave too little justification to show the method had been understood."
+ ],
+ "2023-S2-Q7": [
+  "Many failed to spot the decompositions $1001^2+9^2$ in part (v) and $1001^2+6^2$ in part (vi).",
+  "In part (v), many missed the solutions from the $(3,4,5)$ Pythagorean triple and from $25=5^2$, so look for every decomposition.",
+  "In part (vi), many tried one complex number and gave up, or missed that $10028$ or $2943$ is divisible by $109$."
+ ],
+ "2023-S2-Q8": [
+  "In part (i), prove the 'if' direction separately, as many only proved the 'only if' direction.",
+  "In part (iii), find the length of each edge vector, and write expressions symmetrically before appealing to symmetry.",
+  "In part (iv), few used cosine successfully, and stating that right angles are possible without justification earned nothing."
+ ],
+ "2023-S2-Q9": [
+  "Fewer than half drew an accurate diagram, and missing forces or $g$ led to sign errors in the equations.",
+  "Putting friction on the trailer but not the truck confused many candidates and blocked later parts.",
+  "In part (ii)(b), the half-angle formula was the key step, and many who missed it achieved only two marks."
+ ],
+ "2023-S3-Q1": [
+  "Many misquoted the distance formula, often leaving out the modulus signs.",
+  "In part (ii), the inequality needed a full demonstration after using Vieta's formulas, which many did not give.",
+  "In part (iii), reuse the results from parts (i) and (ii) rather than repeating earlier working."
+ ],
+ "2023-S3-Q10": [
+  "Many candidates drew the diagram incorrectly from the start, which made the whole question much harder.",
+  "Confusing sin and cos when expressing the angles in terms of $\\beta$ was common, so check each angle carefully.",
+  "Few turned the resulting square into a minimum value for $\\mu$, despite the hint."
+ ],
+ "2023-S3-Q11": [
+  "Do not assume that $\\sum\\frac{x^k}{k!}=e^x$ immediately gives the sum with a factor $(k+1)$; that step needs separate justification.",
+  "In part (i), explain why the sum over $k$ starts at $d$, since a die needs at least $d$ faces.",
+  "In part (ii), follow the order in which the events occur, and sum only the required finite number of terms."
+ ],
+ "2023-S3-Q12": [
+  "In the final part, the algebra was often not fully shown, which weakens a 'show that' argument.",
+  "Remember that the leftover sum is the total of all outcome probabilities, which simplifies the expectation."
+ ],
+ "2023-S3-Q2": [
+  "When sketching, many did not compute $r$ at $\\theta=0$, $\\frac{\\pi}{2}$ and $\\pi$.",
+  "In part (iv), justify $\\alpha\\to0$ using $\\tan\\alpha=\\frac{1}{k}$, not heuristic arguments from a sketch.",
+  "Do not substitute $\\alpha=0$ too early; $\\alpha$ depends on $k$, so premature substitution gives wrong limits."
+ ],
+ "2023-S3-Q3": [
+  "Treating $a$ and $b$ as real numbers wrongly simplified part (i).",
+  "In part (ii), include the coefficient of $z^2$ when forming the sum and product of roots, as sign errors in $q$ were common.",
+  "In part (iii), sketches often omitted the behaviour at infinity, the inflection point and intercepts."
+ ],
+ "2023-S3-Q4": [
+  "In part (i), 'show that' means every step must be shown; glossing over the expansion or equating real parts lost marks.",
+  "In part (ii), substituting $+1$ and $-1$ was the productive route, whereas many stopped after writing the coefficient.",
+  "In part (iv), a careful, organised solution built on earlier parts scored best."
+ ],
+ "2023-S3-Q5": [
+  "Be precise with inequalities, and check each step is reversible rather than working backwards from the answer.",
+  "In part (iii), realising that the first two results are equivalent to $q<k$ and $p<k$ was the key step.",
+  "In part (iii), ruling out both possible values of $p+q-k$ was rare, as most candidates eliminated only one."
+ ],
+ "2023-S3-Q6": [
+  "Use the specified method wherever one is stated, as candidates who did not lost marks in parts (i) and (ii)(b).",
+  "Show the stationary point of inflection at the origin explicitly; showing the graph is increasing is not enough.",
+  "In part (d), consider the symmetry of $\\frac{\\cosh 2x}{1+x^2}$ to gain the marks."
+ ],
+ "2023-S3-Q7": [
+  "When justifying $g(x)=x$, use $(g(x)-x)^2\\ge0$, and do not claim it is strictly positive.",
+  "In part (iv), factorise the quadratic in $\\frac{1}{a}$ correctly, and justify any step of setting it equal to zero.",
+  "Many tried integration by parts in part (iv) without success; considering a suitable integral was the productive route."
+ ],
+ "2023-S3-Q8": [
+  "In part (ii), find $g_2$ properly rather than just flipping the sign of $g_1$.",
+  "In part (v)(a), state why the result from part (iv) applies, as answers without explanation lost marks.",
+  "In part (v)(b), match the function at $\\frac{5}{4}\\pi$, not at $-\\frac{1}{4}\\pi$ again."
+ ],
+ "2023-S3-Q9": [
+  "Remember to multiply by $\\dot\\theta$ when applying the chain rule, as forgetting it gave wrong second derivatives.",
+  "When integrating, state and justify your boundary conditions, which many candidates did not do.",
+  "In part (vi), show a suitable time at which the velocity is negative, rather than simply asserting it."
+ ],
+ "2024-S2-Q1": [
+  "In part (i), explain clearly that the result works in both directions, and check the limits chosen in the sums.",
+  "In part (ii), a general relationship is needed; finding just one case or listing a few values does not earn full credit.",
+  "In part (iii), identifying the equation was easy for most, but explaining clearly why it has no solutions was harder."
+ ],
+ "2024-S2-Q10": [
+  "Justify clearly why the prism is in equilibrium rather than limiting equilibrium, as many did not.",
+  "In part (ii), the force acting on the prism was often wrongly applied to the particle instead."
+ ],
+ "2024-S2-Q11": [
+  "Several wrongly thought the function also tends to $0$ as $x\\to\\infty$, rather than only as $x\\to0$.",
+  "Justify why the integer maximum must occur at $n=2$ or $n=3$, and compare the two values explicitly.",
+  "In part (ii), recheck the probability that a combined test is negative, and count the first test when finding the number of tests needed."
+ ],
+ "2024-S2-Q12": [
+  "Many did not calculate the basic probabilities needed to start, although their combinatorial factors and algebra were often sound.",
+  "When comparing one winner with two winners, the right approach was usually identified, but it was carried out wrongly in most cases."
+ ],
+ "2024-S2-Q2": [
+  "In part (i), state the general term of the binomial series clearly; several used integration by parts or induction when the series suffices.",
+  "In part (ii), remember to evaluate the integral before moving on to the next part.",
+  "In part (iii), partial fractions must be applied twice; many applied them only once."
+ ],
+ "2024-S2-Q3": [
+  "In part (i), geometric arguments often ignored cases such as negative $\\theta$, which the diagram did not cover.",
+  "In part (ii)(a), show enough working to support the given answer, since the result is stated in the question.",
+  "In part (iii), few identified the relationship between $f_3$ and earlier functions, and fewer simplified the geometric transformation fully."
+ ],
+ "2024-S2-Q4": [
+  "In part (i), justify details such as whether all the points sit in one plane, which many candidates omitted.",
+  "In part (i)(b), the most successful approach used algebra to find $\\lambda$ and the ratio, rather than geometry alone.",
+  "In part (ii), spot the symmetry between the three expressions, which most candidates missed when finding the dot product."
+ ],
+ "2024-S2-Q5": [
+  "Many ignored that the functions have integer domains and applied real-variable techniques, reaching wrong answers.",
+  "Few made much progress on the end of part (iv), even though the start was usually proved by completing the square."
+ ],
+ "2024-S2-Q6": [
+  "Some chose the wrong base case, and several proofs lacked the detail needed for full credit.",
+  "In part (ii), show the general term of the binomial expansion, rather than spotting a pattern from the first few terms.",
+  "Part (iv) solutions often lacked enough detail for full credit, so write out every step."
+ ],
+ "2024-S2-Q7": [
+  "In part (i), state that points satisfy one circle's equation, or mark the centres and radii, so the sketch is clearly two circles.",
+  "In part (ii)(b), measure distances from the $y$-axis, not the $x$-axis, when finding the value of $x$.",
+  "In part (ii)(d), many graphs omitted intercepts and the coordinates of maximum and minimum points."
+ ],
+ "2024-S2-Q8": [
+  "In part (i), justify the strict inequality and use a full inductive structure, as several proofs did not.",
+  "Being bounded below by $0$ does not show that $x_n-y_n$ tends to $0$; you need a proper argument for this.",
+  "In part (ii), justify the new limits of integration and comment on the evenness of the integrand."
+ ],
+ "2024-S2-Q9": [
+  "In part (i)(a), use a trigonometric identity to write the expression as a function of $\\tan\\alpha$, as many did not.",
+  "In part (i)(b), apply the condition $\\lambda>1$ correctly, since many reached two cases and could not rule one out.",
+  "Several diagrams showed the situation had been misunderstood, so read the description of the trench carefully before drawing."
+ ],
+ "2024-S3-Q1": [
+  "Many candidates did not use the correct partial fraction decomposition in parts (ii) and (iii).",
+  "Students often treated the harmonic series as convergent, and substituted infinity into expressions as if it were a number.",
+  "Explanations of which terms cancel in the telescoping sum, and of taking the limit, were often unclear."
+ ],
+ "2024-S3-Q10": [
+  "Under 6% of candidates attempted this, so most students had little practice with contextual mechanics set-ups.",
+  "The main difficulty is the initial set-up, so label every force carefully, including equal and opposite reactions between the cubes.",
+  "In part (iii), many forgot to check that the upper cube could not topple before the lower cube did."
+ ],
+ "2024-S3-Q11": [
+  "In part (i), a common error was using a binomial identity at $r=0$ without justifying it.",
+  "In part (ii), many used the wrong distribution for $X$, such as assuming it was binomial.",
+  "In part (iv), many maximised total expected winnings instead of expected winnings per pound."
+ ],
+ "2024-S3-Q12": [
+  "Many students made errors differentiating the distribution function from part (i) to obtain the density needed in part (ii).",
+  "In part (ii), choosing a change of variable instead of integration by parts was a frequent wrong choice.",
+  "Most students either made little progress on a part or produced a full solution, so practise each part thoroughly."
+ ],
+ "2024-S3-Q2": [
+  "In part (i), many omitted justifying that the left-hand side is real and that both sides are positive before squaring.",
+  "In part (ii)(a), some ignored the suggested method, which lost marks even when their conclusion was right.",
+  "In part (ii)(b), sketches need the asymptotes and the symmetry about $x=1$, which many left out."
+ ],
+ "2024-S3-Q3": [
+  "Many students did not justify the positive gradient for $c \\ge \\frac{1}{2}$ in part (i)(a).",
+  "In part (i)(b), some forgot that inequalities reverse when multiplying or dividing by a negative number.",
+  "Forgetting to state that $f(x)>0$ was a common reason for losing marks in part (iii)."
+ ],
+ "2024-S3-Q4": [
+  "In part (i), many did not consider the possible cases or justify the angle difference properly.",
+  "In part (ii), many did not use the fact that $p$ and $q$ are unequal, and many got the $y$-coordinate wrong.",
+  "Part (iii) was hard for most, and many relied on guesswork about standard trigonometric angles."
+ ],
+ "2024-S3-Q5": [
+  "Some overlooked that matrix multiplication is not commutative in part (iii).",
+  "In the last result of part (iii), some treated the matrix entries as fixed constants.",
+  "In part (iv), many tried to prove the claim rather than give a counterexample satisfying all conditions."
+ ],
+ "2024-S3-Q6": [
+  "This was the least successful question on the whole paper by a large margin.",
+  "Many substituted $x=y=0$ into the differential equation and integrated it, which gained no credit.",
+  "After finding $x=y$, students needed to go on to show that $x_0=y_0$ as well, which many missed."
+ ],
+ "2024-S3-Q7": [
+  "Parts (i) and (ii) were poorly done, as many guessed a geometric series and then made unjustified claims.",
+  "In part (ii), the pairing of terms was often unclear and the claims lacked the detail needed.",
+  "In part (iii), many expanded $1/e$ as the reciprocal of the series for $e$ rather than as the series for $e^{-1}$, and then got lost."
+ ],
+ "2024-S3-Q8": [
+  "Several sign errors appeared when factorising in part (iii); expanding your factorisation to check it avoids this.",
+  "Part (iv) confused many students about the direction of implication, and some repeated the proof from part (iii).",
+  "A sketch helped, and a few solved parts (iii) and (iv) together by considering tangency to $y=x^2$."
+ ],
+ "2024-S3-Q9": [
+  "Many did not know how to apply restitution to an oblique collision, using total or horizontal speeds instead of the speeds along the line of contact.",
+  "Careless vector directions and missing negative signs caused errors, so label the velocities carefully.",
+  "Part (iii) was tricky to start but straightforward once the diagram was set up correctly."
+ ],
+ "2025-S2-Q1": [
+  "Many sketches did not make clear that the two straight-line sections of $y=2x$ were parts of the same line.",
+  "In part (ii), many omitted the factor of 2 when solving, and did not check that solutions lay within the given ranges.",
+  "In part (iii), some treated an identity that holds across a whole range as giving only isolated solutions."
+ ],
+ "2025-S2-Q10": [
+  "Many could not give correct expressions for the tensions in the two strings.",
+  "Many struggled to resolve forces in two directions that are not perpendicular.",
+  "The small number who completed part (i) often solved the rest of the question well."
+ ],
+ "2025-S2-Q11": [
+  "Many did not identify the correct probabilities to use in part (ii), and some reused the wrong value in part (ii)(b).",
+  "In part (iv), many confused $2k$ with $2k-1$, or miscounted the outcomes allowing for order.",
+  "Part (iii) was usually completed well, using an approach similar to part (i)."
+ ],
+ "2025-S2-Q12": [
+  "Many did not justify their handling of the inequalities in part (i), nor dealt with $\\lambda$ not being an integer.",
+  "Almost no candidates proved that $\\lambda > 1$ in part (iii).",
+  "In part (iv), many sketched the graph as a continuous curve rather than as discrete points."
+ ],
+ "2025-S2-Q2": [
+  "In part (i)(c), many analysed only one case when there were two cases to consider.",
+  "In part (i)(d), many showed the discriminant was positive but did not show a root lay in the required range.",
+  "In part (ii), several lost marks by not explaining clearly that all solutions had been found in each case."
+ ],
+ "2025-S2-Q3": [
+  "In part (ii)(b), many did not justify the order of the three numbers.",
+  "Part (v) was very challenging; the key step was finding an equivalent inequality so that the method of part (iv) could be reused.",
+  "Several made errors manipulating indices in part (v)."
+ ],
+ "2025-S2-Q4": [
+  "When splitting $x$ into an integer and a remainder, many did not state the bounds on the remainder.",
+  "In part (ii)(b), many omitted justifying why one of the terms must be zero.",
+  "In part (iii)(b), a common mistake was claiming all but the first term cancel, ignoring the final term of the partial sum."
+ ],
+ "2025-S2-Q5": [
+  "In part (i), some gave too little detail when changing the limits after the substitution.",
+  "In part (iii), index errors appeared when simplifying after the correct substitution.",
+  "In part (iv), those who argued that a suitable pair of values must exist often did not explain their reasoning clearly."
+ ],
+ "2025-S2-Q6": [
+  "When using the discriminant for tangency, many did not explain how its value related to tangency, and often proved only one direction.",
+  "In part (ii), many made algebra errors or did not realise how many solutions were needed.",
+  "In part (iii)(c), most candidates made no justification beyond the algebra and did not link back to part (i)."
+ ],
+ "2025-S2-Q7": [
+  "Many did not spot that the first differential equation could be reduced to a first-order equation, so they made little progress.",
+  "Many assumed the initial condition on $\\frac{dx}{dt}$ at $t=0$ held for all $t$, which is incorrect.",
+  "In part (iii), the case $a=q$ was the one most often omitted."
+ ],
+ "2025-S2-Q8": [
+  "In part (ii), many gave the two binomial expansions without a convincing argument for the result.",
+  "Some checked the result only for a specific case rather than giving a general argument in part (iii).",
+  "In part (iv), many did not justify that both sets had the required property."
+ ],
+ "2025-S2-Q9": [
+  "In part (i), many wrongly assumed the vertical component of velocity changes during the collision.",
+  "Part (iv) was rarely answered, and few could explain why no energy is lost when the string becomes taut again.",
+  "Algebra errors were the main cause of lost marks in parts (ii) and (iii)."
+ ],
+ "2025-S3-Q1": [
+  "In part (iii), the substitution gives limits from $0$ to $\\pi$, and students needed symmetry to change them back, with a factor of 2.",
+  "Some spent a lot of time on integration by parts early on, and these methods did not work.",
+  "Some alternative methods used harder integration instead of simplifying with the properties of $b$."
+ ],
+ "2025-S3-Q10": [
+  "In part (i), many did not draw a diagram and so did not subtract correctly to find $y$, carrying the error forward.",
+  "In part (iii), resolving parallel and perpendicular to the plank made the resultant acceleration harder to find than horizontal and vertical resolution.",
+  "In part (iv), compare friction with $\\mu N$ at $t=0$ and at $t=\\alpha\\omega$, since friction moves from below its limit to above it."
+ ],
+ "2025-S3-Q11": [
+  "In part (iii), many assumed $\\alpha^{1/n} \\to 0$, which led to an invalid approximation of a logarithm.",
+  "In part (iv), many ignored the word 'hence' and solved $G(m)=\\frac{1}{2}$ directly, without noticing that $L(\\frac{1}{2})$ is the median.",
+  "In part (v), many estimated $U(0.05)-L(0.05)$ without stating the probability that $Y$ lies between the bounds."
+ ],
+ "2025-S3-Q12": [
+  "In part (i), some wrongly treated a double sum as the product of two separate sums, which earned no credit.",
+  "In part (ii)(a), many misunderstood that $X_{n+1}$ is uniformly distributed on $\\{0,1,\\ldots,X_n+1\\}$.",
+  "In part (ii)(b), a written result without justification earned no credit, so explain each term of the probability."
+ ],
+ "2025-S3-Q2": [
+  "Sketches of $y=f(f(x))$ often had features missing or incorrect, including the heights of the crossing points.",
+  "In part (c), many restated their part (b) solutions without considering that some lead to a sequence of period 1.",
+  "In part (b), many missed that the two period-1 constant sequences are also solutions."
+ ],
+ "2025-S3-Q3": [
+  "In part (ii), many overlooked that $f(x)$ was defined to be positive only for $x>0$.",
+  "Some assumed the functions were differentiable and used derivative arguments, which gained no credit in part (iii).",
+  "Sign errors in part (i) were common and often cost the accuracy mark."
+ ],
+ "2025-S3-Q4": [
+  "Many confused an invariant line with a line of invariant points, which led to extra working and an extra answer in part (ii)(a).",
+  "In part (iii), many gave the transformation matrix the wrong way round, so check the direction of the relationship.",
+  "Many believed an implicit function cannot be one-to-many, which caused errors in the sketch."
+ ],
+ "2025-S3-Q5": [
+  "Many forgot to use $k \\ne 0$ when deducing $\\alpha=\\beta$ from equal fractions.",
+  "In part (iii), some confused positive with non-negative and stated that the point could lie on the faces.",
+  "When proving an if and only if statement, treat each direction separately."
+ ],
+ "2025-S3-Q6": [
+  "In part (i), saying the square of a real number is positive is not enough; it must be non-zero for the argument to work.",
+  "Many tried to split $a$, $b$ and $c$ into real and imaginary parts, which made no progress and earned no credit.",
+  "In part (iii), sign and coefficient errors in the cube identity cost accuracy marks, so plan the algebra first."
+ ],
+ "2025-S3-Q7": [
+  "In part (i), expanding $\\sqrt{1+x^2}$ as a series needs $|x|$ to be small, which many ignored.",
+  "In part (ii)(a), many simply stated the answer as $\\frac{\\pi}{2}$ without using the range of the inverse tangent.",
+  "In part (ii)(c), many found the quadratic for $\\tan k(x)$ but did not justify choosing the correct root."
+ ],
+ "2025-S3-Q8": [
+  "Most candidates missed the final mark in part (i) because they did not handle the alternating sign in the summation.",
+  "In part (ii), many forgot factors of 2 and $i$ in part (a).",
+  "In parts (b) and (c), many combined several trigonometric steps without naming the identities used, losing marks."
+ ],
+ "2025-S3-Q9": [
+  "Many overlooked that the curve was rotated about the $y$-axis, so they used the wrong variables in part (i).",
+  "Many did not know a suitable formula for the centre of mass, so they could not get started.",
+  "Few understood how the equilibrium condition relates to the position of the centre of mass in part (iv)."
  ]
 }

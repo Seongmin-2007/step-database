@@ -50,12 +50,15 @@ Then open http://localhost:8000.
   a question page loads when its solution is opened, and `data/solution_index.json` (each
   question's difficulty and solution parts, loaded with the list). The deploy
   runs it; run it yourself to see the solutions locally. Not committed.
-- `data/examiners.json`: for each question from 2008 to 2022, 1 to 3 points on what the
+- `data/examiners.json`: for every question (2008 to 2025), 1 to 3 points on what the
   examiners' report said (common mistakes, what good answers did), summarised in our own
   words so the reports themselves are not republished; the site links to the full report.
   `scripts/examiners_text.py` cuts each question's text out of the reports (into
   `scripts/.examiners_raw.json`, not committed); the summaries were written from that
-  with Claude Haiku. `scripts/split_solutions.py` puts them in each paper's file.
+  with Claude Haiku. For 2023 to 2025 the reports come only inside OCR's ZIP of each
+  year's papers (`ocr_zip` in `data/paper_links.json`), so there is no page to link to;
+  their points were written the same way from the reports in those ZIPs.
+  `scripts/split_solutions.py` puts them in each paper's file.
 - `js/analytics.js`: visitor counts with GoatCounter (no cookies, so no cookie banner).
   Off until `GOATCOUNTER` is set to the site's code; the counts are then at
   `https://<code>.goatcounter.com`.

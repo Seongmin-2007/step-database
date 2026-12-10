@@ -158,7 +158,7 @@ have tried. The summary is still the page's title in Google and the row in the l
 
 ### What the examiners said
 
-- **1 to 3 short points** per question from 2008 to 2022 (536 questions): the
+- **1 to 3 short points** for every question, 2008 to 2025 (608): the
   mistake most people made, the step most missed, what the best answers did.
 - **Folded**, for the same reason as the solution: it often gives the method away.
 - **In our own words, never quoted**, so the site doesn't republish Cambridge
@@ -291,8 +291,9 @@ during this review; the rest are proposals.
 
 ### Worth considering (more work, or a judgement call)
 
-5. **Examiners' points for 2023–2025.** OCR publishes these reports in its ZIPs;
-   the same pipeline could add about 70 more questions.
+5. ~~Examiners' points for 2023–2025.~~ **Done:** written from the reports in
+   OCR's ZIPs. Those questions credit the OCR download instead of linking a report
+   page, since OCR no longer publishes the reports as separate PDFs.
 6. **A static home page for search engines.** The home page's raw HTML says only
    "Loading the question list…". Google runs the JavaScript, so this matters less
    than it did, but a plain list (as topic pages have) is the safe option.
