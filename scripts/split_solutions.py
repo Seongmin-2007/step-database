@@ -2,7 +2,8 @@
 Split data/solutions_generated.json (the AI-written solution and difficulty for
 every question) into what the site loads:
 
-    data/solution_index.json      {"2021-S2-Q8": {"difficulty": 3, "parts": ["i", "ii", ...]}},
+    data/solution_index.json      {"2021-S2-Q8": {"difficulty": 3, "parts": ["i", "ii", ...],
+                                  "examiners": true}},
                                   loaded with the question list, so a question's page
                                   can offer its parts before the solution has loaded
     data/solutions/2021-S2.json   that paper's solutions, and what the examiners said
@@ -64,7 +65,10 @@ def main():
     for paper, solutions in papers.items():
         with open(os.path.join(OUT_DIR, f"{paper}.json"), "w", encoding="utf-8") as f:
             json.dump(solutions, f, ensure_ascii=False, separators=(",", ":"))
-    index = {qid: {"difficulty": e["difficulty"], "parts": part_labels(e["solution"])}
+    # "examiners" says the paper file has the examiners' points, so the page can offer
+    # them before loading it (2023 on, there is no report page to go by).
+    index = {qid: {"difficulty": e["difficulty"], "parts": part_labels(e["solution"]),
+                   **({"examiners": True} if examiners.get(qid) else {})}
              for qid, e in sorted(entries.items())}
     with open(os.path.join(ROOT, "data", "solution_index.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, separators=(",", ":"))

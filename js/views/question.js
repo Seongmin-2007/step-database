@@ -120,9 +120,17 @@ function examinersLine(q) {
   if (reportPage) sources.push([`${official.report}#page=${reportPage}`, "the examiners' report", reportPage]);
   if (schemePage) sources.push([`${official.scheme}#page=${schemePage}`, "the mark scheme", schemePage]);
   const out = document.createDocumentFragment();
-  if (!sources.length) return out;
+  if (!sources.length && !q.hasExaminers) return out;
 
-  if (reportPage) {
+  // From 2023 the reports come only inside OCR's download of the year's papers,
+  // so there is no page to link to: the points say where they came from instead.
+  const source = el("p", "examiners__source");
+  if (reportPage) source.append("Summarised from the examiners' report, linked below.");
+  else if (official?.ocr_zip) source.append("Summarised from the examiners' report in ",
+                                            link(official.ocr_zip, `OCR's ${q.year} past papers download`), " (ZIP).");
+  else source.append("Summarised from the examiners' report.");
+
+  if (reportPage || q.hasExaminers) {
     const details = el("details", "examiners");
     details.append(el("summary", "", "What the examiners said"));
     const body = el("div", "examiners__body");
@@ -144,12 +152,13 @@ function examinersLine(q) {
         list.append(li);
       }
       body.replaceChildren(points.length ? list : el("p", "", "The report says nothing specific about this question."),
-                           el("p", "examiners__source", "Summarised from the examiners' report, linked below."));
+                           source);
       renderMaths(body);
     });
     out.append(details);
   }
 
+  if (!sources.length) return out;
   const line = el("p", "examiners__links", "For this question: ");
   sources.forEach(([url, label, page], i) => {
     line.append(i ? " and " : "", link(url, label), ` (page ${page})`);

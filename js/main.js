@@ -90,6 +90,7 @@ async function loadData() {
     q.tags = topicsFor(tagsByFile[q.file] ?? [], topicOfTag);
     q.difficulty = solutionIndex[questionId(q)]?.difficulty;
     q.parts = solutionIndex[questionId(q)]?.parts ?? [];
+    q.hasExaminers = !!solutionIndex[questionId(q)]?.examiners;
     const found = textById[questionId(q)];
     if (found) {
       q.text = found.text;
