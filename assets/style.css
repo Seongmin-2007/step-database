@@ -246,6 +246,7 @@ a:active { color: var(--ink); }
   line-height: 1.25;
 }
 
+.question__summary { margin-top: var(--space-2); }
 .question__topics { margin-top: var(--space-2); }
 
 .question__figure {

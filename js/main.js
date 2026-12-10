@@ -291,8 +291,10 @@ function sentenceFor(parsed) {
   const left = [...parsed.excluded].filter(t => !(pureOnly && applied.includes(t)));
   if (left.length) parts.push(`without ${left.join(" or ")}`);
   if (parsed.withSolution) parts.push("with my solution");
-  const terms = [...parsed.words, ...parsed.phrases].map(t => `“${t}”`);
+  const terms = [...parsed.words.map(w => w.label), ...parsed.phrases].map(t => `“${t}”`);
   if (terms.length) parts.push(`mentioning ${terms.join(" and ")}`);
+  const notTerms = parsed.notWords.map(w => `“${w.label}”`);
+  if (notTerms.length) parts.push(`not mentioning ${notTerms.join(" or ")}`);
 
   const subject = topicText ? `Questions on ${topicText}` : "Questions";
   return [subject, parts.join(", ")].filter(Boolean).join(" ");
@@ -446,8 +448,10 @@ function showQuestion(q) {
   nav.setAttribute("aria-label", "Previous and next question");
   nav.append(navLink(list[index - 1], "prev"), navLink(list[index + 1], "next"));
 
+  const summaryLine = q.summary ? el("p", "question__summary", q.summary) : "";
+
   const article = el("article", "question");
-  article.append(crumbs, heading, topicsLine, questionFigure(q), textVersion(q),
+  article.append(crumbs, heading, summaryLine, topicsLine, questionFigure(q), textVersion(q),
                  solutionSection(q), examinersLine(q), nav, paperLinks(q));
 
   mainEl.replaceChildren(article);

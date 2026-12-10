@@ -6,23 +6,31 @@
  *   since 2018, before 2012       open-ended years
  *   S3, paper 3, paper III, III   papers (bare "1"/"I" are too ambiguous)
  *   q8, question 8                question number
- *   integ, number theory, stats   topics: prefix of a topic or of one of its tags
+ *   integ, number theory, stats   topics: a topic's name, or the start of it
  *   integration inequalities      both topics ("and" also works)
  *   integration or inequalities   either topic
  *   no / without mechanics        leave a topic out
  *   pure                          leave out mechanics and probability
  *   with solution                 has my solution
- *   cauchy, "show that"           words or "quoted phrases" in the question text
- *                                 (when data/question_text.json has it)
+ *   matrices, cauchy, "show that" words or "quoted phrases" in the question text
+ *   no collisions                 leave out questions whose text mentions it
  *
- * Any other word is searched for in the questions' text. A word that is in no
- * question is reported back, with a suggestion when it looks like a typo. This module has no DOM code, so it can be tested on its own.
+ * Every other word is looked for in the questions' text (data/question_text.json),
+ * so "matrices" finds questions about matrices rather than every "Geometry and
+ * vectors" question. Only a word no question uses falls back to the old, broader
+ * tags ("kinematics" → Mechanics). A word that is in neither is reported back,
+ * with a suggestion when it looks like a typo. This module has no DOM code, so it
+ * can be tested on its own.
  */
 
-/** Everyday words that point to a topic but are not in its name or tags. */
+/** Short forms of topic names that are not the start of the name. */
 const ALIASES = {
   stats: "Probability and statistics",
-  trig: "Trigonometry",
+};
+
+/** Everyday words for a topic. Like the old tags, used only when no question's
+ *  text has the word, so "collisions" finds the questions about collisions. */
+const FALLBACK_WORDS = {
   counting: "Combinatorics",
   projectiles: "Mechanics",
   forces: "Mechanics",
@@ -73,19 +81,25 @@ function distance(a, b) {
 export function createSearch(topicGroups) {
   const topicNames = topicGroups.map(([name]) => name);
 
-  // Every name a topic can be found by: its own name, its tags, its aliases.
+  // Every name a topic can be found by. Its own name and short forms come first;
+  // its old tags only when the question text has nothing better.
   const vocab = [];
   for (const [name, tags] of topicGroups) {
-    for (const label of [name, ...tags]) vocab.push({ topic: name, words: words(label) });
+    vocab.push({ topic: name, words: words(name), own: true });
+    for (const tag of tags) vocab.push({ topic: name, words: words(tag), own: false });
   }
   for (const [alias, name] of Object.entries(ALIASES)) {
-    if (topicNames.includes(name)) vocab.push({ topic: name, words: [alias] });
+    if (topicNames.includes(name)) vocab.push({ topic: name, words: [alias], own: true });
+  }
+  for (const [word, name] of Object.entries(FALLBACK_WORDS)) {
+    if (topicNames.includes(name)) vocab.push({ topic: name, words: [word], own: false });
   }
 
   /** Topics a phrase (list of words) names. Whole-word matches beat prefixes. */
-  function topicsFor(phrase) {
+  function topicsFor(phrase, own) {
     const exact = new Set(), prefix = new Set();
-    for (const { topic, words: nw } of vocab) {
+    for (const { topic, words: nw, own: isOwn } of vocab) {
+      if (isOwn !== own) continue;
       for (let j = 0; j + phrase.length <= nw.length; j++) {
         const fits = phrase.every((p, k) => nw[j + k].startsWith(p) && (p.length >= 3 || nw[j + k] === p));
         if (!fits) continue;
@@ -118,7 +132,8 @@ export function createSearch(topicGroups) {
       years: new Set(), ranges: [], yearMin: null, yearMax: null,
       papers: new Set(), numbers: new Set(),
       groups: [], excluded: new Set(), pure: false, withSolution: false,
-      words: [],      // searched for in the question text
+      words: [],      // [{ term, label }] searched for in the question text
+      notWords: [],   // [{ term, label }] the text must not mention
       phrases: [],    // "quoted phrases", searched for as they are
       unknown: [],    // [{ word, suggestion }]
       ambiguous: [],  // [{ word, topics }]
@@ -189,14 +204,27 @@ export function createSearch(topicGroups) {
       } else if (FILLER.has(w)) {
         // nothing
       } else {
-        // A topic: try the longest phrase first ("number theory" before "number").
+        // Try the longest phrase first ("number theory" before "number"), and for
+        // each: a topic's own name, then the question text, then the old tags.
         let matched = false;
         for (let n = Math.min(4, t.length - i); n >= 1 && !matched; n--) {
           const raw = t.slice(i, i + n);
           if (raw.some(x => x === "or" || NEGATE.has(x))) continue;
           const phrase = raw.filter(x => x !== "and");
           if (!phrase.length || raw[raw.length - 1] === "and") continue;
-          const topics = topicsFor(phrase);
+          let topics = topicsFor(phrase, true);
+          if (!topics.length) {
+            const term = textTerm(raw.join(" "), isTextWord);
+            if (term) {
+              (negate ? result.notWords : result.words).push({ term, label: raw.join(" ") });
+              if (!["or", "nor"].includes(t[i + n])) negate = false;
+              either = false;
+              matched = true;
+              i += n - 1;
+              break;
+            }
+            topics = topicsFor(phrase, false);
+          }
           if (!topics.length) continue;
           matched = true;
           i += n - 1;
@@ -216,11 +244,7 @@ export function createSearch(topicGroups) {
             either = false;
           }
         }
-        if (!matched) {
-          const term = searchableText(w).trim();   // "cauchy-schwarz" → "cauchy schwarz"
-          if (term && isTextWord(term)) result.words.push(term);
-          else result.unknown.push({ word: w, suggestion: suggest(w) });
-        }
+        if (!matched) result.unknown.push({ word: w, suggestion: suggest(w) });
       }
     }
 
@@ -243,8 +267,9 @@ export function createSearch(topicGroups) {
     if (s.withSolution && !(q.solutions ?? []).length) return false;
     if (s.words.length || s.phrases.length) {
       if (!q.searchText) return false;
-      if (![...s.words, ...s.phrases].every(term => q.searchText.includes(` ${term}`))) return false;
+      if (![...s.words.map(w => w.term), ...s.phrases].every(term => q.searchText.includes(` ${term}`))) return false;
     }
+    if (q.searchText && s.notWords.some(w => q.searchText.includes(` ${w.term}`))) return false;
     return true;
   }
 
@@ -252,10 +277,26 @@ export function createSearch(topicGroups) {
   function isEmpty(s) {
     return !s.code && !s.years.size && !s.ranges.length && s.yearMin === null &&
       s.yearMax === null && !s.papers.size && !s.numbers.size && !s.groups.length &&
-      !s.excluded.size && !s.withSolution && !s.words.length && !s.phrases.length;
+      !s.excluded.size && !s.withSolution && !s.words.length && !s.phrases.length &&
+      !s.notWords.length;
   }
 
   return { parse, matches, isEmpty, APPLIED };
+}
+
+/**
+ * The form of a word or phrase to look for in the question text, or null if no
+ * question has it. Text is matched at the start of words, so a plural is cut back
+ * to what it shares with its singular: "matrices" → "matri" finds "matrix" too.
+ */
+function textTerm(phrase, isTextWord) {
+  const clean = searchableText(phrase).trim();   // "cauchy-schwarz" → "cauchy schwarz"
+  if (!clean) return null;
+  const singular = clean.replace(/ices$/, "ix").replace(/ies$/, "y").replace(/(ch|sh|x|z|ss)es$/, "$1").replace(/s$/, "");
+  let shared = 0;
+  while (shared < clean.length && clean[shared] === singular[shared]) shared++;
+  const term = shared >= 4 && shared < clean.length ? clean.slice(0, shared) : clean;
+  return isTextWord(term) ? term : null;
 }
 
 /**
