@@ -18,8 +18,10 @@ export function paperName(paper) {
   return `Paper ${ROMAN[paper] ?? paper}`;
 }
 
+/** Has a worked solution: the AI-written ones, which every question with a
+ *  difficulty rating has. (My scanned solutions, q.solutions, are hidden for now.) */
 export function hasSolution(q) {
-  return (q.solutions ?? []).length > 0;
+  return q.difficulty != null;
 }
 
 export function findById(id) {

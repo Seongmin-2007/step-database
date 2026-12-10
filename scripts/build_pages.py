@@ -4,7 +4,8 @@ Write a plain HTML page for every question and every paper, so search engines
 empty page that JavaScript fills in.
 
 Each page is index.html with its title, description and canonical address set,
-and <main> filled with the question: its code, summary, topics, image, text,
+and <main> filled with the question: its code, summary, topics, difficulty,
+image, text, worked solution,
 similar questions and links to the rest of its paper. The site's JavaScript
 still loads on top and replaces <main> with the full interactive page, so
 visitors see no difference.
@@ -71,7 +72,7 @@ def page(template, title, description, path, main):
     return out
 
 
-def question_main(q, info, topics, related, by_id, paper_list):
+def question_main(q, info, topics, related, by_id, paper_list, solution=None):
     parts = [f'<article class="question">',
              f'<p class="crumbs"><a href="/">All questions</a> / {q["year"]} / '
              f'<a href="/{pid(q)}">Paper {ROMAN[q["paper"]]}</a></p>',
@@ -80,7 +81,8 @@ def question_main(q, info, topics, related, by_id, paper_list):
         parts.append(f'<p class="question__summary">{e(info["summary"])}</p>')
     if topics:
         parts.append('<p class="question__topics">' + ", ".join(
-            f'<a href="/?q={e(t.lower().replace(" ", "+"))}">{e(t)}</a>' for t in topics) + "</p>")
+            f'<a href="/?q={e(t.lower().replace(" ", "+"))}">{e(t)}</a>' for t in topics) +
+            (f' · Difficulty {solution["difficulty"]} of 5' if solution else "") + "</p>")
     alt = f"STEP {q['year']} Paper {ROMAN[q['paper']]}, Question {q['question']}"
     if info.get("summary"):
         alt += f": {info['summary']}"
@@ -91,6 +93,13 @@ def question_main(q, info, topics, related, by_id, paper_list):
             if para.strip():
                 parts.append(f"<p>{e(para.strip())}</p>")
         parts.append("</section>")
+    if solution:
+        # Collapsed, and replaced by the part-at-a-time version once the site's JavaScript runs.
+        parts.append('<section class="solution"><details><summary>Solution, written by AI</summary>')
+        for para in re.split(r"\n\s*\n", readable(solution["solution"])):
+            if para.strip():
+                parts.append(f"<p>{e(para.strip())}</p>")
+        parts.append("</details></section>")
     others = [by_id[r] for r in related.get(qid(q), []) if r in by_id]
     if others:
         parts.append('<section class="similar"><h2 class="similar__title">Similar questions</h2><ul class="similar__list">')
@@ -125,6 +134,7 @@ def main():
     texts = load("question_text.json", {})
     related = load("related.json", {})
     tags_by_file = load("question_tags.json", {})
+    solutions = load("solutions_generated.json", {})
     topic_groups = {k: v for k, v in load("topics.json", {}).items() if not k.startswith("_")}
     topic_of = {tag: name for name, tags in topic_groups.items() for tag in tags}
     order = list(topic_groups)
@@ -144,7 +154,8 @@ def main():
         name = f"STEP {q['year']} Paper {ROMAN[q['paper']]}, Question {q['question']}"
         title = f"{name} ({qid(q)}) · STEP Questions"
         description = f"{name}: {info['summary']}" if info.get("summary") else f"{name}."
-        main_html = question_main(q, info, topics, related, by_id, papers[(q["year"], q["paper"])])
+        main_html = question_main(q, info, topics, related, by_id, papers[(q["year"], q["paper"])],
+                                  solutions.get(qid(q)))
         with open(os.path.join(out_dir, f"{qid(q)}.html"), "w", encoding="utf-8") as f:
             f.write(page(template, title, description, f"/{qid(q)}", main_html))
         written += 1

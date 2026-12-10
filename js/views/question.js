@@ -1,15 +1,16 @@
 /**
- * One question: its summary and topics, the image, the text version, my
- * solution, links to the examiners' report and mark scheme, and the way to the
+ * One question: its summary, topics and difficulty, the image, the text version,
+ * the worked solution (views/solution.js), links to the examiners' report and mark scheme, and the way to the
  * previous and next question.
  */
 
 import { state } from "../state.js";
-import { el, link, textButton, plural, setPage, mainEl, introEl } from "../dom.js";
+import { el, link, textButton, setPage, mainEl, introEl } from "../dom.js";
 import { questionId, paperId, paperName, hasSolution, findById, officialFor, topicLink, results } from "../questions.js";
 import { navigate } from "../router.js";
 import { renderMaths, tagEquations, textWithFormatting } from "../maths.js";
 import { openFullSize } from "../fullsize.js";
+import { solutionSection } from "./solution.js";
 
 /**
  * The list Previous/Next walk through: the archive's current filter results
@@ -41,6 +42,10 @@ export function showQuestion(q) {
     if (i) topicsLine.append(", ");
     topicsLine.append(topicLink(tag));
   });
+  if (q.difficulty != null) {
+    // Just the number: the reason often gives the method away, so it is in the solution.
+    topicsLine.append(el("span", "question__difficulty", `${q.tags.length ? " · " : ""}Difficulty ${q.difficulty} of 5`));
+  }
 
   const nav = el("nav", "question__nav");
   nav.setAttribute("aria-label", "Previous and next question");
@@ -136,13 +141,11 @@ function similarQuestions(q) {
   return section;
 }
 
-/** Under the question: the rest of its paper, then the ones with solutions. */
+/** Under the question: the rest of its paper. */
 function paperLinks(q) {
   const paper = state.questions.filter(o => o.year === q.year && o.paper === q.paper);
   const box = el("div", "paper-links");
   box.append(numberLine(`${paperName(q.paper)}, ${q.year}:`, paper, q));
-  const solved = paper.filter(hasSolution);
-  if (solved.length) box.append(numberLine("With solutions:", solved, q));  // only when there are some
   return box;
 }
 
@@ -159,35 +162,6 @@ function numberLine(label, list, current) {
     }
   }
   return p;
-}
-
-/**
- * The solution, collapsed. The images are only added when it is first
- * opened, so they don't load until needed.
- */
-function solutionSection(q) {
-  const pages = q.solutions ?? [];
-  if (!pages.length) return "";   // most questions: say nothing rather than "No solution yet"
-  const section = el("section", "solution");
-
-  const details = el("details");
-  const summary = el("summary", "", "My solution");
-  summary.append(el("span", "", ` (${plural(pages.length, "page")})`));
-  details.append(summary);
-
-  details.addEventListener("toggle", () => {
-    if (!details.open || details.querySelector("img")) return;
-    pages.forEach((src, i) => {
-      const img = el("img");
-      img.src = `/${src}`;
-      img.alt = `Solution to ${questionId(q)}, page ${i + 1}`;
-      img.loading = "lazy";
-      details.append(img);
-    });
-  });
-
-  section.append(details);
-  return section;
 }
 
 /** "← 2021-S2-Q7" / "2021-S2-Q9 →", or an empty slot at either end. */

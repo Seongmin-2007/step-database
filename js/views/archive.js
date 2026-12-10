@@ -4,8 +4,8 @@
  */
 
 import { state } from "../state.js";
-import { el, link, textButton, plural, setPage, mainEl, introEl } from "../dom.js";
-import { ROMAN, questionId, paperId, paperName, hasSolution, searchUrl, results } from "../questions.js";
+import { el, link, textButton, setPage, mainEl, introEl } from "../dom.js";
+import { ROMAN, questionId, paperId, paperName, searchUrl, results } from "../questions.js";
 import { navigate } from "../router.js";
 
 export function showArchive() {
@@ -136,7 +136,7 @@ export function describeSearch(parsed) {
   return state.search.isEmpty(parsed) ? "All questions" : sentenceFor(parsed);
 }
 
-/** "Questions on Integration and on Inequalities from Paper III, in 2015–2019, with my solution" */
+/** "Questions on Integration and on Inequalities from Paper III, in 2015–2019" */
 function sentenceFor(parsed) {
   const topicText = parsed.groups.map(g => g.join(" or ")).join(" and on ");
   const parts = [];
@@ -159,7 +159,6 @@ function sentenceFor(parsed) {
   if (pureOnly) parts.push("pure only");
   const left = [...parsed.excluded].filter(t => !(pureOnly && applied.includes(t)));
   if (left.length) parts.push(`without ${left.join(" or ")}`);
-  if (parsed.withSolution) parts.push("with my solution");
   const terms = [...parsed.words.map(w => w.label), ...parsed.phrases].map(t => `“${t}”`);
   if (terms.length) parts.push(`mentioning ${terms.join(" and ")}`);
   const notTerms = parsed.notWords.map(w => `“${w.label}”`);
@@ -222,10 +221,6 @@ function browseRows(parsed, list, addWords) {
     const years = [...new Set(list.map(q => q.year))].sort();
     row("Years", years.map(y => ({ text: String(y), words: String(y) })));
   }
-
-  if (!parsed.withSolution) {
-    row("Has", [{ text: "my solution", words: "with solution", count: list.filter(hasSolution).length }]);
-  }
   return rows;
 }
 
@@ -234,7 +229,7 @@ function archiveTable(list, highlight) {
   const table = el("table", "archive__table");
   const head = el("thead");
   const headRow = el("tr");
-  for (const [label, cls] of [["Question", "col-code"], [state.hasText ? "About" : "Topics", "col-topics"], ["Solution", "col-sol"]]) {
+  for (const [label, cls] of [["Question", "col-code"], [state.hasText ? "About" : "Topics", "col-topics"]]) {
     headRow.append(el("th", cls, label));
   }
   head.append(headRow);
@@ -246,7 +241,7 @@ function archiveTable(list, highlight) {
       body = el("tbody");
       const label = el("tr", "archive__paper");
       const th = el("th");
-      th.colSpan = 3;
+      th.colSpan = 2;
       th.scope = "rowgroup";
       if (q.year !== year) th.append(el("span", "archive__year", String(q.year)));
       th.append(link(`/${paperId(q)}`, paperName(q.paper)));
@@ -265,7 +260,6 @@ function archiveTable(list, highlight) {
     row.append(
       code,
       aboutCell(q, highlight),
-      el("td", "col-sol", hasSolution(q) ? plural(q.solutions.length, "page") : ""),
     );
     body.append(row);
   }

@@ -2,6 +2,7 @@
  * Keyboard shortcuts, listed in the footer on devices with a keyboard:
  *   /        jump to the search box (from any page)
  *   ← →      previous and next question (within the current search)
+ *   s        on a question: show the next part of the solution, then hide it all
  * Esc already clears the search box and closes the full-size image.
  */
 
@@ -27,5 +28,6 @@ export function initKeys() {
     if (e.key === "/") { e.preventDefault(); focusSearch(); }
     else if (e.key === "ArrowLeft") step(-1);
     else if (e.key === "ArrowRight") step(+1);
+    else if (e.key === "s" || e.key === "S") document.querySelector(".solution")?.revealNext();
   });
 }

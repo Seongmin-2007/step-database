@@ -28,7 +28,8 @@ Then open http://localhost:8000.
   always current; after adding images, run it yourself and commit the result so your copy
   matches.
 - `assets/images/questions/{year}/S{paper}/Q{n}.png`: question images.
-- `assets/images/solutions/{year}/S{paper}/Q{n}-{k}.jpg`: solution pages.
+- `assets/images/solutions/{year}/S{paper}/Q{n}-{k}.jpg`: my scanned solution pages (hidden on
+  the site for now, in favour of the AI-written solutions below).
 - `data/question_tags.json`: topic tags for each question, generated with Gemini
   by `tag_generator.py`.
 - `data/topics.json`: the topics the site shows, each a group of those tags. Edit it
@@ -42,6 +43,11 @@ Then open http://localhost:8000.
 - `sitemap.xml`: every page, for search engines; written by `generate_questions.py`.
 - `data/related.json`: four similar questions for each, by shared words and topics;
   written by `scripts/related.py`. Rerun it after the question text changes.
+- `data/solutions_generated.json`: an AI-written worked solution and a difficulty (1 to 5)
+  for every question, with the checks made and any assumptions (`flags`).
+  `scripts/split_solutions.py` splits it into `data/solutions/{year}-S{paper}.json`, which
+  a question page loads when its solution is opened, and `data/difficulty.json`. The deploy
+  runs it; run it yourself to see the solutions locally. Not committed.
 - A plain HTML page per question and paper (`2021-S2-Q8.html`, `2021-S2.html`), so
   search engines see the content without running JavaScript. Written by
   `scripts/build_pages.py` in the deploy workflow and not committed; run it

@@ -234,7 +234,6 @@ kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); b
 .about__summary { display: block; color: var(--ink); }
 .about__match { font-weight: bold; }
 .about__topics { color: var(--quiet); }
-.col-sol { width: 96px; text-align: right; white-space: nowrap; }
 
 .archive__table tr.is-last td { background: var(--here); }
 
@@ -260,15 +259,13 @@ kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); b
   border-top: 1px solid var(--rule);
 }
 
-.question__figure img,
-.solution img {
+.question__figure img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-/* Only the printed questions are recoloured; the solutions are
-   chalkboard scans and look right as they are in both themes. */
+/* The printed questions are recoloured to sit on the page in both themes. */
 .question__figure img {
   filter: var(--img-filter);
   mix-blend-mode: var(--img-blend);
@@ -289,20 +286,26 @@ kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); b
 
 .as-text__note { font-size: var(--text-sm); color: var(--quiet); }
 
+.question__difficulty { color: var(--quiet); }
+
+/* The worked solution, shown a part at a time (js/views/solution.js). */
 .solution {
   margin-top: var(--space-4);
+  padding-top: var(--space-3);
   border-top: 1px solid var(--rule);
 }
 
-.solution summary {
-  padding: var(--space-3) 0;
-  color: var(--link);
-  cursor: pointer;
-}
+.solution__title { font-size: var(--text-md); font-weight: bold; margin: 0; }
+.solution__by { font-size: var(--text-sm); font-weight: normal; color: var(--quiet); }
+.solution__controls { margin-top: var(--space-2); }
+.solution__error { color: var(--quiet); }
+.solution__body p { margin-top: var(--space-3); }
+.solution__body .katex { font-size: 1.05em; }
+.solution__note, .solution__about { font-size: var(--text-sm); color: var(--quiet); }
 
-.solution summary:hover { text-decoration: underline; }
-
-.solution img { margin-bottom: var(--space-4); }
+/* A long equation scrolls sideways on its own rather than widening the page. */
+.solution__body .katex-display,
+.as-text__body .katex-display { overflow-x: auto; overflow-y: hidden; padding: var(--space-1) 0; }
 
 
 .question__nav {
@@ -397,7 +400,7 @@ body:has(.timer:not([hidden])) { padding-bottom: var(--space-7); }
   .page__title { font-size: 1.9531rem; } /* 31px: one step down the scale */
   .question__nav { font-size: var(--text-sm); }
 
-  /* Each question becomes two lines: code and solution, then its topics. */
+  /* Each question becomes two lines: its code, then what it is about. */
   .archive__table thead { display: none; }
   .archive__table tr:not(.archive__paper) {
     display: grid;
@@ -406,7 +409,7 @@ body:has(.timer:not([hidden])) { padding-bottom: var(--space-7); }
     padding: var(--space-2) 0;
   }
   .archive__table td { padding: 0; }
-  .col-code, .col-sol { width: auto; }
+  .col-code { width: auto; }
   .browse__row { grid-template-columns: 1fr; gap: 0; }
   .archive__table td.col-topics { grid-column: 1 / -1; grid-row: 2; }
 }
@@ -421,7 +424,7 @@ body:has(.timer:not([hidden])) { padding-bottom: var(--space-7); }
   }
   body { max-width: none; padding: 0; font-size: 12pt; }
   .site, .colophon, .crumbs, .paper__tools, .question__nav, .paper-links,
-  .similar, .timer { display: none; }
+  .similar, .timer, .solution { display: none; }
   a { color: inherit; text-decoration: none; }
   .page__title { font-size: 18pt; }
   .paper__question { margin-top: 0; break-inside: avoid; }

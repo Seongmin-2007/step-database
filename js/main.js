@@ -6,7 +6,7 @@
  *   /?q=<words>        the same, searched (see js/search.js for the words)
  *   /print?q=<words>   the questions a search finds, ready to print            views/worksheet.js
  *   /2021-S2           a whole paper on one page, ready to print               views/paper.js
- *   /2021-S2-Q1        one question: image, text, topics, solution            views/question.js
+ *   /2021-S2-Q1        one question: image, text, topics, solution            views/question.js, views/solution.js
  * Older #2021-S2-Q1 / #search/... / #topic/... links are redirected (router.js).
  *
  * Other modules: state.js (what every module shares), dom.js and questions.js
@@ -21,6 +21,8 @@
  *   data/question_text.json  each question's text and one-line summary (optional,
  *                            made by scripts/extract_text.py)
  *   data/related.json        similar questions for each (optional, scripts/related.py)
+ *   data/difficulty.json     each question's difficulty, 1 to 5 (optional, scripts/split_solutions.py);
+ *                            the solutions themselves are loaded per paper by views/solution.js
  */
 
 import { createSearch, searchableText } from "./search.js";
@@ -50,13 +52,14 @@ function topicsFor(tags, topicOfTag) {
 /** Fill in state from the data files. False if the essential one is missing. */
 async function loadData() {
   // Only the question list is essential; the rest degrade gracefully.
-  const [questionsResult, tagsResult, topicsResult, linksResult, textResult, relatedResult] = await Promise.allSettled([
+  const [questionsResult, tagsResult, topicsResult, linksResult, textResult, relatedResult, difficultyResult] = await Promise.allSettled([
     fetchJson("/data/questions.json"),
     fetchJson("/data/question_tags.json"),
     fetchJson("/data/topics.json"),
     fetchJson("/data/paper_links.json"),
     fetchJson("/data/question_text.json"),
     fetchJson("/data/related.json"),
+    fetchJson("/data/difficulty.json"),
   ]);
 
   if (questionsResult.status === "rejected") {
@@ -80,8 +83,10 @@ async function loadData() {
 
   const questions = questionsResult.value;
   const textById = textResult.value ?? {};
+  const difficulty = difficultyResult.value ?? {};
   for (const q of questions) {
     q.tags = topicsFor(tagsByFile[q.file] ?? [], topicOfTag);
+    q.difficulty = difficulty[questionId(q)];
     const found = textById[questionId(q)];
     if (found) {
       q.text = found.text;
@@ -122,8 +127,8 @@ async function init() {
   const years = questions.map(q => q.year);
   introEl.textContent =
     `Every STEP question from ${Math.min(...years)} to ${Math.max(...years)}, ` +
-    `${questions.length} in all. ${questions.filter(hasSolution).length} of them ` +
-    `have my worked solutions so far.`;
+    `${questions.length} in all` +
+    (questions.some(hasSolution) ? ", each with a worked solution and a difficulty rating." : ".");
 
   route();
 }

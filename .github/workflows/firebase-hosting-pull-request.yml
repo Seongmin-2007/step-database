@@ -23,6 +23,7 @@ jobs:
         run: |
           python generate_questions.py
           python scripts/related.py
+          python scripts/split_solutions.py
           python scripts/build_pages.py .
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:

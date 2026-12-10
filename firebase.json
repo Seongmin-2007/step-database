@@ -12,7 +12,8 @@
       "tag_generator.py",
       "migrate_question_stats.js",
       "serviceAccountKey.json",
-      "pages/**"
+      "pages/**",
+      "data/solutions_generated.json"
     ],
     "rewrites": [
       {

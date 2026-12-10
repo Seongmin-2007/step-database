@@ -30,4 +30,9 @@ __pycache__/
 # Static page for every question and paper: made by scripts/build_pages.py
 # (into pages/ locally, next to index.html in the deploy), not committed
 /pages/
+
+# The AI solutions split per paper, and each question's difficulty: made by
+# scripts/split_solutions.py from data/solutions_generated.json, not committed
+/data/solutions/
+/data/difficulty.json
 /[0-9][0-9][0-9][0-9]-S[0-9]*.html
