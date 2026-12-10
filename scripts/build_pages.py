@@ -188,6 +188,43 @@ def home_main(papers, texts, topics):
     return "\n".join("    " + p for p in parts)
 
 
+STAGES = {1: "Foundations", 2: "Core", 3: "Harder"}
+
+
+def ideas_main(ideas, counts):
+    parts = ['<article class="ideas">', '<p class="crumbs"><a href="/">All questions</a></p>',
+             '<h1 class="page__title">Ideas</h1>',
+             '<p class="ideas__intro">The methods STEP questions are built on, in a suggested order. Each page '
+             'explains the idea, shows when to use it, and lists real questions that need it.</p>']
+    for stage, name in STAGES.items():
+        parts += [f'<h2 class="ideas__stage">{stage}. {name}</h2>', '<ul class="ideas__list">']
+        parts += [f'<li><a href="/ideas/{i["slug"]}">{e(i["name"])}</a> <span class="ideas__count">'
+                  f'{counts[i["slug"]]} questions</span> <span class="ideas__blurb">{e(readable(i["blurb"]))}</span></li>'
+                  for i in ideas if i["stage"] == stage]
+        parts.append("</ul>")
+    parts.append("</article>")
+    return "\n".join("    " + p for p in parts)
+
+
+def idea_main(idea, practice, by_slug):
+    parts = ['<article class="idea">',
+             '<p class="crumbs"><a href="/">All questions</a> / <a href="/ideas">Ideas</a></p>',
+             f'<h1 class="page__title">{e(idea["name"])}</h1>',
+             f'<p class="idea__stage">Stage {idea["stage"]} · {STAGES[idea["stage"]]}</p>']
+    before = [by_slug[b] for b in idea["before"] if b in by_slug]
+    if before:
+        parts.append("<p class=\"idea__before\">You'll want first: " + " · ".join(
+            f'<a href="/ideas/{b["slug"]}">{e(b["name"])}</a>' for b in before) + "</p>")
+    parts += ["<h2>The idea</h2>", f"<p>{e(readable(idea['explanation']))}</p>",
+              "<h2>When to reach for it</h2>", "<ul>"]
+    parts += [f"<li>{e(readable(c))}</li>" for c in idea["cues"]]
+    parts += ["</ul>", "<h2>A quick example</h2>", f"<p>{e(readable(idea['example']['question']))}</p>",
+              f"<p>{e(readable(idea['example']['working']))}</p>", "<h2>Practice</h2>", "<ol>"]
+    parts += [f'<li><a href="/{qid(q)}">{qid(q)}</a> {e(info.get("summary", ""))}</li>' for q, info in practice]
+    parts += ["</ol>", "</article>"]
+    return "\n".join("    " + p for p in parts)
+
+
 def main():
     out_dir = os.path.join(ROOT, sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, "pages")
     with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
@@ -210,6 +247,7 @@ def main():
         lst.sort(key=lambda q: q["question"])
 
     os.makedirs(os.path.join(out_dir, "topics"), exist_ok=True)
+    os.makedirs(os.path.join(out_dir, "ideas"), exist_ok=True)
     written = 0
     by_topic = {}
     for q in questions:
@@ -253,6 +291,34 @@ def main():
                      f"Every STEP maths question by topic: {', '.join(order)}.", "/topics",
                      topics_main([(t, len(by_topic.get(t, []))) for t in order])))
     written += 1
+
+    # /ideas and /ideas/telescoping: each idea explained, with its questions easier first.
+    ideas = load("ideas.json", {}).get("ideas", [])
+    question_ideas = {k: v for k, v in load("question_ideas.json", {}).items() if not k.startswith("_")}
+    by_slug = {i["slug"]: i for i in ideas}
+    def easier_first(ids):
+        found = [by_id[x] for x in ids if x in by_id]
+        return sorted(found, key=lambda qi: (solutions.get(qid(qi[0]), {}).get("difficulty", 3), -qi[0]["year"],
+                                             qi[0]["paper"], qi[0]["question"]))
+    counts = {}
+    for idea in ideas:
+        key = easier_first([x for x, v in question_ideas.items() if idea["slug"] in v.get("key", [])])
+        uses = easier_first([x for x, v in question_ideas.items() if idea["slug"] in v.get("uses", [])])
+        practice = key if len(key) >= 8 else key + uses   # as js/views/ideas.js
+        counts[idea["slug"]] = len(practice)
+        description = (f"{idea['name']}: {readable(idea['blurb'])} How to spot it, a worked example, "
+                       f"and {len(practice)} STEP questions that need it.")
+        with open(os.path.join(out_dir, "ideas", f"{idea['slug']}.html"), "w", encoding="utf-8") as f:
+            f.write(page(template, f"{idea['name']} in STEP: explanation and practice questions · STEP Questions",
+                         description, f"/ideas/{idea['slug']}", idea_main(idea, practice, by_slug)))
+        written += 1
+    if ideas:
+        with open(os.path.join(out_dir, "ideas.html"), "w", encoding="utf-8") as f:
+            f.write(page(template, "Ideas: the methods behind STEP questions · STEP Questions",
+                         "The methods STEP maths questions are built on, in a suggested order, each explained "
+                         "with how to spot it and real STEP questions to practise.", "/ideas",
+                         ideas_main(ideas, counts)))
+        written += 1
 
     # The home page last: at deploy it overwrites index.html, which the pages above were made from.
     # Its title and description are index.html's own.

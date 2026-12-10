@@ -2,7 +2,8 @@
 Similar questions for each question, written to data/related.json.
 
 Questions are compared by the words they use: their one-line summary and its
-hidden keywords (counted double, since they name the mathematics) and the prose of the question, plus
+hidden keywords (counted double, since they name the mathematics), the ideas it is built
+around (data/question_ideas.json, counted strongly) and the prose of the question, plus
 their topics. Each word is weighted by how rare it is across all questions
 (TF-IDF), so sharing "Laplace" counts for much more than sharing "show". Maths
 inside $...$ only contributes the names of functions and operators (sin, cosh,
@@ -107,7 +108,7 @@ def summary_pairs(summary):
     return pairs
 
 
-def features(entry, topics):
+def features(entry, topics, ideas):
     words = Counter()
     # The summary says what is asked; the hidden keywords name the methods, which
     # the summary leaves out so as not to give them away. Both say what the
@@ -124,6 +125,12 @@ def features(entry, topics):
         words[w] += 0.5
     for t in topics:
         words["topic:" + t] += 3
+    # The ideas a question is built around (data/question_ideas.json) say how it is
+    # done, which matters most to someone looking for practice: a strong feature.
+    for slug in ideas.get("key", []):
+        words["idea:" + slug] += 4
+    for slug in ideas.get("uses", []):
+        words["idea:" + slug] += 1
     return words
 
 
@@ -133,6 +140,8 @@ def main():
     topic_groups = {k: v for k, v in json.load(open(TOPICS, encoding="utf-8")).items() if not k.startswith("_")}
     topic_of = {tag: name for name, tags in topic_groups.items() for tag in tags}
     questions = json.load(open(QUESTIONS, encoding="utf-8"))
+    ideas_path = os.path.join(os.path.dirname(TEXT), "question_ideas.json")
+    question_ideas = json.load(open(ideas_path, encoding="utf-8")) if os.path.exists(ideas_path) else {}
     paper_size = Counter((q["year"], q["paper"]) for q in questions)
 
     ids, vecs, meta = [], [], {}
@@ -142,7 +151,7 @@ def main():
             continue
         topics = sorted({topic_of[t] for t in tags_by_file.get(q["file"], []) if t in topic_of})
         ids.append(qid)
-        vecs.append(features(text[qid], topics))
+        vecs.append(features(text[qid], topics, question_ideas.get(qid, {})))
         meta[qid] = (q["year"], q["paper"], section(q["question"], paper_size[(q["year"], q["paper"])]))
 
     n = len(ids)

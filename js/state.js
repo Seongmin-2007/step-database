@@ -21,4 +21,9 @@ export const state = {
   /** Where "All questions" goes back to, and which row to scroll to there. */
   archiveUrl: "/",
   lastViewedId: null,
+  /** data/ideas_index.json: the ideas, in roadmap order, without their explanations. */
+  ideas: [],
+  /** When a question was opened from an idea's list: { name, url, ids }, so Previous
+   *  and Next follow that list and the way back leads there. Null otherwise. */
+  trail: null,
 };

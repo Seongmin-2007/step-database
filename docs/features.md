@@ -12,7 +12,7 @@ Last reviewed: December 2026.
 ## Contents
 
 1. [The home page: search and the question list](#1-the-home-page-search-and-the-question-list)
-2. [Topic pages](#2-topic-pages)
+2. [Topic pages](#2-topic-pages) and [Ideas](#ideas-the-methods-and-a-light-roadmap)
 3. [A question's page](#3-a-questions-page)
 4. [A paper's page and the mock timer](#4-a-papers-page-and-the-mock-timer)
 5. [Worksheets](#5-worksheets)
@@ -119,6 +119,46 @@ with a heading, a one-line introduction and a title of its own.
 - **For search engines, it's a proper page** ("STEP Integration questions (127)")
   that matches what people type into Google. Topic links on every question page
   point here, which tells Google these pages matter.
+
+### Ideas: the methods, and a light roadmap
+
+**What it is.** `/ideas` lists 32 methods STEP questions are built on (Completing the
+square … Expectation by indicators) in three stages, *Foundations*, *Core* and *Harder*:
+one ruled line per idea with its question count and a one-line description.
+`/ideas/telescoping` explains one idea in about 70 words, lists cues for when to reach
+for it, works a small example, then lists real STEP questions that need it, easier
+first, and ends with "Now try one without being told the method: Pick one for me" and
+"Next idea".
+
+- **Why a roadmap, but a light one.** A first-time visitor sees 608 questions and no
+  place to start; an order answers that. A NeetCode-style map with progress ticks was
+  rejected: STEP questions mix 2–3 ideas, the real skill is spotting the method unaided,
+  and ticks are state to manage. So it's a plain list, with no tracking.
+- **The questions are tagged, not guessed from words.** Each question's key ideas (at
+  most 2) and the ideas it uses along the way (at most 3) were tagged by AI from the
+  question and its solution (`data/question_ideas.json`). A thin idea (fewer than 8 key
+  questions) also lists the questions that use it along the way, after the key ones.
+- **No difficulty numbers on the list**, only the order, for the same reason the
+  difficulty is hidden elsewhere.
+- **"Pick one for me"** picks a random question from the same area (pure, mechanics or
+  probability): the method-spotting practice that labelling every question takes away.
+- **Working through the list.** Opening a question from an idea page makes Previous and
+  Next (and the arrow keys) follow that idea's list, and the crumbs read "Ideas /
+  Telescoping sums and products". Going back to the question list ends it.
+- **How it connects, without adding clutter:**
+  - *Solutions:* "Ideas used: …" and any "Another way, using …" appear at the end, only
+    once every part is open, since they can name a later part's method.
+  - *Search:* idea names are hidden search words, and a search naming a method (such
+    as "telescoping") gets one note, "There's a page on Telescoping sums and products".
+  - *Topic pages:* one line, "Ideas for integration: …", for ideas mostly used in that topic.
+  - *Similar questions:* shared key ideas count strongly.
+  - *Home:* the intro ends "New to STEP? Start with the ideas, in order." The footer
+    links to Ideas.
+  - *Search engines:* each idea has a static page and is in the sitemap.
+- **"Another way"** is written by hand and checked, so there are few so far (complex
+  numbers for 2015-S1-Q6, indicators for 2013-S1-Q13, a free-falling frame for
+  2009-S1-Q9). Each shows on the idea page as "It also works for" and at the end of
+  the question's solution.
 
 ---
 

@@ -76,6 +76,9 @@ with open("data/topics.json") as f:
     topic_names = [name for name in json.load(f) if not name.startswith("_")]
 urls += ["/topics"] + [f"/topics/{re.sub(r'[^a-z0-9]+', '-', name.lower().replace(' and ', ' '))}"
                        for name in topic_names]
+# A page per idea (made by scripts/build_pages.py from data/ideas.json).
+with open("data/ideas.json") as f:
+    urls += ["/ideas"] + [f"/ideas/{idea['slug']}" for idea in json.load(f)["ideas"]]
 with open("sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
     f.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

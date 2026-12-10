@@ -12,11 +12,19 @@ import { renderMaths, tagEquations, textWithFormatting } from "../maths.js";
 import { openFullSize } from "../fullsize.js";
 import { solutionSection, paperSolutions } from "./solution.js";
 
+/** The idea page the visitor came from, while they are working through its list. */
+function trailFor(q) {
+  return state.trail?.ids.includes(questionId(q)) ? state.trail : null;
+}
+
 /**
- * The list Previous/Next walk through: the archive's current filter results
- * when the question is one of them, otherwise every question.
+ * The list Previous/Next walk through: the idea page's practice list when the
+ * visitor came from one, else the archive's current filter results when the
+ * question is one of them, otherwise every question.
  */
 function navigationList(q) {
+  const trail = trailFor(q);
+  if (trail) return trail.ids.map(findById);
   const { list } = results();
   return list.includes(q) ? list : state.questions;
 }
@@ -34,8 +42,10 @@ export function showQuestion(q) {
   introEl.hidden = true;
 
   const crumbs = el("p", "crumbs");
-  crumbs.append(link(state.archiveUrl, "All questions"), ` / ${q.year} / `,
-                link(`/${paperId(q)}`, paperName(q.paper)));
+  const trail = trailFor(q);
+  if (trail) crumbs.append(link("/ideas", "Ideas"), " / ", link(trail.url, trail.name));
+  else crumbs.append(link(state.archiveUrl, "All questions"), ` / ${q.year} / `,
+                     link(`/${paperId(q)}`, paperName(q.paper)));
 
   const heading = el("h1", "page__title", id);
 

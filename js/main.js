@@ -54,7 +54,7 @@ function topicsFor(tags, topicOfTag) {
 /** Fill in state from the data files. False if the essential one is missing. */
 async function loadData() {
   // Only the question list is essential; the rest degrade gracefully.
-  const [questionsResult, tagsResult, topicsResult, linksResult, textResult, relatedResult, difficultyResult] = await Promise.allSettled([
+  const [questionsResult, tagsResult, topicsResult, linksResult, textResult, relatedResult, difficultyResult, ideasResult] = await Promise.allSettled([
     fetchJson("/data/questions.json"),
     fetchJson("/data/question_tags.json"),
     fetchJson("/data/topics.json"),
@@ -62,6 +62,7 @@ async function loadData() {
     fetchJson("/data/question_text.json"),
     fetchJson("/data/related.json"),
     fetchJson("/data/solution_index.json"),
+    fetchJson("/data/ideas_index.json"),
   ]);
 
   if (questionsResult.status === "rejected") {
@@ -82,6 +83,8 @@ async function loadData() {
   const topicOfTag = new Map(topicGroups.flatMap(([name, tags]) => tags.map(t => [t, name])));
   state.paperLinks = linksResult.value ?? {};
   state.related = relatedResult.value ?? {};
+  state.ideas = ideasResult.value ?? [];
+  const ideaName = new Map(state.ideas.map(i => [i.slug, i.name]));
 
   const questions = questionsResult.value;
   const textById = textResult.value ?? {};
@@ -91,6 +94,8 @@ async function loadData() {
     q.difficulty = solutionIndex[questionId(q)]?.difficulty;
     q.parts = solutionIndex[questionId(q)]?.parts ?? [];
     q.hasExaminers = !!solutionIndex[questionId(q)]?.examiners;
+    q.ideas = (solutionIndex[questionId(q)]?.ideas ?? []).filter(s => ideaName.has(s));
+    q.ideasUsed = (solutionIndex[questionId(q)]?.uses ?? []).filter(s => ideaName.has(s));
     const found = textById[questionId(q)];
     if (found) {
       q.text = found.text;
@@ -98,7 +103,10 @@ async function loadData() {
       q.summary = found.summary?.trim().replace(/\.$/, "");  // some end in a full stop, most don't
       // The keywords name the methods, which the summary leaves out so as not to give
       // them away: they are searched but never shown.
-      q.searchText = searchableText(`${found.text} ${found.summary} ${(found.keywords ?? []).join(" ")}`);
+      // The ideas' names likewise, so "telescoping" finds every question tagged with it.
+      const ideaWords = [...q.ideas, ...q.ideasUsed].map(s => ideaName.get(s));
+      q.keywords = [...q.keywords, ...ideaWords.filter(w => !q.keywords.includes(w))];
+      q.searchText = searchableText(`${found.text} ${found.summary} ${q.keywords.join(" ")}`);
     }
   }
   questions.sort((a, b) => b.year - a.year || a.paper - b.paper || a.question - b.question);
@@ -132,10 +140,13 @@ async function init() {
 
   const { questions } = state;
   const years = questions.map(q => q.year);
-  introEl.textContent =
+  introEl.replaceChildren(
     `Every STEP question from ${Math.min(...years)} to ${Math.max(...years)}, ` +
     `${questions.length} in all` +
-    (questions.some(hasSolution) ? ", each with a worked solution and what the examiners said." : ".");
+    (questions.some(hasSolution) ? ", each with a worked solution and what the examiners said." : "."));
+  if (state.ideas.length) {
+    introEl.append(" New to STEP? ", link("/ideas", "Start with the ideas, in order."));
+  }
 
   route();
 }

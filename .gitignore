@@ -34,9 +34,12 @@ __pycache__/
 /pages/
 /topics/
 /topics.html
+/ideas/
+/ideas.html
 
 # The AI solutions split per paper, and each question's difficulty: made by
 # scripts/split_solutions.py from data/solutions_generated.json, not committed
 /data/solutions/
 /data/solution_index.json
+/data/ideas_index.json
 /[0-9][0-9][0-9][0-9]-S[0-9]*.html

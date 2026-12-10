@@ -360,6 +360,34 @@ details.examiners { border-top: 1px solid var(--rule); }
 .topics { list-style: none; margin: var(--space-4) 0 0; padding: 0; }
 .topics li { padding: var(--space-2) 0; border-top: 1px solid var(--rule); }
 .topics__count { color: var(--quiet); }
+.topic__ideas { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--quiet); }
+
+/* /ideas: three stages, a ruled line per idea, like /topics. */
+.ideas__intro { margin-top: var(--space-2); }
+.ideas__stage { font-size: var(--text-md); font-weight: bold; margin: var(--space-5) 0 0; }
+.ideas__about { margin-top: var(--space-1); color: var(--quiet); font-size: var(--text-sm); }
+.ideas__list { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+.ideas__list li { padding: var(--space-2) 0; border-top: 1px solid var(--rule); }
+.ideas__list li:last-child { border-bottom: 1px solid var(--rule); }
+.ideas__blurb { display: block; font-size: var(--text-sm); margin-top: 2px; }
+.ideas__area, .ideas__count { color: var(--quiet); font-size: var(--text-sm); font-variant: small-caps; }
+.ideas__count { font-variant: normal; }
+
+/* /ideas/telescoping: the idea, its cues, an example, then the questions. */
+.idea h2 { font-size: var(--text-md); font-weight: bold; margin: var(--space-5) 0 var(--space-2); }
+.idea__stage, .idea__before, .idea__note, .idea__also { color: var(--quiet); font-size: var(--text-sm); }
+.idea__stage { margin-top: var(--space-1); }
+.idea__before { margin-top: var(--space-2); }
+.idea__cues, .idea__alternatives { margin: 0; padding-left: 1.2em; }
+.idea__cues li + li, .idea__alternatives li + li { margin-top: var(--space-1); }
+.idea__example { border-left: 2px solid var(--rule); padding-left: var(--space-3); overflow-x: auto; }
+.idea__example p + p { margin-top: var(--space-2); }
+.idea__example-question { font-style: italic; }
+.idea__questions { margin: var(--space-2) 0 0; padding-left: 2em; }
+.idea__questions li { margin-bottom: var(--space-1); }
+.idea__questions a { font-variant-numeric: tabular-nums; }
+.idea__also { margin-top: var(--space-3); }
+.idea__next { margin-top: var(--space-2); }
 
 .similar { margin-top: var(--space-5); }
 .similar__title { font-size: var(--text-md); font-weight: bold; margin: 0 0 var(--space-2); }

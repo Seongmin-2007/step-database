@@ -8,6 +8,7 @@
  * file is only fetched the first time one of its solutions is opened.
  */
 
+import { state } from "../state.js";
 import { el, link, textButton } from "../dom.js";
 import { questionId, paperId } from "../questions.js";
 import { renderMaths, tagEquations, textWithFormatting } from "../maths.js";
@@ -127,9 +128,25 @@ export function solutionSection(q) {
       built.parts[i].node.append(...paragraphs(part.paras));
       body.append(built.parts[i].node);
     });
-    // Why it got its rating: only once every part is open, since it often names the later parts' methods.
-    built.about = el("p", "solution__about", `Difficulty ${q.difficulty} of 5: `);
-    built.about.append(...textWithFormatting(entry.difficulty_reason.replace(/\.?$/, ".")));
+    // Why it got its rating, the ideas it is built on and another way to do it: only
+    // once every part is open, since each can name the later parts' methods.
+    built.about = el("div");
+    const rating = el("p", "solution__about", `Difficulty ${q.difficulty} of 5: `);
+    rating.append(...textWithFormatting(entry.difficulty_reason.replace(/\.?$/, ".")));
+    built.about.append(rating);
+    const ideas = [...(q.ideas ?? []), ...(q.ideasUsed ?? [])]
+      .map(slug => state.ideas.find(i => i.slug === slug)).filter(Boolean);
+    if (ideas.length) {
+      const line = el("p", "solution__about", "Ideas used: ");
+      ideas.forEach((idea, i) => line.append(i ? " · " : "", link(`/ideas/${idea.slug}`, idea.name)));
+      line.append(".");
+      built.about.append(line);
+    }
+    for (const alt of entry.alternatives ?? []) {
+      const line = el("p", "solution__about", "Another way, using ");
+      line.append(link(`/ideas/${alt.idea}`, alt.name), ": ", ...textWithFormatting(alt.how));
+      built.about.append(line);
+    }
     const caveat = el("p", "solution__about",
       "Written and checked by AI, so it may still contain mistakes; the mark scheme is the official answer. ");
     const report = link(`mailto:${REPORT_TO}?subject=${encodeURIComponent(`Mistake in the solution to ${id}`)}` +

@@ -68,7 +68,17 @@ Then open http://localhost:8000.
   locally to put them in `pages/`, where `scripts/serve.py` finds them. The home page
   gets the same treatment: at deploy, `index.html` is rewritten with every question
   listed in its `<main>` (locally, `pages/index.html`), which the app replaces on load. It also makes a
-  page per topic (`/topics/integration`) and `/topics`, which the sitemap lists.
+  page per topic (`/topics/integration`) and `/topics`, and per idea (`/ideas/telescoping`)
+  and `/ideas`, all of which the sitemap lists.
+- `data/ideas.json`: the 32 ideas (methods) of the Ideas pages, in roadmap order, each
+  with an explanation, cues for when to use it, a worked example, the ideas to learn
+  first (`before`) and optional `alternatives` (a question this idea gives another route
+  through, shown at the end of that question's solution as "Another way"). Written by
+  hand and checked. `data/question_ideas.json`: for each question, the ideas it is built
+  around (`key`) and uses along the way (`uses`), tagged by Claude Haiku from the question
+  and its solution. `scripts/split_solutions.py` puts both in `data/solution_index.json`
+  and writes `data/ideas_index.json` (the ideas without their explanations); not committed.
+  `scripts/related.py` counts shared key ideas strongly when finding similar questions.
 - `data/paper_links.json`: for each paper, the examiners' report, mark scheme and worked
   solutions (2008–2022, as hosted by Physics & Maths Tutor), the report and mark-scheme page
   where each question starts, grade boundaries (2008–2016 from the reports, 2019–2025 from

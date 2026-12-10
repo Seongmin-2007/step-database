@@ -11,8 +11,10 @@ import { ROMAN, questionId, paperId, paperName, searchUrl, topicUrl, results } f
 import { navigate } from "../router.js";
 import { BAND_NAMES } from "../search.js";
 import { renderMaths } from "../maths.js";
+import { ideaForQuery, ideasForTopic } from "./ideas.js";
 
 export function showArchive({ topic } = {}) {
+  state.trail = null;
   state.archiveUrl = topic ? topicUrl(topic) : searchUrl(state.query);
   let landing = topic ? topicHeading(topic) : null;
   if (!topic) setPage(state.query.trim() ? `${state.query.trim()} · STEP Questions` : HOME_TITLE, undefined, "/");
@@ -136,6 +138,12 @@ export function showArchive({ topic } = {}) {
       });
       out.push(".");
     }
+    // A search for a method: point to its explanation, once, without taking over.
+    const idea = ideaForQuery(state.query);
+    if (idea) {
+      if (out.length) out.push(" ");
+      out.push("There's a page on ", link(`/ideas/${idea.slug}`, idea.name), ".");
+    }
     // Stuck: offer the examples, so people learn the search instead of guessing.
     const stuck = parsed.unknown.length || parsed.ambiguous.length || (!list.length && !parsed.code);
     if (stuck || !help.hidden) {
@@ -186,6 +194,12 @@ function topicHeading(topic) {
   header.append(crumbs, el("h1", "page__title", topic),
                 el("p", "topic__intro", `${sentence}, newest first. Narrow them down with the search box, ` +
                                         `or open one to see its solution.`));
+  const ideas = ideasForTopic(topic);
+  if (ideas.length) {
+    const line = el("p", "topic__ideas", `Ideas for ${topic.toLowerCase()}: `);
+    ideas.forEach((idea, i) => line.append(i ? " · " : "", link(`/ideas/${idea.slug}`, idea.name)));
+    header.append(line);
+  }
   return header;
 }
 

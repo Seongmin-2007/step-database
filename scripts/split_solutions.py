@@ -3,9 +3,11 @@ Split data/solutions_generated.json (the AI-written solution and difficulty for
 every question) into what the site loads:
 
     data/solution_index.json      {"2021-S2-Q8": {"difficulty": 3, "parts": ["i", "ii", ...],
-                                  "examiners": true}},
+                                  "examiners": true, "ideas": [...], "uses": [...]}},
                                   loaded with the question list, so a question's page
                                   can offer its parts before the solution has loaded
+    data/ideas_index.json         the ideas (data/ideas.json) without their explanations,
+                                  loaded with the question list
     data/solutions/2021-S2.json   that paper's solutions, and what the examiners said
                                   about each question (data/examiners.json), loaded
                                   when one of them is opened
@@ -50,6 +52,15 @@ def main():
         with open(examiners_path, encoding="utf-8") as f:
             examiners = {k: v for k, v in json.load(f).items() if not k.startswith("_")}
 
+    def load(name):
+        path = os.path.join(ROOT, "data", name)
+        if not os.path.exists(path):
+            return {}
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    question_ideas = {k: v for k, v in load("question_ideas.json").items() if not k.startswith("_")}
+    ideas = load("ideas.json").get("ideas", [])
+
     papers = {}
     for qid, entry in entries.items():
         paper = re.match(r"\d{4}-S\d", qid).group(0)
@@ -60,6 +71,11 @@ def main():
         }
         if examiners.get(qid):
             papers[paper][qid]["examiners"] = examiners[qid]
+        # "Another way": an idea that gives a different route through this question.
+        alts = [{"idea": i["slug"], "name": i["name"], "how": alt["how"]}
+                for i in ideas for alt in i.get("alternatives", []) if alt["question"] == qid]
+        if alts:
+            papers[paper][qid]["alternatives"] = alts
 
     os.makedirs(OUT_DIR, exist_ok=True)
     for paper, solutions in papers.items():
@@ -67,12 +83,24 @@ def main():
             json.dump(solutions, f, ensure_ascii=False, separators=(",", ":"))
     # "examiners" says the paper file has the examiners' points, so the page can offer
     # them before loading it (2023 on, there is no report page to go by).
-    index = {qid: {"difficulty": e["difficulty"], "parts": part_labels(e["solution"]),
-                   **({"examiners": True} if examiners.get(qid) else {})}
-             for qid, e in sorted(entries.items())}
+    # "ideas" and "uses" are the ideas the question is built around and uses along the way.
+    index = {}
+    for qid, e in sorted(entries.items()):
+        index[qid] = {"difficulty": e["difficulty"], "parts": part_labels(e["solution"])}
+        if examiners.get(qid):
+            index[qid]["examiners"] = True
+        tagged = question_ideas.get(qid, {})
+        if tagged.get("key"):
+            index[qid]["ideas"] = tagged["key"]
+        if tagged.get("uses"):
+            index[qid]["uses"] = tagged["uses"]
     with open(os.path.join(ROOT, "data", "solution_index.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, separators=(",", ":"))
-    print(f"wrote {len(entries)} solutions in {len(papers)} paper files, and solution_index.json")
+    # The ideas without their explanations, which only an idea's own page needs.
+    with open(os.path.join(ROOT, "data", "ideas_index.json"), "w", encoding="utf-8") as f:
+        json.dump([{k: i[k] for k in ("slug", "name", "stage", "area", "blurb", "before")} for i in ideas],
+                  f, ensure_ascii=False, separators=(",", ":"))
+    print(f"wrote {len(entries)} solutions in {len(papers)} paper files, solution_index.json and ideas_index.json")
 
 
 if __name__ == "__main__":

@@ -14,7 +14,8 @@
       "migrate_question_stats.js",
       "serviceAccountKey.json",
       "pages/**",
-      "data/solutions_generated.json"
+      "data/solutions_generated.json",
+      "data/question_ideas.json"
     ],
     "rewrites": [
       {

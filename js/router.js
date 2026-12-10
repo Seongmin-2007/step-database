@@ -11,6 +11,7 @@ import { showPaper } from "./views/paper.js";
 import { showQuestion } from "./views/question.js";
 import { showWorksheet } from "./views/worksheet.js";
 import { showTopics } from "./views/topics.js";
+import { showIdeas, showIdea, findIdea } from "./views/ideas.js";
 import { countPage } from "./analytics.js";
 
 /** Go to a page of this site without reloading. */
@@ -32,6 +33,12 @@ export function route() {
   if (path === "print") return showWorksheet(new URLSearchParams(location.search).get("q") ?? "");
   if (/^\d{4}-S[1-3]$/.test(path)) return showPaper(path);
   if (path === "topics") return showTopics();
+  if (path === "ideas") return showIdeas();
+  if (path.startsWith("ideas/")) {
+    const slug = path.slice("ideas/".length);
+    if (!findIdea(slug)) return showMessage(`There is no idea called “${slug}”.`);
+    return showIdea(slug);
+  }
   if (path.startsWith("topics/")) {
     const topic = state.topics.find(t => slugOf(t) === path.slice("topics/".length));
     if (!topic) return showMessage(`There is no topic called “${path.slice("topics/".length)}”.`);

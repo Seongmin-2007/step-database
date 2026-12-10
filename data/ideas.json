@@ -24,7 +24,7 @@
    "name": "Discriminants and quadratic conditions",
    "stage": 1,
    "area": "pure",
-   "blurb": "\"Has two real roots\", \"never negative\" and tangency, from $b^2-4ac$.",
+   "blurb": "“Has two real roots”, “never negative” and tangency, from $b^2-4ac$.",
    "explanation": "A quadratic $ax^2+bx+c=0$ has two real roots, one repeated root or none as $b^2-4ac$ is positive, zero or negative. Many questions that do not look like quadratics become one: where a line meets a curve, whether a function takes a value, whether an expression in two variables can be zero. A repeated root means the line touches the curve. And a quadratic that is positive for every $x$ (with $a>0$) is exactly one with $b^2-4ac<0$.",
    "cues": [
     "A line meets or touches a curve; you want the condition on a parameter.",
@@ -81,7 +81,7 @@
    "stage": 1,
    "area": "pure",
    "blurb": "Choosing a substitution, changing the limits, and the symmetry tricks.",
-   "explanation": "A substitution $u=g(x)$ helps when the integrand contains $g'(x)$ or simplifies once $g(x)$ is renamed. Always change the limits as well, and the $\\mathrm{d}x$. STEP's favourite substitutions are the ones that map an integral to itself: $x\\to a-x$ over $[0,a]$, or $x\\to\\tfrac1x$. Adding the original to the transformed version often gives the answer without integrating anything. When a question says 'by using the substitution...', the point is usually what the new integral looks like, not the computation.",
+   "explanation": "A substitution $u=g(x)$ helps when the integrand contains $g'(x)$ or simplifies once $g(x)$ is renamed. Always change the limits as well, and the $\\mathrm{d}x$. STEP’s favourite substitutions are the ones that map an integral to itself: $x\\to a-x$ over $[0,a]$, or $x\\to\\tfrac1x$. Adding the original to the transformed version often gives the answer without integrating anything. When a question says 'by using the substitution...', the point is usually what the new integral looks like, not the computation.",
    "cues": [
     "The integrand contains a function and (a multiple of) its derivative.",
     "Limits like $0$ to $\\tfrac{\\pi}{2}$ or $0$ to $a$ with an awkward integrand: try $x\\to a-x$.",
@@ -98,7 +98,7 @@
    "name": "Integration by parts",
    "stage": 1,
    "area": "pure",
-   "blurb": "Integrating products, and the \"integrate the 1\" trick.",
+   "blurb": "Integrating products, and the “integrate the 1” trick.",
    "explanation": "$\\int u\\,v'\\,\\mathrm{d}x=uv-\\int u'\\,v\\,\\mathrm{d}x$. Choose $u$ to be the factor that gets simpler when differentiated (a power of $x$, a logarithm, an inverse trigonometric function). For $\\ln x$ or $\\arctan x$ alone, write it as $1\\times\\ln x$ and integrate the $1$. If the same integral comes back after two steps, as with $\\mathrm{e}^x\\sin x$, collect it on one side. Parts is also how you move a derivative from one function to another, which is behind many 'show that' identities.",
    "cues": [
     "A product of a polynomial with $\\mathrm{e}^x$, $\\sin x$ or $\\cos x$.",
@@ -183,7 +183,13 @@
     "question": "A particle is thrown from level ground at speed $u$ and angle $\\theta$. Find its range.",
     "working": "It lands when $y=0$, at $t=\\frac{2u\\sin\\theta}{g}$, so the range is $ut\\cos\\theta=\\frac{u^2\\sin2\\theta}{g}$, greatest when $\\theta=\\tfrac{\\pi}{4}$."
    },
-   "before": []
+   "before": [],
+   "alternatives": [
+    {
+     "question": "2009-S1-Q9",
+     "how": "watch from a frame falling freely with both particles. Gravity disappears, so each moves in a straight line at constant velocity, and they meet only if their horizontal velocities agree ($\\cos\\alpha=k\\cos\\beta$) and the vertical gap $d$ closes at speed $V\\sin\\alpha+kV\\sin\\beta$. Squaring $kVT\\sin\\beta=d-VT\\sin\\alpha$ and using $k^2\\sin^2\\beta=k^2-\\cos^2\\alpha$ gives the quadratic for $T$."
+    }
+   ]
   },
   {
    "slug": "distributions",
@@ -209,7 +215,7 @@
    "stage": 2,
    "area": "pure",
    "blurb": "Facts about the roots of a polynomial without finding them.",
-   "explanation": "If $\\alpha,\\beta,\\gamma$ are the roots of $x^3+px^2+qx+r=0$, then $\\alpha+\\beta+\\gamma=-p$, $\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha=q$ and $\\alpha\\beta\\gamma=-r$ (Vieta's formulas). Any symmetric expression in the roots, such as $\\alpha^2+\\beta^2+\\gamma^2$ or $\\frac1\\alpha+\\frac1\\beta+\\frac1\\gamma$, can be written in terms of these. Going the other way, if you know the sums and products, you know the polynomial. Sums of powers follow from the equation itself: each root satisfies it, so $\\alpha^3=-p\\alpha^2-q\\alpha-r$.",
+   "explanation": "If $\\alpha,\\beta,\\gamma$ are the roots of $x^3+px^2+qx+r=0$, then $\\alpha+\\beta+\\gamma=-p$, $\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha=q$ and $\\alpha\\beta\\gamma=-r$ (Vieta’s formulas). Any symmetric expression in the roots, such as $\\alpha^2+\\beta^2+\\gamma^2$ or $\\frac1\\alpha+\\frac1\\beta+\\frac1\\gamma$, can be written in terms of these. Going the other way, if you know the sums and products, you know the polynomial. Sums of powers follow from the equation itself: each root satisfies it, so $\\alpha^3=-p\\alpha^2-q\\alpha-r$.",
    "cues": [
     "The roots are named ($\\alpha,\\beta,\\gamma$) but you are not asked to find them.",
     "A symmetric expression in several unknowns, or a polynomial 'whose roots are $\\alpha^2,\\beta^2,\\gamma^2$'.",
@@ -246,7 +252,7 @@
    "name": "Proof by contradiction",
    "stage": 2,
    "area": "pure",
-   "blurb": "\"Suppose not\": irrationality, \"infinitely many\" and impossibility.",
+   "blurb": "“Suppose not”: irrationality, “infinitely many” and impossibility.",
    "explanation": "Assume the statement is false and deduce something impossible: an integer that is both even and odd, a fraction not in lowest terms, a positive quantity that is negative. It is the natural method when the statement is a 'not' (not rational, not possible, no solutions) or an 'infinitely many'. Say clearly what you are assuming. Infinite descent is a version for whole numbers: a solution would give a smaller one, and so on forever, which cannot happen.",
    "cues": [
     "'Show that ... is irrational', 'there is no...', 'cannot be...'.",
@@ -382,7 +388,7 @@
    "stage": 2,
    "area": "mechanics",
    "blurb": "Conservation of momentum, restitution, and chains of collisions.",
-   "explanation": "In a collision, total momentum is conserved. Newton's law of restitution gives the second equation: the speed of separation is $e$ times the speed of approach. With these two equations you can find both velocities after the impact. Energy is lost unless $e=1$. For a sequence of collisions (balls bouncing between each other or a wall), write the velocities after one round in terms of those before: that is a recurrence, and often a geometric sequence.",
+   "explanation": "In a collision, total momentum is conserved. Newton’s law of restitution gives the second equation: the speed of separation is $e$ times the speed of approach. With these two equations you can find both velocities after the impact. Energy is lost unless $e=1$. For a sequence of collisions (balls bouncing between each other or a wall), write the velocities after one round in terms of those before: that is a recurrence, and often a geometric sequence.",
    "cues": [
     "Particles that collide, coalesce, or bounce off a wall.",
     "A coefficient of restitution $e$.",
@@ -419,7 +425,7 @@
    "name": "Conditional probability and Bayes",
    "stage": 2,
    "area": "probability",
-   "blurb": "Trees, \"given that\", and reversing a condition.",
+   "blurb": "Trees, “given that”, and reversing a condition.",
    "explanation": "$\\mathrm{P}(A\\mid B)=\\frac{\\mathrm{P}(A\\cap B)}{\\mathrm{P}(B)}$. To find a probability, split by cases: $\\mathrm{P}(B)=\\sum\\mathrm{P}(B\\mid A_i)\\mathrm{P}(A_i)$ over the possible cases $A_i$ (the law of total probability; a tree diagram is the same thing). To reverse a condition, as from 'positive given ill' to 'ill given positive', use Bayes: $\\mathrm{P}(A\\mid B)=\\frac{\\mathrm{P}(B\\mid A)\\mathrm{P}(A)}{\\mathrm{P}(B)}$. Many games are solved by conditioning on what happens first.",
    "cues": [
     "'Given that...', or information revealed part-way through.",
@@ -589,6 +595,12 @@
    },
    "before": [
     "trig-identities"
+   ],
+   "alternatives": [
+    {
+     "question": "2015-S1-Q6",
+     "how": "put $O$ at $0$ in the Argand diagram. The same quarter-turn takes $A$ to $B$ and $A'$ to $B'$, so $b=-\\mathrm{i}a$ and $b'=-\\mathrm{i}a'$. Consecutive sides of the midpoint quadrilateral are then $\\tfrac12(a'-a)$ and $\\tfrac12(b'-b)=-\\tfrac{\\mathrm{i}}{2}(a'-a)$: equal in length and at right angles, so it is a square of side $\\tfrac12|a'-a|$. That is greatest when $A$, $O$ and $A'$ are in line, that is when angle $BOA'$ is a right angle."
+    }
    ]
   },
   {
@@ -609,6 +621,12 @@
    },
    "before": [
     "distributions"
+   ],
+   "alternatives": [
+    {
+     "question": "2013-S1-Q13",
+     "how": "for $\\mathrm{E}(X)$ alone, skip the distribution. Each of the $26$ pairs $\\{k,53-k\\}$ is wholly chosen with probability $\\binom{50}{5}\\big/\\binom{52}{7}=\\frac{7\\times6}{52\\times51}=\\frac{7}{442}$, so $\\mathrm{E}(X)=26\\times\\frac{7}{442}=\\frac{7}{17}$."
+    }
    ]
   }
  ]
