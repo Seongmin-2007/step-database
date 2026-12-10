@@ -93,10 +93,40 @@ function showQuestion(index) {
   const nav = el("div", "question-nav");
   nav.append(prev, next);
 
-  viewerEl.replaceChildren(title, card, nav);
+  viewerEl.replaceChildren(title, card, solutionSection(q), nav);
   viewerEl.parentElement.scrollTop = 0;
   document.title = `${id} · STEP Questions`;
   highlightInSidebar(id);
+}
+
+/**
+ * A collapsible "Show solution" box. The solution images are only added
+ * to the page when it is first opened, so they don't load until needed.
+ */
+function solutionSection(q) {
+  const pages = q.solutions ?? [];
+  if (!pages.length) return el("p", "solution-missing", "No solution yet.");
+
+  const details = el("details", "solution");
+  const summary = el("summary", "btn",
+    `Show solution (${pages.length} page${pages.length === 1 ? "" : "s"})`);
+  details.append(summary);
+
+  details.addEventListener("toggle", () => {
+    summary.textContent = details.open
+      ? "Hide solution"
+      : `Show solution (${pages.length} page${pages.length === 1 ? "" : "s"})`;
+    if (!details.open || details.querySelector("img")) return;
+    pages.forEach((src, i) => {
+      const img = el("img");
+      img.src = src;
+      img.alt = `Solution to ${questionId(q)}, page ${i + 1}`;
+      img.loading = "lazy";
+      details.append(img);
+    });
+  });
+
+  return details;
 }
 
 /** A link to the question at `index`, or a disabled placeholder at either end. */

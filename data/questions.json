@@ -2931,31 +2931,54 @@
     "year": 2021,
     "paper": 2,
     "question": 1,
-    "file": "assets/images/questions/2021/S2/Q1.png"
+    "file": "assets/images/questions/2021/S2/Q1.png",
+    "solutions": [
+      "assets/images/solutions/2021/S2/Q1-1.jpg",
+      "assets/images/solutions/2021/S2/Q1-2.jpg",
+      "assets/images/solutions/2021/S2/Q1-3.jpg"
+    ]
   },
   {
     "year": 2021,
     "paper": 2,
     "question": 2,
-    "file": "assets/images/questions/2021/S2/Q2.png"
+    "file": "assets/images/questions/2021/S2/Q2.png",
+    "solutions": [
+      "assets/images/solutions/2021/S2/Q2-1.jpg",
+      "assets/images/solutions/2021/S2/Q2-2.jpg"
+    ]
   },
   {
     "year": 2021,
     "paper": 2,
     "question": 3,
-    "file": "assets/images/questions/2021/S2/Q3.png"
+    "file": "assets/images/questions/2021/S2/Q3.png",
+    "solutions": [
+      "assets/images/solutions/2021/S2/Q3-1.jpg",
+      "assets/images/solutions/2021/S2/Q3-2.jpg"
+    ]
   },
   {
     "year": 2021,
     "paper": 2,
     "question": 4,
-    "file": "assets/images/questions/2021/S2/Q4.png"
+    "file": "assets/images/questions/2021/S2/Q4.png",
+    "solutions": [
+      "assets/images/solutions/2021/S2/Q4-1.jpg",
+      "assets/images/solutions/2021/S2/Q4-2.jpg",
+      "assets/images/solutions/2021/S2/Q4-3.jpg"
+    ]
   },
   {
     "year": 2021,
     "paper": 2,
     "question": 5,
-    "file": "assets/images/questions/2021/S2/Q5.png"
+    "file": "assets/images/questions/2021/S2/Q5.png",
+    "solutions": [
+      "assets/images/solutions/2021/S2/Q5-1.jpg",
+      "assets/images/solutions/2021/S2/Q5-2.jpg",
+      "assets/images/solutions/2021/S2/Q5-3.jpg"
+    ]
   },
   {
     "year": 2021,
@@ -2967,19 +2990,35 @@
     "year": 2021,
     "paper": 2,
     "question": 7,
-    "file": "assets/images/questions/2021/S2/Q7.png"
+    "file": "assets/images/questions/2021/S2/Q7.png",
+    "solutions": [
+      "assets/images/solutions/2021/S2/Q7-1.jpg",
+      "assets/images/solutions/2021/S2/Q7-2.jpg",
+      "assets/images/solutions/2021/S2/Q7-3.jpg"
+    ]
   },
   {
     "year": 2021,
     "paper": 2,
     "question": 8,
-    "file": "assets/images/questions/2021/S2/Q8.png"
+    "file": "assets/images/questions/2021/S2/Q8.png",
+    "solutions": [
+      "assets/images/solutions/2021/S2/Q8-1.jpg",
+      "assets/images/solutions/2021/S2/Q8-2.jpg",
+      "assets/images/solutions/2021/S2/Q8-3.jpg",
+      "assets/images/solutions/2021/S2/Q8-4.jpg"
+    ]
   },
   {
     "year": 2021,
     "paper": 2,
     "question": 9,
-    "file": "assets/images/questions/2021/S2/Q9.png"
+    "file": "assets/images/questions/2021/S2/Q9.png",
+    "solutions": [
+      "assets/images/solutions/2021/S2/Q9-1.jpg",
+      "assets/images/solutions/2021/S2/Q9-2.jpg",
+      "assets/images/solutions/2021/S2/Q9-3.jpg"
+    ]
   },
   {
     "year": 2021,
@@ -2997,25 +3036,45 @@
     "year": 2021,
     "paper": 2,
     "question": 12,
-    "file": "assets/images/questions/2021/S2/Q12.png"
+    "file": "assets/images/questions/2021/S2/Q12.png",
+    "solutions": [
+      "assets/images/solutions/2021/S2/Q12-1.jpg",
+      "assets/images/solutions/2021/S2/Q12-2.jpg",
+      "assets/images/solutions/2021/S2/Q12-3.jpg"
+    ]
   },
   {
     "year": 2021,
     "paper": 3,
     "question": 1,
-    "file": "assets/images/questions/2021/S3/Q1.png"
+    "file": "assets/images/questions/2021/S3/Q1.png",
+    "solutions": [
+      "assets/images/solutions/2021/S3/Q1-1.jpg",
+      "assets/images/solutions/2021/S3/Q1-2.jpg",
+      "assets/images/solutions/2021/S3/Q1-3.jpg"
+    ]
   },
   {
     "year": 2021,
     "paper": 3,
     "question": 2,
-    "file": "assets/images/questions/2021/S3/Q2.png"
+    "file": "assets/images/questions/2021/S3/Q2.png",
+    "solutions": [
+      "assets/images/solutions/2021/S3/Q2-1.jpg",
+      "assets/images/solutions/2021/S3/Q2-2.jpg",
+      "assets/images/solutions/2021/S3/Q2-3.jpg"
+    ]
   },
   {
     "year": 2021,
     "paper": 3,
     "question": 3,
-    "file": "assets/images/questions/2021/S3/Q3.png"
+    "file": "assets/images/questions/2021/S3/Q3.png",
+    "solutions": [
+      "assets/images/solutions/2021/S3/Q3-1.jpg",
+      "assets/images/solutions/2021/S3/Q3-2.jpg",
+      "assets/images/solutions/2021/S3/Q3-3.jpg"
+    ]
   },
   {
     "year": 2021,
@@ -3033,7 +3092,12 @@
     "year": 2021,
     "paper": 3,
     "question": 6,
-    "file": "assets/images/questions/2021/S3/Q6.png"
+    "file": "assets/images/questions/2021/S3/Q6.png",
+    "solutions": [
+      "assets/images/solutions/2021/S3/Q6-1.jpg",
+      "assets/images/solutions/2021/S3/Q6-2.jpg",
+      "assets/images/solutions/2021/S3/Q6-3.jpg"
+    ]
   },
   {
     "year": 2021,
@@ -3045,31 +3109,57 @@
     "year": 2021,
     "paper": 3,
     "question": 8,
-    "file": "assets/images/questions/2021/S3/Q8.png"
+    "file": "assets/images/questions/2021/S3/Q8.png",
+    "solutions": [
+      "assets/images/solutions/2021/S3/Q8-1.jpg",
+      "assets/images/solutions/2021/S3/Q8-2.jpg",
+      "assets/images/solutions/2021/S3/Q8-3.jpg"
+    ]
   },
   {
     "year": 2021,
     "paper": 3,
     "question": 9,
-    "file": "assets/images/questions/2021/S3/Q9.png"
+    "file": "assets/images/questions/2021/S3/Q9.png",
+    "solutions": [
+      "assets/images/solutions/2021/S3/Q9-1.jpg",
+      "assets/images/solutions/2021/S3/Q9-2.jpg",
+      "assets/images/solutions/2021/S3/Q9-3.jpg"
+    ]
   },
   {
     "year": 2021,
     "paper": 3,
     "question": 10,
-    "file": "assets/images/questions/2021/S3/Q10.png"
+    "file": "assets/images/questions/2021/S3/Q10.png",
+    "solutions": [
+      "assets/images/solutions/2021/S3/Q10-1.jpg",
+      "assets/images/solutions/2021/S3/Q10-2.jpg",
+      "assets/images/solutions/2021/S3/Q10-3.jpg"
+    ]
   },
   {
     "year": 2021,
     "paper": 3,
     "question": 11,
-    "file": "assets/images/questions/2021/S3/Q11.png"
+    "file": "assets/images/questions/2021/S3/Q11.png",
+    "solutions": [
+      "assets/images/solutions/2021/S3/Q11-1.jpg",
+      "assets/images/solutions/2021/S3/Q11-2.jpg",
+      "assets/images/solutions/2021/S3/Q11-3.jpg"
+    ]
   },
   {
     "year": 2021,
     "paper": 3,
     "question": 12,
-    "file": "assets/images/questions/2021/S3/Q12.png"
+    "file": "assets/images/questions/2021/S3/Q12.png",
+    "solutions": [
+      "assets/images/solutions/2021/S3/Q12-1.jpg",
+      "assets/images/solutions/2021/S3/Q12-2.jpg",
+      "assets/images/solutions/2021/S3/Q12-3.jpg",
+      "assets/images/solutions/2021/S3/Q12-4.jpg"
+    ]
   },
   {
     "year": 2022,

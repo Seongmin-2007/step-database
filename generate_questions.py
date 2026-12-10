@@ -3,7 +3,21 @@ import json
 import re
 
 BASE_DIR = "assets/images/questions"
+SOLUTIONS_DIR = "assets/images/solutions"
 OUTPUT_FILE = "data/questions.json"
+
+
+def find_solutions(year, step, question_num):
+    """Solution pages for one question, e.g. .../2021/S2/Q1-1.jpg, Q1-2.jpg, in page order."""
+    folder = os.path.join(SOLUTIONS_DIR, year, step)
+    if not os.path.isdir(folder):
+        return []
+    pages = []
+    for file in os.listdir(folder):
+        match = re.fullmatch(rf'Q{question_num}-(\d+)\.jpg', file, re.I)
+        if match:
+            pages.append((int(match.group(1)), os.path.join(folder, file)))
+    return [path for _, path in sorted(pages)]
 
 print("Current dir:", os.getcwd())
 print("BASE_DIR exists?", os.path.exists(BASE_DIR))
@@ -33,12 +47,16 @@ for year in os.listdir(BASE_DIR):
                 continue
             question_num = int(q_match.group(1))
 
-            all_questions.append({
+            entry = {
                 "year": int(year),
                 "paper": paper,
                 "question": question_num,
                 "file": os.path.join(BASE_DIR, year, step, file)
-            })
+            }
+            solutions = find_solutions(year, step, question_num)
+            if solutions:
+                entry["solutions"] = solutions
+            all_questions.append(entry)
 
 # Sort by year, paper, question
 all_questions.sort(key=lambda x: (x['year'], x['paper'], x['question']))

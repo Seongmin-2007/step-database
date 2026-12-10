@@ -186,6 +186,33 @@ a { color: inherit; text-decoration: none; }
   height: auto;
 }
 
+/* ── Solution ── */
+.solution { margin-top: 1.25rem; }
+
+.solution summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.solution summary::-webkit-details-marker { display: none; }
+
+.solution img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1rem;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  background: var(--clr-surface);
+}
+
+.solution-missing {
+  margin: 1.25rem 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--clr-text-xmuted);
+}
+
 .question-nav {
   display: flex;
   justify-content: space-between;
