@@ -403,11 +403,13 @@ function archiveTable(list) {
   return table;
 }
 
-/** What a question is about: its one-line summary (when there is one), then its topics. */
+/** What a question is about: its one-line summary, or its topics until it has one.
+ *  Not both: two lines per row made the table hard to scan, and the topics are
+ *  still in the browse index and on the question's page. */
 function aboutCell(q) {
   const td = el("td", "col-topics");
-  if (q.summary) td.append(el("span", "about__summary", q.summary), " ");
-  td.append(el("span", "about__topics", q.tags.join(", ")));
+  td.append(q.summary ? el("span", "about__summary", q.summary)
+                      : el("span", "about__topics", q.tags.join(", ")));
   return td;
 }
 
@@ -612,16 +614,14 @@ function boundariesLine(id, year) {
 function paperLinks(q) {
   const paper = questions.filter(o => o.year === q.year && o.paper === q.paper);
   const box = el("div", "paper-links");
-  box.append(
-    numberLine(`${paperName(q.paper)}, ${q.year}:`, paper, q),
-    numberLine("With solutions:", paper.filter(hasSolution), q, "none yet"),
-  );
+  box.append(numberLine(`${paperName(q.paper)}, ${q.year}:`, paper, q));
+  const solved = paper.filter(hasSolution);
+  if (solved.length) box.append(numberLine("With solutions:", solved, q));  // only when there are some
   return box;
 }
 
-function numberLine(label, list, current, emptyText) {
+function numberLine(label, list, current) {
   const p = el("p", "", label);
-  if (!list.length) p.append(` ${emptyText}`);
   for (const o of list) {
     p.append(" ");
     if (o === current) {
@@ -640,12 +640,9 @@ function numberLine(label, list, current, emptyText) {
  * opened, so they don't load until needed.
  */
 function solutionSection(q) {
-  const section = el("section", "solution");
   const pages = q.solutions ?? [];
-  if (!pages.length) {
-    section.append(el("p", "solution__missing", "No solution yet."));
-    return section;
-  }
+  if (!pages.length) return "";   // most questions: say nothing rather than "No solution yet"
+  const section = el("section", "solution");
 
   const details = el("details");
   const summary = el("summary", "", "My solution");
@@ -914,7 +911,7 @@ async function init() {
     const found = textById[questionId(q)];
     if (found) {
       q.text = found.text;
-      q.summary = found.summary;
+      q.summary = found.summary?.trim().replace(/\.$/, "");  // some end in a full stop, most don't
       q.searchText = searchableText(`${found.text} ${found.summary}`);
     }
   }

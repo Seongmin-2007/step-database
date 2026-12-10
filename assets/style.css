@@ -299,7 +299,6 @@ a:active { color: var(--ink); }
 
 .solution img { margin-bottom: var(--space-4); }
 
-.solution__missing { padding: var(--space-3) 0; }
 
 .question__nav {
   display: flex;
