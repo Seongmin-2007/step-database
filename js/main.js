@@ -7,6 +7,7 @@
  */
 
 const QUESTIONS_JSON = "data/questions.json";
+const TAGS_JSON      = "data/question_tags.json"; // { "<image path>": ["Algebra", ...] }
 const ROMAN = { 1: "I", 2: "II", 3: "III" };
 
 const listEl   = document.getElementById("paper-list");
@@ -82,6 +83,9 @@ function showQuestion(index) {
   const title = el("h1", "question-title",
     `${q.year} · Paper ${ROMAN[q.paper] ?? q.paper} · Q${q.question}`);
 
+  const tags = el("div", "tags");
+  for (const tag of q.tags) tags.append(el("span", "tag", tag));
+
   const img = el("img");
   img.src = imagePath(q);
   img.alt = `STEP ${q.year} Paper ${q.paper} Question ${q.question}`;
@@ -93,7 +97,7 @@ function showQuestion(index) {
   const nav = el("div", "question-nav");
   nav.append(prev, next);
 
-  viewerEl.replaceChildren(title, card, solutionSection(q), nav);
+  viewerEl.replaceChildren(title, tags, card, solutionSection(q), nav);
   viewerEl.parentElement.scrollTop = 0;
   document.title = `${id} · STEP Questions`;
   highlightInSidebar(id);
@@ -177,16 +181,31 @@ window.addEventListener("hashchange", route);
 
 // ─── Start ────────────────────────────────────────────────────────────────────
 
+async function fetchJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url}: ${res.status} ${res.statusText}`);
+  return res.json();
+}
+
 async function init() {
-  try {
-    const res = await fetch(QUESTIONS_JSON);
-    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-    questions = await res.json();
-  } catch (err) {
-    console.error("Could not load questions:", err);
+  // Tags are optional: if they fail to load, the site still works without them.
+  const [questionsResult, tagsResult] = await Promise.allSettled([
+    fetchJson(QUESTIONS_JSON),
+    fetchJson(TAGS_JSON),
+  ]);
+
+  if (questionsResult.status === "rejected") {
+    console.error("Could not load questions:", questionsResult.reason);
     showEmpty("Could not load the question list.");
     return;
   }
+  if (tagsResult.status === "rejected") {
+    console.error("Could not load tags:", tagsResult.reason);
+  }
+
+  const tagsByFile = tagsResult.value ?? {};
+  questions = questionsResult.value;
+  for (const q of questions) q.tags = tagsByFile[q.file] ?? [];
 
   questions.sort((a, b) =>
     b.year - a.year || a.paper - b.paper || a.question - b.question);
