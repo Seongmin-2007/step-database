@@ -46,7 +46,7 @@
  "2008-S1-Q7": [
   "Some lost marks by mixing up which answer belonged to which direction of rotation, and by reversing the directions.",
   "Many wrote $h_2=y$ instead of $|y|$, and some confused $|a-b|$ with $|a|-|b|$.",
-  "To prove an 'if and only if' statement you must prove both directions, and few did so in part (iii)."
+  "To prove an ‘if and only if’ statement you must prove both directions, and few did so in part (iii)."
  ],
  "2008-S1-Q8": [
   "Many made errors differentiating the $(y')^2$ term, and some rearranged the equation rather than differentiating it as instructed.",
@@ -54,7 +54,7 @@
  ],
  "2008-S1-Q9": [
   "Few could differentiate a function of $\\theta$ with respect to $t$, so the velocity of $P$ was often wrong.",
-  "Many found the $y$-coordinate of $P$ but became stuck on the $x$-coordinate, which needed the hoop's rolled position related to its start."
+  "Many found the $y$-coordinate of $P$ but became stuck on the $x$-coordinate, which needed the hoop’s rolled position related to its start."
  ],
  "2008-S2-Q1": [
   "Many did not explain why the quadratic factor has no real roots, and simply asserted it.",
@@ -171,7 +171,7 @@
  ],
  "2009-S1-Q2": [
   "Many used the gradient $\\frac{x^2}{y^2}$ without substituting the coordinates of the point, so the resulting tangent was not linear.",
-  "Many stopped before solving the cubic, although $x=-1$ is a root and the word 'hence' pointed towards solving it.",
+  "Many stopped before solving the cubic, although $x=-1$ is a root and the word ‘hence’ pointed towards solving it.",
   "Quoting the final identity $6^3=5^3+4^3+3^3$ earned no credit, since the question asked you to deduce it from the earlier work."
  ],
  "2009-S1-Q3": [
@@ -214,7 +214,7 @@
   "Most did the routine collision work but became bogged down in the algebra, when a concise approach using only the restitution relations avoided it."
  ],
  "2009-S2-Q11": [
-  "Few could write a decent Newton's second law equation to start with, so most candidates had no way forward.",
+  "Few could write a decent Newton’s second law equation to start with, so most candidates had no way forward.",
   "Most of the inequalities in part (i) were fudged rather than justified."
  ],
  "2009-S2-Q12": [
@@ -259,7 +259,7 @@
   "Attempts were often abandoned once the algebra got messy, so very few reached the later stages."
  ],
  "2009-S2-Q9": [
-  "The final part was often lost to shaky algebra, even though it was much the same sort of work as earlier parts.",
+  "The final part was often lost to shaky algebra, even though it was similar in nature to earlier work.",
   "This was by far the most popular applied question, with around 300 attempts and a mean of about 12 marks."
  ],
  "2009-S3-Q1": [
@@ -281,7 +281,7 @@
   "Only about a tenth of candidates attempted it, and most earned quarter marks."
  ],
  "2009-S3-Q13": [
-  "Only a handful of candidates attempted this, and most collected only the odd crumb of credit."
+  "Only a few candidates attempted this, and most collected only the odd crumb of credit."
  ],
  "2009-S3-Q2": [
   "Quite a few candidates lost two marks by not looking carefully at the terms in the series.",
@@ -289,7 +289,7 @@
  ],
  "2009-S3-Q3": [
   "Many candidates found the limit of $f'(t)$ poorly, so check this step carefully.",
-  "Sketches often had the wrong gradient as the curve approaches the $y$-axis, and asymptotes were frequently missed.",
+  "Sketches frequently had incorrect gradients near the $y$-axis, and many omitted asymptotes.",
   "Justifications in part (iii) were often not quite correct, even where candidates used a sketch."
  ],
  "2009-S3-Q4": [
@@ -297,20 +297,20 @@
   "Part (ii) caused problems, and errors in part (iv) usually came in the final step that combined the four results."
  ],
  "2009-S3-Q5": [
-  "Many read 'independent of $n$' as given information and tried solving three simultaneous equations for specific values of $n$.",
+  "Many read ‘independent of $n$‘ as given information and tried to pin down $a$, $b$ and $c$ with three equations at particular values of $n$.",
   "Errors in the values of $S_n$ were common, so check these carefully before using them.",
   "An efficient alternative method in the mark scheme avoids this route entirely."
  ],
  "2009-S3-Q6": [
   "Some candidates believed the only useful cyclic quadrilateral property was that opposite angles sum to $180^\\circ$, which limited their progress.",
-  "Attempts were mostly all or nothing, and only about a third of candidates tried the question."
+  "Most attempts earned either all or almost none of the marks, and only about a third of candidates tried it."
  ],
  "2009-S3-Q7": [
   "Most candidates struggled with the result involving $P_{n+1}$, especially those who tried induction.",
-  "Many proved that $P_n$ was a polynomial of degree $n$ or less but forgot to check the leading term, losing two marks."
+  "Many showed $P_n$ had degree at most $n$ but forgot to check the leading term, losing two marks."
  ],
  "2009-S3-Q8": [
-  "Many did not properly obtain the first three results, so they lost marks even though they appeared to finish.",
+  "Many did not establish the first three results rigorously, so they lost marks even though they appeared to finish.",
   "The limiting process was often poorly understood.",
   "In part (ii), unnecessary splitting of the integrand often made the integration by parts go wrong."
  ],
@@ -320,7 +320,7 @@
  ],
  "2010-S1-Q1": [
   "Many gave only $y-2x=2$ when square-rooting $(y-2x)^2=4$, forgetting the negative root.",
-  "Many assumed the solutions had to be integers, which the question did not say, so such attempts earned few marks.",
+  "Many assumed the answers had to be whole numbers, which the question did not say, so such attempts earned few marks.",
   "When completing the square, some lost the $4a$ term altogether or replaced it by $4$."
  ],
  "2010-S1-Q10": [
@@ -336,40 +336,40 @@
  "2010-S1-Q12": [
   "Few candidates managed to expand the definition of $E(X)$ to produce the required result.",
   "Most arguments for $P(X>4)$ did not generalise to $P(X>n)=p^{n-1}+q^{n-1}$, so most students got stuck.",
-  "Many believed $pq$ is maximised at $p=q=\\frac12$, but very few justified $pq\\le\\frac14$."
+  "Many believed the product $pq$ has its largest value when both probabilities are equal, but very few justified $pq\\le\\frac14$."
  ],
  "2010-S1-Q13": [
   "Writing $X$ as a count with no time period, then finding $P(1<X<2)$, showed a basic misunderstanding; a waiting time was needed.",
   "Many showed $e^\\lambda>0$ instead of the needed $e^\\lambda>1$ when proving there were two positive values of $\\lambda$.",
-  "Few knew that the product of roots of $ax^2+bx+c=0$ is $c/a$, a useful fact for this kind of question."
+  "Few knew the rule giving the product of the two roots of $ax^2+bx+c=0$ as $c/a$, a useful tool for this kind of question."
  ],
  "2010-S1-Q2": [
-  "Many found only the $x$-coordinates of stationary points and did not calculate the $y$-coordinates, which made the sketches harder.",
+  "Many found the $x$-coordinates of stationary points but stopped before finding the $y$-coordinates, which would have helped the sketches.",
   "Many students jumped to the given answer for the quadratic inequality without explaining their solution.",
   "Algebraic and sign errors in differentiation were a recurring problem."
  ],
  "2010-S1-Q3": [
   "Some used the gradient formula $\\frac{x_2-x_1}{y_2-y_1}$, which is wrong.",
-  "Many concluded $k$ could only be $0$, $1$ or $2$, without justifying the restriction or noting that $k$ could be any integer.",
-  "Almost no candidate showed the argument was reversible, so the 'if and only if' requirement was missed."
+  "Many concluded $k$ could only be $0$, $1$ or $2$, without justifying that restriction.",
+  "Almost no candidate showed the argument was reversible, so the ‘if and only if’ requirement was missed."
  ],
  "2010-S1-Q4": [
-  "A worrying number used $2\\pi\\int y^2\\,dx$ for the volume, which made their answers out by a factor of 2.",
+  "A worrying number misremembered the volume formula as $2\\pi\\int y^2\\,dx$, which made their answers twice the correct value.",
   "Many dropped the absolute value signs without justification in the logarithm integral.",
-  "Few applied the log rules to logs of fractions, which would have made the arithmetic far simpler."
+  "Few applied log rules to fractions, although that would have simplified the working considerably."
  ],
  "2010-S1-Q5": [
-  "About a sixth of attempts scored nothing, though writing out the binomial expansion of $(1+x)^n$ would have earned marks.",
+  "About a sixth of attempts scored nothing, although expanding $(1+x)^n$ with binomial coefficients would have earned marks.",
   "In part (iii), calculus-based answers often forgot the constant of integration, so the $-1$ term was not justified.",
   "Those who used binomial manipulation could not extend it to part (iv), while many calculus approaches succeeded there."
  ],
  "2010-S1-Q6": [
   "Many treated $v$ as a constant, or thought $\\frac{d^2u}{dx^2}$ equals $v^2$ rather than $\\frac{dv}{dx}$.",
-  "Many forgot the arbitrary constant when exponentiating, or wrote $v=f(x)+c$ instead of $v=cf(x)$.",
+  "Many forgot the arbitrary constant when exponentiating, and some got an additive constant rather than a multiplicative one.",
   "Some substituted $y=Ax+Be^x$ into the equation, which gained no credit because the question asked for a derivation."
  ],
  "2010-S1-Q7": [
-  "Many could not write the equation of a straight line in vector form, which stopped their progress.",
+  "Many could not write the vector equation of a line, which stopped their progress.",
   "Confusing vectors and scalars, such as dividing one vector by another or adding a vector to a scalar, cost many candidates marks.",
   "Choosing a point other than the origin as the fixed point for a line made the algebra harder and more error-prone."
  ],
@@ -386,14 +386,14 @@
  "2010-S2-Q1": [
   "A common oversight was failing to use the equal gradients at the point of contact.",
   "Many did not start from a suitable equation for the circle, which made the working harder to organise.",
-  "Sign errors cost many candidates at least one of the final three answer marks."
+  "Sign errors often cost candidates one or more of the last three answer marks."
  ],
  "2010-S2-Q10": [
-  "The biggest hurdle was poor numerical justification of the final answer.",
+  "The biggest hurdle was weak numerical justification of the answer at the end.",
   "Applying the first collision result repeatedly needed clear presentation, and many lost marks through weak justification."
  ],
  "2010-S2-Q11": [
-  "Nobody used Lami's Theorem or a triangle of forces, and the resolve-and-moments method was often undermined by careless angles.",
+  "No candidate took the three-force route, and the resolve-and-moments method was often undermined by careless angles.",
   "Many were confused by the trigonometric addition formulae needed to reach the given result."
  ],
  "2010-S2-Q12": [
@@ -401,12 +401,12 @@
   "The median in part (ii) needed care, and those who handled it well found many later marks straightforward."
  ],
  "2010-S2-Q13": [
-  "Many did not show that their chosen values of $p$ and $q$ satisfied the required conditions.",
+  "Many did not check the required conditions for their chosen $p$ and $q$.",
   "The final inequality work was again poorly handled, and was the main source of lost marks."
  ],
  "2010-S2-Q2": [
   "Many assumed Eustace integrated $\\sin x$ correctly, but the question said his misunderstanding applied to $n=1$ as well.",
-  "Showing that the two polynomials in $c$ gave the same value was harder than expected, and many did not show working for both.",
+  "Showing that two polynomials in $c$ agreed was harder than expected, and many did not show working for both.",
   "This was the most popular and most successful question, with a mean of almost 15 marks."
  ],
  "2010-S2-Q3": [
@@ -432,26 +432,26 @@
   "Inequalities caused widespread difficulty, even in the first part of the question."
  ],
  "2010-S2-Q8": [
-  "Sketches rarely showed the function oscillating between $e^{-x}$ and $-e^{-x}$, or its zeros at regular intervals.",
+  "Sketches rarely showed the oscillation within the envelope $y=\\pm e^{-x}$, or zeros at regular intervals.",
   "The limits of integration $x_n$ and $x_{n+1}$ were often wrongly identified, so later correct methods did not reach the given answer.",
   "The final part was poorly attempted, even though it could be found from the given answer."
  ],
  "2010-S2-Q9": [
-  "The key idea was that the two particles are always at the same height, so they share a vertical speed component.",
+  "The key idea is that the particles always lie at equal heights, so they share a vertical speed component.",
   "With only 153 attempts and an average under 7 marks, this was the very unpopular and lowest-scoring question on the paper."
  ],
  "2010-S3-Q1": [
-  "Inaccurate algebra when simplifying $D$ made the last two results unobtainable for many candidates.",
-  "Many ignored the 'if and only if' requirement, so they did not prove the reverse direction."
+  "Inaccurate algebra when simplifying $D$ meant the last two results could not be reached by many candidates.",
+  "Many ignored the ‘if and only if’ requirement, so they did not prove the reverse direction."
  ],
  "2010-S3-Q10": [
-  "Very few obtained the correct period, as the small-angle approximation was often not applied throughout the expression.",
+  "Almost no one found the correct period, because the small-angle approximation was often not applied throughout.",
   "Only 5% attempted this, and attempts were largely all or nothing."
  ],
  "2010-S3-Q11": [
   "Errors in choosing directions led to inconsistent signs, and conservation of momentum was sometimes misapplied.",
   "Many failed to notice that the acceleration was constant, so they missed simpler constant-acceleration methods for later parts.",
-  "The closing discussion usually considered only the block, and few gave any thought to the bullet."
+  "The closing discussion usually considered only the block, with little thought given to the bullet."
  ],
  "2010-S3-Q12": [
   "Many used an incorrect shortcut in the last part, despite having the earlier results needed for the correct method."
@@ -460,20 +460,20 @@
   "Very few candidates mastered this, and those who did often lost marks through minor algebraic slips."
  ],
  "2010-S3-Q2": [
-  "Many did not use the hint to write $\\cosh a$ in terms of exponentials, which made the integration harder.",
-  "Manipulating logarithms caused problems, and many did not give answers in terms of hyperbolic functions as instructed."
+  "Many did not use the hint to rewrite $\\cosh a$ using exponentials, which made the integration harder.",
+  "Manipulating logarithms caused problems, and the instruction to use hyperbolic functions in the answers was often overlooked."
  ],
  "2010-S3-Q3": [
-  "Failing to present a logical argument in parts (ii) and (iv) was a common problem.",
+  "Many could not set out their reasoning logically in parts (ii) and (iv).",
   "The cyclotomic polynomial $C_6(x)$ caused difficulty for many candidates."
  ],
  "2010-S3-Q4": [
   "Basic sign errors stopped many candidates from reaching the final numerical answer.",
-  "Few addressed the non-trivial 'if and only if' requirement in either part."
+  "Few addressed the non-trivial ‘if and only if’ requirement in either part."
  ],
  "2010-S3-Q5": [
   "Very few checked that the expressions they divided by were non-zero.",
-  "Confusing $m$ with $n$, and mixing up which equation represented which line, caused errors when finding $T$.",
+  "Swapping $m$ and $n$, and misidentifying which equation belongs to which line, caused errors when finding $T$.",
   "Explaining the straight-edge construction in words was hard for many, as they were not used to formal written arguments."
  ],
  "2010-S3-Q6": [
@@ -485,18 +485,18 @@
   "Many did not appreciate that the final expression was a polynomial, and what that entails."
  ],
  "2010-S3-Q8": [
-  "Algebraic slips led to incorrect simultaneous equations in part (i), and few handled the fact that $R(x)$ is not unique.",
+  "Slips in algebra gave wrong pairs of equations in part (i); few dealt with $R(x)$ not being unique.",
   "Many stopped after finding the integrating factor in part (ii), and some sign errors made the left side trivial."
  ],
  "2010-S3-Q9": [
   "Many equated the normal reaction to the component of weight, ignoring the radial acceleration.",
-  "Nearly every candidate failed to justify the non-negativity condition on the normal reaction.",
+  "Almost every candidate neglected to justify the non-negativity condition on the normal reaction.",
   "It was the most popular non-pure question, though fewer than a fifth of candidates attempted it."
  ],
  "2011-S1-Q1": [
   "Rearranging into the form $y=\\cdots$ before differentiating was often unsuccessful, as the later steps were tricky.",
   "In part (ii), many overlooked that the curve had changed and reached $a^2q^2=-b^2p^2$, which is impossible.",
-  "Some did not consider both cases $aq=+bp$ and $aq=-bp$."
+  "Some did not check both sign possibilities when equating $aq$ and $bp$."
  ],
  "2011-S1-Q10": [
   "Sign errors in the momentum and restitution equations were frequent, especially without a clear diagram of velocities before and after the collision.",
@@ -504,9 +504,9 @@
   "Because the answer was given, arguments had to be fully correct, and some incorrect calculations reached it and scored very few marks."
  ],
  "2011-S1-Q11": [
-  "About a fifth of candidates stopped after drawing the diagram, and many diagrams were inaccurate or missing forces.",
+  "About a fifth of candidates stopped once they had drawn the diagram, and many diagrams were inaccurate or missing forces.",
   "Assumptions such as $\\angle APB$ being a right angle, or a ratio equality, were used without justification and gained little credit.",
-  "Many did not realise the tensions in the two parts of the string are equal, which blocked their progress."
+  "Many did not realise that the two sections of string had equal tension, which blocked their progress."
  ],
  "2011-S1-Q12": [
   "Fewer than a quarter of candidates attempted this statistics question, yet it was one of the best-answered questions on the paper.",
@@ -516,7 +516,7 @@
  "2011-S1-Q13": [
   "Many did not attempt to find $k$ at all, and errors when integrating $x\\sqrt{4-x^2}$ were common.",
   "Some answers gave a negative area when finding $k$ without anyone noticing that this was impossible.",
-  "Some worked out the median instead of the mean, and the 'show that X if Y' phrasing was often read backwards."
+  "Some worked out the median instead of the mean, and the ‘show that X if Y’ phrasing was often read backwards."
  ],
  "2011-S1-Q2": [
   "Most candidates used integration by parts first, but very few realised that a second application of parts was needed to finish.",
@@ -578,7 +578,7 @@
   "Only about 70 attempts were made; those who could handle expectations scored well, while others found the demands overwhelming."
  ],
  "2011-S2-Q2": [
-  "Many 'proved' a result by showing it implied something else true, which is a logical flaw and earned little credit.",
+  "Many ‘proved’ a result by showing it implied something else true, which is a logical flaw and earned little credit.",
   "Part (ii) was often attempted from scratch, whereas using the method of part (i) as a template was far more successful.",
   "Two solutions to $x^3+y^3=19z^3$ could be found quickly by trial, so searching directly for them was a valid shortcut."
  ],
@@ -610,7 +610,7 @@
  ],
  "2011-S2-Q9": [
   "Many lost marks in the early parts through sign and direction errors when setting up the collisions.",
-  "In the final part, many did not notice that a key term can be positive or negative, so they could not show B's velocity is always positive."
+  "In the final part, many did not notice that a key term can be positive or negative, so they could not show B’s velocity is always positive."
  ],
  "2011-S3-Q1": [
   "Algebraic slips and overlooked terms were common, especially when adapting results from a previous part.",
@@ -1012,6 +1012,288 @@
   "Many believed that the graph near an asymptote must head to positive infinity, which gave the wrong shape.",
   "Part (iv) defeated most candidates, partly because the extra modulus brackets confused them."
  ],
+ "2014-S1-Q3": [
+  "In part (ii) many wrongly suspected an error because the given result is a cubic, rather than noticing that a factor of $(b-1)$ can be removed.",
+  "In part (iii), jumping straight in with the substitutions left an awkward $ab$ term that most could not handle.",
+  "Few managed to establish both directions of the inequality, so state each half of the argument explicitly."
+ ],
+ "2014-S1-Q4": [
+  "Fewer than half attempted it, and many stopped after the first two lines, which used the cosine rule.",
+  "Many differentiated but forgot to differentiate with respect to time, though the constant rate meant little was lost.",
+  "Few recognised the need for a quadratic in $\\cos\\theta$, and even fewer factorised it, which held back most solutions."
+ ],
+ "2014-S1-Q5": [
+  "Many dived straight into the sketch without first finding easy points, overlooking $(a,0)$, which would have helped factorise the cubic.",
+  "Few made serious attempts at part (ii), which becomes much easier once you set $a=y$.",
+  "Almost everyone overlooked the special case $a=0$, though it was not crucial to later working."
+ ],
+ "2014-S1-Q6": [
+  "Many could not simplify the opening expression to a single squared sine, which is the key identity for the first part.",
+  "The inductive step needed almost no further working once the pattern was spotted, but most ploughed into a full induction anyway.",
+  "In the last part, those who ignored the ‘hence’ instruction earned only one mark, and even those using it often forgot to check the condition."
+ ],
+ "2014-S1-Q7": [
+  "Most attempts began with incorrect position vectors for the two derived points, so very few got beyond the opening lines.",
+  "The question needs only basic vector skills, yet most gave up early and the mean score was under 3 out of 20.",
+  "A handful spotted that Menelaus’ and Ceva’s theorems give the result, and gained most marks quickly."
+ ],
+ "2014-S1-Q8": [
+  "Many repeated their working for $L_a$ when finding $L_b$, rather than simply swapping the $a$s for $b$s.",
+  "Many failed to justify that the new point satisfies the same conditions as $a$, and some never relabelled $x$ as $c$.",
+  "Many made sign errors amid the many minus signs, and some substituted $x$ into a gradient, giving a non-linear formula."
+ ],
+ "2014-S1-Q9": [
+  "The key was to see that the given expression for $T$ is the time the particle turns round horizontally; those who saw this scored heavily.",
+  "Purely algebraic approaches usually struggled to interpret the three or four cases the question leads to."
+ ],
+ "2014-S2-Q1": [
+  "Several diagrams wrongly showed $P$ further from $AB$ than $Q$, and similar triangles were tried without success when $P$ and $Q$ lay on extended lines.",
+  "Very few justified that the discriminant must be strictly positive, and some wrongly allowed it to be zero.",
+  "In the final part, many sketched the quadratic instead of the triangle, and in the second case few realised $Q$ coincided with $C$."
+ ],
+ "2014-S2-Q10": [
+  "Many who derived the Cartesian equation then found the maximum height for fixed $\\lambda$ rather than differentiating with respect to $\\lambda$, which blocked the rest.",
+  "Many forgot that a maximum can occur at an endpoint of the domain even when the derivative there is non-zero.",
+  "Many did not label the required area on their graph, though most could draw it."
+ ],
+ "2014-S2-Q11": [
+  "Many could not draw a correct diagram, and their sign errors produced results that contradicted the signs given in the question.",
+  "Finding the acceleration was hard for many, but differentiating the coordinates of $P$ gives it directly."
+ ],
+ "2014-S2-Q12": [
+  "Attempts were rarest here, and many who tried could not see where to start part (i).",
+  "Many who attempted part (iv) proved the result in only one direction, ignoring the ‘if and only if’ wording."
+ ],
+ "2014-S2-Q13": [
+  "Only a small number attempted it, and the average mark was low.",
+  "Many found the general formula in part (i) but got the number of factors wrong.",
+  "Many lost marks by not explaining their reasoning clearly, and the final part needed a full explanation for full marks."
+ ],
+ "2014-S2-Q2": [
+  "When giving counterexamples, some did not verify that their chosen functions met the required non-zero condition at a point.",
+  "In the second part, many substituted the general quadratic instead of choosing specific values for $a$, $b$ and $c$, which made the working harder.",
+  "Several made integration errors in the trigonometric case."
+ ],
+ "2014-S2-Q3": [
+  "Some just quoted a distance formula instead of deriving the required distance from the origin.",
+  "A common error was to forget the straight-line case and give only the circle solution to the differential equation.",
+  "The final example often missed the condition that no tangent may be vertical at any point on the curve."
+ ],
+ "2014-S2-Q4": [
+  "Many could not state how $x$ relates to $\\arctan(1/x)$, which held back the second part.",
+  "Attempts at the arctan substitution often caused chain-rule errors when differentiating."
+ ],
+ "2014-S2-Q5": [
+  "Most solved the differential equation correctly, but many then made errors calculating the constant term.",
+  "Many found $a$ and $b$ but did not apply the part (i) result, repeating the integration or copying the earlier answer instead.",
+  "Some substituted the wrong point on the curve into the constant, so check the coordinates given."
+ ],
+ "2014-S2-Q6": [
+  "Many struggled to explain their reasoning clearly in the second part, so the required result was not properly justified.",
+  "The final part is an induction built on the previous part, which those who reached it usually spotted."
+ ],
+ "2014-S2-Q7": [
+  "Many sketches had the two graphs’ sloping edges misaligned, and some drew only one sloping edge.",
+  "Many labelled the quadrilateral a rectangle when it should have been a square.",
+  "Very few used the first part’s result in the final part, so they considered cases that cannot occur."
+ ],
+ "2014-S2-Q8": [
+  "Very few noticed that $m$ may take either of two values when the range contains two integers, and many did not justify their choice.",
+  "In the last two parts, some picked 0 even though a positive integer was required."
+ ],
+ "2014-S2-Q9": [
+  "This had the lowest average on the paper, and several stopped after drawing a diagram.",
+  "In the final part, many used limiting friction $\\mu R$ throughout, though it holds only when equilibrium is critical."
+ ],
+ "2014-S3-Q1": [
+  "Most who attempted part (ii) worked with $a$, $b$, $c$ rather than the log series in $q$ and $r$, which caused sign errors and blocked part (iii).",
+  "In part (i), a frequent slip was reaching for derivatives instead of the intended method.",
+  "In part (iv), counterexamples were found, but many missed the guidance that $q$ and $r$ offered."
+ ],
+ "2014-S3-Q10": [
+  "Weaker candidates tried to solve coupled equations for $x$ and $y$, missing the change of variables that decouples them.",
+  "Many mixed up the extension of a spring with its total length, which gave wrong equations.",
+  "Initial conditions went wrong: some forgot that the velocities are zero at the start, and the sign in one given condition was often missed."
+ ],
+ "2014-S3-Q11": [
+  "Slightly more popular than question 10, with similar results.",
+  "Many were stuck on the geometric step, which the few who finished tackled with the cosine rule and then a rearrangement into a square.",
+  "Those who drew a correct figure and resolved correctly usually got the tensions and inequality, so errors there were costly."
+ ],
+ "2014-S3-Q12": [
+  "Fewer than one in twelve attempted this, and few got it fully right.",
+  "Several slipped on the density of $Y$ or on differentiating when finding the mode.",
+  "Even strong candidates struggled to give the explanation required in part (iii)."
+ ],
+ "2014-S3-Q13": [
+  "Only a handful attempted it, and most scored either almost nothing or nearly full marks.",
+  "Part (iii) had shaky logic in its first result, and some failed to deduce the probability result as required.",
+  "Part (iv) was usually correct but very convoluted, so look for a cleaner route."
+ ],
+ "2014-S3-Q2": [
+  "Most struggled to find a suitable substitution for the last part, and only about a tenth found one in part (iii).",
+  "Many dropped modulus signs, and the arbitrary constant from part (i) was often forgotten.",
+  "A few went for partial fractions at the end, ignoring the instruction to use the earlier parts."
+ ],
+ "2014-S3-Q3": [
+  "About half attempted it, with a mean just under a quarter of the marks, making it the second least successful question.",
+  "Most got the first result, but the second one in part (i) was often given with no justification.",
+  "Using the normal to the parabola would have been far simpler than the distance-function methods most tried."
+ ],
+ "2014-S3-Q4": [
+  "The first result caught some out, as they did not see the needed step or the exact differential.",
+  "Many treated the ‘only if’ second result of part (i) as an ‘if’ result.",
+  "For the last part, many suggested unsuitable functions that ignored a key condition."
+ ],
+ "2014-S3-Q5": [
+  "Many confused a vector with its length, and the negative of a vector with the vector itself.",
+  "Many forgot that a square needs two separate conditions to be established.",
+  "Many proved results in only one direction, missing that ‘if and only if’ requires both."
+ ],
+ "2014-S3-Q6": [
+  "Many skipped the required starting point, relying on monotonicity or sketched graphs, which are not proofs.",
+  "Some ignored a stated positivity result and quietly used inequalities in the wrong direction without justification.",
+  "Complicated choices of function in parts (i) and (ii) led to messy differentiation, and inequalities involving divisions were not checked for positivity."
+ ],
+ "2014-S3-Q7": [
+  "Several asserted similar triangles without giving any justification.",
+  "Part (ii) was the most poorly attempted, with many relying on hand-waving rather than proper argument."
+ ],
+ "2014-S3-Q8": [
+  "Most found everything apart from part (iii) manageable, and few even attempted that final part.",
+  "In part (i), the step from the stated result to the full sum was often rushed.",
+  "A logical slip was to infer non-convergence from a related sum of ones being infinite."
+ ],
+ "2014-S3-Q9": [
+  "Few noticed that $\\beta$ measured a downward angle rather than an upward one, and this caused many sign errors.",
+  "Most verified the initial conditions, but very few checked the equation of motion itself."
+ ],
+ "2015-S1-Q1": [
+  "Many were deterred by the lack of structure and the need to sketch, though those who started often scored well.",
+  "Part (ii) was a straightforward follow-on from part (i), but many made their solutions unnecessarily long by missing this."
+ ],
+ "2015-S1-Q10": [
+  "Many fretted over unstated constants of proportionality, such as the bus width, when the early given result did not need them.",
+  "Introducing a further proportionality for the journey time was a step too far, including for strong starters.",
+  "Some relied on calculus to find a maximum or minimum where a simpler argument would have done."
+ ],
+ "2015-S1-Q11": [
+  "The main hurdle was drawing a full diagram, as almost all diagrams omitted some relevant forces and blocked further progress.",
+  "Few explained satisfactorily why the two frictional forces are equal, and taking moments about each cylinder’s axis shows it."
+ ],
+ "2015-S1-Q12": [
+  "Part (i) needed only a simple binomial term, but most could not manipulate the summation needed for part (ii).",
+  "Some handled part (iii) without completing part (ii), a sensible shortcut that many missed."
+ ],
+ "2015-S1-Q13": [
+  "Most stopped after writing the general term for $P(A)$, though the run of failures then a success should be manageable.",
+  "Many wrote general expressions for $P(B)$ and $P(B\\cap C)$, but these are simple numbers that symmetry gives directly.",
+  "Parts (iv) and (v) each need an infinite sum, and the series expansion given in the question helps, but almost nobody reached them."
+ ],
+ "2015-S1-Q2": [
+  "Many found the other roots by guesswork, or cancelled $x$ oddly, instead of using the quadratic formula.",
+  "Part (iii) was often skipped, and attempts that ignored the earlier results rarely succeeded.",
+  "A few wrongly assumed $\\cos 15^\\circ$ was a solution, when the correct root is $2\\cos 15^\\circ$."
+ ],
+ "2015-S1-Q3": [
+  "Many chose specific values of $b$ in each range, but these cases were meant to show where the working should end, not where it begins.",
+  "Many analysed the visible area of the courtyard, ignoring the perimeter length that the question asked about.",
+  "Many ignored one of the two scenarios for a guard standing at a midpoint."
+ ],
+ "2015-S1-Q4": [
+  "Many used the curve’s gradient as $m$ in $y=mx+c$ instead of the gradient of the rod.",
+  "Several tried to justify the final answer without clear supporting working.",
+  "The main difficulty was using the condition $Ax=0$ to eliminate $b$."
+ ],
+ "2015-S1-Q5": [
+  "Those who missed that $x$ was constant within the integrals struggled from the outset.",
+  "Sketches were often unconvincing, especially in part (ii), where the modulus needed careful handling of the intervals."
+ ],
+ "2015-S1-Q6": [
+  "Many abandoned their work after starting a diagram, and the question was unpopular and low-scoring.",
+  "Most solutions wrongly restricted the figure to special shapes at the outset and never tackled the general case.",
+  "Vectors were not underlined, so scalars and vectors were easily mixed up, which made the working hard to follow."
+ ],
+ "2015-S1-Q7": [
+  "Many lost track as the variable kept changing, so set out the cases in a clear plan first.",
+  "The maximum of a continuous function on an interval occurs at an endpoint or at a turning point, and candidates needed to compare these carefully."
+ ],
+ "2015-S1-Q8": [
+  "Inductive proofs were unnecessary in part (i), and most attempts at part (ii) went wrong because of them.",
+  "In part (ii), the key was pairing terms, which often needed an extra zero term added or removed to fix the parity of the count.",
+  "Most people gave up before the closing arguments, which depended on the earlier parts."
+ ],
+ "2015-S1-Q9": [
+  "The easy opening marks were finding the general time for one bullet to land, yet many never got beyond a hesitant start.",
+  "Few could swap a fixed launch angle for the variable angle given, so most attempts stalled early."
+ ],
+ "2015-S2-Q1": [
+  "Many forgot to check the value at $x=0$ and to confirm the gradient is positive across the relevant range.",
+  "Many used a graphical argument instead of the result proved in part (i), which the question specifically instructed.",
+  "Chain-rule slips in the second part caused sign errors, and several sums were stated with wrong formulae."
+ ],
+ "2015-S2-Q10": [
+  "Most got the velocity expression in part (i) wrong, which capped the marks available for the rest of the question.",
+  "Many who made an early error still applied correct methods afterwards, so it was worth continuing."
+ ],
+ "2015-S2-Q11": [
+  "Explanations of how $A$‘s velocity was found were weak, and vague phrases such as conservation of velocity did not justify the method.",
+  "Constant-acceleration equations did not lead to a solution, and almost no one got part (iii) right.",
+  "In the final part, few could identify the step that forced $v$ to be non-zero in every case."
+ ],
+ "2015-S2-Q12": [
+  "Simply stating that $\\frac14$ comes from multiplying halves earned no marks; the reason was needed.",
+  "Saying a result follows by symmetry was not enough without explaining why the symmetry holds.",
+  "Several wrongly assumed $p+q=1$ or $p+q+r=1$ without justification."
+ ],
+ "2015-S2-Q13": [
+  "Many showed a limited grasp of continuous distributions, and their integration was often poorly carried out.",
+  "Integration errors in part (i) often made the final section hard to answer.",
+  "Only a small proportion attempted part (ii)."
+ ],
+ "2015-S2-Q2": [
+  "Many did not explain their method clearly, which matters most when the answer has been given in the question.",
+  "Diagrams were often too small, and some had two angles swapped, which put other points in the wrong place."
+ ],
+ "2015-S2-Q3": [
+  "Many listed every case rather than reading the difference between terms as triangles using a given edge; this is slow but can still score full marks.",
+  "The base case of the induction was often not justified, though enumerating the cases would have sufficed.",
+  "Those using induction again, rather than the earlier result, for the odd-rods case struggled to reach the answer."
+ ],
+ "2015-S2-Q4": [
+  "A frequent error was a discontinuous sketch, sometimes described as continuous.",
+  "Points were often mislabelled, and graphical transformation arguments were used where they did not justify the shape.",
+  "Some said they would differentiate to find stationary points, then integrated instead."
+ ],
+ "2015-S2-Q5": [
+  "Most proved the induction result, but the vast majority did not see the extra step needed for the arctan form.",
+  "Clear explanation of each step was often missing, and many missed the link between the two parts."
+ ],
+ "2015-S2-Q6": [
+  "In the second part, many made mistakes changing the variable, sometimes missing it in places where it appeared.",
+  "Many jumped several steps to the required result, leaving the working unclear.",
+  "Some did not apply the right standard result for the trigonometric functions involved."
+ ],
+ "2015-S2-Q7": [
+  "Several failed to write down the new circle’s equation, and the equal-radius case was often overlooked.",
+  "Many wrongly assumed that three centres lie on a straight line.",
+  "In the final part, many forgot that $y^2$ must be positive, which blocked the inequality."
+ ],
+ "2015-S2-Q8": [
+  "Many worked out the line’s equation in part (ii), when comparing direction vectors was far simpler.",
+  "Some spoke of dividing vectors, when comparing coefficients was what was needed.",
+  "Many missed the simplest vector relationship for the midpoint condition, and complicated ones rarely led to correct answers."
+ ],
+ "2015-S2-Q9": [
+  "Many struggled to find the correct angles, so a clear diagram is essential.",
+  "Kinetic energy was often calculated incorrectly in the second part.",
+  "Moment errors and wrong exact sine and cosine values were common, and new notation was often poorly chosen."
+ ],
+ "2015-S3-Q1": [
+  "Many dropped easy steps, including the last evaluation and justifying the simplified form of the part (i) result.",
+  "Some used hyperbolic or tangent substitutions unnecessarily, creating very long algebra that usually failed.",
+  "A handful did not update the bounds when substituting in part (ii)."
+ ],
  "2015-S3-Q10": [
   "Many found velocities correctly by differentiating a position vector, though some wrongly added velocities together.",
   "Much effort was wasted deriving equations for the second particle that could have been stated directly.",
@@ -1029,7 +1311,7 @@
  ],
  "2015-S3-Q13": [
   "Many drew the wrong kind of graph for part (i) or miscalculated an area in that part.",
-  "Finding the cumulative distribution function of a function's inverse was a major stumbling block.",
+  "Finding the cumulative distribution function of a function’s inverse was a major stumbling block.",
   "A surprising number forgot to multiply by $t$ before integrating when finding the expectation."
  ],
  "2015-S3-Q2": [
@@ -1064,7 +1346,7 @@
   "Few realised that the constant $A$ is truly arbitrary because of the modulus signs in the logarithm terms."
  ],
  "2015-S3-Q9": [
-  "Many used Newton's second law rather than conserving energy, and made sign errors through careless choice of directions.",
+  "Many used Newton’s second law rather than conserving energy, and made sign errors through careless choice of directions.",
   "Many forgot to substitute the initial value into the acceleration expression, losing marks.",
   "The final part was poorly done, with few getting beyond an opening line even with a sensible substitution."
  ],
@@ -1103,7 +1385,7 @@
  ],
  "2016-S1-Q5": [
   "Many failed to add the key lines to the diagram, namely those joining centres to points of contact.",
-  "Once the right-angled triangle was found, Pythagoras' theorem was the only tool needed to start.",
+  "Once the right-angled triangle was found, Pythagoras’ theorem was the only tool needed to start.",
   "Many could not tell apart proving A implies B from proving B implies A."
  ],
  "2016-S1-Q6": [
@@ -1115,7 +1397,7 @@
   "In part (v), many did not give numbers that properly demonstrated the required properties."
  ],
  "2016-S1-Q8": [
-  "In part (ii)(a), many ignored the question's guidance and used other methods, which did not help with part (ii)(b).",
+  "In part (ii)(a), many ignored the question’s guidance and used other methods, which did not help with part (ii)(b).",
   "Part (ii)(b) was the real hurdle, and most struggled to know what to do with it."
  ],
  "2016-S1-Q9": [
@@ -1188,7 +1470,7 @@
   "Part (iii) caused trouble with the bounds of the integrals, which many found uncomfortable."
  ],
  "2016-S3-Q12": [
-  "Explanations of the rearrangements in Chebyshev's inequality were often sloppy.",
+  "Explanations of the rearrangements in Chebyshev’s inequality were often sloppy.",
   "Several fixated on the Normal distribution, where the Poisson distribution was the right choice in part (ii)."
  ],
  "2016-S3-Q13": [
@@ -1256,7 +1538,7 @@
   "Clear sketches helped many successful candidates, and the final area calculation had several valid approaches."
  ],
  "2017-S1-Q4": [
-  "Many omitted the value at the graph's minimum point from the set of values that determine the answer uniquely.",
+  "Many omitted the value at the graph’s minimum point from the set of values that determine the answer uniquely.",
   "Rearranging to reach a quadratic equation caused difficulty for some candidates."
  ],
  "2017-S1-Q5": [
@@ -1357,7 +1639,7 @@
  "2017-S3-Q11": [
   "A large minority ignored the initial rest condition, and few drew a sketch to avoid errors.",
   "Telescoping worked for part (ii), but the strict inequality and small-n case were handled poorly.",
-  "In part (iii), some confused the projectile speed with the truck's speed u."
+  "In part (iii), some confused the projectile speed with the truck’s speed u."
  ],
  "2017-S3-Q12": [
   "Scores were polarised: a few were badly confused, and some lost marks in part (ii) by doing little.",
@@ -1396,14 +1678,14 @@
  "2017-S3-Q7": [
   "Many scored only half of part (i), through gradient mistakes or missing a squared term in the constant.",
   "A frequent slip was incorrect implicit differentiation of the ellipse equation.",
-  "Calling the quadratic's coefficients a, b and c clashed with the ellipse's constants."
+  "Calling the quadratic’s coefficients a, b and c clashed with the ellipse’s constants."
  ],
  "2017-S3-Q8": [
   "Many chose induction, which consumed much time without helping.",
   "Part (ii) stumped many candidates, who could not see how to proceed."
  ],
  "2017-S3-Q9": [
-  "Many wrongly assumed constant acceleration and ignored the normal force at the table's rim.",
+  "Many wrongly assumed constant acceleration and ignored the normal force at the table’s rim.",
   "Many assumed equal speeds and zero elastic energy without showing either, and both needed justifying.",
   "Several reached the given speed from invalid reasoning, so the working itself must be sound."
  ],
@@ -1477,8 +1759,8 @@
   "In the final part, a different discriminant applied in the second case, and roots repeating a root already found were not always checked."
  ],
  "2018-S2-Q10": [
-  "Many failed to model the string's moving speed at the outset, and so stalled.",
-  "Restarting the clock when the ant reached the endpoint was a common error, because the string's speed depends on time from the start.",
+  "Many failed to model the string’s moving speed at the outset, and so stalled.",
+  "Restarting the clock when the ant reached the endpoint was a common error, because the string’s speed depends on time from the start.",
   "A neat method changes frame so the endpoint is stationary; symmetry then cuts the algebra."
  ],
  "2018-S2-Q11": [
@@ -1498,7 +1780,7 @@
  "2018-S2-Q2": [
   "A significant number sketched convex functions, so their diagrams did not match the inequality.",
   "Many did not show that the function they used was concave, losing marks.",
-  "Chosen values must lie within the stated interval, and some candidates' choices did not."
+  "Chosen values must lie within the stated interval, and some candidates’ choices did not."
  ],
  "2018-S2-Q3": [
   "Some did not check whether extreme values were included in the range.",
@@ -1530,7 +1812,7 @@
  ],
  "2018-S2-Q9": [
   "Skipped steps in the calculation sequence limited the marks some candidates could earn.",
-  "The final part's coefficient of restitution went wrong when velocity signs were mishandled."
+  "The final part’s coefficient of restitution went wrong when velocity signs were mishandled."
  ],
  "2018-S3-Q1": [
   "Many found one stationary point but did not check for others.",
@@ -1549,7 +1831,7 @@
  ],
  "2018-S3-Q12": [
   "Part (i) justifications often just described the expression rather than linking it to the problem.",
-  "A frequent error in part (iii) was dropping the pdf's constant when finding the expectation.",
+  "A frequent error in part (iii) was dropping the pdf’s constant when finding the expectation.",
   "In part (ii), picking the right rewriting of the second binomial expression mattered for later steps."
  ],
  "2018-S3-Q13": [
@@ -1650,7 +1932,7 @@
   "Part (i) needed just one moments equation about a well-chosen point, yet most could not reach the given answer."
  ],
  "2019-S2-Q1": [
-  "Many did not show that the reasoning also works in the opposite direction, which is needed for 'if and only if'.",
+  "Many did not show that the reasoning also works in the opposite direction, which is needed for ‘if and only if’.",
   "Some did not express the gradient in the variables requested."
  ],
  "2019-S2-Q10": [
@@ -1680,7 +1962,7 @@
   "Many differentiated but struggled with notation when reaching the result in part (ii)."
  ],
  "2019-S2-Q5": [
-  "Many did not prove 'if and only if' in both directions, and few checked whether the other quartic roots coincided with the constant sequences.",
+  "Many did not prove ‘if and only if’ in both directions, and few checked whether the other quartic roots coincided with the constant sequences.",
   "Strict bounds on $p$ were often unjustified, and the boundary cases need separate consideration."
  ],
  "2019-S2-Q6": [
@@ -1707,7 +1989,7 @@
   "Few considered the behaviour of the curve for large $t$ in the final sketch."
  ],
  "2019-S3-Q10": [
-  "Many applied Newton's law of impact at the wrong stage and did not express $w$ in the specified variables.",
+  "Many applied Newton’s law of impact at the wrong stage and did not express $w$ in the specified variables.",
   "Many forgot to write $\\tan\\theta$ in terms of $\\tan\\alpha$, using other trigonometric ratios instead.",
   "Very few justified that the stationary point is a global, not local, maximum."
  ],
@@ -1731,7 +2013,7 @@
   "A misreading that the invariant points lie on a line led some to wrongly conclude $A$ is non-linear or does not exist."
  ],
  "2019-S3-Q4": [
-  "Dividing by a possible zero when using Vieta's formulae lost a solution, so check for zero first.",
+  "Dividing by a possible zero when using Vieta’s formulae lost a solution, so check for zero first.",
   "Substituting the roots into the polynomial created extra solutions that were often not rejected.",
   "Assuming the coefficients $a_i$ are non-zero without a reason was common."
  ],
@@ -1795,7 +2077,7 @@
  ],
  "2020-S2-Q5": [
   "Many did not mention that $x-d(x)\\ge 0$ in part (i).",
-  "In part (ii), some proved only the 'if' direction, but both directions are needed.",
+  "In part (ii), some proved only the ‘if’ direction, but both directions are needed.",
   "In part (iii), using $10^{7}\\mid x$ alone is not enough; $d(d(x))\\le d(x)$ together with divisibility by 963 works."
  ],
  "2020-S2-Q6": [
@@ -1816,7 +2098,7 @@
  "2020-S2-Q9": [
   "Many treated displacement as position or misapplied the suvat equations.",
   "In part (ii), the result follows from the height at collision being non-negative, and many tried momentum or energy instead.",
-  "When proving 'A if and only if B', many did not address both directions."
+  "When proving ‘A if and only if B’, many did not address both directions."
  ],
  "2020-S3-Q1": [
   "In induction, assume the result for some particular $k$, not $n$, and write the induction step clearly.",
@@ -1825,7 +2107,7 @@
  ],
  "2020-S3-Q10": [
   "Choose and state a positive direction clearly, since many obtained a second-order equation with the wrong sign.",
-  "The particle shares the platform's acceleration, so do not add an extra force from the platform on it.",
+  "The particle shares the platform’s acceleration, so do not add an extra force from the platform on it.",
   "For contact, remember $R\\ge 0$ and also consider the range of $x$."
  ],
  "2020-S3-Q11": [
@@ -1871,7 +2153,7 @@
  "2020-S3-Q8": [
   "A common error was using $u_{2k}=u_k$ with $u_1=1$ to wrongly conclude that all even-indexed terms equal 1.",
   "Many wrongly assumed that if two terms share a factor and $p<q$, then $q$ must be a multiple of $p$.",
-  "In part (iii), many misread 'consecutively' as meaning later in the sequence, not directly one after another."
+  "In part (iii), many misread ‘consecutively’ as meaning later in the sequence, not directly one after another."
  ],
  "2020-S3-Q9": [
   "A few misread the setup and drew a tilted wedge rather than two planes meeting in a horizontal line.",
@@ -1957,7 +2239,7 @@
  "2021-S3-Q2": [
   "Many did not justify using $\\det(M)=0$, and those who tried often gave incorrect arguments.",
   "Positivity was often not considered when dealing with fractional inequalities, so marks were lost.",
-  "Some ignored the 'hence' and tried a purely algebraic proof, which earns no credit."
+  "Some ignored the ‘hence’ and tried a purely algebraic proof, which earns no credit."
  ],
  "2021-S3-Q3": [
   "Many did not justify that the integrals were positive, and some gave weak inequalities where strict ones were needed.",
@@ -2083,7 +2365,7 @@
  ],
  "2022-S3-Q4": [
   "Part (i) suffered from incorrect logic in the inductive and base cases, and dividing by zero was not addressed.",
-  "In part (ii), many ignored the instruction to use the Maclaurin series and used L'Hôpital's rule instead.",
+  "In part (ii), many ignored the instruction to use the Maclaurin series and used L’Hôpital’s rule instead.",
   "In part (iii), many did not justify evaluating the product with a geometric series in the exponent."
  ],
  "2022-S3-Q5": [
