@@ -1,0 +1,23 @@
+/* Computer Modern Unicode Serif, the LaTeX font the question images are set in.
+ * Unmodified copies of the CMU Serif web fonts (from github.com/bitmaks/cm-web-fonts),
+ * under the SIL Open Font License: see OFL.txt beside this file. */
+@font-face {
+  font-family: "Computer Modern Serif";
+  src: url("/assets/fonts/cmunrm.woff") format("woff");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Computer Modern Serif";
+  src: url("/assets/fonts/cmunbx.woff") format("woff");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Computer Modern Serif";
+  src: url("/assets/fonts/cmunti.woff") format("woff");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Computer Modern Serif";
+  src: url("/assets/fonts/cmunbi.woff") format("woff");
+  font-weight: 700; font-style: italic; font-display: swap;
+}

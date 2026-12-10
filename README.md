@@ -39,6 +39,9 @@ Then open http://localhost:8000.
   which checks every link and reads the reports to find the pages. Papers without an
   entry (2023 onwards, Paper I from 2020) link to OCR's STEP page.
 
+- `assets/fonts/`: Computer Modern Serif (CMU), the LaTeX font, served from the site itself
+  under the SIL Open Font License (`assets/fonts/OFL.txt`).
+
 Pages, by URL:
 
 - `/2021-S2-Q1`: one question.
