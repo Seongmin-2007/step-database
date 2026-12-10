@@ -1,9 +1,10 @@
 /**
- * Minimal STEP question browser.
+ * STEP question browser.
  *
- * Loads data/questions.json, lists every question grouped by year and paper,
- * and shows the selected question's image with previous/next navigation.
- * The selected question is kept in the URL hash, e.g. #2021-S2-Q1.
+ * Loads data/questions.json (+ topic tags), lists every question grouped by
+ * year and paper, and shows the selected question's image, tags and solution
+ * with previous/next navigation. The sidebar can be filtered by question ID
+ * or tag. The selected question is kept in the URL hash, e.g. #2021-S2-Q1.
  */
 
 const QUESTIONS_JSON = "data/questions.json";
@@ -12,9 +13,14 @@ const ROMAN = { 1: "I", 2: "II", 3: "III" };
 
 const listEl   = document.getElementById("paper-list");
 const viewerEl = document.getElementById("viewer");
+const searchEl = document.getElementById("search");
+const countEl  = document.getElementById("search-count");
 
 /** All questions, newest year first, then paper and question number ascending. */
 let questions = [];
+
+/** Questions matching the search box (all of them when it is empty). */
+let visible = [];
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -27,6 +33,10 @@ function imagePath(q) {
   return `assets/images/questions/${q.year}/S${q.paper}/Q${q.question}.png`;
 }
 
+function findById(id) {
+  return questions.find(q => questionId(q) === id);
+}
+
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -34,40 +44,105 @@ function el(tag, className, text) {
   return node;
 }
 
+// ─── Search ───────────────────────────────────────────────────────────────────
+
+/**
+ * Matches "2021", "2021 S2", "2021-S2-Q1", "2021 2 1" and similar.
+ * Groups: year, paper (optional), question (optional).
+ */
+const ID_PATTERN = /^(\d{4})(?:[\s-]*s?([1-3]))?(?:[\s-]*q?(\d{1,2}))?$/i;
+
+/**
+ * Build a test function for a search query.
+ * - Something shaped like a question ID matches that year / paper / question exactly.
+ * - Anything else matches tags containing the text (case-insensitive).
+ */
+function makeMatcher(query) {
+  const text = query.trim().toLowerCase();
+  if (!text) return () => true;
+
+  const id = text.match(ID_PATTERN);
+  if (id) {
+    const [, year, paper, question] = id.map(Number);
+    return q =>
+      q.year === year &&
+      (!paper    || q.paper === paper) &&
+      (!question || q.question === question);
+  }
+
+  return q => q.tags.some(tag => tag.toLowerCase().includes(text));
+}
+
+/** Filter the sidebar to the questions matching the search box. */
+function applySearch() {
+  const matches = makeMatcher(searchEl.value);
+  visible = questions.filter(matches);
+  const visibleIds = new Set(visible.map(questionId));
+
+  for (const link of listEl.querySelectorAll(".paper-list__q")) {
+    link.hidden = !visibleIds.has(link.dataset.id);
+  }
+  // Hide papers, then years, that have nothing left to show.
+  for (const group of listEl.querySelectorAll(".paper-list__paper-group, .paper-list__year-group")) {
+    group.hidden = !group.querySelector(".paper-list__q:not([hidden])");
+  }
+
+  const filtering = searchEl.value.trim() !== "";
+  countEl.hidden = !filtering;
+  countEl.textContent = visible.length === 0
+    ? "No matching questions"
+    : `${visible.length} question${visible.length === 1 ? "" : "s"}`;
+
+  route(); // previous/next depend on what is visible
+}
+
+function searchFor(text) {
+  searchEl.value = text;
+  applySearch();
+}
+
+searchEl.addEventListener("input", applySearch);
+searchEl.addEventListener("keydown", e => {
+  if (e.key === "Escape") searchFor("");
+});
+
 // ─── Sidebar ──────────────────────────────────────────────────────────────────
 
 /** Build the year → paper → question-button list. */
 function renderSidebar() {
   listEl.replaceChildren();
 
-  let currentYear = null;
-  let currentPaper = null;
+  let yearGroup = null;
+  let paperGroup = null;
   let grid = null;
 
   for (const q of questions) {
-    if (q.year !== currentYear) {
-      currentYear = q.year;
-      currentPaper = null;
-      listEl.append(el("h2", "paper-list__year", String(q.year)));
+    if (!yearGroup || yearGroup.dataset.year !== String(q.year)) {
+      yearGroup = el("section", "paper-list__year-group");
+      yearGroup.dataset.year = q.year;
+      yearGroup.append(el("h2", "paper-list__year", String(q.year)));
+      listEl.append(yearGroup);
+      paperGroup = null;
     }
-    if (q.paper !== currentPaper) {
-      currentPaper = q.paper;
-      listEl.append(el("h3", "paper-list__paper", `Paper ${ROMAN[q.paper] ?? q.paper}`));
+    if (!paperGroup || paperGroup.dataset.paper !== String(q.paper)) {
+      paperGroup = el("div", "paper-list__paper-group");
+      paperGroup.dataset.paper = q.paper;
       grid = el("div", "paper-list__grid");
-      listEl.append(grid);
+      paperGroup.append(el("h3", "paper-list__paper", `Paper ${ROMAN[q.paper] ?? q.paper}`), grid);
+      yearGroup.append(paperGroup);
     }
 
     const link = el("a", "paper-list__q", String(q.question));
     link.href = `#${questionId(q)}`;
     link.dataset.id = questionId(q);
-    link.title = questionId(q);
+    link.title = [questionId(q), ...q.tags].join("\n");
     grid.append(link);
   }
 }
 
 function highlightInSidebar(id) {
   listEl.querySelector(".active")?.classList.remove("active");
-  const link = listEl.querySelector(`[data-id="${id}"]`);
+  const link = id && listEl.querySelector(`[data-id="${id}"]`);
   if (link) {
     link.classList.add("active");
     link.scrollIntoView({ block: "nearest" });
@@ -76,15 +151,30 @@ function highlightInSidebar(id) {
 
 // ─── Viewer ───────────────────────────────────────────────────────────────────
 
-function showQuestion(index) {
-  const q = questions[index];
+/**
+ * The list Previous/Next walk through: the search results when the current
+ * question is one of them, otherwise every question.
+ */
+function navigationList(q) {
+  return visible.includes(q) ? visible : questions;
+}
+
+function showQuestion(q) {
   const id = questionId(q);
+  const list = navigationList(q);
+  const index = list.indexOf(q);
 
   const title = el("h1", "question-title",
     `${q.year} · Paper ${ROMAN[q.paper] ?? q.paper} · Q${q.question}`);
 
   const tags = el("div", "tags");
-  for (const tag of q.tags) tags.append(el("span", "tag", tag));
+  for (const tag of q.tags) {
+    const chip = el("button", "tag", tag);
+    chip.type = "button";
+    chip.title = `Show all questions tagged “${tag}”`;
+    chip.addEventListener("click", () => searchFor(tag));
+    tags.append(chip);
+  }
 
   const img = el("img");
   img.src = imagePath(q);
@@ -92,13 +182,19 @@ function showQuestion(index) {
   const card = el("div", "question-content");
   card.append(img);
 
-  const prev = navLink(index - 1, "← Previous");
-  const next = navLink(index + 1, "Next →");
   const nav = el("div", "question-nav");
-  nav.append(prev, next);
+  nav.append(navLink(list[index - 1], "← Previous"), navLink(list[index + 1], "Next →"));
 
-  viewerEl.replaceChildren(title, tags, card, solutionSection(q), nav);
-  viewerEl.parentElement.scrollTop = 0;
+  // Re-rendering the same question (e.g. after a search) keeps the scroll
+  // position and an open solution; a new question starts at the top.
+  const sameQuestion = viewerEl.dataset.id === id;
+  const solution = sameQuestion
+    ? viewerEl.querySelector(".solution, .solution-missing")
+    : solutionSection(q);
+
+  viewerEl.replaceChildren(title, tags, card, solution, nav);
+  viewerEl.dataset.id = id;
+  if (!sameQuestion) viewerEl.parentElement.scrollTop = 0;
   document.title = `${id} · STEP Questions`;
   highlightInSidebar(id);
 }
@@ -111,15 +207,13 @@ function solutionSection(q) {
   const pages = q.solutions ?? [];
   if (!pages.length) return el("p", "solution-missing", "No solution yet.");
 
+  const label = `Show solution (${pages.length} page${pages.length === 1 ? "" : "s"})`;
   const details = el("details", "solution");
-  const summary = el("summary", "btn",
-    `Show solution (${pages.length} page${pages.length === 1 ? "" : "s"})`);
+  const summary = el("summary", "btn", label);
   details.append(summary);
 
   details.addEventListener("toggle", () => {
-    summary.textContent = details.open
-      ? "Hide solution"
-      : `Show solution (${pages.length} page${pages.length === 1 ? "" : "s"})`;
+    summary.textContent = details.open ? "Hide solution" : label;
     if (!details.open || details.querySelector("img")) return;
     pages.forEach((src, i) => {
       const img = el("img");
@@ -133,9 +227,8 @@ function solutionSection(q) {
   return details;
 }
 
-/** A link to the question at `index`, or a disabled placeholder at either end. */
-function navLink(index, label) {
-  const q = questions[index];
+/** A link to question `q`, or a disabled placeholder when there is none. */
+function navLink(q, label) {
   if (!q) {
     const span = el("span", "btn btn--disabled", label);
     span.setAttribute("aria-disabled", "true");
@@ -148,6 +241,7 @@ function navLink(index, label) {
 
 function showEmpty(message) {
   viewerEl.replaceChildren(el("p", "viewer__empty", message));
+  delete viewerEl.dataset.id;
   document.title = "STEP Questions";
   highlightInSidebar(null);
 }
@@ -159,20 +253,22 @@ function route() {
   const id = decodeURIComponent(location.hash.slice(1));
   if (!id) return showEmpty("← Select a question to begin");
 
-  const index = questions.findIndex(q => questionId(q) === id);
-  if (index === -1) return showEmpty(`No question called “${id}”.`);
-  showQuestion(index);
+  const q = findById(id);
+  if (!q) return showEmpty(`No question called “${id}”.`);
+  showQuestion(q);
 }
 
 function step(delta) {
-  const id = location.hash.slice(1);
-  const index = questions.findIndex(q => questionId(q) === id);
-  const target = questions[index + delta];
-  if (index !== -1 && target) location.hash = questionId(target);
+  const q = findById(location.hash.slice(1));
+  if (!q) return;
+  const list = navigationList(q);
+  const target = list[list.indexOf(q) + delta];
+  if (target) location.hash = questionId(target);
 }
 
 document.addEventListener("keydown", e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.target.closest("input, textarea")) return; // let the search box use arrows
   if (e.key === "ArrowLeft")  step(-1);
   if (e.key === "ArrowRight") step(+1);
 });
@@ -211,7 +307,7 @@ async function init() {
     b.year - a.year || a.paper - b.paper || a.question - b.question);
 
   renderSidebar();
-  route();
+  applySearch(); // also shows the question named in the URL
 }
 
 init();

@@ -16,6 +16,11 @@
     </header>
 
     <nav class="sidebar" aria-label="Questions by year and paper">
+      <div class="sidebar__search">
+        <input type="search" id="search" placeholder="Search: 2021 S2, or a topic…"
+               aria-label="Search by question or topic" autocomplete="off">
+        <p id="search-count" class="search-count" hidden></p>
+      </div>
       <div id="paper-list" class="paper-list"></div>
     </nav>
 
