@@ -7,8 +7,11 @@ A database of STEP maths questions, with homemade solutions. Live at steppaper.c
 It is a static site with no build step. From this folder:
 
 ```bash
-python3 -m http.server 8000
+python3 scripts/serve.py
 ```
+
+(Like Firebase, it serves `index.html` for every page path such as `/2021-S2-Q8`;
+plain `python3 -m http.server` would return 404 for those.)
 
 Then open http://localhost:8000.
 
@@ -23,14 +26,24 @@ Then open http://localhost:8000.
   by `tag_generator.py`.
 - `data/topics.json`: the topics the site shows, each a group of those tags. Edit it
   to rename, merge or split topics.
-- `data/paper_links.json`: official mark schemes and examiners' reports per paper.
-  Papers without an entry link to OCR's STEP page.
+- `data/question_text.json`: each question's text (maths as LaTeX) and a one-line
+  summary. Used for search, the table, screen readers and search engines.
+  Made with Claude Haiku through the Batch API by `scripts/extract_text_claude.py`
+  (run `ant auth login` or set `ANTHROPIC_API_KEY` first), or with Gemini by
+  `scripts/extract_text.py`. Both share the prompt and a display check in
+  `scripts/text_common.py`, and only redo questions that are missing or fail the check.
+- `sitemap.xml`: every page, for search engines; written by `generate_questions.py`.
+- `data/paper_links.json`: examiners' reports, mark schemes and worked solutions per
+  paper (2008–2022, as hosted by Physics & Maths Tutor), and the report page where each
+  question's comments start. Made by `scripts/build_paper_links.py` (needs `pip install pypdf`),
+  which checks every link and reads the reports to find the pages. Papers without an
+  entry (2023 onwards, Paper I from 2020) link to OCR's STEP page.
 
 Pages, by URL:
 
-- `#2021-S2-Q1`: one question.
-- `#2021-S2`: a whole paper on one page, ready to print.
-- `#search/integration paper III`: a search; the words it understands are listed in `js/search.js`.
+- `/2021-S2-Q1`: one question.
+- `/2021-S2`: a whole paper on one page, ready to print.
+- `/?q=integration+paper+III`: a search; the words it understands are listed in `js/search.js`.
 
 ## Deploy
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://steppaper.co.uk/sitemap.xml

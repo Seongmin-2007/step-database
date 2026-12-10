@@ -1,21 +1,23 @@
 /**
  * STEP question browser.
  *
- * Views, chosen by the URL hash:
- *   (empty)            every question, with the search box and browse index
- *   #search/<words>    the same, searched (see js/search.js for the words)
- *   #topic/integration an older link: the same as #search/integration
- *   #2021-S2           a whole paper on one page, ready to print
- *   #2021-S2-Q1        one question: image, topics, solution
+ * Pages, by URL path (every path serves index.html; see firebase.json):
+ *   /                  every question, with the search box and browse index
+ *   /?q=<words>        the same, searched (see js/search.js for the words)
+ *   /2021-S2           a whole paper on one page, ready to print
+ *   /2021-S2-Q1        one question: image, text, topics, solution
+ * Older #2021-S2-Q1 / #search/... / #topic/... links are redirected.
  *
  * Data:
  *   data/questions.json      the questions and their solution pages
  *   data/question_tags.json  Gemini's tags per question (optional)
  *   data/topics.json         the site's topics, each a group of those tags
- *   data/paper_links.json    official mark schemes / reports per paper (optional)
+ *   data/paper_links.json    examiners' reports, mark schemes, solutions and report pages (optional)
+ *   data/question_text.json  each question's text and one-line summary (optional,
+ *                            made by scripts/extract_text.py)
  */
 
-import { createSearch } from "./search.js";
+import { createSearch, searchableText } from "./search.js";
 
 const ROMAN = { 1: "I", 2: "II", 3: "III" };
 const OCR_STEP_PAGE = "https://www.ocr.org.uk/students/step-mathematics/";
@@ -32,6 +34,20 @@ let topics = [];
 let search = null;
 const slugOf = name => name.toLowerCase().replace(/ and /g, " ").replace(/[^a-z0-9]+/g, "-");
 
+/** Every question's searchable text joined, to tell whether a word appears anywhere. */
+let corpus = "";
+let hasText = false;
+
+const SITE = "https://steppaper.co.uk";
+const DEFAULT_DESCRIPTION = document.querySelector('meta[name="description"]').content;
+
+/** Title, description and canonical URL for the page being shown. */
+function setPage(title, description = DEFAULT_DESCRIPTION, path = location.pathname) {
+  document.title = title;
+  document.querySelector('meta[name="description"]').content = description;
+  document.querySelector('link[rel="canonical"]').href = SITE + path;
+}
+
 /** { "2021-S2": { "Mark scheme": url, ... } } */
 let paperLinkData = {};
 
@@ -39,7 +55,7 @@ let paperLinkData = {};
 let query = "";
 
 /** Where "All questions" goes back to, and which row to scroll to there. */
-let archiveHash = "#";
+let archiveUrl = "/";
 let lastViewedId = null;
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -89,12 +105,18 @@ function plural(n, word) {
   return `${n} ${word}${n === 1 ? "" : "s"}`;
 }
 
-function searchHash(text) {
-  return text.trim() ? `#search/${encodeURIComponent(text.trim())}` : "#";
+function searchUrl(text) {
+  return text.trim() ? `/?q=${encodeURIComponent(text.trim()).replace(/%20/g, "+")}` : "/";
+}
+
+/** Go to a page of this site without reloading. */
+function navigate(url) {
+  history.pushState(null, "", url);
+  route();
 }
 
 function topicLink(name) {
-  return link(searchHash(name.toLowerCase()), name);
+  return link(searchUrl(name.toLowerCase()), name);
 }
 
 // ─── Theme ────────────────────────────────────────────────────────────────────
@@ -121,15 +143,15 @@ updateThemeButton();
 
 /** The questions the current search lets through, and the parsed search. */
 function results() {
-  const parsed = search.parse(query);
+  const parsed = search.parse(query, { isTextWord: word => corpus.includes(` ${word}`) });
   return { parsed, list: questions.filter(q => search.matches(q, parsed)) };
 }
 
 // ─── Archive view ─────────────────────────────────────────────────────────────
 
 function showArchive() {
-  archiveHash = searchHash(query);
-  document.title = query.trim() ? `${query.trim()} · STEP Questions` : "STEP Questions";
+  archiveUrl = searchUrl(query);
+  setPage(query.trim() ? `${query.trim()} · STEP Questions` : "STEP Questions", undefined, "/");
   introEl.hidden = false;
 
   const input = el("input", "search__input");
@@ -156,9 +178,9 @@ function showArchive() {
   function setQuery(text, { fromInput = false } = {}) {
     query = text;
     if (!fromInput) input.value = text;
-    archiveHash = searchHash(query);
-    history.replaceState(null, "", archiveHash === "#" ? location.pathname : archiveHash);
-    document.title = query.trim() ? `${query.trim()} · STEP Questions` : "STEP Questions";
+    archiveUrl = searchUrl(query);
+    history.replaceState(null, "", archiveUrl);
+    setPage(query.trim() ? `${query.trim()} · STEP Questions` : "STEP Questions", undefined, "/");
     refresh();
   }
 
@@ -180,7 +202,7 @@ function showArchive() {
   function describe(parsed, list) {
     const parts = [];
     if (parsed.code) {
-      if (list.length) parts.push("Question ", link(`#${parsed.code}`, parsed.code), ".");
+      if (list.length) parts.push("Question ", link(`/${parsed.code}`, parsed.code), ".");
       else parts.push(`There is no question ${parsed.code}.`);
     } else if (search.isEmpty(parsed)) {
       parts.push(`All ${list.length} questions.`);
@@ -190,7 +212,7 @@ function showArchive() {
     if (query.trim()) parts.push(" ", textButton("Clear", () => { setQuery(""); input.focus(); }));
     if (list.length > 1) {
       parts.push(" · ", textButton("Pick one for me", () => {
-        location.hash = questionId(list[Math.floor(Math.random() * list.length)]);
+        navigate(`/${questionId(list[Math.floor(Math.random() * list.length)])}`);
       }));
     }
     return parts;
@@ -204,7 +226,7 @@ function showArchive() {
                              topic.toLowerCase()));
     for (const { word, suggestion } of parsed.unknown) {
       if (out.length) out.push(" ");
-      out.push(`Didn't recognise “${word}”.`);
+      out.push(hasText ? `No question mentions “${word}”, so it was left out.` : `Didn't recognise “${word}”.`);
       if (suggestion) {
         out.push(" Did you mean ", textButton(suggestion, () => replaceWord(word, suggestion)), "?");
       }
@@ -226,7 +248,7 @@ function showArchive() {
     if (e.key === "Escape") setQuery("");
     if (e.key === "Enter") {
       const { parsed, list } = results();
-      if (parsed.code && list.length) location.hash = parsed.code;
+      if (parsed.code && list.length) navigate(`/${parsed.code}`);
     }
   });
 
@@ -245,9 +267,9 @@ function showArchive() {
   }
 }
 
-/** "Integration and Inequalities questions from Paper III, 2015–2019, with my solution" */
+/** "Questions on Integration and on Inequalities from Paper III, in 2015–2019, with my solution" */
 function sentenceFor(parsed) {
-  const topicText = parsed.groups.map(g => g.join(" or ")).join(" and ");
+  const topicText = parsed.groups.map(g => g.join(" or ")).join(" and on ");
   const parts = [];
 
   if (parsed.papers.size) {
@@ -269,8 +291,10 @@ function sentenceFor(parsed) {
   const left = [...parsed.excluded].filter(t => !(pureOnly && applied.includes(t)));
   if (left.length) parts.push(`without ${left.join(" or ")}`);
   if (parsed.withSolution) parts.push("with my solution");
+  const terms = [...parsed.words, ...parsed.phrases].map(t => `“${t}”`);
+  if (terms.length) parts.push(`mentioning ${terms.join(" and ")}`);
 
-  const subject = topicText ? `${topicText} questions` : "Questions";
+  const subject = topicText ? `Questions on ${topicText}` : "Questions";
   return [subject, parts.join(", ")].filter(Boolean).join(" ");
 }
 
@@ -339,7 +363,7 @@ function archiveTable(list) {
   const table = el("table", "archive__table");
   const head = el("thead");
   const headRow = el("tr");
-  for (const [label, cls] of [["Question", "col-code"], ["Topics", "col-topics"], ["Solution", "col-sol"]]) {
+  for (const [label, cls] of [["Question", "col-code"], [hasText ? "About" : "Topics", "col-topics"], ["Solution", "col-sol"]]) {
     headRow.append(el("th", cls, label));
   }
   head.append(headRow);
@@ -354,7 +378,7 @@ function archiveTable(list) {
       th.colSpan = 3;
       th.scope = "rowgroup";
       if (q.year !== year) th.append(el("span", "archive__year", String(q.year)));
-      th.append(link(`#${paperId(q)}`, paperName(q.paper)));
+      th.append(link(`/${paperId(q)}`, paperName(q.paper)));
       label.append(th);
       body.append(label);
       table.append(body);
@@ -366,15 +390,23 @@ function archiveTable(list) {
     const row = el("tr");
     row.id = `row-${id}`;
     const code = el("td", "col-code");
-    code.append(link(`#${id}`, id));
+    code.append(link(`/${id}`, id));
     row.append(
       code,
-      el("td", "col-topics", q.tags.join(", ")),
+      aboutCell(q),
       el("td", "col-sol", hasSolution(q) ? plural(q.solutions.length, "page") : ""),
     );
     body.append(row);
   }
   return table;
+}
+
+/** What a question is about: its one-line summary (when there is one), then its topics. */
+function aboutCell(q) {
+  const td = el("td", "col-topics");
+  if (q.summary) td.append(el("span", "about__summary", q.summary), " ");
+  td.append(el("span", "about__topics", q.tags.join(", ")));
+  return td;
 }
 
 // ─── Question view ────────────────────────────────────────────────────────────
@@ -393,12 +425,14 @@ function showQuestion(q) {
   const list = navigationList(q);
   const index = list.indexOf(q);
   lastViewedId = id;
-  document.title = `${id} · STEP Questions`;
+  setPage(`STEP ${q.year} ${paperName(q.paper)}, Question ${q.question} (${id}) · STEP Questions`,
+          q.summary ? `STEP ${q.year} ${paperName(q.paper)}, Question ${q.question}: ${q.summary}`
+                    : `STEP ${q.year} ${paperName(q.paper)}, Question ${q.question}, with topics${hasSolution(q) ? " and a worked solution" : ""}.`);
   introEl.hidden = true;
 
   const crumbs = el("p", "crumbs");
-  crumbs.append(link(archiveHash, "All questions"), ` / ${q.year} / `,
-                link(`#${paperId(q)}`, paperName(q.paper)));
+  crumbs.append(link(archiveUrl, "All questions"), ` / ${q.year} / `,
+                link(`/${paperId(q)}`, paperName(q.paper)));
 
   const heading = el("h1", "page__title", id);
 
@@ -413,8 +447,8 @@ function showQuestion(q) {
   nav.append(navLink(list[index - 1], "prev"), navLink(list[index + 1], "next"));
 
   const article = el("article", "question");
-  article.append(crumbs, heading, topicsLine, questionFigure(q),
-                 solutionSection(q), nav, paperLinks(q));
+  article.append(crumbs, heading, topicsLine, questionFigure(q), textVersion(q),
+                 solutionSection(q), examinersLine(q), nav, paperLinks(q));
 
   mainEl.replaceChildren(article);
   window.scrollTo(0, 0);
@@ -424,16 +458,99 @@ function showQuestion(q) {
  * The question image. When it is shown much smaller than it was typeset
  * (on a phone), tapping it opens it full size to zoom and scroll around.
  */
-function questionFigure(q, alt = `STEP ${q.year} ${paperName(q.paper)}, Question ${q.question}`) {
+function questionFigure(q, alt = `STEP ${q.year} ${paperName(q.paper)}, Question ${q.question}` +
+                                (q.summary ? `: ${q.summary}` : "")) {
   const figure = el("figure", "question__figure");
   const img = el("img");
-  img.src = q.file;
+  img.src = `/${q.file}`;
   img.alt = alt;
   img.addEventListener("click", () => {
     if (img.clientWidth < 700) openFullSize(img);
   });
   figure.append(img);
   return figure;
+}
+
+/**
+ * The question as text, folded under the image: for screen readers, copying,
+ * and search engines. Maths is rendered with KaTeX, loaded the first time it
+ * is opened (KaTeX also writes MathML, which screen readers read aloud).
+ */
+function textVersion(q) {
+  if (!q.text) return "";
+  const details = el("details", "as-text");
+  details.append(el("summary", "", "Question as text"));
+  const body = el("div", "as-text__body");
+  for (const para of tagEquations(q.text).split(/\n\s*\n/)) {
+    const p = el("p");
+    p.append(...textWithFormatting(para.trim()));
+    body.append(p);
+  }
+  body.append(el("p", "as-text__note",
+    "Transcribed automatically. If it differs from the image, the image is right."));
+  details.append(body);
+  details.addEventListener("toggle", () => {
+    if (details.open && !body.dataset.rendered) {
+      body.dataset.rendered = "yes";
+      renderMaths(body);
+    }
+  });
+  return details;
+}
+
+/** "$$ab + cd \\geqslant bc + ad$$ (*)" → the label inside the equation, as \\tag{*}. */
+function tagEquations(text) {
+  return text.replace(/\$\$([\s\S]+?)\$\$[ \t]*(?:\\q?quad[ \t]*)?\((\*{1,3}|\d{1,2})\)/g,
+    (_, maths, label) => `$$${maths.trim()} \\tag{${label}}$$`);
+}
+
+/**
+ * Text nodes for one paragraph, with \\textit{…}, \\emph{…} and \\textbf{…} outside
+ * the maths turned into <em> and <strong>. Each $…$ / $$…$$ stays whole in one
+ * text node, so KaTeX's auto-render can find it.
+ */
+function textWithFormatting(text) {
+  const nodes = [];
+  for (const part of text.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/)) {
+    if (!part) continue;
+    if (part.startsWith("$")) { nodes.push(document.createTextNode(part)); continue; }
+    let last = 0;
+    for (const m of part.matchAll(/\\(textit|emph|textbf)\{([^{}]*)\}/g)) {
+      nodes.push(document.createTextNode(part.slice(last, m.index)));
+      nodes.push(el(m[1] === "textbf" ? "strong" : "em", "", m[2]));
+      last = m.index + m[0].length;
+    }
+    nodes.push(document.createTextNode(part.slice(last)));
+  }
+  return nodes;
+}
+
+const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist";
+let katexLoading = null;
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = Object.assign(document.createElement("script"), { src, onload: resolve, onerror: reject });
+    document.head.append(script);
+  });
+}
+
+async function renderMaths(container) {
+  katexLoading ??= (async () => {
+    document.head.append(Object.assign(document.createElement("link"),
+      { rel: "stylesheet", href: `${KATEX}/katex.min.css` }));
+    await loadScript(`${KATEX}/katex.min.js`);
+    await loadScript(`${KATEX}/contrib/auto-render.min.js`);
+  })();
+  try {
+    await katexLoading;
+    window.renderMathInElement(container, {
+      delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
+      throwOnError: false,
+    });
+  } catch (e) {
+    console.error("Could not load KaTeX; showing the LaTeX as it is.", e);
+  }
 }
 
 let viewer = null;
@@ -453,6 +570,23 @@ function openFullSize(img) {
   big.alt = img.alt;
   viewer.showModal();
   viewer.scrollTo(0, 0);
+}
+
+/** The examiners' report data for a question's paper, if there is any. */
+function officialFor(year, paper) {
+  const entry = paperLinkData[`${year}-S${paper}`];
+  return entry && entry.links ? entry : null;
+}
+
+/** "What the examiners said about this question", opening the report at its page. */
+function examinersLine(q) {
+  const official = officialFor(q.year, q.paper);
+  const page = official?.pages?.[q.question];
+  if (!page) return document.createDocumentFragment();
+  const p = el("p", "examiners");
+  p.append(link(`${official.report}#page=${page}`, "What the examiners said about this question"),
+           ` (report page ${page}, a PDF on ${official.source})`);
+  return p;
 }
 
 /** Under the question: the rest of its paper, then the ones with solutions. */
@@ -476,7 +610,7 @@ function numberLine(label, list, current, emptyText) {
       b.setAttribute("aria-current", "page");
       p.append(b);
     } else {
-      p.append(link(`#${questionId(o)}`, String(o.question)));
+      p.append(link(`/${questionId(o)}`, String(o.question)));
     }
   }
   return p;
@@ -503,7 +637,7 @@ function solutionSection(q) {
     if (!details.open || details.querySelector("img")) return;
     pages.forEach((src, i) => {
       const img = el("img");
-      img.src = src;
+      img.src = `/${src}`;
       img.alt = `Solution to ${questionId(q)}, page ${i + 1}`;
       img.loading = "lazy";
       details.append(img);
@@ -518,7 +652,7 @@ function solutionSection(q) {
 function navLink(q, direction) {
   if (!q) return el("span");
   const id = questionId(q);
-  const a = link(`#${id}`, direction === "prev" ? `← ${id}` : `${id} →`);
+  const a = link(`/${id}`, direction === "prev" ? `← ${id}` : `${id} →`);
   a.rel = direction;
   return a;
 }
@@ -529,11 +663,12 @@ function showPaper(id) {
   const paper = questions.filter(q => paperId(q) === id);
   if (!paper.length) return showMessage(`There is no paper called “${id}”.`);
   const { year, paper: number } = paper[0];
-  document.title = `${year} ${paperName(number)} · STEP Questions`;
+  setPage(`STEP ${year} ${paperName(number)} · STEP Questions`,
+          `All ${paper.length} questions of STEP ${year} ${paperName(number)} on one page, ready to print.`);
   introEl.hidden = true;
 
   const crumbs = el("p", "crumbs");
-  crumbs.append(link(archiveHash, "All questions"), ` / ${year}`);
+  crumbs.append(link(archiveUrl, "All questions"), ` / ${year}`);
 
   const heading = el("h1", "page__title", `STEP ${year}, ${paperName(number)}`);
 
@@ -542,21 +677,23 @@ function showPaper(id) {
 
   const tools = el("p", "paper__tools");
   tools.append(textButton("Print this paper", () => window.print()));
-  tools.append(" · Mark scheme and examiners' report: ");
-  const official = paperLinkData[id];
-  if (official && Object.keys(official).length) {
-    Object.entries(official).forEach(([label, url], i) => {
+  const official = officialFor(year, number);
+  if (official) {
+    tools.append(" · ");
+    Object.entries(official.links).forEach(([label, url], i) => {
       tools.append(i ? ", " : "", link(url, label));
     });
+    tools.append(official.shared ? ` (one PDF each for all three ${year} papers, on ${official.source})`
+                                 : ` (${Object.keys(official.links).length > 1 ? "PDFs" : "a PDF"} on ${official.source})`);
   } else {
-    tools.append(link(OCR_STEP_PAGE, "OCR's STEP page"));
+    tools.append(" · Mark scheme and examiners' report: ", link(OCR_STEP_PAGE, "OCR's STEP page"));
   }
 
   const list = el("ol", "paper__questions");
   for (const q of paper) {
     const item = el("li", "paper__question");
     const label = el("h2", "paper__label");
-    label.append(link(`#${questionId(q)}`, `Question ${q.question}`));
+    label.append(link(`/${questionId(q)}`, `Question ${q.question}`));
     item.append(label, questionFigure(q, `Question ${q.question}`));
     list.append(item);
   }
@@ -566,45 +703,70 @@ function showPaper(id) {
 }
 
 function showMessage(message) {
-  document.title = "STEP Questions";
+  setPage("STEP Questions");
   introEl.hidden = true;
   const p = el("p", "message", message + " ");
-  p.append(link("#", "Back to all questions."));
+  p.append(link("/", "Back to all questions."));
   mainEl.replaceChildren(p);
 }
 
 // ─── Routing ──────────────────────────────────────────────────────────────────
 
-/** Show whatever the URL hash names. */
+/** Show whatever page the URL names. */
 function route() {
-  const id = decodeURIComponent(location.hash.slice(1));
+  if (redirectOldLink()) return;
+  const path = decodeURIComponent(location.pathname.slice(1)).replace(/\/$/, "");
 
-  if (!id || id.startsWith("search/")) {
-    query = id.slice("search/".length);
+  if (!path || path === "index.html") {
+    query = new URLSearchParams(location.search).get("q") ?? "";
     return showArchive();
   }
-  if (id.startsWith("topic/")) {
-    // Older topic links: search for that topic instead.
-    const topic = topics.find(t => slugOf(t) === id.slice("topic/".length));
-    if (!topic) return showMessage(`There is no topic called “${id.slice(6)}”.`);
-    query = topic.toLowerCase();
-    history.replaceState(null, "", searchHash(query));
-    return showArchive();
-  }
-  if (/^\d{4}-S[1-3]$/.test(id)) return showPaper(id);
+  if (/^\d{4}-S[1-3]$/.test(path)) return showPaper(path);
 
-  const q = findById(id);
-  if (!q) return showMessage(`There is no question called “${id}”.`);
+  const q = findById(path);
+  if (!q) return showMessage(`There is no page called “${path}”.`);
   showQuestion(q);
 }
 
+/** Links from before real URLs: #2021-S2-Q1, #search/words, #topic/slug. */
+function redirectOldLink() {
+  const old = decodeURIComponent(location.hash.slice(1));
+  if (!old) return false;
+  let url = `/${old}`;
+  if (old.startsWith("search/")) url = searchUrl(old.slice("search/".length));
+  if (old.startsWith("topic/")) {
+    const topic = topics.find(t => slugOf(t) === old.slice("topic/".length));
+    url = searchUrl(topic ? topic.toLowerCase() : "");
+  }
+  history.replaceState(null, "", url);
+  route();
+  return true;
+}
+
+function currentQuestion() {
+  return findById(decodeURIComponent(location.pathname.slice(1)));
+}
+
 function step(delta) {
-  const q = findById(decodeURIComponent(location.hash.slice(1)));
+  const q = currentQuestion();
   if (!q) return;
   const list = navigationList(q);
   const target = list[list.indexOf(q) + delta];
-  if (target) location.hash = questionId(target);
+  if (target) navigate(`/${questionId(target)}`);
 }
+
+// Links within the site change the page without reloading it.
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (a.target || a.hasAttribute("download")) return;
+  const url = new URL(a.href);
+  if (url.origin !== location.origin || url.pathname.startsWith("/assets/")) return;
+  e.preventDefault();
+  navigate(url.pathname + url.search);
+});
+
+window.addEventListener("popstate", route);
 
 document.addEventListener("keydown", e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -613,13 +775,16 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") step(+1);
 });
 
-window.addEventListener("hashchange", route);
 
 // ─── Start ────────────────────────────────────────────────────────────────────
 
 async function fetchJson(url) {
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`${url}: ${res.status} ${res.statusText}`);
+  // A missing file comes back as the site's own page (Firebase serves
+  // index.html for every unknown path), so check it really is JSON.
+  if (!res.ok || !res.headers.get("content-type")?.includes("json")) {
+    throw new Error(`${url} is missing`);
+  }
   return res.json();
 }
 
@@ -630,11 +795,12 @@ function topicsFor(tags, topicOfTag) {
 
 async function init() {
   // Only the question list is essential; the rest degrade gracefully.
-  const [questionsResult, tagsResult, topicsResult, linksResult] = await Promise.allSettled([
-    fetchJson("data/questions.json"),
-    fetchJson("data/question_tags.json"),
-    fetchJson("data/topics.json"),
-    fetchJson("data/paper_links.json"),
+  const [questionsResult, tagsResult, topicsResult, linksResult, textResult] = await Promise.allSettled([
+    fetchJson("/data/questions.json"),
+    fetchJson("/data/question_tags.json"),
+    fetchJson("/data/topics.json"),
+    fetchJson("/data/paper_links.json"),
+    fetchJson("/data/question_text.json"),
   ]);
 
   if (questionsResult.status === "rejected") {
@@ -649,6 +815,9 @@ async function init() {
   for (const r of [tagsResult, topicsResult, linksResult]) {
     if (r.status === "rejected") console.error(r.reason);
   }
+  if (textResult.status === "rejected") {
+    console.info("No question text yet. Run scripts/extract_text.py to add it.");
+  }
 
   const tagsByFile = tagsResult.value ?? {};
   const topicGroups = Object.entries(topicsResult.value ?? {}).filter(([name]) => !name.startsWith("_"));
@@ -658,7 +827,18 @@ async function init() {
   paperLinkData = linksResult.value ?? {};
 
   questions = questionsResult.value;
-  for (const q of questions) q.tags = topicsFor(tagsByFile[q.file] ?? [], topicOfTag);
+  const textById = textResult.value ?? {};
+  for (const q of questions) {
+    q.tags = topicsFor(tagsByFile[q.file] ?? [], topicOfTag);
+    const found = textById[questionId(q)];
+    if (found) {
+      q.text = found.text;
+      q.summary = found.summary;
+      q.searchText = searchableText(`${found.text} ${found.summary}`);
+    }
+  }
+  hasText = questions.some(q => q.text);
+  corpus = questions.map(q => q.searchText ?? "").join("\n");
 
   questions.sort((a, b) =>
     b.year - a.year || a.paper - b.paper || a.question - b.question);

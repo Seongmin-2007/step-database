@@ -23,3 +23,6 @@ node_modules/
 # Firebase
 .firebase/
 404.html
+# Claude batch the extraction script is waiting for
+scripts/.text_batch.json
+__pycache__/

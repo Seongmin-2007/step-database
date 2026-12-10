@@ -29,7 +29,7 @@
   /* Colours and their jobs. Contrast is against --paper. */
   --paper:   #ffffff;
   --ink:     #111111;  /* all text                          18.9:1 */
-  --quiet:   #666666;  /* topics in the table, nothing else  5.7:1 */
+  --quiet:   #666666;  /* topics in the table, small notes    5.7:1 */
   --rule:    #cccccc;  /* rules between sections */
   --link:    #0645ad;  /* a place you can go                 8.5:1 */
   --visited: #6b3fa0;  /* a question you have opened before  7.4:1 */
@@ -227,7 +227,8 @@ a:active { color: var(--ink); }
 }
 
 .col-code { width: 144px; white-space: nowrap; }
-.col-topics { color: var(--quiet); }
+.about__summary { display: block; color: var(--ink); }
+.about__topics { color: var(--quiet); }
 .col-sol { width: 96px; text-align: right; white-space: nowrap; }
 
 .archive__table tr.is-last td { background: var(--here); }
@@ -267,6 +268,21 @@ a:active { color: var(--ink); }
   mix-blend-mode: var(--img-blend);
 }
 
+/* The question as text, folded under the image. */
+.as-text summary {
+  padding-top: var(--space-3);
+  color: var(--link);
+  cursor: pointer;
+}
+
+.as-text summary:hover { text-decoration: underline; }
+
+.as-text__body p { margin-top: var(--space-3); }
+
+.as-text__body .katex { font-size: 1.05em; }   /* KaTeX's maths sits a touch small beside Computer Modern */
+
+.as-text__note { font-size: var(--text-sm); color: var(--quiet); }
+
 .solution {
   margin-top: var(--space-4);
   border-top: 1px solid var(--rule);
@@ -291,6 +307,8 @@ a:active { color: var(--ink); }
   padding-top: var(--space-3);
   border-top: 1px solid var(--rule);
 }
+
+.examiners { margin-top: var(--space-4); }
 
 .paper-links {
   margin-top: var(--space-5);

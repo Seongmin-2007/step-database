@@ -64,3 +64,16 @@ all_questions.sort(key=lambda x: (x['year'], x['paper'], x['question']))
 # Write JSON
 with open(OUTPUT_FILE, "w") as f:
     json.dump(all_questions, f, indent=2)
+
+# Sitemap for search engines: the home page, every paper and every question.
+SITE = "https://steppaper.co.uk"
+papers = sorted({(q["year"], q["paper"]) for q in all_questions})
+urls = ["/"]
+urls += [f"/{year}-S{paper}" for year, paper in papers]
+urls += [f"/{q['year']}-S{q['paper']}-Q{q['question']}" for q in all_questions]
+with open("sitemap.xml", "w") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
+    f.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
+    for url in urls:
+        f.write(f"  <url><loc>{SITE}{url}</loc></url>\n")
+    f.write("</urlset>\n")

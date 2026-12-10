@@ -12,9 +12,11 @@
  *   no / without mechanics        leave a topic out
  *   pure                          leave out mechanics and probability
  *   with solution                 has my solution
+ *   cauchy, "show that"           words or "quoted phrases" in the question text
+ *                                 (when data/question_text.json has it)
  *
- * Anything not understood is reported back, with a suggestion when it looks
- * like a typo. This module has no DOM code, so it can be tested on its own.
+ * Any other word is searched for in the questions' text. A word that is in no
+ * question is reported back, with a suggestion when it looks like a typo. This module has no DOM code, so it can be tested on its own.
  */
 
 /** Everyday words that point to a topic but are not in its name or tags. */
@@ -33,7 +35,8 @@ const ALIASES = {
 const APPLIED = ["Mechanics", "Probability and statistics"];
 
 const FILLER = new Set(["and", "the", "a", "an", "of", "on", "in", "all", "any",
-  "questions", "question", "only", "with", "has", "have", "my", "step", "paper", "papers", "from"]);
+  "questions", "question", "only", "with", "has", "have", "my", "step", "paper", "papers", "from",
+  "to", "is", "are", "be", "it", "as", "at", "by", "for", "if", "about"]);
 const NEGATE = new Set(["no", "not", "without", "except", "excluding", "nor"]);
 const SOLUTION = new Set(["solution", "solutions", "solved", "answer", "answers"]);
 const ROMAN = { i: 1, ii: 2, iii: 3 };
@@ -105,15 +108,28 @@ export function createSearch(topicGroups) {
     return best;
   }
 
-  function parse(query) {
+  /**
+   * @param isTextWord  (word) => true if some question's text contains it.
+   *                    Without it, words that aren't understood are reported.
+   */
+  function parse(query, { isTextWord = () => false } = {}) {
     const result = {
       code: null,
       years: new Set(), ranges: [], yearMin: null, yearMax: null,
       papers: new Set(), numbers: new Set(),
       groups: [], excluded: new Set(), pure: false, withSolution: false,
+      words: [],      // searched for in the question text
+      phrases: [],    // "quoted phrases", searched for as they are
       unknown: [],    // [{ word, suggestion }]
       ambiguous: [],  // [{ word, topics }]
     };
+
+    // "Quoted phrases" first, so their words aren't read as topics.
+    query = query.replace(/["“”]([^"“”]+)["“”]?/g, (_, phrase) => {
+      const clean = searchableText(phrase).trim();
+      if (clean) result.phrases.push(clean);
+      return " ";
+    });
 
     const t = query.toLowerCase()
       .replace(/[–—]/g, "-")
@@ -200,7 +216,11 @@ export function createSearch(topicGroups) {
             either = false;
           }
         }
-        if (!matched) result.unknown.push({ word: w, suggestion: suggest(w) });
+        if (!matched) {
+          const term = searchableText(w).trim();   // "cauchy-schwarz" → "cauchy schwarz"
+          if (term && isTextWord(term)) result.words.push(term);
+          else result.unknown.push({ word: w, suggestion: suggest(w) });
+        }
       }
     }
 
@@ -221,6 +241,10 @@ export function createSearch(topicGroups) {
     if (!s.groups.every(group => group.some(topic => q.tags.includes(topic)))) return false;
     if (q.tags.some(topic => s.excluded.has(topic))) return false;
     if (s.withSolution && !(q.solutions ?? []).length) return false;
+    if (s.words.length || s.phrases.length) {
+      if (!q.searchText) return false;
+      if (![...s.words, ...s.phrases].every(term => q.searchText.includes(` ${term}`))) return false;
+    }
     return true;
   }
 
@@ -228,8 +252,20 @@ export function createSearch(topicGroups) {
   function isEmpty(s) {
     return !s.code && !s.years.size && !s.ranges.length && s.yearMin === null &&
       s.yearMax === null && !s.papers.size && !s.numbers.size && !s.groups.length &&
-      !s.excluded.size && !s.withSolution;
+      !s.excluded.size && !s.withSolution && !s.words.length && !s.phrases.length;
   }
 
   return { parse, matches, isEmpty, APPLIED };
+}
+
+/**
+ * Question text made searchable: lower case, LaTeX commands kept as words
+ * (\\cos → cos), braces and other markup turned into spaces.
+ */
+export function searchableText(text) {
+  return " " + text.toLowerCase()
+    .replace(/\\(textit|textbf|emph|text|mathrm|mathbf|tag)\b/g, " ")  // markup, not words
+    .replace(/\\([a-z]+)/g, " $1 ")
+    .replace(/[^a-z0-9\u00c0-\u024f\u0370-\u03ff]+/g, " ")
+    .replace(/\s+/g, " ") + " ";
 }
