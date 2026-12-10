@@ -51,8 +51,8 @@ people who don't.
 
 ### The browse index
 
-Rows of clickable words: **Topics** (with "Pure only"), **Papers**, **Years**,
-**Difficulty** (Easy · Medium · Hard). Each shows how many of the current results
+Rows of clickable words: **Topics** (with "Pure only"), **Difficulty** (Easy ·
+Medium · Hard), **Papers**, **Years**, in the order people reach for them. Each shows how many of the current results
 it would leave, and entries that would leave none disappear. Clicking one adds
 its words to the search box, so the box is always the single source of truth.
 
@@ -61,11 +61,12 @@ its words to the search box, so the box is always the single source of truth.
 - **Difficulty is three bands, not five numbers**, because "easy / medium /
   hard" is a choice a beginner can make; "difficulty 2" needs the scale
   explained. Exact numbers still work in the box ("difficulty 4", "difficulty 2-3").
+- **The only place difficulty is offered before a question is opened.** It is for
+  choosing what to practise; nothing shows a question's rating next to it.
 
 ### The table
 
-Columns: **Question** (the code), **About** (the one-line summary), **Difficulty**
-(1 to 5). Grouped by year and paper, newest first, with each paper's heading
+Columns: **Question** (the code) and **About** (the one-line summary). Grouped by year and paper, newest first, with each paper's heading
 linking to the whole paper.
 
 - **Summary, not topics, in the About column.** Showing both made two lines per
@@ -73,9 +74,15 @@ linking to the whole paper.
   question's page.
 - **Searched words are highlighted** in the summaries, so each row shows why it
   matched.
-- **On phones** each row becomes two lines: the code and "Difficulty 3", then the
-  summary. The column headings are hidden there, which is why "Difficulty" is
-  written out in each row.
+- **No difficulty column.** A number seen before you start changes how you
+  approach a question: a 5 can put you off trying, and struggling with a 1 feels
+  worse than not knowing. The exam never tells you either.
+- **Summaries never give the method away.** They say what the question is about
+  and what it asks ("Areas between e⁻ˣ and e⁻ˣ sin x, and their infinite sum"),
+  not how to do it ("summed as a geometric series"), unless the question itself
+  names the method. The methods are kept as hidden keywords, so searching
+  "geometric series" still finds it.
+- **On phones** each row becomes two lines: the code, then the summary.
 - **Coming back from a question** scrolls the table to the row you opened and
   highlights it, with your search kept.
 
@@ -106,11 +113,14 @@ with a heading, a one-line introduction and a title of its own.
 Top to bottom, in the order a student needs them:
 
 1. **Where you are:** All questions / 2019 / Paper II.
-2. **The code** as the heading (2019-S2-Q12), then the **one-line summary**.
-3. **Topics** (each linking to its topic page) and **"Difficulty 1 of 5"**, in grey
-   so it informs without shouting.
+2. **The code** as the heading (2019-S2-Q12).
+3. **Topics**, each linking to its topic page.
 4. **The question itself**, as the original typeset image. On a phone, tapping it
-   opens it full size to zoom and scroll around.
+   opens it full size to zoom and scroll around, and a line under it says so.
+
+No summary and no difficulty here: the question is right below, so the summary
+only repeats it, and either can tell you how hard it is or how to start before you
+have tried. The summary is still the page's title in Google and the row in the list.
 5. **"Question as text"**, folded: for copying, screen readers and search
    engines. Says it was transcribed automatically and the image wins if they differ.
 6. **The solution** (below).
@@ -123,12 +133,13 @@ Top to bottom, in the order a student needs them:
 
 ### The worked solution
 
-- **Revealed a part at a time.** "Show solution" opens part (i) and turns into
-  "Show part (i) (ii) (iii) · all". Each part opens and closes on its own, and
+- **Revealed a part at a time.** The row "Show part (i) (ii) (iii) · all" is there
+  from the start, so you can check part (ii) without opening part (i). Each part opens and closes on its own, and
   they always appear in order. Questions with one part just get Show / Hide.
   *Why:* the point of a solution is to check your work or get unstuck without
   spoiling the parts you haven't tried yet.
-- **The difficulty's reason appears only once every part is open.** The reason
+- **The difficulty, with its reason, appears only once every part is open**, at the
+  end of the solution: by then it can't put you off or give anything away. The reason
   often names a later part's method ("(iii) is the standard bound …"), so showing
   it with part (i) gave part (iii) away. *(Fixed during this review.)*
 - **Honest about being AI-written.** "Solution, written by AI" in the heading; at
@@ -209,7 +220,7 @@ told not to index worksheets, since every question already has its own page.
 ### Search engines
 
 - **A plain HTML page for every question, paper and topic** (672 pages), built at
-  each deploy, with the title, summary, topics, difficulty, question text, worked
+  each deploy, with the title, summary, topics, question text, worked
   solution and examiners' points, so Google sees the content without running
   JavaScript. Visitors get the interactive page on top.
 - **Titles match how people search:** "STEP 2 2021 Question 4 (2021-S2-Q4)", with
@@ -267,20 +278,16 @@ during this review; the rest are proposals.
 - **Maths size in the examiners' points:** it rendered larger than the text around
   it; it now matches the solution and question text.
 
-### Worth doing (small, clear gain, no new clutter)
+### Done after the review
 
-1. **Show the part buttons from the start.** Today the first view says "Show
-   solution", and only after clicking does it become "Show part (i) (ii) (iii)".
-   Someone wanting to check just part (ii) has to open part (i) first. Storing
-   each question's part labels in the small index loaded with the page would let
-   the row appear straight away.
-2. **"Tap to enlarge" under the question image, on phones only.** On a 390px
-   screen the question is small, and nothing says tapping it opens it full size.
-3. **Order the browse rows by how often people use them:** Topics, Difficulty,
-   Papers, Years. Difficulty is currently last, below eighteen year links.
-4. **Tidy the difficulty reasons' maths.** Some use plain text such as
-   `(1+1/n)^n`, which looks rough next to the typeset solution. A cheap AI pass can
-   put them in `$…$`.
+1. **Part buttons from the start**, from a small index of each question's parts
+   loaded with the list (`data/solution_index.json`).
+2. **"Tap the question to enlarge it."** under the image, on phones only.
+3. **Browse rows reordered:** Topics, Difficulty, Papers, Years.
+4. **Difficulty reasons' maths** put in `$…$` (109 reasons).
+5. **Difficulty and summaries kept off the question page and list**, and summaries
+   rewritten so they never give the method away (190 of 608 changed), with the
+   methods moved into hidden search keywords.
 
 ### Worth considering (more work, or a judgement call)
 
