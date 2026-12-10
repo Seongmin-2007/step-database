@@ -24,7 +24,9 @@ Then open http://localhost:8000.
   `timer.js`, `keys.js`, `maths.js`, `fullsize.js`, `theme.js`). A new page is a new file in
   `js/views/` plus one line in `js/router.js`.
 - `data/questions.json`: the questions and their solution pages, generated from the
-  image folders by `generate_questions.py` (CI runs it on every push to `main`).
+  image folders by `generate_questions.py`. The deploy runs it again, so the live site is
+  always current; after adding images, run it yourself and commit the result so your copy
+  matches.
 - `assets/images/questions/{year}/S{paper}/Q{n}.png`: question images.
 - `assets/images/solutions/{year}/S{paper}/Q{n}-{k}.jpg`: solution pages.
 - `data/question_tags.json`: topic tags for each question, generated with Gemini
