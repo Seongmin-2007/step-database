@@ -1,0 +1,4293 @@
+{
+ "_about": "For each question, the ideas (methods) it needs, from the list in data/ideas.json: \"key\" are the ideas the question is built around (at most 2), \"uses\" ideas used along the way (at most 3). Tagged with Claude Haiku from the question text and the start of the worked solution; spot-checked.",
+ "2008-S1-Q1": {
+  "key": [
+   "contradiction"
+  ],
+  "uses": []
+ },
+ "2008-S1-Q10": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": []
+ },
+ "2008-S1-Q11": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "moments",
+   "trig-identities"
+  ]
+ },
+ "2008-S1-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2008-S1-Q13": {
+  "key": [
+   "counting"
+  ],
+  "uses": []
+ },
+ "2008-S1-Q2": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2008-S1-Q3": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": []
+ },
+ "2008-S1-Q4": {
+  "key": [],
+  "uses": []
+ },
+ "2008-S1-Q5": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": []
+ },
+ "2008-S1-Q6": {
+  "key": [
+   "integration-by-parts"
+  ],
+  "uses": []
+ },
+ "2008-S1-Q7": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2008-S1-Q8": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": []
+ },
+ "2008-S1-Q9": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": [
+   "implicit-parametric"
+  ]
+ },
+ "2008-S2-Q1": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "discriminant"
+  ]
+ },
+ "2008-S2-Q10": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2008-S2-Q11": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "momentum-collisions"
+  ]
+ },
+ "2008-S2-Q12": {
+  "key": [
+   "expectation-indicators"
+  ],
+  "uses": [
+   "distributions"
+  ]
+ },
+ "2008-S2-Q13": {
+  "key": [
+   "conditional-probability"
+  ],
+  "uses": []
+ },
+ "2008-S2-Q2": {
+  "key": [
+   "partial-fractions"
+  ],
+  "uses": [
+   "geometric-series"
+  ]
+ },
+ "2008-S2-Q3": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "contradiction",
+   "inequalities"
+  ]
+ },
+ "2008-S2-Q4": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": [
+   "vectors"
+  ]
+ },
+ "2008-S2-Q5": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2008-S2-Q6": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2008-S2-Q7": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2008-S2-Q8": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2008-S2-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": []
+ },
+ "2008-S3-Q1": {
+  "key": [
+   "vieta"
+  ],
+  "uses": []
+ },
+ "2008-S3-Q10": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": []
+ },
+ "2008-S3-Q11": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": []
+ },
+ "2008-S3-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2008-S3-Q13": {
+  "key": [
+   "expectation-indicators"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2008-S3-Q2": {
+  "key": [
+   "telescoping"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2008-S3-Q3": {
+  "key": [],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2008-S3-Q4": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2008-S3-Q5": {
+  "key": [
+   "induction"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2008-S3-Q6": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": [
+   "implicit-parametric"
+  ]
+ },
+ "2008-S3-Q7": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": []
+ },
+ "2008-S3-Q8": {
+  "key": [
+   "geometric-series"
+  ],
+  "uses": [
+   "recurrences",
+   "partial-fractions"
+  ]
+ },
+ "2008-S3-Q9": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2009-S1-Q1": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": [
+   "counting"
+  ]
+ },
+ "2009-S1-Q10": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2009-S1-Q11": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2009-S1-Q12": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": []
+ },
+ "2009-S1-Q13": {
+  "key": [
+   "counting"
+  ],
+  "uses": []
+ },
+ "2009-S1-Q2": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": []
+ },
+ "2009-S1-Q3": {
+  "key": [
+   "discriminant"
+  ],
+  "uses": [
+   "vieta"
+  ]
+ },
+ "2009-S1-Q4": {
+  "key": [],
+  "uses": []
+ },
+ "2009-S1-Q5": {
+  "key": [],
+  "uses": []
+ },
+ "2009-S1-Q6": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "partial-fractions"
+  ]
+ },
+ "2009-S1-Q7": {
+  "key": [
+   "integration-by-parts"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2009-S1-Q8": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2009-S1-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2009-S2-Q1": {
+  "key": [],
+  "uses": []
+ },
+ "2009-S2-Q10": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": []
+ },
+ "2009-S2-Q11": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": [
+   "energy-work"
+  ]
+ },
+ "2009-S2-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2009-S2-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "expectation-indicators"
+  ]
+ },
+ "2009-S2-Q2": {
+  "key": [],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2009-S2-Q3": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2009-S2-Q4": {
+  "key": [
+   "factor-theorem"
+  ],
+  "uses": []
+ },
+ "2009-S2-Q5": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2009-S2-Q6": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "recurrences",
+   "geometric-series"
+  ]
+ },
+ "2009-S2-Q7": {
+  "key": [],
+  "uses": []
+ },
+ "2009-S2-Q8": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2009-S2-Q9": {
+  "key": [
+   "moments"
+  ],
+  "uses": []
+ },
+ "2009-S3-Q1": {
+  "key": [
+   "vieta"
+  ],
+  "uses": []
+ },
+ "2009-S3-Q10": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2009-S3-Q11": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": [
+   "momentum-collisions"
+  ]
+ },
+ "2009-S3-Q12": {
+  "key": [
+   "expectation-indicators"
+  ],
+  "uses": [
+   "geometric-series",
+   "distributions"
+  ]
+ },
+ "2009-S3-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2009-S3-Q2": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2009-S3-Q3": {
+  "key": [
+   "binomial-series"
+  ],
+  "uses": []
+ },
+ "2009-S3-Q4": {
+  "key": [],
+  "uses": [
+   "integration-by-parts",
+   "substitution"
+  ]
+ },
+ "2009-S3-Q5": {
+  "key": [
+   "vieta"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2009-S3-Q6": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": []
+ },
+ "2009-S3-Q7": {
+  "key": [],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2009-S3-Q8": {
+  "key": [
+   "reduction-formulae"
+  ],
+  "uses": [
+   "integration-by-parts",
+   "substitution"
+  ]
+ },
+ "2009-S3-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "vieta",
+   "trig-identities"
+  ]
+ },
+ "2010-S1-Q1": {
+  "key": [
+   "completing-square"
+  ],
+  "uses": []
+ },
+ "2010-S1-Q10": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2010-S1-Q11": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2010-S1-Q12": {
+  "key": [
+   "geometric-series"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2010-S1-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "discriminant",
+   "vieta"
+  ]
+ },
+ "2010-S1-Q2": {
+  "key": [
+   "discriminant"
+  ],
+  "uses": []
+ },
+ "2010-S1-Q3": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2010-S1-Q4": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2010-S1-Q5": {
+  "key": [
+   "binomial-series"
+  ],
+  "uses": []
+ },
+ "2010-S1-Q6": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": [
+   "first-order-de"
+  ]
+ },
+ "2010-S1-Q7": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2010-S1-Q8": {
+  "key": [
+   "number-theory",
+   "contradiction"
+  ],
+  "uses": []
+ },
+ "2010-S1-Q9": {
+  "key": [
+   "moments",
+   "forces-friction"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2010-S2-Q1": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": []
+ },
+ "2010-S2-Q10": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2010-S2-Q11": {
+  "key": [
+   "moments"
+  ],
+  "uses": []
+ },
+ "2010-S2-Q12": {
+  "key": [],
+  "uses": []
+ },
+ "2010-S2-Q13": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": []
+ },
+ "2010-S2-Q2": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2010-S2-Q3": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "vieta",
+   "geometric-series"
+  ]
+ },
+ "2010-S2-Q4": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2010-S2-Q5": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2010-S2-Q6": {
+  "key": [],
+  "uses": []
+ },
+ "2010-S2-Q7": {
+  "key": [
+   "substitution",
+   "vieta"
+  ],
+  "uses": []
+ },
+ "2010-S2-Q8": {
+  "key": [
+   "geometric-series"
+  ],
+  "uses": [
+   "integration-by-parts"
+  ]
+ },
+ "2010-S2-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": []
+ },
+ "2010-S3-Q1": {
+  "key": [
+   "inequalities",
+   "completing-square"
+  ],
+  "uses": []
+ },
+ "2010-S3-Q10": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "trig-identities",
+   "second-order-de"
+  ]
+ },
+ "2010-S3-Q11": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2010-S3-Q12": {
+  "key": [
+   "geometric-series"
+  ],
+  "uses": [
+   "distributions"
+  ]
+ },
+ "2010-S3-Q13": {
+  "key": [],
+  "uses": []
+ },
+ "2010-S3-Q2": {
+  "key": [
+   "partial-fractions"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2010-S3-Q3": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": [
+   "factor-theorem",
+   "number-theory"
+  ]
+ },
+ "2010-S3-Q4": {
+  "key": [],
+  "uses": [
+   "factor-theorem"
+  ]
+ },
+ "2010-S3-Q5": {
+  "key": [],
+  "uses": []
+ },
+ "2010-S3-Q6": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2010-S3-Q7": {
+  "key": [
+   "binomial-series"
+  ],
+  "uses": [
+   "second-order-de",
+   "recurrences"
+  ]
+ },
+ "2010-S3-Q8": {
+  "key": [],
+  "uses": [
+   "first-order-de"
+  ]
+ },
+ "2010-S3-Q9": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": [
+   "forces-friction",
+   "monotonic-bounding"
+  ]
+ },
+ "2011-S1-Q1": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": []
+ },
+ "2011-S1-Q10": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "energy-work"
+  ]
+ },
+ "2011-S1-Q11": {
+  "key": [
+   "moments"
+  ],
+  "uses": []
+ },
+ "2011-S1-Q12": {
+  "key": [
+   "counting"
+  ],
+  "uses": [
+   "conditional-probability"
+  ]
+ },
+ "2011-S1-Q13": {
+  "key": [],
+  "uses": []
+ },
+ "2011-S1-Q2": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "integration-by-parts"
+  ]
+ },
+ "2011-S1-Q3": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2011-S1-Q4": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": [
+   "vectors"
+  ]
+ },
+ "2011-S1-Q5": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2011-S1-Q6": {
+  "key": [
+   "binomial-series"
+  ],
+  "uses": []
+ },
+ "2011-S1-Q7": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": []
+ },
+ "2011-S1-Q8": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "number-theory"
+  ]
+ },
+ "2011-S1-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": []
+ },
+ "2011-S2-Q1": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2011-S2-Q10": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": []
+ },
+ "2011-S2-Q11": {
+  "key": [
+   "vectors"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2011-S2-Q12": {
+  "key": [
+   "conditional-probability"
+  ],
+  "uses": [
+   "geometric-series"
+  ]
+ },
+ "2011-S2-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2011-S2-Q2": {
+  "key": [
+   "completing-square"
+  ],
+  "uses": [
+   "number-theory"
+  ]
+ },
+ "2011-S2-Q3": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2011-S2-Q4": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": [
+   "factor-theorem"
+  ]
+ },
+ "2011-S2-Q5": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2011-S2-Q6": {
+  "key": [
+   "integration-by-parts"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2011-S2-Q7": {
+  "key": [
+   "geometric-series"
+  ],
+  "uses": []
+ },
+ "2011-S2-Q8": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": [
+   "integration-by-parts"
+  ]
+ },
+ "2011-S2-Q9": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": []
+ },
+ "2011-S3-Q1": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": [
+   "first-order-de"
+  ]
+ },
+ "2011-S3-Q10": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": []
+ },
+ "2011-S3-Q11": {
+  "key": [
+   "moments"
+  ],
+  "uses": [
+   "energy-work"
+  ]
+ },
+ "2011-S3-Q12": {
+  "key": [
+   "expectation-indicators"
+  ],
+  "uses": [
+   "distributions"
+  ]
+ },
+ "2011-S3-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2011-S3-Q2": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": [
+   "factor-theorem",
+   "contradiction"
+  ]
+ },
+ "2011-S3-Q3": {
+  "key": [
+   "vieta"
+  ],
+  "uses": [
+   "complex-numbers"
+  ]
+ },
+ "2011-S3-Q4": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2011-S3-Q5": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": [
+   "vectors"
+  ]
+ },
+ "2011-S3-Q6": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2011-S3-Q7": {
+  "key": [
+   "induction"
+  ],
+  "uses": []
+ },
+ "2011-S3-Q8": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2011-S3-Q9": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2012-S1-Q1": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": []
+ },
+ "2012-S1-Q10": {
+  "key": [],
+  "uses": [
+   "projectiles"
+  ]
+ },
+ "2012-S1-Q11": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2012-S1-Q12": {
+  "key": [
+   "conditional-probability"
+  ],
+  "uses": [
+   "distributions"
+  ]
+ },
+ "2012-S1-Q13": {
+  "key": [
+   "expectation-indicators"
+  ],
+  "uses": [
+   "counting"
+  ]
+ },
+ "2012-S1-Q2": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2012-S1-Q3": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2012-S1-Q4": {
+  "key": [],
+  "uses": []
+ },
+ "2012-S1-Q5": {
+  "key": [
+   "integration-by-parts"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2012-S1-Q6": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2012-S1-Q7": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "factor-theorem"
+  ]
+ },
+ "2012-S1-Q8": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2012-S1-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2012-S2-Q1": {
+  "key": [
+   "binomial-series"
+  ],
+  "uses": [
+   "counting"
+  ]
+ },
+ "2012-S2-Q10": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2012-S2-Q11": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": []
+ },
+ "2012-S2-Q12": {
+  "key": [
+   "conditional-probability"
+  ],
+  "uses": [
+   "distributions"
+  ]
+ },
+ "2012-S2-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "integration-by-parts"
+  ]
+ },
+ "2012-S2-Q2": {
+  "key": [],
+  "uses": []
+ },
+ "2012-S2-Q3": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2012-S2-Q4": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2012-S2-Q5": {
+  "key": [],
+  "uses": []
+ },
+ "2012-S2-Q6": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2012-S2-Q7": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2012-S2-Q8": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2012-S2-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": []
+ },
+ "2012-S3-Q1": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": [
+   "first-order-de"
+  ]
+ },
+ "2012-S3-Q10": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2012-S3-Q11": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": []
+ },
+ "2012-S3-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2012-S3-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2012-S3-Q2": {
+  "key": [
+   "telescoping"
+  ],
+  "uses": []
+ },
+ "2012-S3-Q3": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": [
+   "factor-theorem"
+  ]
+ },
+ "2012-S3-Q4": {
+  "key": [
+   "binomial-series",
+   "partial-fractions"
+  ],
+  "uses": []
+ },
+ "2012-S3-Q5": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": []
+ },
+ "2012-S3-Q6": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": [
+   "vieta"
+  ]
+ },
+ "2012-S3-Q7": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": []
+ },
+ "2012-S3-Q8": {
+  "key": [
+   "telescoping"
+  ],
+  "uses": [
+   "induction"
+  ]
+ },
+ "2012-S3-Q9": {
+  "key": [
+   "moments"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2013-S1-Q1": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2013-S1-Q10": {
+  "key": [
+   "momentum-collisions",
+   "recurrences"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2013-S1-Q11": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2013-S1-Q12": {
+  "key": [
+   "counting"
+  ],
+  "uses": []
+ },
+ "2013-S1-Q13": {
+  "key": [
+   "counting"
+  ],
+  "uses": []
+ },
+ "2013-S1-Q2": {
+  "key": [],
+  "uses": []
+ },
+ "2013-S1-Q3": {
+  "key": [
+   "vectors"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2013-S1-Q4": {
+  "key": [
+   "integration-by-parts"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2013-S1-Q5": {
+  "key": [
+   "completing-square"
+  ],
+  "uses": []
+ },
+ "2013-S1-Q6": {
+  "key": [
+   "binomial-series"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2013-S1-Q7": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": []
+ },
+ "2013-S1-Q8": {
+  "key": [],
+  "uses": []
+ },
+ "2013-S1-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "momentum-collisions"
+  ]
+ },
+ "2013-S2-Q1": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2013-S2-Q10": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": []
+ },
+ "2013-S2-Q11": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": []
+ },
+ "2013-S2-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2013-S2-Q13": {
+  "key": [],
+  "uses": [
+   "counting",
+   "inequalities"
+  ]
+ },
+ "2013-S2-Q2": {
+  "key": [
+   "reduction-formulae"
+  ],
+  "uses": [
+   "integration-by-parts",
+   "substitution"
+  ]
+ },
+ "2013-S2-Q3": {
+  "key": [
+   "vieta"
+  ],
+  "uses": [
+   "discriminant"
+  ]
+ },
+ "2013-S2-Q4": {
+  "key": [
+   "vieta"
+  ],
+  "uses": [
+   "discriminant"
+  ]
+ },
+ "2013-S2-Q5": {
+  "key": [],
+  "uses": [
+   "factor-theorem"
+  ]
+ },
+ "2013-S2-Q6": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "induction",
+   "monotonic-bounding"
+  ]
+ },
+ "2013-S2-Q7": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": []
+ },
+ "2013-S2-Q8": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2013-S2-Q9": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "moments"
+  ]
+ },
+ "2013-S3-Q1": {
+  "key": [
+   "trig-identities",
+   "reduction-formulae"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2013-S3-Q10": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "moments"
+  ]
+ },
+ "2013-S3-Q11": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2013-S3-Q12": {
+  "key": [
+   "expectation-indicators"
+  ],
+  "uses": []
+ },
+ "2013-S3-Q13": {
+  "key": [
+   "integration-by-parts",
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2013-S3-Q2": {
+  "key": [
+   "binomial-series"
+  ],
+  "uses": []
+ },
+ "2013-S3-Q3": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2013-S3-Q4": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": []
+ },
+ "2013-S3-Q5": {
+  "key": [
+   "number-theory",
+   "contradiction"
+  ],
+  "uses": []
+ },
+ "2013-S3-Q6": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": [
+   "complex-numbers"
+  ]
+ },
+ "2013-S3-Q7": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "second-order-de"
+  ]
+ },
+ "2013-S3-Q8": {
+  "key": [
+   "complex-numbers",
+   "geometric-series"
+  ],
+  "uses": []
+ },
+ "2013-S3-Q9": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": []
+ },
+ "2014-S1-Q1": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": []
+ },
+ "2014-S1-Q10": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "energy-work"
+  ]
+ },
+ "2014-S1-Q11": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2014-S1-Q12": {
+  "key": [
+   "expectation-indicators"
+  ],
+  "uses": []
+ },
+ "2014-S1-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2014-S1-Q2": {
+  "key": [
+   "integration-by-parts"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2014-S1-Q3": {
+  "key": [
+   "factor-theorem"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2014-S1-Q4": {
+  "key": [],
+  "uses": [
+   "implicit-parametric"
+  ]
+ },
+ "2014-S1-Q5": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": [
+   "factor-theorem"
+  ]
+ },
+ "2014-S1-Q6": {
+  "key": [
+   "trig-identities",
+   "recurrences"
+  ],
+  "uses": [
+   "induction"
+  ]
+ },
+ "2014-S1-Q7": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2014-S1-Q8": {
+  "key": [],
+  "uses": []
+ },
+ "2014-S1-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": []
+ },
+ "2014-S2-Q1": {
+  "key": [
+   "discriminant"
+  ],
+  "uses": []
+ },
+ "2014-S2-Q10": {
+  "key": [
+   "projectiles",
+   "completing-square"
+  ],
+  "uses": []
+ },
+ "2014-S2-Q11": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2014-S2-Q12": {
+  "key": [
+   "conditional-probability",
+   "first-order-de"
+  ],
+  "uses": []
+ },
+ "2014-S2-Q13": {
+  "key": [
+   "expectation-indicators"
+  ],
+  "uses": []
+ },
+ "2014-S2-Q2": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2014-S2-Q3": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": []
+ },
+ "2014-S2-Q4": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2014-S2-Q5": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": []
+ },
+ "2014-S2-Q6": {
+  "key": [
+   "telescoping"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2014-S2-Q7": {
+  "key": [],
+  "uses": []
+ },
+ "2014-S2-Q8": {
+  "key": [
+   "binomial-series"
+  ],
+  "uses": []
+ },
+ "2014-S2-Q9": {
+  "key": [
+   "moments",
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2014-S3-Q1": {
+  "key": [
+   "vieta"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2014-S3-Q10": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": []
+ },
+ "2014-S3-Q11": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2014-S3-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "completing-square"
+  ]
+ },
+ "2014-S3-Q13": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "geometric-series"
+  ]
+ },
+ "2014-S3-Q2": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "partial-fractions"
+  ]
+ },
+ "2014-S3-Q3": {
+  "key": [
+   "completing-square"
+  ],
+  "uses": []
+ },
+ "2014-S3-Q4": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": [
+   "integration-by-parts"
+  ]
+ },
+ "2014-S3-Q5": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": []
+ },
+ "2014-S3-Q6": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2014-S3-Q7": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2014-S3-Q8": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "counting"
+  ]
+ },
+ "2014-S3-Q9": {
+  "key": [
+   "first-order-de",
+   "projectiles"
+  ],
+  "uses": []
+ },
+ "2015-S1-Q1": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2015-S1-Q10": {
+  "key": [],
+  "uses": []
+ },
+ "2015-S1-Q11": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2015-S1-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2015-S1-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "geometric-series",
+   "binomial-series"
+  ]
+ },
+ "2015-S1-Q2": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": [
+   "factor-theorem"
+  ]
+ },
+ "2015-S1-Q3": {
+  "key": [],
+  "uses": []
+ },
+ "2015-S1-Q4": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2015-S1-Q5": {
+  "key": [],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2015-S1-Q6": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2015-S1-Q7": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2015-S1-Q8": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": [
+   "factor-theorem"
+  ]
+ },
+ "2015-S1-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2015-S2-Q1": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "telescoping"
+  ]
+ },
+ "2015-S2-Q10": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2015-S2-Q11": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "energy-work"
+  ]
+ },
+ "2015-S2-Q12": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "conditional-probability"
+  ]
+ },
+ "2015-S2-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2015-S2-Q2": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2015-S2-Q3": {
+  "key": [
+   "counting"
+  ],
+  "uses": [
+   "induction"
+  ]
+ },
+ "2015-S2-Q4": {
+  "key": [],
+  "uses": []
+ },
+ "2015-S2-Q5": {
+  "key": [
+   "induction"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2015-S2-Q6": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2015-S2-Q7": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2015-S2-Q8": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2015-S2-Q9": {
+  "key": [
+   "moments"
+  ],
+  "uses": [
+   "energy-work"
+  ]
+ },
+ "2015-S3-Q1": {
+  "key": [
+   "reduction-formulae",
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2015-S3-Q10": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "projectiles"
+  ]
+ },
+ "2015-S3-Q11": {
+  "key": [
+   "moments"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2015-S3-Q12": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": []
+ },
+ "2015-S3-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2015-S3-Q2": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": [
+   "induction"
+  ]
+ },
+ "2015-S3-Q3": {
+  "key": [],
+  "uses": []
+ },
+ "2015-S3-Q4": {
+  "key": [
+   "vieta"
+  ],
+  "uses": [
+   "complex-numbers"
+  ]
+ },
+ "2015-S3-Q5": {
+  "key": [
+   "contradiction"
+  ],
+  "uses": []
+ },
+ "2015-S3-Q6": {
+  "key": [
+   "vieta",
+   "discriminant"
+  ],
+  "uses": []
+ },
+ "2015-S3-Q7": {
+  "key": [],
+  "uses": [
+   "binomial-series",
+   "induction"
+  ]
+ },
+ "2015-S3-Q8": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": [
+   "substitution",
+   "implicit-parametric"
+  ]
+ },
+ "2015-S3-Q9": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2016-S1-Q1": {
+  "key": [
+   "factor-theorem"
+  ],
+  "uses": []
+ },
+ "2016-S1-Q10": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": []
+ },
+ "2016-S1-Q11": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2016-S1-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "conditional-probability"
+  ]
+ },
+ "2016-S1-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2016-S1-Q2": {
+  "key": [
+   "integration-by-parts"
+  ],
+  "uses": []
+ },
+ "2016-S1-Q3": {
+  "key": [],
+  "uses": []
+ },
+ "2016-S1-Q4": {
+  "key": [],
+  "uses": []
+ },
+ "2016-S1-Q5": {
+  "key": [],
+  "uses": []
+ },
+ "2016-S1-Q6": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2016-S1-Q7": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": []
+ },
+ "2016-S1-Q8": {
+  "key": [
+   "binomial-series",
+   "recurrences"
+  ],
+  "uses": []
+ },
+ "2016-S1-Q9": {
+  "key": [
+   "forces-friction",
+   "moments"
+  ],
+  "uses": []
+ },
+ "2016-S2-Q1": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": [
+   "vectors"
+  ]
+ },
+ "2016-S2-Q10": {
+  "key": [
+   "moments",
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2016-S2-Q11": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2016-S2-Q12": {
+  "key": [
+   "counting"
+  ],
+  "uses": []
+ },
+ "2016-S2-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2016-S2-Q2": {
+  "key": [
+   "factor-theorem"
+  ],
+  "uses": []
+ },
+ "2016-S2-Q3": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2016-S2-Q4": {
+  "key": [
+   "discriminant"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2016-S2-Q5": {
+  "key": [
+   "binomial-series"
+  ],
+  "uses": []
+ },
+ "2016-S2-Q6": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2016-S2-Q7": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2016-S2-Q8": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2016-S2-Q9": {
+  "key": [
+   "energy-work",
+   "momentum-collisions"
+  ],
+  "uses": []
+ },
+ "2016-S3-Q1": {
+  "key": [
+   "reduction-formulae"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2016-S3-Q10": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "energy-work"
+  ]
+ },
+ "2016-S3-Q11": {
+  "key": [
+   "energy-work",
+   "first-order-de"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2016-S3-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2016-S3-Q13": {
+  "key": [
+   "expectation-indicators"
+  ],
+  "uses": [
+   "distributions",
+   "integration-by-parts"
+  ]
+ },
+ "2016-S3-Q2": {
+  "key": [
+   "vieta"
+  ],
+  "uses": [
+   "implicit-parametric"
+  ]
+ },
+ "2016-S3-Q3": {
+  "key": [
+   "integration-by-parts"
+  ],
+  "uses": []
+ },
+ "2016-S3-Q4": {
+  "key": [
+   "telescoping"
+  ],
+  "uses": []
+ },
+ "2016-S3-Q5": {
+  "key": [
+   "induction",
+   "number-theory"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2016-S3-Q6": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": [
+   "discriminant"
+  ]
+ },
+ "2016-S3-Q7": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": []
+ },
+ "2016-S3-Q8": {
+  "key": [],
+  "uses": []
+ },
+ "2016-S3-Q9": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2017-S1-Q1": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2017-S1-Q10": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2017-S1-Q11": {
+  "key": [
+   "forces-friction",
+   "moments"
+  ],
+  "uses": []
+ },
+ "2017-S1-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "expectation-indicators"
+  ]
+ },
+ "2017-S1-Q13": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": []
+ },
+ "2017-S1-Q2": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2017-S1-Q3": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": []
+ },
+ "2017-S1-Q4": {
+  "key": [
+   "geometric-series"
+  ],
+  "uses": [
+   "completing-square",
+   "discriminant"
+  ]
+ },
+ "2017-S1-Q5": {
+  "key": [],
+  "uses": []
+ },
+ "2017-S1-Q6": {
+  "key": [
+   "contradiction"
+  ],
+  "uses": []
+ },
+ "2017-S1-Q7": {
+  "key": [],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2017-S1-Q8": {
+  "key": [
+   "induction"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2017-S1-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2017-S2-Q1": {
+  "key": [
+   "reduction-formulae"
+  ],
+  "uses": [
+   "integration-by-parts",
+   "induction"
+  ]
+ },
+ "2017-S2-Q10": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2017-S2-Q11": {
+  "key": [
+   "projectiles",
+   "energy-work"
+  ],
+  "uses": []
+ },
+ "2017-S2-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "conditional-probability"
+  ]
+ },
+ "2017-S2-Q13": {
+  "key": [
+   "distributions",
+   "binomial-series"
+  ],
+  "uses": [
+   "partial-fractions"
+  ]
+ },
+ "2017-S2-Q2": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": []
+ },
+ "2017-S2-Q3": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": []
+ },
+ "2017-S2-Q4": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": []
+ },
+ "2017-S2-Q5": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": []
+ },
+ "2017-S2-Q6": {
+  "key": [
+   "induction"
+  ],
+  "uses": [
+   "inequalities",
+   "telescoping"
+  ]
+ },
+ "2017-S2-Q7": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2017-S2-Q8": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2017-S2-Q9": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "moments"
+  ]
+ },
+ "2017-S3-Q1": {
+  "key": [
+   "telescoping"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2017-S3-Q10": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": [
+   "forces-friction",
+   "moments"
+  ]
+ },
+ "2017-S3-Q11": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "energy-work"
+  ]
+ },
+ "2017-S3-Q12": {
+  "key": [],
+  "uses": []
+ },
+ "2017-S3-Q13": {
+  "key": [],
+  "uses": [
+   "distributions"
+  ]
+ },
+ "2017-S3-Q2": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": []
+ },
+ "2017-S3-Q3": {
+  "key": [
+   "vieta"
+  ],
+  "uses": [
+   "factor-theorem"
+  ]
+ },
+ "2017-S3-Q4": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": []
+ },
+ "2017-S3-Q5": {
+  "key": [
+   "implicit-parametric",
+   "first-order-de"
+  ],
+  "uses": []
+ },
+ "2017-S3-Q6": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2017-S3-Q7": {
+  "key": [
+   "implicit-parametric",
+   "discriminant"
+  ],
+  "uses": [
+   "vieta"
+  ]
+ },
+ "2017-S3-Q8": {
+  "key": [
+   "telescoping"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2017-S3-Q9": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": []
+ },
+ "2018-S1-Q1": {
+  "key": [],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2018-S1-Q10": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2018-S1-Q11": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2018-S1-Q12": {
+  "key": [
+   "expectation-indicators"
+  ],
+  "uses": [
+   "conditional-probability",
+   "inequalities"
+  ]
+ },
+ "2018-S1-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "conditional-probability"
+  ]
+ },
+ "2018-S1-Q2": {
+  "key": [],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2018-S1-Q3": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2018-S1-Q4": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2018-S1-Q5": {
+  "key": [
+   "factor-theorem"
+  ],
+  "uses": []
+ },
+ "2018-S1-Q6": {
+  "key": [
+   "telescoping"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2018-S1-Q7": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "discriminant"
+  ]
+ },
+ "2018-S1-Q8": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "integration-by-parts"
+  ]
+ },
+ "2018-S1-Q9": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": []
+ },
+ "2018-S2-Q1": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "factor-theorem",
+   "discriminant"
+  ]
+ },
+ "2018-S2-Q10": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": []
+ },
+ "2018-S2-Q11": {
+  "key": [
+   "moments"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2018-S2-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2018-S2-Q13": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": []
+ },
+ "2018-S2-Q2": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2018-S2-Q3": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2018-S2-Q4": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2018-S2-Q5": {
+  "key": [
+   "binomial-series"
+  ],
+  "uses": [
+   "integration-by-parts"
+  ]
+ },
+ "2018-S2-Q6": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": []
+ },
+ "2018-S2-Q7": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2018-S2-Q8": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2018-S2-Q9": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": []
+ },
+ "2018-S3-Q1": {
+  "key": [
+   "vieta"
+  ],
+  "uses": [
+   "discriminant",
+   "inequalities"
+  ]
+ },
+ "2018-S3-Q10": {
+  "key": [
+   "moments"
+  ],
+  "uses": [
+   "energy-work"
+  ]
+ },
+ "2018-S3-Q11": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2018-S3-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "telescoping"
+  ]
+ },
+ "2018-S3-Q13": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2018-S3-Q2": {
+  "key": [
+   "induction"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2018-S3-Q3": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": []
+ },
+ "2018-S3-Q4": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2018-S3-Q5": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2018-S3-Q6": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": []
+ },
+ "2018-S3-Q7": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": [
+   "vieta"
+  ]
+ },
+ "2018-S3-Q8": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "partial-fractions"
+  ]
+ },
+ "2018-S3-Q9": {
+  "key": [
+   "momentum-collisions",
+   "recurrences"
+  ],
+  "uses": []
+ },
+ "2019-S1-Q1": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2019-S1-Q10": {
+  "key": [
+   "projectiles",
+   "vieta"
+  ],
+  "uses": [
+   "discriminant",
+   "trig-identities"
+  ]
+ },
+ "2019-S1-Q11": {
+  "key": [
+   "geometric-series"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2019-S1-Q2": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": []
+ },
+ "2019-S1-Q3": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2019-S1-Q4": {
+  "key": [
+   "vieta"
+  ],
+  "uses": []
+ },
+ "2019-S1-Q5": {
+  "key": [
+   "vectors"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2019-S1-Q6": {
+  "key": [
+   "completing-square"
+  ],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2019-S1-Q7": {
+  "key": [
+   "contradiction",
+   "number-theory"
+  ],
+  "uses": []
+ },
+ "2019-S1-Q8": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2019-S1-Q9": {
+  "key": [
+   "moments"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2019-S2-Q1": {
+  "key": [],
+  "uses": []
+ },
+ "2019-S2-Q10": {
+  "key": [
+   "moments"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2019-S2-Q11": {
+  "key": [
+   "counting"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2019-S2-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2019-S2-Q2": {
+  "key": [
+   "integration-by-parts"
+  ],
+  "uses": [
+   "substitution",
+   "monotonic-bounding"
+  ]
+ },
+ "2019-S2-Q3": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": [
+   "induction"
+  ]
+ },
+ "2019-S2-Q4": {
+  "key": [
+   "telescoping"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2019-S2-Q5": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "factor-theorem",
+   "discriminant"
+  ]
+ },
+ "2019-S2-Q6": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2019-S2-Q7": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2019-S2-Q8": {
+  "key": [],
+  "uses": []
+ },
+ "2019-S2-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "discriminant"
+  ]
+ },
+ "2019-S3-Q1": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": [
+   "complex-numbers"
+  ]
+ },
+ "2019-S3-Q10": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "trig-identities",
+   "inequalities"
+  ]
+ },
+ "2019-S3-Q11": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2019-S3-Q12": {
+  "key": [
+   "counting"
+  ],
+  "uses": []
+ },
+ "2019-S3-Q2": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": [
+   "partial-fractions"
+  ]
+ },
+ "2019-S3-Q3": {
+  "key": [],
+  "uses": []
+ },
+ "2019-S3-Q4": {
+  "key": [
+   "vieta"
+  ],
+  "uses": [
+   "inequalities",
+   "number-theory"
+  ]
+ },
+ "2019-S3-Q5": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2019-S3-Q6": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": []
+ },
+ "2019-S3-Q7": {
+  "key": [
+   "discriminant"
+  ],
+  "uses": [
+   "implicit-parametric"
+  ]
+ },
+ "2019-S3-Q8": {
+  "key": [
+   "vectors"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2019-S3-Q9": {
+  "key": [
+   "energy-work",
+   "momentum-collisions"
+  ],
+  "uses": []
+ },
+ "2020-S2-Q1": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2020-S2-Q10": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2020-S2-Q11": {
+  "key": [
+   "conditional-probability"
+  ],
+  "uses": [
+   "geometric-series",
+   "recurrences"
+  ]
+ },
+ "2020-S2-Q12": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": []
+ },
+ "2020-S2-Q2": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": []
+ },
+ "2020-S2-Q3": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "induction",
+   "inequalities"
+  ]
+ },
+ "2020-S2-Q4": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2020-S2-Q5": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2020-S2-Q6": {
+  "key": [],
+  "uses": []
+ },
+ "2020-S2-Q7": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": []
+ },
+ "2020-S2-Q8": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "factor-theorem"
+  ]
+ },
+ "2020-S2-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2020-S3-Q1": {
+  "key": [
+   "reduction-formulae"
+  ],
+  "uses": [
+   "integration-by-parts"
+  ]
+ },
+ "2020-S3-Q10": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": []
+ },
+ "2020-S3-Q11": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2020-S3-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2020-S3-Q2": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": [
+   "discriminant"
+  ]
+ },
+ "2020-S3-Q3": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": []
+ },
+ "2020-S3-Q4": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2020-S3-Q5": {
+  "key": [
+   "partial-fractions"
+  ],
+  "uses": [
+   "telescoping"
+  ]
+ },
+ "2020-S3-Q6": {
+  "key": [],
+  "uses": []
+ },
+ "2020-S3-Q7": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": [
+   "first-order-de"
+  ]
+ },
+ "2020-S3-Q8": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": [
+   "induction",
+   "contradiction"
+  ]
+ },
+ "2020-S3-Q9": {
+  "key": [
+   "moments"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2021-S2-Q1": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2021-S2-Q10": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2021-S2-Q11": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "induction",
+   "conditional-probability"
+  ]
+ },
+ "2021-S2-Q12": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "conditional-probability",
+   "geometric-series"
+  ]
+ },
+ "2021-S2-Q2": {
+  "key": [
+   "vieta"
+  ],
+  "uses": []
+ },
+ "2021-S2-Q3": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": []
+ },
+ "2021-S2-Q4": {
+  "key": [],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2021-S2-Q5": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": []
+ },
+ "2021-S2-Q6": {
+  "key": [],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2021-S2-Q7": {
+  "key": [],
+  "uses": []
+ },
+ "2021-S2-Q8": {
+  "key": [
+   "reduction-formulae"
+  ],
+  "uses": [
+   "integration-by-parts",
+   "monotonic-bounding"
+  ]
+ },
+ "2021-S2-Q9": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2021-S3-Q1": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": []
+ },
+ "2021-S3-Q10": {
+  "key": [],
+  "uses": [
+   "forces-friction"
+  ]
+ },
+ "2021-S3-Q11": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "geometric-series"
+  ]
+ },
+ "2021-S3-Q12": {
+  "key": [
+   "expectation-indicators"
+  ],
+  "uses": []
+ },
+ "2021-S3-Q2": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": []
+ },
+ "2021-S3-Q3": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "reduction-formulae",
+   "trig-identities",
+   "inequalities"
+  ]
+ },
+ "2021-S3-Q4": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2021-S3-Q5": {
+  "key": [
+   "discriminant"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2021-S3-Q6": {
+  "key": [],
+  "uses": []
+ },
+ "2021-S3-Q7": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": []
+ },
+ "2021-S3-Q8": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "induction",
+   "inequalities"
+  ]
+ },
+ "2021-S3-Q9": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2022-S2-Q1": {
+  "key": [
+   "integration-by-parts"
+  ],
+  "uses": []
+ },
+ "2022-S2-Q10": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "discriminant"
+  ]
+ },
+ "2022-S2-Q11": {
+  "key": [],
+  "uses": [
+   "distributions",
+   "monotonic-bounding"
+  ]
+ },
+ "2022-S2-Q12": {
+  "key": [
+   "binomial-series"
+  ],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2022-S2-Q2": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "telescoping"
+  ]
+ },
+ "2022-S2-Q3": {
+  "key": [
+   "telescoping"
+  ],
+  "uses": [
+   "induction",
+   "recurrences"
+  ]
+ },
+ "2022-S2-Q4": {
+  "key": [],
+  "uses": []
+ },
+ "2022-S2-Q5": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": []
+ },
+ "2022-S2-Q6": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": [
+   "first-order-de"
+  ]
+ },
+ "2022-S2-Q7": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": [
+   "contradiction",
+   "vieta"
+  ]
+ },
+ "2022-S2-Q8": {
+  "key": [],
+  "uses": [
+   "discriminant",
+   "trig-identities"
+  ]
+ },
+ "2022-S2-Q9": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2022-S3-Q1": {
+  "key": [
+   "vieta"
+  ],
+  "uses": []
+ },
+ "2022-S3-Q10": {
+  "key": [
+   "energy-work"
+  ],
+  "uses": [
+   "forces-friction",
+   "inequalities"
+  ]
+ },
+ "2022-S3-Q11": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2022-S3-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2022-S3-Q2": {
+  "key": [
+   "number-theory",
+   "contradiction"
+  ],
+  "uses": []
+ },
+ "2022-S3-Q3": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": [
+   "discriminant"
+  ]
+ },
+ "2022-S3-Q4": {
+  "key": [
+   "induction"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2022-S3-Q5": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2022-S3-Q6": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2022-S3-Q7": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2022-S3-Q8": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": [
+   "contradiction"
+  ]
+ },
+ "2022-S3-Q9": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": []
+ },
+ "2023-S2-Q1": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2023-S2-Q10": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "discriminant"
+  ]
+ },
+ "2023-S2-Q11": {
+  "key": [
+   "distributions"
+  ],
+  "uses": []
+ },
+ "2023-S2-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2023-S2-Q2": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2023-S2-Q3": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "integration-by-parts"
+  ]
+ },
+ "2023-S2-Q4": {
+  "key": [
+   "vieta"
+  ],
+  "uses": []
+ },
+ "2023-S2-Q5": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "induction",
+   "inequalities"
+  ]
+ },
+ "2023-S2-Q6": {
+  "key": [
+   "binomial-series"
+  ],
+  "uses": [
+   "induction",
+   "recurrences"
+  ]
+ },
+ "2023-S2-Q7": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": [
+   "number-theory"
+  ]
+ },
+ "2023-S2-Q8": {
+  "key": [
+   "vectors"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2023-S2-Q9": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2023-S3-Q1": {
+  "key": [
+   "vieta"
+  ],
+  "uses": [
+   "discriminant"
+  ]
+ },
+ "2023-S3-Q10": {
+  "key": [
+   "forces-friction",
+   "moments"
+  ],
+  "uses": [
+   "trig-identities",
+   "completing-square"
+  ]
+ },
+ "2023-S3-Q11": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2023-S3-Q12": {
+  "key": [
+   "counting"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2023-S3-Q2": {
+  "key": [],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2023-S3-Q3": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": [
+   "vieta"
+  ]
+ },
+ "2023-S3-Q4": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": [
+   "factor-theorem"
+  ]
+ },
+ "2023-S3-Q5": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2023-S3-Q6": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2023-S3-Q7": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "inequalities",
+   "integration-by-parts"
+  ]
+ },
+ "2023-S3-Q8": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2023-S3-Q9": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "second-order-de"
+  ]
+ },
+ "2024-S2-Q1": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2024-S2-Q10": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2024-S2-Q11": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "distributions",
+   "binomial-series"
+  ]
+ },
+ "2024-S2-Q12": {
+  "key": [
+   "counting"
+  ],
+  "uses": [
+   "distributions"
+  ]
+ },
+ "2024-S2-Q2": {
+  "key": [
+   "binomial-series"
+  ],
+  "uses": [
+   "partial-fractions"
+  ]
+ },
+ "2024-S2-Q3": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": []
+ },
+ "2024-S2-Q4": {
+  "key": [
+   "vectors"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2024-S2-Q5": {
+  "key": [
+   "completing-square"
+  ],
+  "uses": [
+   "number-theory",
+   "inequalities"
+  ]
+ },
+ "2024-S2-Q6": {
+  "key": [
+   "induction",
+   "binomial-series"
+  ],
+  "uses": [
+   "recurrences"
+  ]
+ },
+ "2024-S2-Q7": {
+  "key": [
+   "discriminant"
+  ],
+  "uses": [
+   "completing-square",
+   "inequalities"
+  ]
+ },
+ "2024-S2-Q8": {
+  "key": [
+   "monotonic-bounding",
+   "substitution"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2024-S2-Q9": {
+  "key": [
+   "projectiles"
+  ],
+  "uses": [
+   "completing-square"
+  ]
+ },
+ "2024-S3-Q1": {
+  "key": [
+   "telescoping"
+  ],
+  "uses": [
+   "partial-fractions"
+  ]
+ },
+ "2024-S3-Q10": {
+  "key": [
+   "moments",
+   "forces-friction"
+  ],
+  "uses": []
+ },
+ "2024-S3-Q11": {
+  "key": [
+   "counting"
+  ],
+  "uses": [
+   "distributions",
+   "monotonic-bounding"
+  ]
+ },
+ "2024-S3-Q12": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "substitution"
+  ]
+ },
+ "2024-S3-Q2": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": [
+   "completing-square"
+  ]
+ },
+ "2024-S3-Q3": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2024-S3-Q4": {
+  "key": [],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2024-S3-Q5": {
+  "key": [],
+  "uses": [
+   "first-order-de"
+  ]
+ },
+ "2024-S3-Q6": {
+  "key": [
+   "second-order-de"
+  ],
+  "uses": [
+   "first-order-de"
+  ]
+ },
+ "2024-S3-Q7": {
+  "key": [
+   "contradiction"
+  ],
+  "uses": [
+   "geometric-series",
+   "monotonic-bounding"
+  ]
+ },
+ "2024-S3-Q8": {
+  "key": [
+   "discriminant"
+  ],
+  "uses": [
+   "completing-square"
+  ]
+ },
+ "2024-S3-Q9": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "trig-identities",
+   "inequalities"
+  ]
+ },
+ "2025-S2-Q1": {
+  "key": [],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2025-S2-Q10": {
+  "key": [
+   "moments"
+  ],
+  "uses": [
+   "forces-friction",
+   "trig-identities"
+  ]
+ },
+ "2025-S2-Q11": {
+  "key": [
+   "geometric-series"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2025-S2-Q12": {
+  "key": [
+   "distributions",
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2025-S2-Q2": {
+  "key": [
+   "complex-numbers"
+  ],
+  "uses": [
+   "discriminant"
+  ]
+ },
+ "2025-S2-Q3": {
+  "key": [
+   "monotonic-bounding"
+  ],
+  "uses": []
+ },
+ "2025-S2-Q4": {
+  "key": [],
+  "uses": [
+   "telescoping"
+  ]
+ },
+ "2025-S2-Q5": {
+  "key": [
+   "substitution"
+  ],
+  "uses": []
+ },
+ "2025-S2-Q6": {
+  "key": [
+   "implicit-parametric"
+  ],
+  "uses": [
+   "completing-square"
+  ]
+ },
+ "2025-S2-Q7": {
+  "key": [
+   "first-order-de"
+  ],
+  "uses": []
+ },
+ "2025-S2-Q8": {
+  "key": [
+   "number-theory"
+  ],
+  "uses": [
+   "counting"
+  ]
+ },
+ "2025-S2-Q9": {
+  "key": [
+   "momentum-collisions"
+  ],
+  "uses": [
+   "vieta",
+   "energy-work"
+  ]
+ },
+ "2025-S3-Q1": {
+  "key": [
+   "substitution"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
+ },
+ "2025-S3-Q10": {
+  "key": [
+   "forces-friction"
+  ],
+  "uses": [
+   "second-order-de",
+   "trig-identities"
+  ]
+ },
+ "2025-S3-Q11": {
+  "key": [
+   "distributions"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2025-S3-Q12": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "expectation-indicators"
+  ]
+ },
+ "2025-S3-Q2": {
+  "key": [
+   "recurrences"
+  ],
+  "uses": [
+   "inequalities"
+  ]
+ },
+ "2025-S3-Q3": {
+  "key": [
+   "inequalities"
+  ],
+  "uses": [
+   "monotonic-bounding"
+  ]
+ },
+ "2025-S3-Q4": {
+  "key": [],
+  "uses": []
+ },
+ "2025-S3-Q5": {
+  "key": [
+   "vectors"
+  ],
+  "uses": []
+ },
+ "2025-S3-Q6": {
+  "key": [
+   "vieta"
+  ],
+  "uses": [
+   "complex-numbers",
+   "contradiction"
+  ]
+ },
+ "2025-S3-Q7": {
+  "key": [
+   "trig-identities"
+  ],
+  "uses": [
+   "binomial-series"
+  ]
+ },
+ "2025-S3-Q8": {
+  "key": [
+   "induction"
+  ],
+  "uses": [
+   "complex-numbers",
+   "telescoping"
+  ]
+ },
+ "2025-S3-Q9": {
+  "key": [
+   "moments"
+  ],
+  "uses": [
+   "implicit-parametric",
+   "substitution"
+  ]
+ }
+}
