@@ -13,9 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # Data files and a plain HTML page per question and paper, so they are
-      # deployed with this commit (the "Build JSON files" workflow's commit
-      # doesn't trigger a deploy). See scripts/build_pages.py.
+      # Data files, sitemap.xml and a plain HTML page per question and paper,
+      # rebuilt here so every deploy matches the image folders.
+      # See generate_questions.py and scripts/build_pages.py.
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
