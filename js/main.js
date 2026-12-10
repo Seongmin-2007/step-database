@@ -574,18 +574,33 @@ function openFullSize(img) {
 
 /** The examiners' report data for a question's paper, if there is any. */
 function officialFor(year, paper) {
-  const entry = paperLinkData[`${year}-S${paper}`];
-  return entry && entry.links ? entry : null;
+  return paperLinkData[`${year}-S${paper}`] ?? null;
 }
 
-/** "What the examiners said about this question", opening the report at its page. */
+/** "For this question: what the examiners said (page 11), the mark scheme (page 27)",
+ *  each opening its PDF at that page. */
 function examinersLine(q) {
   const official = officialFor(q.year, q.paper);
-  const page = official?.pages?.[q.question];
-  if (!page) return document.createDocumentFragment();
-  const p = el("p", "examiners");
-  p.append(link(`${official.report}#page=${page}`, "What the examiners said about this question"),
-           ` (report page ${page}, a PDF on ${official.source})`);
+  const parts = [];
+  const reportPage = official?.pages?.[q.question];
+  const schemePage = official?.scheme_pages?.[q.question];
+  if (reportPage) parts.push([`${official.report}#page=${reportPage}`, "what the examiners said", reportPage]);
+  if (schemePage) parts.push([`${official.scheme}#page=${schemePage}`, "the mark scheme", schemePage]);
+  if (!parts.length) return document.createDocumentFragment();
+  const p = el("p", "examiners", "For this question: ");
+  parts.forEach(([url, label, page], i) => {
+    p.append(i ? ", " : "", link(url, label), ` (page ${page})`);
+  });
+  p.append(`. PDFs on ${official.source}.`);
+  return p;
+}
+
+/** Under the paper's rules: its grade boundaries, where they were published. */
+function boundariesLine(id, year) {
+  const b = paperLinkData[id]?.boundaries;
+  const p = el("p", "paper__boundaries");
+  if (b) p.append(`Grade boundaries, out of 120: S ${b.S}, 1: ${b["1"]}, 2: ${b["2"]}, 3: ${b["3"]}.`);
+  else if (year === 2017 || year === 2018) p.append(`Grade boundaries for ${year} were not published with the reports.`);
   return p;
 }
 
@@ -657,6 +672,57 @@ function navLink(q, direction) {
   return a;
 }
 
+// ─── Mock timer: 3 hours, kept across pages and reloads ───────────────────────
+
+const TIMER_KEY = "mockTimer";
+const timerEl = el("div", "timer");
+timerEl.hidden = true;
+let timerTick = null;
+
+function timerState() {
+  try { return JSON.parse(localStorage.getItem(TIMER_KEY)); } catch { return null; }
+}
+
+function saveTimer(state) {
+  if (state) localStorage.setItem(TIMER_KEY, JSON.stringify(state));
+  else localStorage.removeItem(TIMER_KEY);
+  renderTimer();
+}
+
+function startTimer(paper) {
+  saveTimer({ paper, end: Date.now() + 3 * 60 * 60 * 1000 });
+}
+
+function clock(ms) {
+  const s = Math.ceil(ms / 1000);
+  const two = n => String(n).padStart(2, "0");
+  return `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
+}
+
+/** A line at the foot of the screen: "2021-S2 · 2:41:07 left · Pause · Stop". */
+function renderTimer() {
+  clearInterval(timerTick);
+  const state = timerState();
+  if (!state) { timerEl.hidden = true; return; }
+  timerEl.hidden = false;
+  const paused = state.paused != null;
+  const left = () => Math.max(0, paused ? state.paused : state.end - Date.now());
+  const time = el("span", "timer__time");
+  const show = () => { time.textContent = left() ? `${clock(left())} left${paused ? " (paused)" : ""}` : "Time is up"; };
+  show();
+  const pause = paused
+    ? textButton("Resume", () => saveTimer({ paper: state.paper, end: Date.now() + state.paused }))
+    : textButton("Pause", () => saveTimer({ paper: state.paper, paused: left() }));
+  timerEl.replaceChildren(link(`/${state.paper}`, state.paper), " · ", time, " · ",
+                          ...(left() ? [pause, " · "] : []), textButton("Stop", () => saveTimer(null)));
+  if (!paused && left()) {
+    timerTick = setInterval(() => {
+      show();
+      if (!left()) renderTimer();  // drop the Pause button once time is up
+    }, 1000);
+  }
+}
+
 // ─── Paper view: the whole paper, ready to print ──────────────────────────────
 
 function showPaper(id) {
@@ -676,17 +742,25 @@ function showPaper(id) {
     `${plural(paper.length, "question")}, 3 hours. Answer as many as you like; your best six count.`);
 
   const tools = el("p", "paper__tools");
-  tools.append(textButton("Print this paper", () => window.print()));
+  tools.append(textButton("Print this paper", () => window.print()), " · ",
+               textButton("Start a 3-hour timer", () => startTimer(id)));
+
+  const sources = el("p", "paper__tools");
   const official = officialFor(year, number);
-  if (official) {
-    tools.append(" · ");
+  if (official?.links) {
     Object.entries(official.links).forEach(([label, url], i) => {
-      tools.append(i ? ", " : "", link(url, label));
+      sources.append(i ? ", " : "", link(url, label));
     });
-    tools.append(official.shared ? ` (one PDF each for all three ${year} papers, on ${official.source})`
-                                 : ` (${Object.keys(official.links).length > 1 ? "PDFs" : "a PDF"} on ${official.source})`);
-  } else {
-    tools.append(" · Mark scheme and examiners' report: ", link(OCR_STEP_PAGE, "OCR's STEP page"));
+    sources.append(official.shared ? ` (one PDF each for all three ${year} papers, on ${official.source})`
+                                   : ` (${Object.keys(official.links).length > 1 ? "PDFs" : "a PDF"} on ${official.source})`);
+  }
+  if (official?.ocr_zip) {
+    sources.append(official.links ? ". " : "",
+                   link(official.ocr_zip, year <= 2018 ? "OCR's download for 2014–2018" : `OCR's download for ${year}`),
+                   ": papers, examiners' reports and mark schemes, as a ZIP file.");
+  }
+  if (!official?.links && !official?.ocr_zip) {
+    sources.append("Mark scheme and examiners' report: ", link(OCR_STEP_PAGE, "OCR's STEP page"));
   }
 
   const list = el("ol", "paper__questions");
@@ -698,7 +772,7 @@ function showPaper(id) {
     list.append(item);
   }
 
-  mainEl.replaceChildren(crumbs, heading, rules, tools, list);
+  mainEl.replaceChildren(crumbs, heading, rules, boundariesLine(id, year), tools, sources, list);
   window.scrollTo(0, 0);
 }
 
@@ -794,6 +868,9 @@ function topicsFor(tags, topicOfTag) {
 }
 
 async function init() {
+  document.body.append(timerEl);
+  renderTimer();
+  addEventListener("storage", e => { if (e.key === TIMER_KEY) renderTimer(); });  // other tabs
   // Only the question list is essential; the rest degrade gracefully.
   const [questionsResult, tagsResult, topicsResult, linksResult, textResult] = await Promise.allSettled([
     fetchJson("/data/questions.json"),

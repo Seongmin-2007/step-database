@@ -33,11 +33,13 @@ Then open http://localhost:8000.
   `scripts/extract_text.py`. Both share the prompt and a display check in
   `scripts/text_common.py`, and only redo questions that are missing or fail the check.
 - `sitemap.xml`: every page, for search engines; written by `generate_questions.py`.
-- `data/paper_links.json`: examiners' reports, mark schemes and worked solutions per
-  paper (2008–2022, as hosted by Physics & Maths Tutor), and the report page where each
-  question's comments start. Made by `scripts/build_paper_links.py` (needs `pip install pypdf`),
-  which checks every link and reads the reports to find the pages. Papers without an
-  entry (2023 onwards, Paper I from 2020) link to OCR's STEP page.
+- `data/paper_links.json`: for each paper, the examiners' report, mark scheme and worked
+  solutions (2008–2022, as hosted by Physics & Maths Tutor), the report and mark-scheme page
+  where each question starts, grade boundaries (2008–2016 from the reports, 2019–2025 from
+  OCR's results statements; none were published with 2017–2018), and OCR's ZIP of each
+  year's papers from 2014. Made by `scripts/build_paper_links.py`
+  (`pip install pypdf cryptography`), which checks every link and reads the PDFs. Papers
+  with nothing listed link to OCR's STEP page.
 
 - `assets/fonts/`: Computer Modern Serif (CMU), the LaTeX font, served from the site itself
   under the SIL Open Font License (`assets/fonts/OFL.txt`).

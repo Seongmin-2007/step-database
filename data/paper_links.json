@@ -1,5 +1,5 @@
 {
- "_about": "Examiners' reports, mark schemes and worked solutions for each paper, keyed like \"2021-S2\", as hosted by Physics & Maths Tutor. \"links\" maps a label to a URL; \"report\" is the examiners' report and \"pages\" the page of it where each question's comments start. \"shared\" is true when one file covers all three papers of that year. Papers with no entry link to OCR's STEP page instead. Made by scripts/build_paper_links.py; do not edit by hand.",
+ "_about": "For each paper, keyed like \"2021-S2\": \"links\" maps a label to a PDF (examiners' report, mark scheme, worked solutions, as hosted by Physics & Maths Tutor); \"shared\" is true when one file covers all three papers of that year; \"report\" and \"pages\" give the report page where each question's comments start, and \"scheme\" and \"scheme_pages\" the same for the mark scheme; \"boundaries\" are the lowest marks out of 120 for each grade, from \"boundaries_source\"; \"ocr_zip\" is OCR's download of that year's papers, reports and mark schemes (2014–2018 in one file). Made by scripts/build_paper_links.py; do not edit by hand.",
  "2008-S1": {
   "links": {
    "Examiners' report": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2008%20Examiners%27%20Report.pdf",
@@ -22,7 +22,14 @@
    "11": 9,
    "12": 10,
    "13": 10
-  }
+  },
+  "boundaries": {
+   "S": 81,
+   "1": 65,
+   "2": 43,
+   "3": 29
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2008%20Examiners%27%20Report.pdf"
  },
  "2008-S2": {
   "links": {
@@ -46,7 +53,14 @@
    "11": 14,
    "12": 15,
    "13": 15
-  }
+  },
+  "boundaries": {
+   "S": 94,
+   "1": 69,
+   "2": 58,
+   "3": 35
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2008%20Examiners%27%20Report.pdf"
  },
  "2008-S3": {
   "links": {
@@ -70,7 +84,14 @@
    "11": 17,
    "12": 17,
    "13": 17
-  }
+  },
+  "boundaries": {
+   "S": 82,
+   "1": 63,
+   "2": 52,
+   "3": 34
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2008%20Examiners%27%20Report.pdf"
  },
  "2009-S1": {
   "links": {
@@ -94,7 +115,14 @@
    "11": 10,
    "12": 11,
    "13": 12
-  }
+  },
+  "boundaries": {
+   "S": 95,
+   "1": 72,
+   "2": 58,
+   "3": 35
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2009%20Examiners%27%20Report.pdf"
  },
  "2009-S2": {
   "links": {
@@ -118,7 +146,14 @@
    "11": 17,
    "12": 17,
    "13": 17
-  }
+  },
+  "boundaries": {
+   "S": 98,
+   "1": 71,
+   "2": 61,
+   "3": 39
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2009%20Examiners%27%20Report.pdf"
  },
  "2009-S3": {
   "links": {
@@ -142,7 +177,14 @@
    "11": 20,
    "12": 20,
    "13": 20
-  }
+  },
+  "boundaries": {
+   "S": 95,
+   "1": 67,
+   "2": 55,
+   "3": 38
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2009%20Examiners%27%20Report.pdf"
  },
  "2010-S1": {
   "links": {
@@ -166,7 +208,14 @@
    "11": 13,
    "12": 13,
    "13": 14
-  }
+  },
+  "boundaries": {
+   "S": 103,
+   "1": 84,
+   "2": 70,
+   "3": 47
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2010%20Examiners%27%20Report.pdf"
  },
  "2010-S2": {
   "links": {
@@ -190,7 +239,14 @@
    "11": 17,
    "12": 17,
    "13": 18
-  }
+  },
+  "boundaries": {
+   "S": 105,
+   "1": 79,
+   "2": 64,
+   "3": 40
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2010%20Examiners%27%20Report.pdf"
  },
  "2010-S3": {
   "links": {
@@ -214,7 +270,14 @@
    "11": 20,
    "12": 21,
    "13": 21
-  }
+  },
+  "boundaries": {
+   "S": 78,
+   "1": 56,
+   "2": 46,
+   "3": 29
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2010%20Examiners%27%20Report.pdf"
  },
  "2011-S1": {
   "links": {
@@ -238,7 +301,14 @@
    "11": 12,
    "12": 13,
    "13": 13
-  }
+  },
+  "boundaries": {
+   "S": 86,
+   "1": 66,
+   "2": 47,
+   "3": 28
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2011%20Examiners%27%20Report.pdf"
  },
  "2011-S2": {
   "links": {
@@ -262,7 +332,14 @@
    "11": 18,
    "12": 18,
    "13": 18
-  }
+  },
+  "boundaries": {
+   "S": 83,
+   "1": 62,
+   "2": 49,
+   "3": 29
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2011%20Examiners%27%20Report.pdf"
  },
  "2011-S3": {
   "links": {
@@ -286,7 +363,14 @@
    "11": 20,
    "12": 21,
    "13": 21
-  }
+  },
+  "boundaries": {
+   "S": 91,
+   "1": 65,
+   "2": 52,
+   "3": 30
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2011%20Examiners%27%20Report.pdf"
  },
  "2012-S1": {
   "links": {
@@ -310,7 +394,14 @@
    "11": 5,
    "12": 5,
    "13": 6
-  }
+  },
+  "boundaries": {
+   "S": 93,
+   "1": 77,
+   "2": 54,
+   "3": 35
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2012%20Examiners%27%20Report.pdf"
  },
  "2012-S2": {
   "links": {
@@ -334,7 +425,14 @@
    "11": 9,
    "12": 9,
    "13": 9
-  }
+  },
+  "boundaries": {
+   "S": 91,
+   "1": 72,
+   "2": 60,
+   "3": 31
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2012%20Examiners%27%20Report.pdf"
  },
  "2012-S3": {
   "links": {
@@ -358,7 +456,14 @@
    "11": 11,
    "12": 12,
    "13": 12
-  }
+  },
+  "boundaries": {
+   "S": 84,
+   "1": 65,
+   "2": 53,
+   "3": 32
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2012%20Examiners%27%20Report.pdf"
  },
  "2013-S1": {
   "links": {
@@ -382,7 +487,14 @@
    "11": 6,
    "12": 7,
    "13": 7
-  }
+  },
+  "boundaries": {
+   "S": 100,
+   "1": 82,
+   "2": 64,
+   "3": 40
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2013%20Examiners%27%20Report.pdf"
  },
  "2013-S2": {
   "links": {
@@ -406,7 +518,14 @@
    "11": 10,
    "12": 10,
    "13": 10
-  }
+  },
+  "boundaries": {
+   "S": 100,
+   "1": 79,
+   "2": 67,
+   "3": 32
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2013%20Examiners%27%20Report.pdf"
  },
  "2013-S3": {
   "links": {
@@ -430,7 +549,14 @@
    "11": 13,
    "12": 13,
    "13": 13
-  }
+  },
+  "boundaries": {
+   "S": 85,
+   "1": 63,
+   "2": 48,
+   "3": 27
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2013%20Examiners%27%20Report.pdf"
  },
  "2014-S1": {
   "links": {
@@ -454,7 +580,15 @@
    "11": 7,
    "12": 7,
    "13": 7
-  }
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip",
+  "boundaries": {
+   "S": 90,
+   "1": 63,
+   "2": 43,
+   "3": 28
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2014%20Examiners%27%20Report.pdf"
  },
  "2014-S2": {
   "links": {
@@ -478,7 +612,15 @@
    "11": 11,
    "12": 11,
    "13": 11
-  }
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip",
+  "boundaries": {
+   "S": 95,
+   "1": 74,
+   "2": 64,
+   "3": 30
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2014%20Examiners%27%20Report.pdf"
  },
  "2014-S3": {
   "links": {
@@ -502,7 +644,15 @@
    "11": 14,
    "12": 14,
    "13": 14
-  }
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip",
+  "boundaries": {
+   "S": 81,
+   "1": 59,
+   "2": 48,
+   "3": 28
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2014%20Examiners%27%20Report.pdf"
  },
  "2015-S1": {
   "links": {
@@ -527,7 +677,31 @@
    "11": 6,
    "12": 7,
    "13": 7
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2015%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 4,
+   "2": 5,
+   "3": 6,
+   "4": 7,
+   "5": 8,
+   "6": 9,
+   "7": 10,
+   "8": 11,
+   "9": 12,
+   "10": 13,
+   "11": 14,
+   "12": 16,
+   "13": 17
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip",
+  "boundaries": {
+   "S": 96,
+   "1": 65,
+   "2": 45,
+   "3": 28
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2015%20Examiners%27%20Report.pdf"
  },
  "2015-S2": {
   "links": {
@@ -552,7 +726,31 @@
    "11": 10,
    "12": 10,
    "13": 10
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2015%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 18,
+   "2": 20,
+   "3": 22,
+   "4": 24,
+   "5": 26,
+   "6": 28,
+   "7": 30,
+   "8": 32,
+   "9": 34,
+   "10": 37,
+   "11": 39,
+   "12": 41,
+   "13": 43
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip",
+  "boundaries": {
+   "S": 94,
+   "1": 68,
+   "2": 60,
+   "3": 30
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2015%20Examiners%27%20Report.pdf"
  },
  "2015-S3": {
   "links": {
@@ -577,7 +775,31 @@
    "11": 12,
    "12": 13,
    "13": 13
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2015%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 45,
+   "2": 47,
+   "3": 48,
+   "4": 50,
+   "5": 53,
+   "6": 55,
+   "7": 56,
+   "8": 57,
+   "9": 59,
+   "10": 62,
+   "11": 64,
+   "12": 65,
+   "13": 68
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip",
+  "boundaries": {
+   "S": 88,
+   "1": 65,
+   "2": 54,
+   "3": 29
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2015%20Examiners%27%20Report.pdf"
  },
  "2016-S1": {
   "links": {
@@ -602,7 +824,31 @@
    "11": 9,
    "12": 9,
    "13": 9
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2016%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 5,
+   "2": 6,
+   "3": 7,
+   "4": 8,
+   "5": 9,
+   "6": 10,
+   "7": 11,
+   "8": 12,
+   "9": 13,
+   "10": 14,
+   "11": 15,
+   "12": 16,
+   "13": 17
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip",
+  "boundaries": {
+   "S": 102,
+   "1": 75,
+   "2": 60,
+   "3": 41
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2016%20Examiners%27%20Report.pdf"
  },
  "2016-S2": {
   "links": {
@@ -627,7 +873,31 @@
    "11": 12,
    "12": 12,
    "13": 12
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2016%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 18,
+   "2": 20,
+   "3": 22,
+   "4": 24,
+   "5": 26,
+   "6": 28,
+   "7": 30,
+   "8": 33,
+   "9": 35,
+   "10": 37,
+   "11": 39,
+   "12": 41,
+   "13": 43
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip",
+  "boundaries": {
+   "S": 95,
+   "1": 74,
+   "2": 65,
+   "3": 31
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2016%20Examiners%27%20Report.pdf"
  },
  "2016-S3": {
   "links": {
@@ -652,7 +922,31 @@
    "11": 15,
    "12": 15,
    "13": 16
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2016%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 45,
+   "2": 47,
+   "3": 49,
+   "4": 51,
+   "5": 53,
+   "6": 54,
+   "7": 56,
+   "8": 58,
+   "9": 61,
+   "10": 63,
+   "11": 65,
+   "12": 67,
+   "13": 68
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip",
+  "boundaries": {
+   "S": 88,
+   "1": 64,
+   "2": 55,
+   "3": 32
+  },
+  "boundaries_source": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2016%20Examiners%27%20Report.pdf"
  },
  "2017-S1": {
   "links": {
@@ -677,7 +971,24 @@
    "11": 8,
    "12": 9,
    "13": 9
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2017%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 6,
+   "2": 8,
+   "3": 10,
+   "4": 12,
+   "5": 14,
+   "6": 16,
+   "7": 18,
+   "8": 20,
+   "9": 22,
+   "10": 24,
+   "11": 26,
+   "12": 28,
+   "13": 30
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip"
  },
  "2017-S2": {
   "links": {
@@ -702,7 +1013,24 @@
    "11": 14,
    "12": 15,
    "13": 15
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2017%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 32,
+   "2": 34,
+   "3": 36,
+   "4": 38,
+   "5": 40,
+   "6": 42,
+   "7": 43,
+   "8": 45,
+   "9": 46,
+   "10": 48,
+   "11": 50,
+   "12": 52,
+   "13": 53
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip"
  },
  "2017-S3": {
   "links": {
@@ -727,7 +1055,24 @@
    "11": 19,
    "12": 19,
    "13": 19
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2017%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 54,
+   "2": 56,
+   "3": 57,
+   "4": 58,
+   "5": 59,
+   "6": 61,
+   "7": 63,
+   "8": 66,
+   "9": 69,
+   "10": 71,
+   "11": 73,
+   "12": 75,
+   "13": 77
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip"
  },
  "2018-S1": {
   "links": {
@@ -752,7 +1097,24 @@
    "11": 14,
    "12": 15,
    "13": 16
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2018%20STEP%201%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 2,
+   "2": 3,
+   "3": 4,
+   "4": 6,
+   "5": 7,
+   "6": 9,
+   "7": 12,
+   "8": 13,
+   "9": 15,
+   "10": 16,
+   "11": 17,
+   "12": 18,
+   "13": 19
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip"
  },
  "2018-S2": {
   "links": {
@@ -777,7 +1139,24 @@
    "11": 13,
    "12": 14,
    "13": 15
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2018%20STEP%202%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 2,
+   "2": 4,
+   "3": 6,
+   "4": 8,
+   "5": 10,
+   "6": 12,
+   "7": 14,
+   "8": 16,
+   "9": 19,
+   "10": 22,
+   "11": 24,
+   "12": 27,
+   "13": 29
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip"
  },
  "2018-S3": {
   "links": {
@@ -802,7 +1181,24 @@
    "11": 13,
    "12": 14,
    "13": 15
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2018%20STEP%203%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 2,
+   "2": 4,
+   "3": 6,
+   "4": 8,
+   "5": 11,
+   "6": 13,
+   "7": 15,
+   "8": 17,
+   "9": 19,
+   "10": 21,
+   "11": 23,
+   "12": 26,
+   "13": 28
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696434-step-past-papers-2014-2018.zip"
  },
  "2019-S1": {
   "links": {
@@ -825,7 +1221,29 @@
    "9": 12,
    "10": 13,
    "11": 14
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2019%20STEP%201%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 2,
+   "2": 4,
+   "3": 5,
+   "4": 8,
+   "5": 10,
+   "6": 12,
+   "7": 14,
+   "8": 16,
+   "9": 18,
+   "10": 20,
+   "11": 21
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696590-2019-past-papers.zip",
+  "boundaries": {
+   "S": 105,
+   "1": 76,
+   "2": 52,
+   "3": 30
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/696510-explanation-of-results-for-step-2019.pdf"
  },
  "2019-S2": {
   "links": {
@@ -849,7 +1267,30 @@
    "10": 12,
    "11": 13,
    "12": 14
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2019%20STEP%202%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 2,
+   "2": 3,
+   "3": 4,
+   "4": 5,
+   "5": 7,
+   "6": 8,
+   "7": 10,
+   "8": 11,
+   "9": 12,
+   "10": 13,
+   "11": 14,
+   "12": 16
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696590-2019-past-papers.zip",
+  "boundaries": {
+   "S": 90,
+   "1": 68,
+   "2": 55,
+   "3": 30
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/696510-explanation-of-results-for-step-2019.pdf"
  },
  "2019-S3": {
   "links": {
@@ -873,7 +1314,30 @@
    "10": 12,
    "11": 13,
    "12": 14
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2019%20STEP%203%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 2,
+   "2": 5,
+   "3": 7,
+   "4": 9,
+   "5": 12,
+   "6": 16,
+   "7": 18,
+   "8": 21,
+   "9": 24,
+   "10": 26,
+   "11": 28,
+   "12": 30
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696590-2019-past-papers.zip",
+  "boundaries": {
+   "S": 77,
+   "1": 57,
+   "2": 48,
+   "3": 27
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/696510-explanation-of-results-for-step-2019.pdf"
  },
  "2020-S2": {
   "links": {
@@ -896,7 +1360,15 @@
    "10": 12,
    "11": 13,
    "12": 14
-  }
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+  "boundaries": {
+   "S": 77,
+   "1": 54,
+   "2": 42,
+   "3": 25
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/696511-explanation-of-results-for-step-2020.pdf"
  },
  "2020-S3": {
   "links": {
@@ -919,7 +1391,15 @@
    "10": 12,
    "11": 13,
    "12": 14
-  }
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696589-2020-past-papers.zip",
+  "boundaries": {
+   "S": 88,
+   "1": 67,
+   "2": 53,
+   "3": 30
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/696511-explanation-of-results-for-step-2020.pdf"
  },
  "2021-S2": {
   "links": {
@@ -942,7 +1422,15 @@
    "10": 12,
    "11": 13,
    "12": 14
-  }
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip",
+  "boundaries": {
+   "S": 92,
+   "1": 67,
+   "2": 54,
+   "3": 28
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/696512-explanation-of-results-for-step-2021.pdf"
  },
  "2021-S3": {
   "links": {
@@ -965,7 +1453,15 @@
    "10": 12,
    "11": 13,
    "12": 14
-  }
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696588-2021-past-papers.zip",
+  "boundaries": {
+   "S": 89,
+   "1": 67,
+   "2": 54,
+   "3": 29
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/696512-explanation-of-results-for-step-2021.pdf"
  },
  "2022-S2": {
   "links": {
@@ -987,7 +1483,30 @@
    "10": 13,
    "11": 14,
    "12": 15
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2022%20STEP%202%20Examiners%27%20Report%20and%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 17,
+   "2": 19,
+   "3": 20,
+   "4": 21,
+   "5": 23,
+   "6": 24,
+   "7": 25,
+   "8": 26,
+   "9": 27,
+   "10": 28,
+   "11": 29,
+   "12": 30
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696587-2022-past-papers.zip",
+  "boundaries": {
+   "S": 81,
+   "1": 62,
+   "2": 52,
+   "3": 30
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/696513-explanation-of-results-for-step-2022.pdf"
  },
  "2022-S3": {
   "links": {
@@ -1009,6 +1528,89 @@
    "10": 13,
    "11": 14,
    "12": 15
-  }
+  },
+  "scheme": "https://pmt.physicsandmathstutor.com/download/Admissions/STEP/Solutions-and-Reports/2022%20STEP%203%20Examiners%27%20Report%20and%20Mark%20Scheme.pdf",
+  "scheme_pages": {
+   "1": 17,
+   "2": 19,
+   "3": 21,
+   "4": 25,
+   "5": 28,
+   "6": 31,
+   "7": 33,
+   "8": 35,
+   "9": 37,
+   "10": 40,
+   "11": 43,
+   "12": 47
+  },
+  "ocr_zip": "https://www.ocr.org.uk/Images/696587-2022-past-papers.zip",
+  "boundaries": {
+   "S": 82,
+   "1": 63,
+   "2": 51,
+   "3": 29
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/696513-explanation-of-results-for-step-2022.pdf"
+ },
+ "2023-S2": {
+  "ocr_zip": "https://www.ocr.org.uk/Images/707102-2023-past-papers.zip",
+  "boundaries": {
+   "S": 90,
+   "1": 65,
+   "2": 50,
+   "3": 28
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/696514-explanation-of-results-for-step-2023.pdf"
+ },
+ "2023-S3": {
+  "ocr_zip": "https://www.ocr.org.uk/Images/707102-2023-past-papers.zip",
+  "boundaries": {
+   "S": 85,
+   "1": 63,
+   "2": 54,
+   "3": 32
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/696514-explanation-of-results-for-step-2023.pdf"
+ },
+ "2024-S2": {
+  "ocr_zip": "https://www.ocr.org.uk/Images/725753-2024-past-papers.zip",
+  "boundaries": {
+   "S": 93,
+   "1": 69,
+   "2": 51,
+   "3": 26
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/716229-explanation-of-results-for-step-2024.pdf"
+ },
+ "2024-S3": {
+  "ocr_zip": "https://www.ocr.org.uk/Images/725753-2024-past-papers.zip",
+  "boundaries": {
+   "S": 93,
+   "1": 70,
+   "2": 57,
+   "3": 34
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/716229-explanation-of-results-for-step-2024.pdf"
+ },
+ "2025-S2": {
+  "ocr_zip": "https://www.ocr.org.uk/Images/750486-2025-past-papers.zip",
+  "boundaries": {
+   "S": 92,
+   "1": 75,
+   "2": 61,
+   "3": 35
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/741440-explanation-of-results-for-step-2025.pdf"
+ },
+ "2025-S3": {
+  "ocr_zip": "https://www.ocr.org.uk/Images/750486-2025-past-papers.zip",
+  "boundaries": {
+   "S": 86,
+   "1": 61,
+   "2": 49,
+   "3": 27
+  },
+  "boundaries_source": "https://www.ocr.org.uk/Images/741440-explanation-of-results-for-step-2025.pdf"
  }
 }
