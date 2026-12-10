@@ -8,7 +8,7 @@
  * then at that address.
  */
 
-const GOATCOUNTER = "";
+const GOATCOUNTER = "steppaper";
 
 let ready = null;
 
