@@ -15,13 +15,22 @@ Then open http://localhost:8000.
 ## How it works
 
 - `index.html`, `assets/style.css`, `js/main.js`: the whole site.
-- `data/questions.json`: the list of questions, generated from the image folders by
-  `generate_questions.py` (CI runs it on every push to `main`).
+- `data/questions.json`: the questions and their solution pages, generated from the
+  image folders by `generate_questions.py` (CI runs it on every push to `main`).
 - `assets/images/questions/{year}/S{paper}/Q{n}.png`: question images.
-- `assets/images/solutions/{year}/S{paper}/Q{n}-{k}.jpg`: solution images (not shown yet).
-- `data/question_tags.json`: topic tags for each question (not shown yet).
+- `assets/images/solutions/{year}/S{paper}/Q{n}-{k}.jpg`: solution pages.
+- `data/question_tags.json`: topic tags for each question, generated with Gemini
+  by `tag_generator.py`.
+- `data/topics.json`: the topics the site shows, each a group of those tags. Edit it
+  to rename, merge or split topics.
+- `data/paper_links.json`: official mark schemes and examiners' reports per paper.
+  Papers without an entry link to OCR's STEP page.
 
-Each question has an ID like `2021-S2-Q1`, and opening `#2021-S2-Q1` links straight to it.
+Pages, by URL:
+
+- `#2021-S2-Q1`: one question.
+- `#2021-S2`: a whole paper on one page, ready to print.
+- `#search/integration paper III`: a search; the words it understands are listed in `js/search.js`.
 
 ## Deploy
 

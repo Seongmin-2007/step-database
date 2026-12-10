@@ -139,42 +139,56 @@ a:active { color: var(--ink); }
 
 .message { margin-top: var(--space-5); }
 
-/* ── Archive: filters ──────────────────────────────────────────────────────── */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-3) var(--space-5);
-  margin-top: var(--space-5);
-}
+/* ── Archive: search box, read-back, browse index ────────────────────────── */
+.search { margin-top: var(--space-5); }
 
-.filters__search {
-  flex: 1 1 320px;
-  max-width: 448px;
-  padding: var(--space-1) 0;
+.search__input {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  padding: var(--space-2) 0;
   font: inherit;
   color: var(--ink);
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
   border-radius: 0;
 }
 
-.filters__search::placeholder { color: var(--quiet); }
+.search__input::placeholder { color: var(--quiet); }
 
-.filters__search:focus {
+.search__input:focus {
   outline: none;
   border-bottom-color: var(--link);
-  box-shadow: 0 1px 0 var(--link);
 }
 
-.filters__group {
-  display: inline-flex;
-  align-items: baseline;
+/* How the search was understood, then the count. */
+.search__readback { margin-top: var(--space-2); }
+
+.search__notes { margin-top: var(--space-1); }
+
+.browse { margin-top: var(--space-4); font-size: var(--text-sm); }
+
+.browse summary {
+  color: var(--link);
+  cursor: pointer;
+}
+
+.browse summary:hover { text-decoration: underline; }
+
+/* On wide screens the index is always open, so its toggle is not needed. */
+@media (min-width: 760px) {
+  .browse summary { display: none; }
+}
+
+.browse__row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
   gap: var(--space-3);
+  margin-top: var(--space-2);
 }
 
-.filters__count { margin-top: var(--space-3); font-size: var(--text-sm); }
+.browse__label { font-weight: bold; }
 
 /* ── Archive: the table (heavy rules top and bottom, none between rows) ───── */
 .archive__table {
@@ -224,7 +238,7 @@ a:active { color: var(--ink); }
 /* Heading group: crumbs, code and topics sit close together. */
 .crumbs { font-size: var(--text-sm); }
 
-.question__code {
+.page__title {
   margin-top: var(--space-2);
   font-size: var(--text-xl);
   font-weight: normal;
@@ -254,7 +268,7 @@ a:active { color: var(--ink); }
 }
 
 .solution {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
   border-top: 1px solid var(--rule);
 }
 
@@ -288,11 +302,51 @@ a:active { color: var(--ink); }
 
 .paper-links p + p { margin-top: var(--space-1); }
 
+/* Tap a question on a phone: the image at a readable size, to scroll around. */
+.question__figure img { cursor: zoom-in; }
+@media (min-width: 760px) { .question__figure img { cursor: auto; } }
+
+.fullsize {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  color: var(--ink);
+  background: var(--paper);
+  border: 0;
+}
+
+.fullsize img {
+  display: block;
+  width: 900px;           /* the question's text at about 16px */
+  max-width: none;
+  margin-top: var(--space-3);
+  filter: var(--img-filter);
+  mix-blend-mode: var(--img-blend);
+}
+
+.fullsize__close { position: sticky; left: 0; top: 0; }
+
+/* ── Paper page ────────────────────────────────────────────────────────────── */
+.paper__rules { margin-top: var(--space-2); }
+.paper__tools { margin-top: var(--space-2); }
+
+.paper__questions { margin: 0; padding: 0; list-style: none; }
+
+.paper__question { margin-top: var(--space-6); }
+
+.paper__label { margin: 0; font-size: var(--text-md); }
+
+.paper__question .question__figure { margin-top: var(--space-2); padding-top: 0; border-top: 0; }
+
 /* ── Phones ────────────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
   body { padding: 0 var(--space-3); }
   .site { padding-top: var(--space-5); }
-  .question__code { font-size: 1.9531rem; } /* 31px: one step down the scale */
+  .page__title { font-size: 1.9531rem; } /* 31px: one step down the scale */
   .question__nav { font-size: var(--text-sm); }
 
   /* Each question becomes two lines: code and solution, then its topics. */
@@ -300,9 +354,28 @@ a:active { color: var(--ink); }
   .archive__table tr:not(.archive__paper) {
     display: grid;
     grid-template-columns: 1fr auto;
+    column-gap: var(--space-3);
     padding: var(--space-2) 0;
   }
   .archive__table td { padding: 0; }
   .col-code, .col-sol { width: auto; }
+  .browse__row { grid-template-columns: 1fr; gap: 0; }
   .archive__table td.col-topics { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ── Printing a paper: just the paper, in black on white ───────────────────── */
+@media print {
+  :root, :root[data-theme="dark"] {
+    --paper: #ffffff;
+    --ink: #000000;
+    --img-filter: none;
+    --img-blend: normal;
+  }
+  body { max-width: none; padding: 0; font-size: 12pt; }
+  .site, .colophon, .crumbs, .paper__tools, .question__nav, .paper-links { display: none; }
+  a { color: inherit; text-decoration: none; }
+  .page__title { font-size: 18pt; }
+  .paper__question { margin-top: 0; break-inside: avoid; }
+  .paper__question + .paper__question { break-before: page; }
+  .question__figure { border: 0; padding: 0; }
 }

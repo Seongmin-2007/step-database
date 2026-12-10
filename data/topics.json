@@ -1,0 +1,18 @@
+{
+  "_about": "The site's topics, in display order. Each lists the Gemini tags (from question_tags.json) that it covers. Edit freely: rename a topic, move a tag, or split one up. A tag not listed here is not shown.",
+  "Algebra and polynomials": ["Algebra", "Polynomials"],
+  "Inequalities": ["Inequalities"],
+  "Functions and graphs": ["Curve Sketching", "Functional Equations", "Polar / Parametric Curves"],
+  "Trigonometry": ["Trigonometry"],
+  "Differentiation": ["Differentiation", "Optimisation"],
+  "Integration": ["Integration"],
+  "Differential equations": ["Differential Equations"],
+  "Sequences and series": ["Sequences & Recurrences", "Series & Expansions", "Limits & Asymptotics"],
+  "Proof": ["Proof / Induction", "Proof"],
+  "Number theory": ["Number Theory"],
+  "Combinatorics": ["Combinatorics"],
+  "Complex numbers": ["Complex Numbers"],
+  "Geometry and vectors": ["Geometry", "Coordinate Geometry", "Vectors", "Matrices", "Locus"],
+  "Probability and statistics": ["Probability", "Random Variables / Expectation", "Distributions"],
+  "Mechanics": ["Dynamics", "Kinematics", "Energy & Work", "Momentum & Impulse", "Circular Motion", "Statics"]
+}
