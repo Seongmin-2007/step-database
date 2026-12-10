@@ -33,14 +33,23 @@ matching question.
 
 - **Plain words, no syntax.** "integration paper III", "hard mechanics since 2015",
   "matrices no probability", "2019 q8". Anything that isn't a year, paper, topic
-  or difficulty is looked for in the question's text and summary, so "cauchy"
-  or "pgf" find the questions that use them.
+  or difficulty is looked for in the question's text, its summary and its hidden
+  method keywords, so "cauchy" or "pgf" find the questions that use them.
 - **It says what it understood.** Under the box: "Hard questions on Integration
   from Paper III (difficulty 4–5 of 5): 12." A newcomer learns the search
   language by watching this sentence, without reading any help.
-- **It never fails silently.** A word no question uses is reported, with a
-  "Did you mean …?" button for likely typos. A word that could mean two topics
-  offers both.
+- **It never fails silently.** A word no question uses is reported ("No question
+  uses …"), with a "Did you mean …?" button for likely typos. A word that could
+  mean two topics offers both.
+- **A dead end offers the way out.** When nothing fits, the sentence names the
+  words whose removal would give results, with counts: "No question fits all of
+  it. Without "hard": 3 · Without "paper 1": 12." Pairs that only mean something
+  together ("paper 1", "since 2024", "difficulty 5") are removed together.
+- **"How to search", only when stuck.** After an unused word or a dead end, a
+  button opens examples grouped by what they do (a topic, a paper or year, both,
+  words in the question, difficulty, either or leave out, one question). Each
+  example runs its search, so people learn by trying something that works rather
+  than guessing. It stays open while they try more, until they hide it.
 - **Results update as you type.** There is no search button to press.
 - **Typing a question code goes straight there.** "2021-S2-Q8" then Enter.
 
@@ -72,8 +81,13 @@ linking to the whole paper.
 - **Summary, not topics, in the About column.** Showing both made two lines per
   row and the table hard to scan. Topics are in the browse index and on each
   question's page.
-- **Searched words are highlighted** in the summaries, so each row shows why it
-  matched.
+- **Every row shows why it matched.** Searched words are highlighted in the
+  summary. When the summary doesn't have the word, a grey second line does: a
+  snippet of the question's own text around the word (maths typeset; matrices and
+  long equations shortened to "…"), or, for a method the summary leaves out,
+  "Method: geometric series". Only text searches get the second line; a topic,
+  year or difficulty search keeps one line per row. The method line isn't a
+  spoiler: it only appears for someone who searched for that method.
 - **No difficulty column.** A number seen before you start changes how you
   approach a question: a 5 can put you off trying, and struggling with a 1 feels
   worse than not knowing. The exam never tells you either.

@@ -94,6 +94,7 @@ async function loadData() {
     const found = textById[questionId(q)];
     if (found) {
       q.text = found.text;
+      q.keywords = found.keywords ?? [];
       q.summary = found.summary?.trim().replace(/\.$/, "");  // some end in a full stop, most don't
       // The keywords name the methods, which the summary leaves out so as not to give
       // them away: they are searched but never shown.
@@ -134,7 +135,7 @@ async function init() {
   introEl.textContent =
     `Every STEP question from ${Math.min(...years)} to ${Math.max(...years)}, ` +
     `${questions.length} in all` +
-    (questions.some(hasSolution) ? ", each with a worked solution and a difficulty rating." : ".");
+    (questions.some(hasSolution) ? ", each with a worked solution and what the examiners said." : ".");
 
   route();
 }

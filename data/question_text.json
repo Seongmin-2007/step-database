@@ -16,7 +16,7 @@
     "summary": "Inequalities for ordered variables; sums of squares and a cyclic inequality",
     "keywords": [
       "rearrangement inequality",
-      "am-gm"
+      "AM-GM"
     ]
   },
   "2008-S1-Q4": {
@@ -30,7 +30,7 @@
     "text": "5 The polynomial $\\mathrm{p}(x)$ is given by\n$$\\mathrm{p}(x) = x^n + \\sum_{r=0}^{n-1} a_r x^r,$$\nwhere $a_0, a_1, \\ldots, a_{n-1}$ are fixed real numbers and $n \\geqslant 1$. Let $M$ be the greatest value of $|\\mathrm{p}(x)|$ for $|x| \\leqslant 1$. Then \\textit{Chebyshev's theorem} states that $M \\geqslant 2^{1-n}$.\n\n(i) Prove Chebyshev's theorem in the case $n = 1$ and verify that Chebyshev's theorem holds in the following cases:\n\n(a) $\\mathrm{p}(x) = x^2 - \\frac{1}{2}$;\n\n(b) $\\mathrm{p}(x) = x^3 - x$.\n\n(ii) Use Chebyshev's theorem to show that the curve $y = 64x^5+25x^4-66x^3-24x^2+3x+1$ has at least one turning point in the interval $-1 \\leqslant x \\leqslant 1$.",
     "summary": "Chebyshev's theorem for monic polynomials; a quintic and the interval −1 to 1",
     "keywords": [
-      "rolle's theorem"
+      "Rolle's theorem"
     ]
   },
   "2008-S1-Q6": {
@@ -61,7 +61,7 @@
     "summary": "Rolling hoop with two attached particles; their positions, speeds and kinetic energy",
     "keywords": [
       "conservation of momentum",
-      "newton's second law"
+      "Newton's second law"
     ]
   },
   "2008-S1-Q10": {
@@ -137,7 +137,7 @@
     "text": "7 (i) By writing $y = u(1 + x^2)^{\\frac{1}{2}}$, where $u$ is a function of $x$, find the solution of the equation\n\n$$\\frac{1}{y}\\frac{\\mathrm{d}y}{\\mathrm{d}x} = xy + \\frac{x}{1 + x^2}$$\n\nfor which $y = 1$ when $x = 0$.\n\n(ii) Find the solution of the equation\n\n$$\\frac{1}{y}\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^2 y + \\frac{x^2}{1 + x^3}$$\n\nfor which $y = 1$ when $x = 0$.\n\n(iii) Give, without proof, a conjecture for the solution of the equation\n\n$$\\frac{1}{y}\\frac{\\mathrm{d}y}{\\mathrm{d}x} = x^{n-1} y + \\frac{x^{n-1}}{1 + x^n}$$\n\nfor which $y = 1$ when $x = 0$, where $n$ is an integer greater than $1$.",
     "summary": "First-order differential equations in (1/y) dy/dx form; a general conjecture",
     "keywords": [
-      "bernoulli equation"
+      "Bernoulli equation"
     ]
   },
   "2008-S2-Q8": {
@@ -261,7 +261,7 @@
     "summary": "Wheel with string and hanging particle; angular motion, turns and resistance",
     "keywords": [
       "work-energy principle",
-      "newton's second law"
+      "Newton's second law"
     ]
   },
   "2008-S3-Q12": {
@@ -346,7 +346,7 @@
     "text": "10 A triangular wedge is fixed to a horizontal surface. The base angles of the wedge are $\\alpha$ and $\\frac{\\pi}{2} - \\alpha$. Two particles, of masses $M$ and $m$, lie on different faces of the wedge, and are connected by a light inextensible string which passes over a smooth pulley at the apex of the wedge, as shown in the diagram. The contacts between the particles and the wedge are smooth.\n\n[Diagram: a triangular wedge with base angles $\\alpha$ and $\\frac{\\pi}{2} - \\alpha$ and a right angle at the apex, with a smooth pulley at the apex, and particles of masses $M$ and $m$ on its two faces joined by a string over the pulley.]\n\n(i) Show that if $\\tan\\alpha > \\frac{m}{M}$ the particle of mass $M$ will slide down the face of the wedge.\n\n(ii) Given that $\\tan\\alpha = \\frac{2m}{M}$, show that the magnitude of the acceleration of the particles is\n\n$$\\frac{g\\sin\\alpha}{\\tan\\alpha + 2}$$\n\nand that this is maximised at $4m^3 = M^3$.",
     "summary": "Particles on two faces of a wedge joined by a string; smooth pulley",
     "keywords": [
-      "newton's second law"
+      "Newton's second law"
     ]
   },
   "2009-S1-Q11": {
@@ -481,8 +481,8 @@
     "text": "3 The function $\\mathrm{f}(t)$ is defined, for $t \\neq 0$, by\n$$\\mathrm{f}(t) = \\dfrac{t}{\\mathrm{e}^t - 1}.$$\n\n(i) By expanding $\\mathrm{e}^t$, show that $\\lim\\limits_{t \\to 0} \\mathrm{f}(t) = 1$. Find $\\mathrm{f}'(t)$ and evaluate $\\lim\\limits_{t \\to 0} \\mathrm{f}'(t)$.\n\n(ii) Show that $\\mathrm{f}(t) + \\frac{1}{2}t$ is an even function. [\\textbf{Note:} A function $\\mathrm{g}(t)$ is said to be \\textit{even} if $\\mathrm{g}(t) \\equiv \\mathrm{g}(-t).$]\n\n(iii) Show with the aid of a sketch that $\\mathrm{e}^t(1 - t) \\leqslant 1$ and deduce that $\\mathrm{f}'(t) \\neq 0$ for $t \\neq 0$.\n\nSketch the graph of $\\mathrm{f}(t)$.",
     "summary": "Function t/(eᵗ−1): limit, derivative and an even part",
     "keywords": [
-      "maclaurin series",
-      "l'hopital's rule"
+      "Maclaurin series",
+      "L'Hôpital's rule"
     ]
   },
   "2009-S3-Q4": {
@@ -496,15 +496,15 @@
     "text": "5 The numbers $x$, $y$ and $z$ satisfy\n$$\\begin{aligned} x + y + z &= 1 \\\\ x^2 + y^2 + z^2 &= 2 \\\\ x^3 + y^3 + z^3 &= 3. \\end{aligned}$$\n\nShow that\n$$yz + zx + xy = -\\dfrac{1}{2}.$$\n\nShow also that $x^2y + x^2z + y^2z + y^2x + z^2x + z^2y = -1$, and hence that\n$$xyz = \\dfrac{1}{6}.$$\n\nLet $S_n = x^n + y^n + z^n$. Use the above results to find numbers $a$, $b$ and $c$ such that the relation\n$$S_{n+1} = aS_n + bS_{n-1} + cS_{n-2},$$\n\nholds for all $n$.",
     "summary": "Three numbers with given power sums; a recurrence for their sums",
     "keywords": [
-      "newton's identities",
-      "vieta's formulas"
+      "Newton's identities",
+      "Vieta's formulas"
     ]
   },
   "2009-S3-Q6": {
     "text": "6 Show that $\\left|\\mathrm{e}^{\\mathrm{i}\\beta} - \\mathrm{e}^{\\mathrm{i}\\alpha}\\right| = 2\\sin\\tfrac{1}{2}(\\beta - \\alpha)$ for $0 < \\alpha < \\beta < 2\\pi$. Hence show that\n\n$$\\left|\\mathrm{e}^{\\mathrm{i}\\alpha} - \\mathrm{e}^{\\mathrm{i}\\beta}\\right| \\left|\\mathrm{e}^{\\mathrm{i}\\gamma} - \\mathrm{e}^{\\mathrm{i}\\delta}\\right| + \\left|\\mathrm{e}^{\\mathrm{i}\\beta} - \\mathrm{e}^{\\mathrm{i}\\gamma}\\right| \\left|\\mathrm{e}^{\\mathrm{i}\\alpha} - \\mathrm{e}^{\\mathrm{i}\\delta}\\right| = \\left|\\mathrm{e}^{\\mathrm{i}\\alpha} - \\mathrm{e}^{\\mathrm{i}\\gamma}\\right| \\left|\\mathrm{e}^{\\mathrm{i}\\beta} - \\mathrm{e}^{\\mathrm{i}\\delta}\\right|,$$\n\nwhere $0 < \\alpha < \\beta < \\gamma < \\delta < 2\\pi$.\n\nInterpret this result as a theorem about cyclic quadrilaterals.",
     "summary": "Complex exponentials on a unit circle; a product identity for cyclic quadrilaterals",
     "keywords": [
-      "ptolemy's theorem",
+      "Ptolemy's theorem",
       "sum-to-product identities"
     ]
   },
@@ -651,7 +651,7 @@
     "text": "12 A discrete random variable $X$ takes only positive integer values. Define $\\mathrm{E}(X)$ for this case, and show that\n$$\\mathrm{E}(X) = \\sum_{n=1}^{\\infty} \\mathrm{P}(X \\geqslant n).$$\n\nI am collecting toy penguins from cereal boxes. Each box contains either one daddy penguin or one mummy penguin. The probability that a given box contains a daddy penguin is $p$ and the probability that a given box contains a mummy penguin is $q$, where $p \\neq 0$, $q \\neq 0$ and $p + q = 1$.\n\nLet $X$ be the number of boxes that I need to open to get at least one of each kind of penguin. Show that $\\mathrm{P}(X \\geqslant 4) = p^3 + q^3$, and that\n$$\\mathrm{E}(X) = \\dfrac{1}{pq} - 1.$$\n\nHence show that $\\mathrm{E}(X) \\geqslant 3$.",
     "summary": "Expectation of a positive integer variable; collecting penguins from cereal boxes",
     "keywords": [
-      "am-gm",
+      "AM-GM",
       "geometric series"
     ]
   },
@@ -704,7 +704,7 @@
     "summary": "Regular tetrahedron of unit edge; height, angle between faces, inscribed sphere",
     "keywords": [
       "dihedral angle",
-      "pythagoras' theorem"
+      "Pythagoras' theorem"
     ]
   },
   "2010-S2-Q7": {
@@ -777,7 +777,7 @@
     "text": "3 For any given positive integer $n$, a number $a$ (which may be complex) is said to be a primitive $n$th root of unity if $a^n = 1$ and there is no integer $m$ such that $0 < m < n$ and $a^m = 1$. Write down the two primitive 4th roots of unity.\n\nLet $C_n(x)$ be the polynomial such that the roots of the equation $C_n(x) = 0$ are the primitive $n$th roots of unity, the coefficient of the highest power of $x$ is one and the equation has no repeated roots. Show that $C_4(x) = x^2 + 1$.\n\n(i) Find $C_1(x)$, $C_2(x)$, $C_3(x)$, $C_5(x)$ and $C_6(x)$, giving your answers as unfactorised polynomials.\n\n(ii) Find the value of $n$ for which $C_n(x) = x^4 + 1$.\n\n(iii) Given that $p$ is prime, find an expression for $C_p(x)$, giving your answer as an unfactorised polynomial.\n\n(iv) Prove that there are no positive integers $q$, $r$ and $s$ such that $C_q(x) \\equiv C_r(x)C_s(x)$.",
     "summary": "Primitive roots of unity; cyclotomic polynomials; factorisation of polynomials",
     "keywords": [
-      "mobius inversion"
+      "Möbius inversion"
     ]
   },
   "2010-S3-Q4": {
@@ -807,7 +807,7 @@
     "text": "7 Given that $y = \\cos(m\\arcsin x)$, for $|x| < 1$, prove that\n$$(1 - x^2)\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2} - x\\frac{\\mathrm{d}y}{\\mathrm{d}x} + m^2 y = 0.$$\n\nObtain a similar equation relating $\\frac{\\mathrm{d}^3 y}{\\mathrm{d}x^3}$, $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2}$ and $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$, and a similar equation relating $\\frac{\\mathrm{d}^4 y}{\\mathrm{d}x^4}$, $\\frac{\\mathrm{d}^3 y}{\\mathrm{d}x^3}$ and $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}x^2}$.\n\nConjecture and prove a relation between $\\frac{\\mathrm{d}^{n+2} y}{\\mathrm{d}x^{n+2}}$, $\\frac{\\mathrm{d}^{n+1} y}{\\mathrm{d}x^{n+1}}$ and $\\frac{\\mathrm{d}^n y}{\\mathrm{d}x^n}$.\n\nObtain the first three non-zero terms of the Maclaurin series for $y$. Show that, if $m$ is an even integer, $\\cos m\\theta$ may be written as a polynomial in $\\sin\\theta$ beginning\n$$1 - \\frac{m^2 \\sin^2\\theta}{2!} + \\frac{m^2(m^2 - 2^2)\\sin^4\\theta}{4!} - \\cdots \\quad (|\\theta| < \\tfrac{1}{2}\\pi).$$\n\nState the degree of the polynomial.",
     "summary": "Higher derivatives of a cosine of an arcsine; Maclaurin series; cos mθ in sin θ",
     "keywords": [
-      "leibniz rule",
+      "Leibniz rule",
       "induction"
     ]
   },
@@ -893,7 +893,7 @@
     "summary": "Equation sin x = kx; an integral of an absolute difference, minimised over a parameter",
     "keywords": [
       "integration by parts",
-      "leibniz rule"
+      "Leibniz rule"
     ]
   },
   "2011-S1-Q6": {
@@ -931,7 +931,7 @@
     "summary": "Bouncing particle and a second particle dropped; elastic collision; maximum height",
     "keywords": [
       "conservation of energy",
-      "suvat equations"
+      "SUVAT equations"
     ]
   },
   "2011-S1-Q11": {
@@ -969,7 +969,7 @@
     "summary": "Integer solutions of x³ + y³ = kz³; cubes and sums of cubes",
     "keywords": [
       "factorisation",
-      "diophantine equations"
+      "Diophantine equations"
     ]
   },
   "2011-S2-Q3": {
@@ -1027,7 +1027,7 @@
     "summary": "Two projectiles joined by a string; maximum height and horizontal distance",
     "keywords": [
       "relative motion",
-      "suvat"
+      "SUVAT"
     ]
   },
   "2011-S2-Q11": {
@@ -1079,7 +1079,7 @@
     "text": "4 The following result applies to any function $\\mathrm{f}$ which is continuous, has positive gradient and satisfies $\\mathrm{f}(0) = 0$:\n\n$$ab \\leqslant \\int_0^a \\mathrm{f}(x)\\,\\mathrm{d}x + \\int_0^b \\mathrm{f}^{-1}(y)\\,\\mathrm{d}y, \\tag{*}$$\n\nwhere $\\mathrm{f}^{-1}$ denotes the inverse function of $\\mathrm{f}$, and $a \\geqslant 0$ and $b \\geqslant 0$.\n\n(i) By considering the graph of $y = \\mathrm{f}(x)$, explain briefly why the inequality (*) holds.\n\nIn the case $a > 0$ and $b > 0$, state a condition on $a$ and $b$ under which equality holds.\n\n(ii) By taking $\\mathrm{f}(x) = x^{p-1}$ in (*), where $p > 1$, show that if $\\frac{1}{p} + \\frac{1}{q} = 1$ then\n\n$$ab \\leqslant \\frac{a^p}{p} + \\frac{b^q}{q}.$$\n\nVerify that equality holds under the condition you stated above.\n\n(iii) Show that, for $0 \\leqslant a \\leqslant \\frac{1}{2}\\pi$ and $0 \\leqslant b \\leqslant 1$,\n\n$$ab \\leqslant b\\arcsin b + \\sqrt{1 - b^2} - \\cos a.$$\n\nDeduce that, for $t \\geqslant 1$,\n\n$$\\arcsin(t^{-1}) \\geqslant t - \\sqrt{t^2 - 1}.$$",
     "summary": "An inequality from areas under a graph and its inverse; special cases with arcsin",
     "keywords": [
-      "young's inequality"
+      "Young's inequality"
     ]
   },
   "2011-S3-Q5": {
@@ -1100,7 +1100,7 @@
     "text": "7 Let\n\n$$T_n = \\left(\\sqrt{a+1} + \\sqrt{a}\\right)^n,$$\n\nwhere $n$ is a positive integer and $a$ is any given positive integer.\n\n(i) In the case when $n$ is even, show by induction that $T_n$ can be written in the form\n\n$$A_n + B_n\\sqrt{a(a+1)},$$\n\nwhere $A_n$ and $B_n$ are integers (depending on $a$ and $n$) and $A_n^2 = a(a+1)B_n^2 + 1$.\n\n(ii) In the case when $n$ is odd, show by considering $\\left(\\sqrt{a+1} + \\sqrt{a}\\right)T_m$ where $m$ is even, or otherwise, that $T_n$ can be written in the form\n\n$$C_n\\sqrt{a+1} + D_n\\sqrt{a},$$\n\nwhere $C_n$ and $D_n$ are integers (depending on $a$ and $n$) and $(a+1)C_n^2 = aD_n^2 + 1$.\n\n(iii) Deduce that, for each $n$, $T_n$ can be written as the sum of the square roots of two consecutive integers.",
     "summary": "Powers of √(a+1) + √a; parity-dependent forms and sums of square roots",
     "keywords": [
-      "pell's equation"
+      "Pell's equation"
     ]
   },
   "2011-S3-Q8": {
@@ -1224,7 +1224,7 @@
     "text": "10 I stand at the top of a vertical well. The depth of the well, from the top to the surface of the water, is $D$. I drop a stone from the top of the well and measure the time that elapses between the release of the stone and the moment when I hear the splash of the stone entering the water.\n\nIn order to gauge the depth of the well, I climb a distance $\\delta$ down into the well and drop a stone from my new position. The time until I hear the splash is $t$ less than the previous time. Show that\n\n$$t = \\sqrt{\\frac{2D}{g}} - \\sqrt{\\frac{2(D - \\delta)}{g}} + \\frac{\\delta}{u},$$\n\nwhere $u$ is the (constant) speed of sound. Hence show that\n\n$$D = \\frac{1}{2}gT^2,$$\n\nwhere $T = \\frac{1}{2}\\beta + \\frac{\\delta}{\\beta g}$ and $\\beta = t - \\frac{\\delta}{u}$.\n\nTaking $u = 300\\,\\mathrm{m\\,s^{-1}}$ and $g = 10\\,\\mathrm{m\\,s^{-2}}$, show that if $t = \\frac{1}{5}\\,\\mathrm{s}$ and $\\delta = 10\\,\\mathrm{m}$, the well is approximately $185\\,\\mathrm{m}$ deep.",
     "summary": "Stone dropped down a well; timing the splash and estimating the depth of the well",
     "keywords": [
-      "suvat"
+      "SUVAT"
     ]
   },
   "2012-S1-Q11": {
@@ -1239,7 +1239,7 @@
     "summary": "Fire extinguisher failure times: a probability density function and annual tests",
     "keywords": [
       "conditional probability",
-      "bayes' theorem"
+      "Bayes' theorem"
     ]
   },
   "2012-S1-Q13": {
@@ -1336,7 +1336,7 @@
     "text": "12 A modern villa has complicated lighting controls. In order for the light in the swimming pool to be on, a particular switch in the hallway must be on and a particular switch in the kitchen must be on. There are four identical switches in the hallway and four identical switches in the kitchen. Guests cannot tell whether the switches are on or off, or what they control.\n\nEach Monday morning a guest arrives, and the switches in the hallway are either all on or all off. The probability that they are all on is $p$ and the probability that they are all off is $1 - p$. The switches in the kitchen are each on or off, independently, with probability $\\frac{1}{2}$.\n\n(i) On the first Monday, a guest presses one switch in the hallway at random and one switch in the kitchen at random. Find the probability that the swimming pool light is on at the end of this process. Show that the probability that the guest has pressed the swimming pool light switch in the hallway, given that the light is on at the end of the process, is $\\dfrac{1 - p}{1 + 2p}$.\n\n(ii) On each of seven Mondays, guests go through the above process independently of each other, and each time the swimming pool light is found to be on at the end of the process. Given that the most likely number of days on which the swimming pool light switch in the hallway was pressed is 3, show that $\\frac{1}{4} < p < \\frac{5}{14}$.",
     "summary": "Switch-controlled pool light: conditional probability and most likely count",
     "keywords": [
-      "bayes' theorem",
+      "Bayes' theorem",
       "binomial distribution"
     ]
   },
@@ -1506,7 +1506,7 @@
     "text": "9 Two particles, $A$ and $B$, are projected simultaneously towards each other from two points which are a distance $d$ apart in a horizontal plane. Particle $A$ has mass $m$ and is projected at speed $u$ at angle $\\alpha$ above the horizontal. Particle $B$ has mass $M$ and is projected at speed $v$ at angle $\\beta$ above the horizontal. The trajectories of the two particles lie in the same vertical plane.\n\nThe particles collide directly when each is at its point of greatest height above the plane. Given that both $A$ and $B$ return to their starting points, and that momentum is conserved in the collision, show that\n$$m \\cot \\alpha = M \\cot \\beta.$$\n\nShow further that the collision occurs at a point which is a horizontal distance $b$ from the point of projection of $A$ where\n$$b = \\frac{Md}{m + M},$$\nand find, in terms of $b$ and $\\alpha$, the height above the horizontal plane at which the collision occurs.",
     "summary": "Two projectiles colliding at their highest points; momentum conservation",
     "keywords": [
-      "suvat equations"
+      "SUVAT equations"
     ]
   },
   "2013-S1-Q10": {
@@ -1558,7 +1558,7 @@
     "text": "3 (i) Given that the cubic equation $x^3 + 3ax^2 + 3bx + c = 0$ has three distinct real roots and $c < 0$, show with the help of sketches that either exactly one of the roots is positive or all three of the roots are positive.\n\n(ii) Given that the equation $x^3 + 3ax^2 + 3bx + c = 0$ has three distinct real positive roots show that\n\n$$a^2 > b > 0, \\quad a < 0, \\quad c < 0. \\tag{*}$$\n\n[\\textbf{Hint}: Consider the turning points.]\n\n(iii) Given that the equation $x^3 + 3ax^2 + 3bx + c = 0$ has three distinct real roots and that\n\n$$ab < 0, \\quad c > 0,$$\n\ndetermine, with the help of sketches, the signs of the roots.\n\n(iv) Show by means of an explicit example (giving values for $a$, $b$ and $c$) that it is possible for the conditions (*) to be satisfied even though the corresponding cubic equation has only one real root.",
     "summary": "Cubic with real roots: sign of roots from coefficients and turning points",
     "keywords": [
-      "vieta's formulas"
+      "Vieta's formulas"
     ]
   },
   "2013-S2-Q4": {
@@ -1644,7 +1644,7 @@
     "text": "2 In this question, you may ignore questions of convergence.\n\nLet $y = \\frac{\\arcsin x}{\\sqrt{1-x^2}}$. Show that\n\n$$(1-x^2)\\frac{\\mathrm{d}y}{\\mathrm{d}x} - xy - 1 = 0$$\n\nand prove that, for any positive integer $n$,\n\n$$(1-x^2)\\frac{\\mathrm{d}^{n+2}y}{\\mathrm{d}x^{n+2}} - (2n+3)x\\frac{\\mathrm{d}^{n+1}y}{\\mathrm{d}x^{n+1}} - (n+1)^2\\frac{\\mathrm{d}^n y}{\\mathrm{d}x^n} = 0.$$\n\nHence obtain the Maclaurin series for $\\frac{\\arcsin x}{\\sqrt{1-x^2}}$, giving the general term for odd and for even powers of $x$.\n\nEvaluate the infinite sum\n\n$$1 + \\frac{1}{3!} + \\frac{2^2}{5!} + \\frac{2^2 \\times 3^2}{7!} + \\cdots + \\frac{2^2 \\times 3^2 \\times \\cdots \\times n^2}{(2n+1)!} + \\cdots.$$",
     "summary": "Arcsin x over √(1 − x²): its Maclaurin series; an infinite sum",
     "keywords": [
-      "leibniz theorem"
+      "Leibniz theorem"
     ]
   },
   "2013-S3-Q3": {
@@ -1760,7 +1760,7 @@
     "text": "5 (i) Let $\\mathrm{f}(x) = (x+2a)^3 - 27a^2x$, where $a \\geqslant 0$. By sketching $\\mathrm{f}(x)$, show that $\\mathrm{f}(x) \\geqslant 0$ for $x \\geqslant 0$.\n\n(ii) Use part (i) to find the greatest value of $xy^2$ in the region of the $x$-$y$ plane given by $x \\geqslant 0$, $y \\geqslant 0$ and $x+2y \\leqslant 3$. For what values of $x$ and $y$ is this greatest value achieved?\n\n(iii) Use part (i) to show that $(p+q+r)^3 \\geqslant 27pqr$ for any non-negative numbers $p$, $q$ and $r$. If $(p+q+r)^3 = 27pqr$, what relationship must $p$, $q$ and $r$ satisfy?",
     "summary": "Cubic sketch and inequalities; maximising xy² under a linear constraint",
     "keywords": [
-      "am-gm"
+      "AM-GM"
     ]
   },
   "2014-S1-Q6": {
@@ -1790,7 +1790,7 @@
     "summary": "Projectile with a constant horizontal force; times of greatest height and landing",
     "keywords": [
       "resolving forces",
-      "suvat equations"
+      "SUVAT equations"
     ]
   },
   "2014-S1-Q10": {
@@ -1798,7 +1798,7 @@
     "summary": "Two bouncing balls stacked and colliding; restitution and mass ratio",
     "keywords": [
       "conservation of momentum",
-      "suvat equations"
+      "SUVAT equations"
     ]
   },
   "2014-S1-Q11": {
@@ -1918,7 +1918,7 @@
     "text": "1 Let $a$, $b$ and $c$ be real numbers such that $a + b + c = 0$ and let\n$$(1 + ax)(1 + bx)(1 + cx) = 1 + qx^2 + rx^3$$\nfor all real $x$. Show that $q = bc + ca + ab$ and $r = abc$.\n\n(i) Show that the coefficient of $x^n$ in the series expansion (in ascending powers of $x$) of $\\ln(1 + qx^2 + rx^3)$ is $(-1)^{n+1} S_n$ where\n$$S_n = \\frac{a^n + b^n + c^n}{n}, \\qquad (n \\geqslant 1).$$\n\n(ii) Find, in terms of $q$ and $r$, the coefficients of $x^2$, $x^3$ and $x^5$ in the series expansion (in ascending powers of $x$) of $\\ln(1 + qx^2 + rx^3)$ and hence show that $S_2 S_3 = S_5$.\n\n(iii) Show that $S_2 S_5 = S_7$.\n\n(iv) Give a proof of, or find a counterexample to, the claim that $S_2 S_7 = S_9$.",
     "summary": "Symmetric polynomial sums via logarithmic expansion; power sums of roots",
     "keywords": [
-      "newton's identities"
+      "Newton's identities"
     ]
   },
   "2014-S3-Q2": {
@@ -2096,7 +2096,7 @@
     "text": "12 The number $X$ of casualties arriving at a hospital each day follows a Poisson distribution with mean 8; that is,\n$$\\mathrm{P}(X = n) = \\frac{\\mathrm{e}^{-8}8^n}{n!}, \\quad n = 0, 1, 2, \\ldots$$\nCasualties require surgery with probability $\\frac{1}{4}$. The number of casualties arriving on any given day is independent of the number arriving on any other day and the casualties require surgery independently of one another.\n\n(i) What is the probability that, on a day when exactly $n$ casualties arrive, exactly $r$ of them require surgery?\n\n(ii) Prove (algebraically) that the number requiring surgery each day also follows a Poisson distribution, and state its mean.\n\n(iii) Given that in a particular randomly chosen week a total of 12 casualties require surgery on Monday and Tuesday, what is the probability that 8 casualties require surgery on Monday? You should give your answer as a fraction in its lowest terms.",
     "summary": "Poisson arrivals, each needing surgery with probability ¼; a conditional probability",
     "keywords": [
-      "poisson thinning",
+      "Poisson thinning",
       "binomial distribution"
     ]
   },
@@ -2230,7 +2230,7 @@
     "text": "4 (i) If $a$, $b$ and $c$ are all real, show that the equation\n$$z^3 + az^2 + bz + c = 0 \\tag{*}$$\nhas at least one real root.\n\n(ii) Let\n$$S_1 = z_1 + z_2 + z_3, \\quad S_2 = z_1^2 + z_2^2 + z_3^2, \\quad S_3 = z_1^3 + z_2^3 + z_3^3,$$\nwhere $z_1$, $z_2$ and $z_3$ are the roots of the equation (*). Express $a$ and $b$ in terms of $S_1$ and $S_2$, and show that\n$$6c = -S_1^3 + 3S_1S_2 - 2S_3.$$\n\n(iii) The six real numbers $r_k$ and $\\theta_k$ ($k = 1, 2, 3$), where $r_k > 0$ and $-\\pi < \\theta_k < \\pi$, satisfy\n$$\\sum_{k=1}^{3} r_k \\sin(\\theta_k) = 0, \\quad \\sum_{k=1}^{3} r_k^2 \\sin(2\\theta_k) = 0, \\quad \\sum_{k=1}^{3} r_k^3 \\sin(3\\theta_k) = 0.$$\n\nShow that $\\theta_k = 0$ for at least one value of $k$.\n\nShow further that if $\\theta_1 = 0$ then $\\theta_2 = -\\theta_3$.",
     "summary": "Cubic with roots; power sums of roots and a reality argument",
     "keywords": [
-      "newton's identities",
+      "Newton's identities",
       "complex conjugate roots"
     ]
   },
@@ -2333,7 +2333,7 @@
     "summary": "Three touching circles on a common tangent; relation between radii",
     "keywords": [
       "similar triangles",
-      "pythagoras"
+      "Pythagoras"
     ]
   },
   "2016-S1-Q6": {
@@ -2419,7 +2419,7 @@
     "text": "3 For each non-negative integer $n$, the polynomial $\\mathrm{f}_n$ is defined by\n\n$$\\mathrm{f}_n(x) = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + \\cdots + \\frac{x^n}{n!}.$$\n\n(i) Show that $\\mathrm{f}'_n(x) = \\mathrm{f}_{n-1}(x)$ (for $n \\geqslant 1$).\n\n(ii) Show that, if $a$ is a real root of the equation\n\n$$\\mathrm{f}_n(x) = 0, \\tag{*}$$\n\nthen $a < 0$.\n\n(iii) Let $a$ and $b$ be distinct real roots of (*), for $n \\geqslant 2$. Show that $\\mathrm{f}'_n(a)\\,\\mathrm{f}'_n(b) > 0$ and use a sketch to deduce that $\\mathrm{f}_n(c) = 0$ for some number $c$ between $a$ and $b$.\n\nDeduce that (*) has at most one real root. How many real roots does (*) have if $n$ is odd? How many real roots does (*) have if $n$ is even?",
     "summary": "Partial sums of the exponential series; derivatives and number of real roots",
     "keywords": [
-      "rolle's theorem",
+      "Rolle's theorem",
       "proof by contradiction"
     ]
   },
@@ -2459,7 +2459,7 @@
     "text": "8 Evaluate the integral\n\n$$\\int_{m - \\frac{1}{2}}^{\\infty} \\frac{1}{x^2}\\,\\mathrm{d}x \\qquad \\left(m > \\tfrac{1}{2}\\right).$$\n\nShow by means of a sketch that\n\n$$\\sum_{r=m}^{n} \\frac{1}{r^2} \\approx \\int_{m - \\frac{1}{2}}^{n + \\frac{1}{2}} \\frac{1}{x^2}\\,\\mathrm{d}x, \\tag{*}$$\n\nwhere $m$ and $n$ are positive integers with $m < n$.\n\n(i) You are given that the infinite series $\\sum\\limits_{r=1}^{\\infty} \\frac{1}{r^2}$ converges to a value denoted by $E$. Use (*) to obtain the following approximations for $E$:\n\n$$E \\approx 2; \\qquad E \\approx \\frac{5}{3}; \\qquad E \\approx \\frac{33}{20}.$$\n\n(ii) Show that, when $r$ is large, the error in approximating $\\frac{1}{r^2}$ by $\\int_{r - \\frac{1}{2}}^{r + \\frac{1}{2}} \\frac{1}{x^2}\\,\\mathrm{d}x$ is approximately $\\frac{1}{4r^4}$.\n\nGiven that $E \\approx 1.645$, show that $\\sum\\limits_{r=1}^{\\infty} \\frac{1}{r^4} \\approx 1.08$.",
     "summary": "Integral approximation of sums of 1/r² by sketches; the series Σ1/r² and Σ1/r⁴",
     "keywords": [
-      "taylor expansion",
+      "Taylor expansion",
       "integral test"
     ]
   },
@@ -2554,7 +2554,7 @@
     "text": "7 Let $\\omega = e^{2\\pi i/n}$, where $n$ is a positive integer. Show that, for any complex number $z$,\n$$(z-1)(z-\\omega)\\cdots(z-\\omega^{n-1}) = z^n - 1.$$\n\nThe points $X_0, X_1, \\ldots, X_{n-1}$ lie on a circle with centre $O$ and radius $1$, and are the vertices of a regular polygon.\n\n(i) The point $P$ is equidistant from $X_0$ and $X_1$. Show that, if $n$ is even,\n$$|PX_0| \\times |PX_1| \\times \\cdots \\times |PX_{n-1}| = |OP|^n + 1,$$\nwhere $|PX_k|$ denotes the distance from $P$ to $X_k$.\n\nGive the corresponding result when $n$ is odd. (There are two cases to consider.)\n\n(ii) Show that\n$$|X_0X_1| \\times |X_0X_2| \\times \\cdots \\times |X_0X_{n-1}| = n.$$",
     "summary": "Roots of unity: factorising zⁿ−1; distances from a point to vertices of a regular polygon",
     "keywords": [
-      "de moivre's theorem",
+      "de Moivre's theorem",
       "modulus"
     ]
   },
@@ -2694,7 +2694,7 @@
     "text": "12 In a lottery, each of the $N$ participants pays £$c$ to the organiser and picks a number from 1 to $N$. The organiser picks at random the winning number from 1 to $N$ and all those participants who picked this number receive an equal share of the prize, £$J$.\n\n(i) The participants pick their numbers independently and with equal probability. Obtain an expression for the probability that no participant picks the winning number, and hence determine the organiser's expected profit.\n\nUse the approximation\n\n$$\\left(1 - \\frac{a}{N}\\right)^N \\approx \\mathrm{e}^{-a} \\tag{*}$$\n\nto show that if $2Nc = J$ then the organiser will expect to make a loss.\n\n\\textbf{Note}: $\\mathrm{e} > 2$.\n\n(ii) Instead of the numbers being equally popular, a fraction $\\gamma$ of the numbers are popular and the rest are unpopular. For each participant, the probability of picking any given popular number is $\\frac{a}{N}$ and the probability of picking any given unpopular number is $\\frac{b}{N}$.\n\nFind a relationship between $a$, $b$ and $\\gamma$.\n\nShow that, using the approximation (*), the organiser's expected profit can be expressed in the form\n\n$$A\\mathrm{e}^{-a} + B\\mathrm{e}^{-b} + C ,$$\n\nwhere $A$, $B$ and $C$ can be written in terms of $J$, $c$, $N$ and $\\gamma$.\n\nIn the case $\\gamma = \\frac{1}{8}$ and $a = 9b$, find $a$ and $b$. Show that, if $2Nc = J$, then the organiser will expect to make a profit.\n\n\\textbf{Note}: $\\mathrm{e} < 3$.",
     "summary": "Lottery with random winning number; expected profit and popular numbers",
     "keywords": [
-      "poisson approximation"
+      "Poisson approximation"
     ]
   },
   "2017-S1-Q13": {
@@ -2779,7 +2779,7 @@
     "text": "11 Two thin vertical parallel walls, each of height $2a$, stand a distance $a$ apart on horizontal ground. The projectiles in this question move in a plane perpendicular to the walls.\n\n(i) A particle is projected with speed $\\sqrt{5ag}$ towards the two walls from a point $A$ at ground level. It just clears the first wall. By considering the energy of the particle, find its speed when it passes over the first wall.\n\nGiven that it just clears the second wall, show that the angle its trajectory makes with the horizontal when it passes over the first wall is $45^\\circ$.\n\nFind the distance of $A$ from the foot of the first wall.\n\n(ii) A second particle is projected with speed $\\sqrt{5ag}$ from a point $B$ at ground level towards the two walls. It passes a distance $h$ above the first wall, where $h > 0$. Show that it does not clear the second wall.",
     "summary": "Projectiles over two parallel walls: energy and clearing the walls",
     "keywords": [
-      "suvat",
+      "SUVAT",
       "trajectory equation"
     ]
   },
@@ -2815,7 +2815,7 @@
     "text": "3 Let $\\alpha$, $\\beta$, $\\gamma$ and $\\delta$ be the roots of the quartic equation\n$$x^4 + px^3 + qx^2 + rx + s = 0.$$\nYou are given that, for any such equation, $\\alpha\\beta + \\gamma\\delta$, $\\alpha\\gamma + \\beta\\delta$ and $\\alpha\\delta + \\beta\\gamma$ satisfy a cubic equation of the form\n$$y^3 + Ay^2 + (pr - 4s)y + (4qs - p^2s - r^2) = 0.$$\nDetermine $A$.\n\nNow consider the quartic equation given by $p = 0$, $q = 3$, $r = -6$ and $s = 10$.\n\n(i) Find the value of $\\alpha\\beta + \\gamma\\delta$, given that it is the largest root of the corresponding cubic equation.\n\n(ii) Hence, using the values of $q$ and $s$, find the value of $(\\alpha+\\beta)(\\gamma+\\delta)$ and the value of $\\alpha\\beta$ given that $\\alpha\\beta > \\gamma\\delta$.\n\n(iii) Using these results, and the values of $p$ and $r$, solve the quartic equation.",
     "summary": "Quartic with roots α, β, γ, δ; a cubic in pairs of root products, and solving the quartic",
     "keywords": [
-      "vieta's formulas"
+      "Vieta's formulas"
     ]
   },
   "2017-S3-Q4": {
@@ -2845,7 +2845,7 @@
     "text": "7 Show that the point $T$ with coordinates\n$$\\left(\\dfrac{a(1-t^2)}{1+t^2}, \\dfrac{2bt}{1+t^2}\\right) \\tag{*}$$\n(where $a$ and $b$ are non-zero) lies on the ellipse\n$$\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1.$$\n\n(i) The line $L$ is the tangent to the ellipse at $T$. The point $(X, Y)$ lies on $L$, and $X^2 \\neq a^2$. Show that\n$$(a+X)bt^2 - 2aYt + b(a-X) = 0.$$\n\nDeduce that if $a^2Y^2 > (a^2 - X^2)b^2$, then there are two distinct lines through $(X, Y)$ that are tangents to the ellipse. Interpret this result geometrically. Show, by means of a sketch, that the result holds also if $X^2 = a^2$.\n\n(ii) The distinct points $P$ and $Q$ are given by (*), with $t = p$ and $t = q$, respectively. The tangents to the ellipse at $P$ and $Q$ meet at the point with coordinates $(X, Y)$, where $X^2 \\neq a^2$. Show that\n$$(a+X)pq = a - X,$$\nand find an expression for $p+q$ in terms of $a$, $b$, $X$ and $Y$.\n\nGiven that the tangents meet the $y$-axis at points $(0, y_1)$ and $(0, y_2)$, where $y_1+y_2 = 2b$, show that\n$$\\dfrac{X^2}{a^2} + \\dfrac{Y}{b} = 1.$$",
     "summary": "Parametric ellipse; tangents from an external point, meeting the y-axis",
     "keywords": [
-      "vieta's formulas"
+      "Vieta's formulas"
     ]
   },
   "2017-S3-Q8": {
@@ -2954,14 +2954,14 @@
     "summary": "Go-kart on slopes; energy, time, and minimising the travel time",
     "keywords": [
       "conservation of energy",
-      "suvat"
+      "SUVAT"
     ]
   },
   "2018-S1-Q10": {
     "text": "10 A train is made up of two engines, each of mass $M$, and $n$ carriages, each of mass $m$. One of the engines is at the front of the train, and the other is coupled between the $k$th and $(k+1)$th carriages. When the train is accelerating along a straight, horizontal track, the resistance to the motion of each carriage is $R$ and the driving force on each engine is $D$, where $2D > nR$. The tension in the coupling between the engine at the front and the first carriage is $T$.\n\n(i) Show that\n$$T = \\frac{n(mD + MR)}{nm + 2M}.$$\n\n(ii) Show that $T$ is greater than the tension in any other coupling provided that $k > \\frac{1}{2}n$.\n\n(iii) Show also that, if $k > \\frac{1}{2}n$, then at least one of the couplings is in compression (that is, there is a negative tension in the coupling).",
     "summary": "Train with two engines and coupling tensions; force and tension in a train",
     "keywords": [
-      "newton's second law"
+      "Newton's second law"
     ]
   },
   "2018-S1-Q11": {
@@ -2997,7 +2997,7 @@
     "text": "2 A function $\\mathrm{f}(x)$ is said to be \\textit{concave} for $a < x < b$ if\n\n$$t\\,\\mathrm{f}(x_1) + (1 - t)\\,\\mathrm{f}(x_2) \\leqslant \\mathrm{f}\\left(tx_1 + (1 - t)x_2\\right),$$\n\nfor $a < x_1 < b$, $a < x_2 < b$ and $0 \\leqslant t \\leqslant 1$.\n\nIllustrate this definition by means of a sketch, showing the chord joining the points $(x_1, \\mathrm{f}(x_1))$ and $(x_2, \\mathrm{f}(x_2))$, in the case $x_1 < x_2$ and $\\mathrm{f}(x_1) < \\mathrm{f}(x_2)$.\n\nExplain why a function $\\mathrm{f}(x)$ satisfying $\\mathrm{f}''(x) < 0$ for $a < x < b$ is concave for $a < x < b$.\n\n(i) By choosing $t$, $x_1$ and $x_2$ suitably, show that, if $\\mathrm{f}(x)$ is concave for $a < x < b$, then\n\n$$\\mathrm{f}\\left(\\frac{u + v + w}{3}\\right) \\geqslant \\frac{\\mathrm{f}(u) + \\mathrm{f}(v) + \\mathrm{f}(w)}{3},$$\n\nfor $a < u < b$, $a < v < b$ and $a < w < b$.\n\n(ii) Show that, if $A$, $B$ and $C$ are the angles of a triangle, then\n\n$$\\sin A + \\sin B + \\sin C \\leqslant \\frac{3\\sqrt{3}}{2}.$$\n\n(iii) By considering $\\ln(\\sin x)$, show that, if $A$, $B$ and $C$ are the angles of a triangle, then\n\n$$\\sin A \\times \\sin B \\times \\sin C \\leqslant \\frac{3\\sqrt{3}}{8}.$$",
     "summary": "Concavity defined by chords; inequalities for three values and for angles of a triangle",
     "keywords": [
-      "jensen's inequality"
+      "Jensen's inequality"
     ]
   },
   "2018-S2-Q3": {
@@ -3046,7 +3046,7 @@
     "text": "9 Two small beads, $A$ and $B$, of the same mass, are threaded onto a vertical wire on which they slide without friction, and which is fixed to the ground at $P$. They are released simultaneously from rest, $A$ from a height of $8h$ above $P$ and $B$ from a height of $17h$ above $P$.\n\nWhen $A$ reaches the ground for the first time, it is moving with speed $V$. It then rebounds with coefficient of restitution $\\frac{1}{2}$ and subsequently collides with $B$ at height $H$ above $P$.\n\nShow that $H = \\frac{15}{8}h$ and find, in terms of $g$ and $h$, the speeds $u_A$ and $u_B$ of the two beads just before the collision.\n\nWhen $A$ reaches the ground for the second time, it is again moving with speed $V$. Determine the coefficient of restitution between the two beads.",
     "summary": "Two beads on a wire; a rebound, collision and coefficient of restitution",
     "keywords": [
-      "suvat"
+      "SUVAT"
     ]
   },
   "2018-S2-Q10": {
@@ -3082,7 +3082,7 @@
     "text": "1 (i) The function $\\mathrm{f}$ is given by\n\n$$\\mathrm{f}(\\beta) = \\beta - \\frac{1}{\\beta} - \\frac{1}{\\beta^2} \\qquad (\\beta \\neq 0).$$\n\nFind the stationary point of the curve $y = \\mathrm{f}(\\beta)$ and sketch the curve.\n\nSketch also the curve $y = \\mathrm{g}(\\beta)$, where\n\n$$\\mathrm{g}(\\beta) = \\beta + \\frac{3}{\\beta} - \\frac{1}{\\beta^2} \\qquad (\\beta \\neq 0).$$\n\n(ii) Let $u$ and $v$ be the roots of the equation\n\n$$x^2 + \\alpha x + \\beta = 0,$$\n\nwhere $\\beta \\neq 0$. Obtain expressions in terms of $\\alpha$ and $\\beta$ for $u + v + \\frac{1}{uv}$ and $\\frac{1}{u} + \\frac{1}{v} + uv$.\n\n(iii) Given that $u + v + \\frac{1}{uv} = -1$, and that $u$ and $v$ are real, show that $\\frac{1}{u} + \\frac{1}{v} + uv \\leqslant -1$.\n\n(iv) Given instead that $u + v + \\frac{1}{uv} = 3$, and that $u$ and $v$ are real, find the greatest value of $\\frac{1}{u} + \\frac{1}{v} + uv$.",
     "summary": "Curves with reciprocal terms and stationary points; roots of a quadratic",
     "keywords": [
-      "vieta's formulas"
+      "Vieta's formulas"
     ]
   },
   "2018-S3-Q2": {
@@ -3110,7 +3110,7 @@
     "text": "5 The real numbers $a_1, a_2, a_3, \\ldots$ are all positive. For each positive integer $n$, $A_n$ and $G_n$ are defined by\n\n$$A_n = \\frac{a_1 + a_2 + \\cdots + a_n}{n} \\quad \\text{and} \\quad G_n = \\left(a_1 a_2 \\cdots a_n\\right)^{1/n}.$$\n\n(i) Show that, for any given positive integer $k$,\n\n$$(k+1)(A_{k+1} - G_{k+1}) \\geqslant k(A_k - G_k)$$\n\nif and only if\n\n$$\\lambda_k^{k+1} - (k+1)\\lambda_k + k \\geqslant 0,$$\n\nwhere $\\lambda_k = \\left(\\frac{a_{k+1}}{G_k}\\right)^{\\frac{1}{k+1}}$.\n\n(ii) Let\n\n$$\\mathrm{f}(x) = x^{k+1} - (k+1)x + k,$$\n\nwhere $x > 0$ and $k$ is a positive integer. Show that $\\mathrm{f}(x) \\geqslant 0$ and that $\\mathrm{f}(x) = 0$ if and only if $x = 1$.\n\n(iii) Deduce that:\n\n(a) $A_n \\geqslant G_n$ for all $n$;\n\n(b) if $A_n = G_n$ for some $n$, then $a_1 = a_2 = \\cdots = a_n$.",
     "summary": "Arithmetic and geometric means of a positive sequence; their difference",
     "keywords": [
-      "am-gm inequality"
+      "AM-GM inequality"
     ]
   },
   "2018-S3-Q6": {
@@ -3124,7 +3124,7 @@
     "text": "7 (i) Use De Moivre's theorem to show that, if $\\sin\\theta \\neq 0$, then\n\n$$\\frac{(\\cot\\theta + \\mathrm{i})^{2n+1} - (\\cot\\theta - \\mathrm{i})^{2n+1}}{2\\mathrm{i}} = \\frac{\\sin(2n+1)\\theta}{\\sin^{2n+1}\\theta},$$\n\nfor any positive integer $n$.\n\nDeduce that the solutions of the equation\n\n$$\\binom{2n+1}{1}x^n - \\binom{2n+1}{3}x^{n-1} + \\cdots + (-1)^n = 0$$\n\nare\n\n$$x = \\cot^2\\left(\\frac{m\\pi}{2n+1}\\right)$$\n\nwhere $m = 1, 2, \\ldots, n$.\n\n(ii) Hence show that\n\n$$\\sum_{m=1}^{n} \\cot^2\\left(\\frac{m\\pi}{2n+1}\\right) = \\frac{n(2n-1)}{3}.$$\n\n(iii) Given that $0 < \\sin\\theta < \\theta < \\tan\\theta$ for $0 < \\theta < \\frac{1}{2}\\pi$, show that\n\n$$\\cot^2\\theta < \\frac{1}{\\theta^2} < 1 + \\cot^2\\theta.$$\n\nHence show that\n\n$$\\sum_{m=1}^{\\infty} \\frac{1}{m^2} = \\frac{\\pi^2}{6}.$$",
     "summary": "De Moivre's theorem and roots of a binomial-coefficient polynomial; sums of cot²",
     "keywords": [
-      "vieta's formulas",
+      "Vieta's formulas",
       "squeeze theorem"
     ]
   },
@@ -3154,7 +3154,7 @@
     "text": "11 A particle is attached to one end of a light inextensible string of length $b$. The other end of the string is attached to a fixed point $O$. Initially the particle hangs vertically below $O$. The particle then receives a horizontal impulse.\n\nThe particle moves in a circular arc with the string taut until the acute angle between the string and the upward vertical is $\\alpha$, at which time it becomes slack. Express $V$, the speed of the particle when the string becomes slack, in terms of $b$, $g$ and $\\alpha$.\n\nShow that the string becomes taut again a time $T$ later, where\n\n$$gT = 4V\\sin \\alpha,$$\n\nand that just before this time the trajectory of the particle makes an angle $\\beta$ with the horizontal where $\\tan \\beta = 3\\tan \\alpha$.\n\nWhen the string becomes taut, the momentum of the particle in the direction of the string is destroyed. Show that the particle comes instantaneously to rest at this time if and only if\n\n$$\\sin^2 \\alpha = \\frac{1 + \\sqrt{3}}{4}.$$",
     "summary": "Particle on a string becoming slack and taut; projectile motion and momentum",
     "keywords": [
-      "suvat",
+      "SUVAT",
       "conservation of energy"
     ]
   },
@@ -3254,7 +3254,7 @@
     "text": "11 (i) Two people adopt the following procedure for deciding where to go for a cup of tea: either to a hotel or to a tea shop. Each person has a coin which has a probability $p$ of showing heads and $q$ of showing tails (where $p + q = 1$). In each round of the procedure, both people toss their coins once. If both coins show heads, then both people go to the hotel; if both coins show tails, then both people go to the tea shop; otherwise, they continue to the next round. This process is repeated until a decision is made.\n\nShow that the probability that they make a decision on the $n$th round is\n$$(q^2 + p^2)(2qp)^{n-1}.$$\n\nShow also that the probability that they make a decision on or before the $n$th round is at least\n$$1 - \\frac{1}{2^n},$$\nwhatever the value of $p$.\n\n(ii) Three people adopt the following procedure for deciding where to go for a cup of tea: either to a hotel or to a tea shop. Each person has a coin which has a probability $p$ of showing heads and $q$ of showing tails (where $p + q = 1$). In the first round of the procedure, all three people toss their coins once. If all three coins show heads, then all three people go to the hotel; if all three coins show tails, then all three people go to the tea shop; otherwise, they continue to the next round.\n\nIn the next round the two people whose coins showed the same face toss again, but the third person just turns over his or her coin. If all three coins show heads, then all three people go to the hotel; if all three coins show tails, then all three people go to the tea shop; otherwise, they go to the third round.\n\nShow that the probability that they make a decision on or before the second round is at least $\\frac{7}{16}$, whatever the value of $p$.",
     "summary": "Coin-tossing decision procedure; probabilities of a decision by each round",
     "keywords": [
-      "am-gm",
+      "AM-GM",
       "geometric series"
     ]
   },
@@ -3374,7 +3374,7 @@
     "text": "4 The $n$th degree polynomial $\\mathrm{P}(x)$ is said to be \\textit{reflexive} if:\n\n(a) $\\mathrm{P}(x)$ is of the form $x^n - a_1x^{n-1} + a_2x^{n-2} - \\cdots + (-1)^n a_n$ where $n \\geqslant 1$;\n\n(b) $a_1, a_2, \\ldots, a_n$ are real;\n\n(c) the $n$ (not necessarily distinct) roots of the equation $\\mathrm{P}(x) = 0$ are $a_1, a_2, \\ldots, a_n$.\n\n(i) Find all reflexive polynomials of degree less than or equal to 3.\n\n(ii) For a reflexive polynomial with $n > 3$, show that\n$$2a_2 = -a_2^2 - a_3^2 - \\cdots - a_n^2.$$\n\nDeduce that, if all the coefficients of a reflexive polynomial of degree $n$ are integers and $a_n \\neq 0$, then $n \\leqslant 3$.\n\n(iii) Determine all reflexive polynomials with integer coefficients.",
     "summary": "Reflexive polynomials; roots equal to their coefficients; integer coefficients",
     "keywords": [
-      "vieta's formulae"
+      "Vieta's formulae"
     ]
   },
   "2019-S3-Q5": {
@@ -3522,7 +3522,7 @@
     "text": "12 The score shown on a biased $n$-sided die is represented by the random variable $X$ which has distribution $\\mathrm{P}(X = i) = \\dfrac{1}{n} + \\varepsilon_i$ for $i = 1, 2, \\ldots, n$, where not all the $\\varepsilon_i$ are equal to $0$.\n\n(i) Find the probability that, when the die is rolled twice, the same score is shown on both rolls. Hence determine whether it is more likely for a fair die or a biased die to show the same score on two successive rolls.\n\n(ii) Use part \\textbf{(i)} to prove that, for any set of $n$ positive numbers $x_i$ ($i = 1, 2, \\ldots, n$),\n$$\\sum_{i=2}^{n} \\sum_{j=1}^{i-1} x_i x_j \\leqslant \\dfrac{n - 1}{2n} \\left(\\sum_{i=1}^{n} x_i\\right)^2.$$\n\n(iii) Determine, with justification, whether it is more likely for a fair die or a biased die to show the same score on three successive rolls.",
     "summary": "Biased n-sided die: probability of repeated scores; a sum inequality",
     "keywords": [
-      "cauchy-schwarz"
+      "Cauchy-Schwarz"
     ]
   },
   "2020-S3-Q1": {
@@ -3580,7 +3580,7 @@
     "text": "8 A sequence $u_k$, for integer $k \\geqslant 1$, is defined as follows.\n$$\\begin{aligned} u_1 &= 1 \\\\ u_{2k} &= u_k \\quad \\text{for } k \\geqslant 1 \\\\ u_{2k+1} &= u_k + u_{k+1} \\quad \\text{for } k \\geqslant 1 \\end{aligned}$$\n\n(i) Show that, for every pair of consecutive terms of this sequence, except the first pair, the term with odd subscript is larger than the term with even subscript.\n\n(ii) Suppose that two consecutive terms in this sequence have a common factor greater than one. Show that there are then two consecutive terms earlier in the sequence which have the same common factor. Deduce that any two consecutive terms in this sequence are co-prime (do not have a common factor greater than one).\n\n(iii) Prove that it is not possible for two positive integers to appear consecutively in the same order in two different places in the sequence.\n\n(iv) Suppose that $a$ and $b$ are two co-prime positive integers which do not occur consecutively in the sequence with $b$ following $a$. If $a > b$, show that $a - b$ and $b$ are two co-prime positive integers which do not occur consecutively in the sequence with $b$ following $a - b$, and whose sum is smaller than $a + b$. Find a similar result for $a < b$.\n\n(v) For each integer $n \\geqslant 1$, define the function $\\mathrm{f}$ from the positive integers to the positive rational numbers by $\\mathrm{f}(n) = \\dfrac{u_n}{u_{n+1}}$. Show that the range of $\\mathrm{f}$ is all the positive rational numbers, and that $\\mathrm{f}$ has an inverse.",
     "summary": "Stern's diatomic sequence; consecutive terms and the ratios they form",
     "keywords": [
-      "euclidean algorithm",
+      "Euclidean algorithm",
       "proof by descent"
     ]
   },
@@ -3596,7 +3596,7 @@
     "text": "10 A light elastic spring $AB$, of natural length $a$ and modulus of elasticity $kmg$, hangs vertically with one end $A$ attached to a fixed point. A particle of mass $m$ is attached to the other end $B$. The particle is held at rest so that $AB > a$ and is released.\n\nFind the equation of motion of the particle and deduce that the particle oscillates vertically.\n\nIf the period of oscillation is $\\dfrac{2\\pi}{\\Omega}$, show that $kg = a\\Omega^2$.\n\nSuppose instead that the particle, still attached to $B$, lies on a horizontal platform which performs simple harmonic motion vertically with amplitude $b$ and period $\\dfrac{2\\pi}{\\omega}$.\n\nAt the lowest point of its oscillation, the platform is a distance $h$ below $A$.\n\nLet $x$ be the distance of the particle above the lowest point of the oscillation of the platform. When the particle is in contact with the platform, show that the upward force on the particle from the platform is\n$$mg + m\\Omega^2(a + x - h) + m\\omega^2(b - x).$$\n\nGiven that $\\omega < \\Omega$, show that, if the particle remains in contact with the platform throughout its motion,\n$$h \\leqslant a\\left(1 + \\dfrac{1}{k}\\right) + \\dfrac{\\omega^2 b}{\\Omega^2}.$$\n\nFind the corresponding inequality if $\\omega > \\Omega$.\n\nHence show that, if the particle remains in contact with the platform throughout its motion, it is necessary that\n$$h \\leqslant a\\left(1 + \\dfrac{1}{k}\\right) + b,$$\nwhatever the value of $\\omega$.",
     "summary": "Particle on an elastic spring above an oscillating platform; SHM and contact",
     "keywords": [
-      "newton's second law"
+      "Newton's second law"
     ]
   },
   "2020-S3-Q11": {
@@ -3624,8 +3624,8 @@
     "text": "2 In this question, the numbers $a$, $b$ and $c$ may be complex.\n\n(i) Let $p$, $q$ and $r$ be real numbers. Given that there are numbers $a$ and $b$ such that\n$$a + b = p, \\quad a^2 + b^2 = q \\text{ and } a^3 + b^3 = r, \\tag{*}$$\nshow that $3pq - p^3 = 2r$.\n\n(ii) Conversely, you are given that the real numbers $p$, $q$ and $r$ satisfy $3pq - p^3 = 2r$. By considering the equation $2x^2 - 2px + (p^2 - q) = 0$, show that there exist numbers $a$ and $b$ such that the three equations (*) hold.\n\n(iii) Let $s$, $t$, $u$ and $v$ be real numbers. Given that there are distinct numbers $a$, $b$ and $c$ such that\n$$a + b + c = s, \\quad a^2 + b^2 + c^2 = t, \\quad a^3 + b^3 + c^3 = u \\text{ and } abc = v,$$\nshow, using part (i), that $c$ is a root of the equation\n$$6x^3 - 6sx^2 + 3(s^2 - t)x + 3st - s^3 - 2u = 0$$\nand write down the other two roots.\n\nDeduce that $s^3 - 3st + 2u = 6v$.\n\n(iv) Find numbers $a$, $b$ and $c$ such that\n$$a + b + c = 3, \\quad a^2 + b^2 + c^2 = 1, \\quad a^3 + b^3 + c^3 = -3 \\text{ and } abc = 2, \\tag{**}$$\nand verify that your solution satisfies the four equations (**).",
     "summary": "Power sums of complex numbers a, b, c; cubic equations with given roots",
     "keywords": [
-      "newton's identities",
-      "vieta's formulas"
+      "Newton's identities",
+      "Vieta's formulas"
     ]
   },
   "2021-S2-Q3": {
@@ -3717,7 +3717,7 @@
     "text": "2 (i) Let\n\n$$x = \\dfrac{a}{b-c}, \\quad y = \\dfrac{b}{c-a} \\quad \\text{and} \\quad z = \\dfrac{c}{a-b},$$\n\nwhere $a$, $b$ and $c$ are distinct real numbers.\n\nShow that\n\n$$\\begin{pmatrix} 1 & -x & x \\\\ y & 1 & -y \\\\ -z & z & 1 \\end{pmatrix} \\begin{pmatrix} a \\\\ b \\\\ c \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 0 \\\\ 0 \\end{pmatrix}$$\n\nand use this result to deduce that $yz + zx + xy = -1$.\n\nHence show that\n\n$$\\dfrac{a^2}{(b-c)^2} + \\dfrac{b^2}{(c-a)^2} + \\dfrac{c^2}{(a-b)^2} \\geqslant 2.$$\n\n(ii) Let\n\n$$x = \\dfrac{2a}{b+c}, \\quad y = \\dfrac{2b}{c+a} \\quad \\text{and} \\quad z = \\dfrac{2c}{a+b},$$\n\nwhere $a$, $b$ and $c$ are positive real numbers.\n\nUsing a suitable matrix, show that $xyz + yz + zx + xy = 4$.\n\nHence show that\n\n$$(2a+b+c)(a+2b+c)(a+b+2c) > 5(b+c)(c+a)(a+b).$$\n\nShow further that\n\n$$(2a+b+c)(a+2b+c)(a+b+2c) > 7(b+c)(c+a)(a+b).$$",
     "summary": "Ratio substitutions and a matrix identity; an inequality for cyclic sums",
     "keywords": [
-      "am-gm inequality"
+      "AM-GM inequality"
     ]
   },
   "2021-S3-Q3": {
@@ -3828,8 +3828,8 @@
     "text": "5 (i) Given that $a > b > c > 0$ are constants, and that $x$, $y$, $z$ are non-negative variables, show that\n\n$$ax + by + cz \\leqslant a(x + y + z).$$\n\nIn the acute-angled triangle $ABC$, $a$, $b$ and $c$ are the lengths of sides $BC$, $CA$ and $AB$, respectively, with $a > b > c$. $P$ is a point inside, or on the sides of, the triangle, and $x$, $y$ and $z$ are the perpendicular distances from $P$ to $BC$, $CA$ and $AB$, respectively. The area of the triangle is $\\Delta$.\n\n(ii) (a) Find $\\Delta$ in terms of $a$, $b$, $c$, $x$, $y$ and $z$.\n\n(b) Find both the minimum value of the sum of the perpendicular distances from $P$ to the three sides of the triangle and the values of $x$, $y$ and $z$ which give this minimum sum, expressing your answers in terms of some or all of $a$, $b$, $c$ and $\\Delta$.\n\n(iii) (a) Show that, for all real $a$, $b$, $c$, $x$, $y$ and $z$,\n\n$$(a^2 + b^2 + c^2)(x^2 + y^2 + z^2) = (bx - ay)^2 + (cy - bz)^2 + (az - cx)^2 + (ax + by + cz)^2.$$\n\n(b) Find both the minimum value of the sum of the squares of the perpendicular distances from $P$ to the three sides of the triangle and the values of $x$, $y$ and $z$ which give this minimum sum, expressing your answers in terms of some or all of $a$, $b$, $c$ and $\\Delta$.\n\n(iv) Find both the maximum value of the sum of the squares of the perpendicular distances from $P$ to the three sides of the triangle and the values of $x$, $y$ and $z$ which give this maximum sum, expressing your answers in terms of some or all of $a$, $b$, $c$ and $\\Delta$.",
     "summary": "Perpendicular distances from a point to triangle sides; sums and sums of squares",
     "keywords": [
-      "cauchy-schwarz inequality",
-      "lagrange's identity"
+      "Cauchy-Schwarz inequality",
+      "Lagrange's identity"
     ]
   },
   "2022-S2-Q6": {
@@ -3845,7 +3845,7 @@
     "summary": "A sextic with a parameter n; its complex roots; factorisation into quadratic factors",
     "keywords": [
       "palindromic polynomial",
-      "vieta's formulas"
+      "Vieta's formulas"
     ]
   },
   "2022-S2-Q8": {
@@ -3892,7 +3892,7 @@
     "text": "1 Let $C_1$ be the curve given by the parametric equations\n$$x = ct, \\quad y = \\frac{c}{t},$$\nwhere $c > 0$ and $t \\neq 0$, and let $C_2$ be the circle\n$$(x - a)^2 + (y - b)^2 = r^2.$$\n$C_1$ and $C_2$ intersect at the four points $P_i$ ($i = 1, 2, 3, 4$), and the corresponding values of the parameter $t$ at these points are $t_i$.\n\n(i) Show that $t_i$ are the roots of the equation\n$$c^2t^4 - 2act^3 + (a^2 + b^2 - r^2)t^2 - 2bct + c^2 = 0. \\tag{*}$$\n\n(ii) Show that\n$$\\sum_{i=1}^{4} t_i^2 = \\frac{2}{c^2}(a^2 - b^2 + r^2)$$\nand find a similar expression for $\\sum\\limits_{i=1}^{4} \\frac{1}{t_i^2}$.\n\n(iii) Hence show that $\\sum\\limits_{i=1}^{4} OP_i^2 = 4r^2$, where $OP_i$ denotes the distance of the point $P_i$ from the origin.\n\n(iv) Suppose that the curves $C_1$ and $C_2$ touch at two distinct points.\n\nBy considering the product of the roots of (*), or otherwise, show that the centre of circle $C_2$ must lie on either the line $y = x$ or $y = -x$.",
     "summary": "Rectangular hyperbola and a circle; intersection points and the roots of a quartic",
     "keywords": [
-      "vieta's formulas",
+      "Vieta's formulas",
       "symmetric functions"
     ]
   },
@@ -3932,7 +3932,7 @@
     "summary": "Hypocycloid from a circle rolling inside another; limits and tangents to the curve",
     "keywords": [
       "parametric differentiation",
-      "l'hopital's rule"
+      "L'Hôpital's rule"
     ]
   },
   "2022-S3-Q7": {
@@ -3962,7 +3962,7 @@
     "text": "10 Two light elastic springs each have natural length $a$. One end of each spring is attached to a particle $P$ of weight $W$. The other ends of the springs are attached to the end-points, $B$ and $C$, of a fixed horizontal bar $BC$ of length $2a$. The moduli of elasticity of the springs $PB$ and $PC$ are $s_1 W$ and $s_2 W$ respectively; these values are such that the particle $P$ hangs in equilibrium with angle $BPC$ equal to $90^\\circ$.\n\n(i) Let angle $PBC = \\theta$. Show that $s_1 = \\frac{\\sin\\theta}{2\\cos\\theta - 1}$ and find $s_2$ in terms of $\\theta$.\n\n(ii) Take the zero level of gravitational potential energy to be the horizontal bar $BC$ and let the total potential energy of the system be $-paW$. Show that $p$ satisfies\n$$\\frac{1}{2}\\sqrt{2} \\geqslant p > \\frac{1}{4}(1 + \\sqrt{3})$$\nand hence that $p = 0.7$, correct to one significant figure.",
     "summary": "Elastic springs holding a particle below a horizontal bar; equilibrium and energy",
     "keywords": [
-      "hooke's law"
+      "Hooke's law"
     ]
   },
   "2022-S3-Q11": {
@@ -3995,7 +3995,7 @@
     "keywords": [
       "double angle formula",
       "triple angle formula",
-      "chebyshev polynomials"
+      "Chebyshev polynomials"
     ]
   },
   "2023-S2-Q3": {
@@ -4018,7 +4018,7 @@
     "text": "5 (i) The sequence $x_n$ for $n = 0, 1, 2, \\ldots$ is defined by $x_0 = 1$ and by\n$$x_{n+1} = \\frac{x_n + 2}{x_n + 1}$$\nfor $n \\geqslant 0$.\n\n(a) Explain briefly why $x_n \\geqslant 1$ for all $n$.\n\n(b) Show that $x_{n+1}^2 - 2$ and $x_n^2 - 2$ have opposite sign, and that\n$$\\left|x_{n+1}^2 - 2\\right| \\leqslant \\frac{1}{4}\\left|x_n^2 - 2\\right|.$$\n\n(c) Show that\n$$2 - 10^{-6} \\leqslant x_{10}^2 \\leqslant 2.$$\n\n(ii) The sequence $y_n$ for $n = 0, 1, 2, \\ldots$ is defined by $y_0 = 1$ and by\n$$y_{n+1} = \\frac{y_n^2 + 2}{2y_n}$$\nfor $n \\geqslant 0$.\n\n(a) Show that, for $n \\geqslant 0$,\n$$y_{n+1} - \\sqrt{2} = \\frac{(y_n - \\sqrt{2})^2}{2y_n}$$\nand deduce that $y_n \\geqslant 1$ for $n \\geqslant 0$.\n\n(b) Show that\n$$y_n - \\sqrt{2} \\leqslant 2\\left(\\frac{\\sqrt{2} - 1}{2}\\right)^{2^n}$$\nfor $n \\geqslant 1$.\n\n(c) Using the fact that\n$$\\sqrt{2} - 1 < \\frac{1}{2},$$\nor otherwise, show that\n$$\\sqrt{2} \\leqslant y_{10} \\leqslant \\sqrt{2} + 10^{-600}.$$",
     "summary": "Two iterations converging to √2; how fast the error shrinks",
     "keywords": [
-      "newton-raphson method"
+      "Newton–Raphson method"
     ]
   },
   "2023-S2-Q6": {
@@ -4047,7 +4047,7 @@
     "text": "9 A truck of mass $M$ is connected by a light, rigid tow-bar, which is parallel to the ground, to a trailer of mass $kM$. A constant driving force $D$ which is parallel to the ground acts on the truck, and the only resistance to motion is a frictional force acting on the trailer, with coefficient of friction $\\mu$.\n\n• When the truck pulls the trailer up a slope which makes an angle $\\alpha$ to the horizontal, the acceleration is $a_1$ and there is a tension $T_1$ in the tow-bar.\n\n• When the truck pulls the trailer on horizontal ground, the acceleration is $a_2$ and there is a tension $T_2$ in the tow-bar.\n\n• When the truck pulls the trailer down a slope which makes an angle $\\alpha$ to the horizontal, the acceleration is $a_3$ and there is a tension $T_3$ in the tow-bar.\n\nAll accelerations are taken to be positive when in the direction of motion of the truck.\n\n(i) Show that $T_1 = T_3$ and that $M(a_1 + a_3 - 2a_2) = 2(T_2 - T_1)$.\n\n(ii) It is given that $\\mu < 1$.\n\n(a) Show that\n$$a_2 < \\frac{1}{2}(a_1 + a_3) < a_3 .$$\n\n(b) Show further that\n$$a_1 < a_2 .$$",
     "summary": "Truck towing a trailer up, along and down a slope; tension and acceleration",
     "keywords": [
-      "newton's second law",
+      "Newton's second law",
       "resolving forces"
     ]
   },
@@ -4079,7 +4079,7 @@
     "text": "1 The distinct points $P(2ap, ap^2)$ and $Q(2aq, aq^2)$ lie on the curve $x^2 = 4ay$, where $a > 0$.\n\n(i) Given that\n$$(p + q)^2 = p^2q^2 + 6pq + 5 , \\tag{*}$$\nshow that the line through $P$ and $Q$ is a tangent to the circle with centre $(0, 3a)$ and radius $2a$.\n\n(ii) Show that, for any given value of $p$ with $p^2 \\neq 1$, there are two distinct real values of $q$ that satisfy equation (*).\n\nLet these values be $q_1$ and $q_2$. Find expressions, in terms of $p$, for $q_1 + q_2$ and $q_1 q_2$.\n\n(iii) Show that, for any given value of $p$ with $p^2 \\neq 1$, there is a triangle with one vertex at $P$ such that all three vertices lie on the curve $x^2 = 4ay$ and all three sides are tangents to the circle with centre $(0, 3a)$ and radius $2a$.",
     "summary": "Chords of the parabola x² = 4ay and a related circle; parameters of chords and a triangle",
     "keywords": [
-      "vieta's formulas",
+      "Vieta's formulas",
       "discriminant"
     ]
   },
@@ -4094,7 +4094,7 @@
     "text": "3 (i) Show that, if $a$ and $b$ are complex numbers, with $b \\neq 0$, and $s$ is a positive real number, then the points in the Argand diagram representing the complex numbers $a + sb\\mathrm{i}$, $a - sb\\mathrm{i}$ and $a + b$ form an isosceles triangle.\n\nGiven three points which form an isosceles triangle in the Argand diagram, explain with the aid of a diagram how to determine the values of $a$, $b$ and $s$ so that the vertices of the triangle represent complex numbers $a + sb\\mathrm{i}$, $a - sb\\mathrm{i}$ and $a + b$.\n\n(ii) Show that, if the roots of the equation $z^3 + pz + q = 0$, where $p$ and $q$ are complex numbers, are represented in the Argand diagram by the vertices of an isosceles triangle, then there is a non-zero real number $s$ such that\n$$\\frac{p^3}{q^2} = \\frac{27(3s^2 - 1)^3}{4(9s^2 + 1)^2} .$$\n\n(iii) Sketch the graph $y = \\frac{(3x - 1)^3}{(9x + 1)^2}$, identifying any stationary points.\n\n(iv) Show that if the roots of the equation $z^3 + pz + q = 0$ are represented in the Argand diagram by the vertices of an isosceles triangle then $\\frac{p^3}{q^2}$ is a real number and $\\frac{p^3}{q^2} > -\\frac{27}{4}$.",
     "summary": "Cubic roots forming an isosceles triangle in the Argand diagram; a rational sketch",
     "keywords": [
-      "vieta's formulas",
+      "Vieta's formulas",
       "differentiation"
     ]
   },
@@ -4102,7 +4102,7 @@
     "text": "4 Let $n$ be a positive integer. The polynomial $\\mathrm{p}$ is defined by the identity\n$$\\mathrm{p}(\\cos \\theta) \\equiv \\cos ((2n + 1)\\theta) + 1 .$$\n\n(i) Show that\n$$\\cos ((2n + 1)\\theta) = \\sum_{r=0}^{n} \\binom{2n + 1}{2r} \\cos^{2n+1-2r} \\theta \\, (\\cos^2 \\theta - 1)^r .$$\n\n(ii) By considering the expansion of $(1 + t)^{2n+1}$ for suitable values of $t$, show that the coefficient of $x^{2n+1}$ in the polynomial $\\mathrm{p}(x)$ is $2^{2n}$.\n\n(iii) Show that the coefficient of $x^{2n-1}$ in the polynomial $\\mathrm{p}(x)$ is $-(2n + 1)2^{2n-2}$.\n\n(iv) It is given that there exists a polynomial $\\mathrm{q}$ such that\n$$\\mathrm{p}(x) = (x + 1)[\\mathrm{q}(x)]^2$$\nand the coefficient of $x^n$ in $\\mathrm{q}(x)$ is greater than 0.\n\nWrite down the coefficient of $x^n$ in the polynomial $\\mathrm{q}(x)$ and, for $n \\geqslant 2$, show that the coefficient of $x^{n-2}$ in the polynomial $\\mathrm{q}(x)$ is\n$$2^{n-2}(1 - n) .$$",
     "summary": "Polynomial defined by cos((2n+1)θ)+1; binomial expansions and coefficients",
     "keywords": [
-      "de moivre's theorem",
+      "de Moivre's theorem",
       "polynomial factorisation"
     ]
   },
@@ -4176,7 +4176,7 @@
     "summary": "Equal sums of consecutive integers; a relation between n, k and c and solutions",
     "keywords": [
       "arithmetic series",
-      "diophantine equations"
+      "Diophantine equations"
     ]
   },
   "2024-S2-Q2": {
@@ -4214,7 +4214,7 @@
     "text": "6 \\textit{In this question, you need not consider issues of convergence.}\n\n(i) The sequence $T_n$, for $n = 0, 1, 2, \\ldots$, is defined by $T_0 = 1$ and, for $n \\geqslant 1$, by\n\n$$T_n = \\frac{2n - 1}{2n} T_{n-1}.$$\n\nProve by induction that\n\n$$T_n = \\frac{1}{2^{2n}} \\binom{2n}{n},$$\n\nfor $n = 0, 1, 2, \\ldots$.\n\n[Note that $\\binom{0}{0} = 1$.]\n\n(ii) Show that in the binomial series for $(1 - x)^{-\\frac{1}{2}}$,\n\n$$(1 - x)^{-\\frac{1}{2}} = \\sum_{r=0}^{\\infty} a_r x^r,$$\n\nsuccessive coefficients are related by\n\n$$a_r = \\frac{2r - 1}{2r} a_{r-1}$$\n\nfor $r = 1, 2, \\ldots$.\n\nHence prove that $a_r = T_r$ for all $r = 0, 1, 2, \\ldots$.\n\n(iii) Let $b_r$ be the coefficient of $x^r$ in the binomial series for $(1 - x)^{-\\frac{3}{2}}$, so that\n\n$$(1 - x)^{-\\frac{3}{2}} = \\sum_{r=0}^{\\infty} b_r x^r.$$\n\nBy considering $\\dfrac{b_r}{a_r}$, find an expression involving a binomial coefficient for $b_r$, for $r = 0, 1, 2, \\ldots$.\n\n(iv) By considering the product of the binomial series for $(1 - x)^{-\\frac{1}{2}}$ and $(1 - x)^{-1}$, prove that\n\n$$\\frac{(2n + 1)}{2^{2n}} \\binom{2n}{n} = \\sum_{r=0}^{n} \\frac{1}{2^{2r}} \\binom{2r}{r},$$\n\nfor $n = 1, 2, \\ldots$.",
     "summary": "Central binomial numbers; binomial series for (1−x)⁻½ and its products",
     "keywords": [
-      "cauchy product",
+      "Cauchy product",
       "recurrence relations"
     ]
   },
@@ -4230,7 +4230,7 @@
     "text": "8 In this question, the following theorem may be used without proof.\n\n\\textit{Let $u_1, u_2, \\ldots$ be a sequence of real numbers. If the sequence is}\n\n- \\textit{bounded above, so $u_n \\leqslant b$ for all $n$, where $b$ is some fixed number}\n- \\textit{and increasing, so $u_n \\leqslant u_{n+1}$ for all $n$}\n\n\\textit{then there is a number $L \\leqslant b$ such that $u_n \\to L$ as $n \\to \\infty$.}\n\nFor positive real numbers $x$ and $y$, define $\\mathrm{a}(x, y) = \\frac{1}{2}(x + y)$ and $\\mathrm{g}(x, y) = \\sqrt{xy}$.\n\nLet $x_0$ and $y_0$ be two positive real numbers with $y_0 < x_0$ and define, for $n \\geqslant 0$,\n\n$$x_{n+1} = \\mathrm{a}(x_n, y_n),$$\n\n$$y_{n+1} = \\mathrm{g}(x_n, y_n).$$\n\n(i) By considering $\\left(\\sqrt{x_n} - \\sqrt{y_n}\\right)^2$, show that $y_{n+1} < x_{n+1}$, for $n \\geqslant 0$. Show further that, for $n \\geqslant 0$,\n\n- $x_{n+1} < x_n$\n- $y_n < y_{n+1}$.\n\nDeduce that there is a value $M$ such that $y_n \\to M$ as $n \\to \\infty$.\n\nShow that $0 < x_{n+1} - y_{n+1} < \\frac{1}{2}(x_n - y_n)$ and hence that $x_n - y_n \\to 0$ as $n \\to \\infty$.\n\nExplain why $x_n$ also tends to $M$ as $n \\to \\infty$.\n\n(ii) Let\n\n$$\\mathrm{I}(p, q) = \\int_0^{\\infty} \\frac{1}{\\sqrt{(p^2 + x^2)(q^2 + x^2)}} \\, \\mathrm{d}x,$$\n\nwhere $p$ and $q$ are positive real numbers with $q < p$.\n\nShow, using the substitution $t = \\frac{1}{2}\\left(x - \\frac{pq}{x}\\right)$ in the integral\n\n$$\\int_{-\\infty}^{\\infty} \\frac{1}{\\sqrt{\\left(\\frac{1}{4}(p + q)^2 + t^2\\right)\\left(pq + t^2\\right)}} \\, \\mathrm{d}t,$$\n\nthat\n\n$$\\mathrm{I}(p, q) = \\mathrm{I}\\big(\\mathrm{a}(p, q), \\mathrm{g}(p, q)\\big).$$\n\nHence evaluate $\\mathrm{I}(x_0, y_0)$ in terms of $M$.",
     "summary": "Arithmetic and geometric means of two numbers; iterated means and convergence",
     "keywords": [
-      "am-gm",
+      "AM-GM",
       "monotone convergence"
     ]
   },
@@ -4245,7 +4245,7 @@
     "text": "10 A triangular prism lies on a horizontal plane. One of the rectangular faces of the prism is vertical; the second is horizontal and in contact with the plane; the third, oblique rectangular face makes an angle $\\alpha$ with the horizontal. The two triangular faces of the prism are right angled triangles and are vertical. The prism has mass $M$ and it can move without friction across the plane.\n\nA particle of mass $m$ lies on the oblique surface of the prism. The contact between the particle and the plane is rough, with coefficient of friction $\\mu$.\n\n(i) Show that if $\\mu < \\tan\\alpha$, then the system cannot be in equilibrium.\n\nLet $\\mu = \\tan\\lambda$, with $0 < \\lambda < \\alpha < \\frac{1}{4}\\pi$.\n\nA force $P$ is exerted on the vertical rectangular face of the prism, perpendicular to that face and directed towards the interior of the prism. The particle and prism accelerate, but the particle remains in the same position relative to the prism.\n\n(ii) Show that the magnitude, $F$, of the frictional force between the particle and the prism is\n\n$$F = \\frac{m}{M + m}\\left|(M + m)g\\sin\\alpha - P\\cos\\alpha\\right|.$$\n\nFind a similar expression for the magnitude, $N$, of the normal reaction between the particle and the prism.\n\n(iii) Hence show that the force $P$ must satisfy\n\n$$(M + m)g\\tan(\\alpha - \\lambda) \\leqslant P \\leqslant (M + m)g\\tan(\\alpha + \\lambda).$$",
     "summary": "Prism on a plane with a particle on its oblique face; friction and equilibrium",
     "keywords": [
-      "newton's second law",
+      "Newton's second law",
       "resolving forces"
     ]
   },
@@ -4403,7 +4403,7 @@
     "summary": "Circles touching a parabola at two points; common tangents y = c ± x",
     "keywords": [
       "discriminant",
-      "vieta's formulas"
+      "Vieta's formulas"
     ]
   },
   "2025-S2-Q7": {
@@ -4473,7 +4473,7 @@
     "text": "3 Let $\\mathrm{f}(x)$ be defined and positive for $x > 0$.\n\nLet $a$ and $b$ be real numbers with $0 < a < b$ and define the points $A = (a, \\mathrm{f}(a))$ and $B = (b, -\\mathrm{f}(b))$.\n\nLet $X = (m, 0)$ be the point of intersection of line $AB$ with the $x$-axis.\n\n(i) Find an expression for $m$ in terms of $a$, $b$, $\\mathrm{f}(a)$ and $\\mathrm{f}(b)$.\n\n(ii) Show that, if $\\mathrm{f}(x) = \\sqrt{x}$, then $m = \\sqrt{ab}$.\n\nFind, in terms of $n$, a function $\\mathrm{f}(x)$ such that $m = \\dfrac{a^{n+1} + b^{n+1}}{a^n + b^n}$.\n\n(iii) Let $\\mathrm{g}_1(x)$ and $\\mathrm{g}_2(x)$ be defined and positive for $x > 0$. Let $m = M_1$ when $\\mathrm{f}(x) = \\mathrm{g}_1(x)$ and let $m = M_2$ when $\\mathrm{f}(x) = \\mathrm{g}_2(x)$.\n\nShow that if $\\dfrac{\\mathrm{g}_1(x)}{\\mathrm{g}_2(x)}$ is a decreasing function then $M_1 > M_2$.\n\nHence show that\n$$\\frac{a+b}{2} > \\sqrt{ab} > \\frac{2ab}{a+b}.$$\n\n(iv) Let $p$ and $c$ be chosen so that the curve $y = p(c - x)^3$ passes through both $A$ and $B$. Show that\n$$\\frac{c - a}{b - c} = \\left(\\frac{\\mathrm{f}(a)}{\\mathrm{f}(b)}\\right)^{\\frac{1}{3}}$$\nand hence determine $c$ in terms of $a$, $b$, $\\mathrm{f}(a)$ and $\\mathrm{f}(b)$.\n\nShow that if $\\mathrm{f}$ is a decreasing function, then $c < m$.",
     "summary": "Line through points on a graph of f; x-intercept and means of two numbers",
     "keywords": [
-      "am-gm",
+      "AM-GM",
       "quotient rule"
     ]
   },
@@ -4497,7 +4497,7 @@
     "text": "6 (i) Let $a$, $b$ and $c$ be three non-zero complex numbers with the properties $a + b + c = 0$ and $a^2 + b^2 + c^2 = 0$.\n\nShow that $a$, $b$ and $c$ cannot all be real.\n\nShow further that $a$, $b$ and $c$ all have the same modulus.\n\n(ii) Show that it is not possible to find three non-zero complex numbers $a$, $b$ and $c$ with the properties $a + b + c = 0$ and $a^3 + b^3 + c^3 = 0$.\n\n(iii) Show that if any four non-zero complex numbers $a$, $b$, $c$ and $d$ have the properties $a + b + c + d = 0$ and $a^3 + b^3 + c^3 + d^3 = 0$, then at least two of them must have the same modulus.\n\n(iv) Show, by taking $c = 1$, $d = -2$ and $e = 3$ that it is possible to find five real numbers $a$, $b$, $c$, $d$ and $e$ with distinct magnitudes and with the properties $a + b + c + d + e = 0$ and $a^3 + b^3 + c^3 + d^3 + e^3 = 0$.",
     "summary": "Complex numbers with zero sums of powers; five real numbers with distinct magnitudes",
     "keywords": [
-      "vieta's formulas",
+      "Vieta's formulas",
       "sum of cubes identity"
     ]
   },
@@ -4514,7 +4514,7 @@
     "summary": "Identities for zⁿ − z⁻ⁿ; trigonometric sums of cosines and sines",
     "keywords": [
       "factorisation",
-      "euler's formula"
+      "Euler's formula"
     ]
   },
   "2025-S3-Q9": {
@@ -4538,7 +4538,7 @@
     "summary": "Largest of independent exponential variables; intervals of fixed probability",
     "keywords": [
       "order statistics",
-      "taylor expansion"
+      "Taylor expansion"
     ]
   },
   "2025-S3-Q12": {

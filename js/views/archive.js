@@ -10,6 +10,7 @@ import { el, link, textButton, setPage, mainEl, introEl } from "../dom.js";
 import { ROMAN, questionId, paperId, paperName, searchUrl, topicUrl, results } from "../questions.js";
 import { navigate } from "../router.js";
 import { BAND_NAMES } from "../search.js";
+import { renderMaths } from "../maths.js";
 
 export function showArchive({ topic } = {}) {
   state.archiveUrl = topic ? topicUrl(topic) : searchUrl(state.query);
@@ -30,6 +31,8 @@ export function showArchive({ topic } = {}) {
   readback.id = "search-readback";
   readback.setAttribute("aria-live", "polite");
   const notes = el("p", "search__notes");
+  const help = helpPanel(text => { setQuery(text); input.focus(); });
+  help.hidden = true;
   const index = el("details", "browse");
   index.open = matchMedia("(min-width: 760px)").matches;
   index.append(el("summary", "", "Browse topics, papers and years"));
@@ -60,10 +63,19 @@ export function showArchive({ topic } = {}) {
   function refresh() {
     const { parsed, list } = results();
     readback.replaceChildren(...describe(parsed, list));
-    notes.replaceChildren(...explain(parsed));
+    notes.replaceChildren(...explain(parsed, list));
     notes.hidden = !notes.childNodes.length;
     indexBody.replaceChildren(...browseRows(parsed, list, addWords));
-    tableHolder.replaceChildren(list.length ? archiveTable(list, highlighter(parsed)) : "");
+    tableHolder.replaceChildren(list.length ? archiveTable(list, highlighter(parsed), reasonFor(parsed)) : "");
+    // Snippets of question text can hold maths; KaTeX is loaded only if one does.
+    if (tableHolder.querySelector(".about__why--maths")) renderMaths(tableHolder);
+  }
+
+  /** Show or hide the examples, from the "How to search" button in the notes. */
+  function toggleHelp() {
+    help.hidden = !help.hidden;
+    refresh();
+    if (!help.hidden) help.querySelector("button")?.focus();
   }
 
   /** The sentence under the box: how the search was understood, and the count. */
@@ -74,6 +86,17 @@ export function showArchive({ topic } = {}) {
       else parts.push(`There is no question ${parsed.code}.`);
     } else if (state.search.isEmpty(parsed)) {
       parts.push(`All ${list.length} questions.`);
+    } else if (!list.length) {
+      // A dead end: say which single change would give results, rather than just "0".
+      parts.push(`${sentenceFor(parsed)}: none.`);
+      const ways = waysOut(state.query);
+      if (ways.length) {
+        parts.push(" No question fits all of it. ");
+        ways.forEach(({ removed, query, count }, i) => {
+          parts.push(i ? " · " : "", textButton(`Without “${removed}”`, () => setQuery(query)), `: ${count}`);
+        });
+        parts.push(".");
+      }
     } else {
       parts.push(`${sentenceFor(parsed)}: ${list.length}.`);
     }
@@ -92,14 +115,14 @@ export function showArchive({ topic } = {}) {
   }
 
   /** Words the search didn't understand, with a fix to click where there is one. */
-  function explain(parsed) {
+  function explain(parsed, list) {
     const out = [];
     const replaceWord = (word, topic) =>
       setQuery(state.query.replace(new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"),
                              topic.toLowerCase()));
     for (const { word, suggestion } of parsed.unknown) {
       if (out.length) out.push(" ");
-      out.push(state.hasText ? `No question mentions “${word}”, so it was left out.` : `Didn't recognise “${word}”.`);
+      out.push(state.hasText ? `No question uses “${word}”, so it was left out.` : `Didn't recognise “${word}”.`);
       if (suggestion) {
         out.push(" Did you mean ", textButton(suggestion, () => replaceWord(word, suggestion)), "?");
       }
@@ -112,6 +135,12 @@ export function showArchive({ topic } = {}) {
         out.push(textButton(topic, () => replaceWord(word, topic)));
       });
       out.push(".");
+    }
+    // Stuck: offer the examples, so people learn the search instead of guessing.
+    const stuck = parsed.unknown.length || parsed.ambiguous.length || (!list.length && !parsed.code);
+    if (stuck || !help.hidden) {
+      if (out.length) out.push(" ");
+      out.push(textButton(help.hidden ? "How to search" : "Hide the examples", toggleHelp));
     }
     return out;
   }
@@ -126,7 +155,7 @@ export function showArchive({ topic } = {}) {
   });
 
   const box = el("div", "search");
-  box.append(input, readback, notes);
+  box.append(input, readback, notes, help);
   mainEl.replaceChildren(...(landing ? [landing] : []), box, index, tableHolder);
   refresh();
 
@@ -274,7 +303,7 @@ function browseRows(parsed, list, addWords) {
 }
 
 /** One table, a <tbody> per paper, with the year as a heading row. */
-function archiveTable(list, highlight) {
+function archiveTable(list, highlight, reason) {
   const table = el("table", "archive__table");
   const head = el("thead");
   const headRow = el("tr");
@@ -309,7 +338,7 @@ function archiveTable(list, highlight) {
     code.append(link(`/${id}`, id));
     row.append(
       code,
-      aboutCell(q, highlight),
+      aboutCell(q, highlight, reason),
     );
     body.append(row);
   }
@@ -319,7 +348,7 @@ function archiveTable(list, highlight) {
 /** What a question is about: its one-line summary, or its topics until it has one.
  *  Not both: two lines per row made the table hard to scan, and the topics are
  *  still in the browse index and on the question's page. */
-function aboutCell(q, highlight) {
+function aboutCell(q, highlight, reason) {
   const td = el("td", "col-topics");
   if (q.summary) {
     const span = el("span", "about__summary");
@@ -328,7 +357,162 @@ function aboutCell(q, highlight) {
   } else {
     td.append(el("span", "about__topics", q.tags.join(", ")));
   }
+  const why = reason(q);
+  if (why) td.append(why);
   return td;
+}
+
+/** The searched-for words as one regular expression, matched at the start of words
+ *  as the search matches them; null when the search has no words. */
+function termPattern(parsed) {
+  const escape = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // "w.term" covers a visitor whose browser still has the previous search.js cached.
+  const terms = [...parsed.words.flatMap(w => w.terms ?? [w.term]), ...parsed.phrases]
+    .filter(t => t && t.trim().length >= 2);
+  if (!terms.length) return null;
+  // A term ending in a space was a short word, matched whole; others match the
+  // start of a word ("matri" in "matrix").
+  const parts = terms.map(t =>
+    t.endsWith(" ") ? `${escape(t.trim())}\\b` : `${escape(t.trim()).replace(/ /g, "\\W+")}[\\p{L}]*`);
+  return new RegExp(`(?<![\\p{L}\\d])(?:${parts.join("|")})`, "giu");
+}
+
+/**
+ * Why a row matched, when the summary doesn't show it: the searched word in a
+ * snippet of the question's text, or, for a method the summary leaves out (the
+ * hidden keywords), "Method: …". Nothing when the summary has the word, or when
+ * the search has no words (a topic, year or difficulty alone): one line per row.
+ * Returns (q) => node or null.
+ */
+function reasonFor(parsed) {
+  const re = termPattern(parsed);
+  if (!re) return () => null;
+  const found = text => { re.lastIndex = 0; return re.exec(text); };
+  return q => {
+    if (!q.summary || found(q.summary)) return null;
+    const m = q.text && found(q.text);
+    if (m) return snippet(q.text, m.index, m[0].length, re);
+    const keyword = q.keywords?.find(k => found(k));
+    if (keyword) {
+      const p = el("span", "about__why");
+      p.append("Method: ", el("b", "about__match", keyword));
+      return p;
+    }
+    return null;
+  };
+}
+
+/** About a dozen words either side of a match in the question's text, with the
+ *  searched words in bold. Short maths stays (and is typeset); long maths, such as
+ *  a displayed equation, becomes "…", so the line stays a line. */
+function snippet(text, at, length, re) {
+  const flat = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, m) => `$${m.replace(/\\tag\{[^}]*\}/g, "")}$`)
+    .replace(/\\(textit|textbf|emph)\{([^{}]*)\}/g, "$2").replace(/\s+/g, " ");
+  // The same match in the flattened text: near the same place, so search from a little before.
+  re.lastIndex = Math.max(0, Math.min(at, flat.length) - 60);
+  const m = re.exec(flat) ?? { index: 0, 0: "" };
+  const maths = [...flat.matchAll(/\$[^$]+?\$/g)].map(x => [x.index, x.index + x[0].length]);
+  const inside = i => maths.find(([a, b]) => i > a && i < b);
+  let start = Math.max(0, m.index - 70), end = Math.min(flat.length, m.index + m[0].length + 70);
+  // Never cut through maths: leave out the part-cut piece at either end.
+  if (inside(start)) start = Math.min(inside(start)[1], m.index);
+  if (inside(end)) end = Math.max(inside(end)[0], m.index + m[0].length);
+  if (start > 0 && flat[start - 1] !== " ") start = flat.indexOf(" ", start) + 1 || start;
+  if (end < flat.length && flat[end] !== " ") { const sp = flat.lastIndexOf(" ", end); end = sp > m.index ? sp : end; }
+  const piece = flat.slice(start, end).trim().replace(/^\d+\s+(?=\S)/, "");   // the question's own number
+  const span = el("span", "about__why");
+  if (start > 0) span.append("… ");
+  for (const part of piece.split(/(\$[^$]+?\$)/)) {
+    if (!part) continue;
+    if (part.startsWith("$")) {
+      // Long or multi-line maths (a matrix, a displayed equation) would make the row tall.
+      if (part.length > 60 || /\\begin|\\\\/.test(part)) {
+        if (!/…\s*$/.test(span.textContent)) span.append("…");
+        continue;
+      }
+      span.append(part);
+      span.classList.add("about__why--maths");
+      continue;
+    }
+    re.lastIndex = 0;
+    let last = 0;
+    for (const hit of part.matchAll(re)) {
+      span.append(part.slice(last, hit.index), el("b", "about__match", hit[0]));
+      last = hit.index + hit[0].length;
+    }
+    span.append(part.slice(last));
+  }
+  if (end < flat.length) span.append(" …");
+  return span;
+}
+
+/**
+ * For a search with no results, the words whose removal would give some: each
+ * word, and each pair that only means something together ("paper 1",
+ * "difficulty 4", "no mechanics"). At most four, in the order they were typed.
+ */
+function waysOut(query) {
+  const tokens = query.match(/"[^"]*"|\S+/g) ?? [];
+  const meaningful = words => {
+    const { parsed } = results(words);
+    return !state.search.isEmpty(parsed) && !parsed.unknown.length;
+  };
+  // A topic, year, paper, difficulty and so on, not just a word looked for in the text:
+  // "since" is a word some questions use, but "since 2024" is a year range.
+  const structural = words => {
+    const { parsed } = results(words);
+    return !state.search.isEmpty({ ...parsed, words: [], phrases: [], notWords: [] });
+  };
+  const out = [];
+  const seen = new Set();
+  const tryRemoving = (from, count) => {
+    const removed = tokens.slice(from, from + count).join(" ");
+    const rest = [...tokens.slice(0, from), ...tokens.slice(from + count)].join(" ");
+    if (!rest || seen.has(rest)) return;
+    const n = results(rest).list.length;
+    if (n) { seen.add(rest); out.push({ removed, query: rest, count: n, from }); }
+  };
+  // Pairs first, where the first word means nothing structural alone: "paper 1", "difficulty 4",
+  // "no mechanics", "since 2018" ("integration paper" would be the wrong pair). Their
+  // words are then not offered one at a time: "without 5" would make no sense.
+  const paired = new Set();
+  for (let i = 0; i + 1 < tokens.length; i++) {
+    if (paired.has(i) || structural(tokens[i])) continue;
+    const pair = `${tokens[i]} ${tokens[i + 1]}`;
+    const { parsed } = results(pair);
+    // The first word must be taken up by the pair: in "matrix 2008", "matrix" is
+    // still a word of its own, so the two are offered separately.
+    if (!structural(pair) || parsed.words.length || parsed.unknown.length) continue;
+    paired.add(i).add(i + 1);
+    tryRemoving(i, 2);
+  }
+  tokens.forEach((t, i) => { if (!paired.has(i) && meaningful(t)) tryRemoving(i, 1); });
+  return out.sort((a, b) => a.from - b.from).slice(0, 4);
+}
+
+/** Examples to click, grouped by what they do. Each runs that search. */
+const EXAMPLES = [
+  ["A topic", ["integration", "mechanics", "number theory"]],
+  ["A paper or year", ["paper 3", "2019", "2015-2019", "since 2018"]],
+  ["Both", ["integration paper 3", "probability since 2020"]],
+  ["Words in the question", ["matrix", "\"show that\"", "cauchy"]],
+  ["Difficulty", ["easy", "hard", "difficulty 4"]],
+  ["Either, or leave out", ["integration or inequalities", "pure", "no mechanics"]],
+  ["One question", ["2021-S2-Q8", "q8 2019"]],
+];
+
+function helpPanel(run) {
+  const panel = el("div", "search__help");
+  panel.append(el("p", "search__help-intro",
+    "Type plain words; each one narrows the list. Try one of these:"));
+  const list = el("dl", "search__help-list");
+  for (const [label, examples] of EXAMPLES) {
+    const dd = el("dd");
+    examples.forEach((ex, i) => dd.append(i ? " · " : "", textButton(ex, () => run(ex))));
+    list.append(el("dt", "", label), dd);
+  }
+  panel.append(list);
+  return panel;
 }
 
 /**
@@ -337,16 +521,8 @@ function aboutCell(q, highlight) {
  * leave the summary as it is.
  */
 function highlighter(parsed) {
-  const escape = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  // "w.term" covers a visitor whose browser still has the previous search.js cached.
-  const terms = [...parsed.words.flatMap(w => w.terms ?? [w.term]), ...parsed.phrases]
-    .filter(t => t && t.trim().length >= 2);
-  if (!terms.length) return text => [text];
-  // A term ending in a space was a short word, matched whole; others match the
-  // start of a word ("matri" in "matrix").
-  const parts = terms.map(t =>
-    t.endsWith(" ") ? `${escape(t.trim())}\\b` : `${escape(t.trim()).replace(/ /g, "\\W+")}[\\p{L}]*`);
-  const re = new RegExp(`(?<![\\p{L}\\d])(?:${parts.join("|")})`, "giu");
+  const re = termPattern(parsed);
+  if (!re) return text => [text];
   return text => {
     const out = [];
     let at = 0;

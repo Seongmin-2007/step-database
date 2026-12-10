@@ -171,6 +171,28 @@ kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); b
 
 .search__notes { margin-top: var(--space-1); }
 
+/* "How to search": examples to click, opened from the notes when a search is stuck. */
+.search__help {
+  margin-top: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--text-sm);
+}
+.search__help-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  margin: var(--space-2) 0 0;
+}
+.search__help-list dt { color: var(--quiet); }
+.search__help-list dd { margin: 0; }
+@media (max-width: 600px) {
+  .search__help-list { grid-template-columns: 1fr; row-gap: 0; }
+  .search__help-list dd { margin-bottom: var(--space-2); }
+}
+
 .browse { margin-top: var(--space-4); font-size: var(--text-sm); }
 
 .browse summary {
@@ -234,6 +256,9 @@ kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); b
 .about__summary { display: block; color: var(--ink); }
 .about__match { font-weight: bold; }
 .about__topics { color: var(--quiet); }
+/* Why a row matched, when the summary doesn't show it: a snippet or the method. */
+.about__why { display: block; margin-top: var(--space-1); font-size: var(--text-sm); color: var(--quiet); }
+.about__why .about__match { color: var(--ink); }
 
 .archive__table tr.is-last td { background: var(--here); }
 
