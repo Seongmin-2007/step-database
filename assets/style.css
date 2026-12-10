@@ -2,20 +2,19 @@
    STEP QUESTIONS
 
    Set in Computer Modern, the font the question images are typeset in, so
-   the page and the questions read as one document. Used plainly: no small
-   caps, no letter-spacing, italics only where maths prose would use them.
+   the page and the questions read as one document.
 
-   Every size comes from one of two scales below. If a value is not on a
-   scale, it should not be in this file.
+   Every size comes from one of the two scales below, and every colour has
+   one job, listed next to it. If a value is not here, it should not be used.
    ============================================================================= */
 
 :root {
   --font: "Computer Modern Serif", "Latin Modern Roman", "CMU Serif", Georgia, serif;
 
   /* Type scale: ratio 1.25 from a 16px base. */
-  --text-sm: 1rem;       /* 16px  tables, margin notes, footer */
+  --text-sm: 1rem;       /* 16px  the table, footer */
   --text-md: 1.25rem;    /* 20px  reading text */
-  --text-lg: 1.5625rem;  /* 25px  site name, year headings */
+  --text-lg: 1.5625rem;  /* 25px  site name */
   --text-xl: 2.4414rem;  /* 39px  question code */
 
   /* Spacing scale. Tight inside a group, wide between groups. */
@@ -27,33 +26,34 @@
   --space-6: 48px;
   --space-7: 64px;
 
-  --paper:  #fffff8;
-  --ink:    #111111;
-  --muted:  #595650;   /* 7.2:1 on paper */
-  --rule:   #d9d6c8;
-  --accent: #7a1f1f;   /* links and the current choice; 10:1 on paper */
+  /* Colours and their jobs. Contrast is against --paper. */
+  --paper:   #ffffff;
+  --ink:     #111111;  /* all text                          18.9:1 */
+  --quiet:   #666666;  /* topics in the table, nothing else  5.7:1 */
+  --rule:    #cccccc;  /* rules between sections */
+  --link:    #0645ad;  /* a place you can go                 8.5:1 */
+  --visited: #6b3fa0;  /* a question you have opened before  7.4:1 */
+  --here:    #fff3b0;  /* background of the question you just left */
 
-  /* Question images are black on white. Darken blends their white away so
-     the page's paper shows through. */
+  /* Question images are black on white: shown as they are. */
   --img-filter: none;
-  --img-blend:  darken;
+  --img-blend:  normal;
 
-  --measure: 880px;    /* question column: question images show at about
-                          the same text size as the page (1444px → 880px) */
-  --margin:  208px;    /* margin-note column on wide screens */
+  --measure: 880px;    /* question images show at about the page's text size */
   color-scheme: light;
 }
 
-/* Dark mode: warm near-black, not pure black; off-white ink; the accent
-   lifted and desaturated so it stays readable without glowing. */
+/* Dark mode: not pure black or white; links lighter and less saturated. */
 :root[data-theme="dark"] {
-  --paper:  #1a1a18;
-  --ink:    #e8e4d8;   /* 13:1 on paper */
-  --muted:  #a39f93;   /* 6.8:1 */
-  --rule:   #3a3934;
-  --accent: #d69a8c;   /* 7.4:1 */
+  --paper:   #181818;
+  --ink:     #e6e6e6;  /* 14.2:1 */
+  --quiet:   #9e9e9e;  /*  6.6:1 */
+  --rule:    #444444;
+  --link:    #8ab4f8;  /*  8.4:1 */
+  --visited: #c9a3f5;  /*  8.5:1 */
+  --here:    #33301c;  /* grey topics on it: 5.0:1 */
 
-  /* Invert to light ink on near-black; lighten then blends that near-black
+  /* Invert to light ink on near-black; lighten blends that near-black
      away into the page. */
   --img-filter: invert(0.9) hue-rotate(180deg);
   --img-blend:  lighten;
@@ -67,7 +67,7 @@ html { background: var(--paper); }
 
 body {
   margin: 0 auto;
-  max-width: calc(var(--measure) + var(--space-6) + var(--margin) + 2 * var(--space-5));
+  max-width: calc(var(--measure) + 2 * var(--space-5));
   padding: 0 var(--space-5);
   font-family: var(--font);
   font-size: var(--text-md);
@@ -76,39 +76,36 @@ body {
   background: var(--paper);
 }
 
-h1, h2, p, figure { margin: 0; }
+h1, p, figure { margin: 0; }
 
-a {
-  color: var(--accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
+a { color: var(--link); text-underline-offset: 3px; }
+a:visited { color: var(--visited); }
 a:hover { text-decoration-thickness: 2px; }
+a:active { color: var(--ink); }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--link);
   outline-offset: 2px;
 }
 
 [hidden] { display: none !important; }
 
-/* A button that behaves like a link, for the theme switch and filters. */
+/* A button that behaves like a link: the filters and the theme switch. */
 .textbutton {
   padding: 0;
   font: inherit;
-  color: var(--accent);
+  color: var(--link);
   background: none;
   border: 0;
   text-decoration: underline;
-  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .textbutton:hover { text-decoration-thickness: 2px; }
+.textbutton:active { color: var(--ink); }
 
-/* The chosen filter reads as plain text: it is where you are, not a link. */
+/* The chosen filter is where you are, not somewhere to go: plain bold text. */
 .textbutton[aria-pressed="true"] {
   color: var(--ink);
   font-weight: bold;
@@ -116,37 +113,31 @@ a:hover { text-decoration-thickness: 2px; }
   cursor: default;
 }
 
-/* ── Masthead and footer ───────────────────────────────────────────────────── */
-.masthead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-4);
-  padding: var(--space-6) 0 var(--space-2);
-  border-bottom: 1px solid var(--ink);
-}
+/* ── Site heading and footer ───────────────────────────────────────────────── */
+.site { padding-top: var(--space-6); }
 
-.masthead__title {
+.site__name {
   font-size: var(--text-lg);
   font-weight: bold;
   color: var(--ink);
   text-decoration: none;
 }
 
-.masthead__sub { color: var(--muted); }
+.site__name:visited { color: var(--ink); }
+.site__name:hover { text-decoration: underline; }
 
-.masthead__theme { margin-left: auto; }
+.site__intro { margin-top: var(--space-2); }
 
 .colophon {
   margin-top: var(--space-7);
   padding: var(--space-3) 0 var(--space-6);
   border-top: 1px solid var(--rule);
   font-size: var(--text-sm);
-  color: var(--muted);
 }
 
-.message { margin: var(--space-6) 0; }
-.message--quiet { color: var(--muted); }
+.colophon p + p { margin-top: var(--space-2); }
+
+.message { margin-top: var(--space-5); }
 
 /* ── Archive: filters ──────────────────────────────────────────────────────── */
 .filters {
@@ -165,16 +156,16 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--ink);
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--muted);
+  border-bottom: 1px solid var(--ink);
   border-radius: 0;
 }
 
-.filters__search::placeholder { color: var(--muted); }
+.filters__search::placeholder { color: var(--quiet); }
 
 .filters__search:focus {
   outline: none;
-  border-bottom-color: var(--accent);
-  box-shadow: 0 1px 0 var(--accent);
+  border-bottom-color: var(--link);
+  box-shadow: 0 1px 0 var(--link);
 }
 
 .filters__group {
@@ -183,18 +174,12 @@ a:hover { text-decoration-thickness: 2px; }
   gap: var(--space-3);
 }
 
-.filters__label { color: var(--muted); }
+.filters__count { margin-top: var(--space-3); font-size: var(--text-sm); }
 
-.filters__count {
-  margin-top: var(--space-3);
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-
-/* ── Archive: the table (booktabs: heavy rules top and bottom, none between) */
+/* ── Archive: the table (heavy rules top and bottom, none between rows) ───── */
 .archive__table {
   width: 100%;
-  margin-top: var(--space-2);
+  margin-top: var(--space-4);
   border-collapse: collapse;
   font-size: var(--text-sm);
   border-top: 2px solid var(--ink);
@@ -203,9 +188,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 .archive__table thead th {
   padding: var(--space-2) var(--space-3) var(--space-2) 0;
-  font-weight: normal;
   text-align: left;
-  color: var(--muted);
   border-bottom: 1px solid var(--ink);
 }
 
@@ -214,7 +197,7 @@ a:hover { text-decoration-thickness: 2px; }
   vertical-align: baseline;
 }
 
-/* The year/paper label opens each group: wide space above, tight below. */
+/* The year and paper open each group: wide space above, tight below. */
 .archive__paper th {
   padding: var(--space-5) 0 var(--space-2);
   text-align: left;
@@ -229,19 +212,17 @@ a:hover { text-decoration-thickness: 2px; }
   font-weight: bold;
 }
 
-.archive__paper-name { color: var(--muted); }
-
 .col-code { width: 144px; white-space: nowrap; }
-.col-topics { color: var(--muted); }
+.col-topics { color: var(--quiet); }
 .col-sol { width: 96px; text-align: right; white-space: nowrap; }
 
-.archive__table tr.is-last td { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.archive__table tr.is-last td { background: var(--here); }
 
 /* ── Question page ─────────────────────────────────────────────────────────── */
 .question { margin-top: var(--space-5); }
 
-/* Header group: crumbs, code, topics sit close together. */
-.crumbs { color: var(--muted); font-size: var(--text-sm); }
+/* Heading group: crumbs, code and topics sit close together. */
+.crumbs { font-size: var(--text-sm); }
 
 .question__code {
   margin-top: var(--space-2);
@@ -250,15 +231,9 @@ a:hover { text-decoration-thickness: 2px; }
   line-height: 1.25;
 }
 
-.question__topics {
-  margin-top: var(--space-2);
-  color: var(--muted);
-}
+.question__topics { margin-top: var(--space-2); }
 
-.question__body {
-  display: grid;
-  grid-template-columns: minmax(0, var(--measure)) var(--margin);
-  gap: var(--space-6);
+.question__figure {
   margin-top: var(--space-4);
   padding-top: var(--space-4);
   border-top: 1px solid var(--rule);
@@ -278,74 +253,47 @@ a:hover { text-decoration-thickness: 2px; }
   mix-blend-mode: var(--img-blend);
 }
 
-/* Margin note: the rest of the paper. */
-.sidenote {
-  font-size: var(--text-sm);
-  color: var(--muted);
-}
-
-.sidenote__title { margin-bottom: var(--space-2); color: var(--ink); }
-
-.sidenote__numbers {
-  display: grid;
-  grid-template-columns: repeat(5, var(--space-5));
-  row-gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sidenote__numbers a { text-decoration: none; }
-.sidenote__numbers a:hover { text-decoration: underline; }
-.sidenote__numbers .has-solution a { text-decoration: underline; }
-.sidenote__numbers .is-current { font-weight: bold; color: var(--ink); }
-.sidenote__key { margin-top: var(--space-3); }
-
-/* Solution, folded under a rule. */
 .solution {
-  max-width: var(--measure);
   margin-top: var(--space-5);
   border-top: 1px solid var(--rule);
 }
 
 .solution summary {
   padding: var(--space-3) 0;
-  color: var(--accent);
+  color: var(--link);
   cursor: pointer;
 }
 
 .solution summary:hover { text-decoration: underline; }
 
-.solution__pages { color: var(--muted); }
-
 .solution img { margin-bottom: var(--space-4); }
 
-.solution__missing {
-  padding: var(--space-3) 0;
-  color: var(--muted);
-}
+.solution__missing { padding: var(--space-3) 0; }
 
 .question__nav {
   display: flex;
   justify-content: space-between;
-  max-width: var(--measure);
+  gap: var(--space-3);
   padding-top: var(--space-3);
   border-top: 1px solid var(--rule);
 }
 
-/* ── Narrow screens: one column, the margin note moves above the question ─── */
-@media (max-width: 960px) {
-  .question__body { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-  .sidenote { order: -1; }
-  .sidenote__numbers { grid-template-columns: repeat(auto-fill, var(--space-5)); }
-  .sidenote__key { display: none; }
+.paper-links {
+  margin-top: var(--space-5);
 }
 
+/* Numbers far enough apart to tap. */
+.paper-links a,
+.paper-links strong { margin-left: var(--space-2); }
+
+.paper-links p + p { margin-top: var(--space-1); }
+
+/* ── Phones ────────────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
   body { padding: 0 var(--space-3); }
-  .masthead { padding-top: var(--space-5); }
-  .masthead__sub { order: 3; width: 100%; font-size: var(--text-sm); }
+  .site { padding-top: var(--space-5); }
   .question__code { font-size: 1.9531rem; } /* 31px: one step down the scale */
+  .question__nav { font-size: var(--text-sm); }
 
   /* Each question becomes two lines: code and solution, then its topics. */
   .archive__table thead { display: none; }

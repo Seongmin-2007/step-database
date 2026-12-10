@@ -14,7 +14,7 @@ const TAGS_JSON      = "data/question_tags.json"; // { "<image path>": ["Algebra
 const ROMAN = { 1: "I", 2: "II", 3: "III" };
 
 const mainEl   = document.getElementById("main");
-const subEl    = document.getElementById("masthead-sub");
+const introEl  = document.getElementById("intro");
 const themeBtn = document.getElementById("theme-toggle");
 
 /** All questions, newest year first, then paper and question number ascending. */
@@ -70,8 +70,7 @@ function isDark() {
 }
 
 function updateThemeButton() {
-  themeBtn.textContent = isDark() ? "Light" : "Dark";
-  themeBtn.title = isDark() ? "Switch to light mode" : "Switch to dark mode";
+  themeBtn.textContent = isDark() ? "Light mode" : "Dark mode";
 }
 
 themeBtn.addEventListener("click", () => {
@@ -125,6 +124,7 @@ function filtered() {
 
 function showArchive() {
   document.title = "STEP Questions";
+  introEl.hidden = false;
 
   const search = el("input", "filters__search");
   search.type = "search";
@@ -143,7 +143,7 @@ function showArchive() {
     paperLinks.append(b);
   }
 
-  const solved = el("button", "textbutton", "with solutions only");
+  const solved = el("button", "textbutton", "only ones with solutions");
   solved.type = "button";
   solved.setAttribute("aria-pressed", String(filters.solvedOnly));
   solved.addEventListener("click", () => { filters.solvedOnly = !filters.solvedOnly; refresh(); });
@@ -161,11 +161,26 @@ function showArchive() {
     solved.setAttribute("aria-pressed", String(filters.solvedOnly));
 
     const list = filtered();
-    count.textContent = list.length === questions.length
-      ? `${plural(list.length, "question")}, ${questions.filter(hasSolution).length} with solutions.`
-      : list.length === 1 ? "1 question matches."
-      : list.length ? `${list.length} questions match.` : "No questions match.";
-    tableHolder.replaceChildren(archiveTable(list));
+    const filtering = list.length !== questions.length;
+    count.hidden = !filtering;
+    count.textContent =
+      list.length === 0 ? (filters.text ? `No questions match “${filters.text}”. ` : "No questions match these filters. ")
+      : list.length === 1 ? "1 question matches. "
+      : `${list.length} questions match. `;
+    if (filtering) count.append(clearButton());
+    tableHolder.replaceChildren(list.length ? archiveTable(list) : "");
+  }
+
+  function clearButton() {
+    const b = el("button", "textbutton", "Show all questions.");
+    b.type = "button";
+    b.addEventListener("click", () => {
+      Object.assign(filters, { text: "", paper: 0, solvedOnly: false });
+      search.value = "";
+      refresh();
+      search.focus();
+    });
+    return b;
   }
 
   search.addEventListener("input", () => { filters.text = search.value; refresh(); });
@@ -247,6 +262,7 @@ function showQuestion(q) {
   const index = list.indexOf(q);
   lastViewedId = id;
   document.title = `${id} · STEP Questions`;
+  introEl.hidden = true;
 
   // Heading: the code, then the topics as links back to the archive.
   const crumbs = el("p", "crumbs");
@@ -272,43 +288,47 @@ function showQuestion(q) {
   img.alt = `STEP ${q.year} ${paperName(q.paper)}, Question ${q.question}`;
   figure.append(img);
 
-  const body = el("div", "question__body");
-  body.append(figure, paperNote(q));
 
   const nav = el("nav", "question__nav");
   nav.setAttribute("aria-label", "Previous and next question");
   nav.append(navLink(list[index - 1], "prev"), navLink(list[index + 1], "next"));
 
   const article = el("article", "question");
-  article.append(crumbs, heading, topics, body, solutionSection(q), nav);
+  article.append(crumbs, heading, topics, figure, solutionSection(q), nav, paperLinks(q));
 
   mainEl.className = "page page--question";
   mainEl.replaceChildren(article);
   window.scrollTo(0, 0);
 }
 
-/** Margin note: the other questions in the same paper, with this one marked. */
-function paperNote(q) {
-  const aside = el("aside", "sidenote");
-  aside.append(el("p", "sidenote__title", `${paperName(q.paper)}, ${q.year}`));
+/**
+ * Under the question: the rest of its paper, then the ones with solutions.
+ * Two plain lines say what they are, so nothing needs a key.
+ */
+function paperLinks(q) {
+  const paper = questions.filter(o => o.year === q.year && o.paper === q.paper);
+  const box = el("div", "paper-links");
+  box.append(
+    numberLine(`${paperName(q.paper)}, ${q.year}:`, paper, q),
+    numberLine("With solutions:", paper.filter(hasSolution), q, "none yet"),
+  );
+  return box;
+}
 
-  const numbers = el("ol", "sidenote__numbers");
-  for (const other of questions) {
-    if (other.year !== q.year || other.paper !== q.paper) continue;
-    const item = el("li");
-    if (other === q) {
-      const current = el("span", "is-current", String(other.question));
-      current.setAttribute("aria-current", "page");
-      item.append(current);
+function numberLine(label, list, current, emptyText) {
+  const p = el("p", "", label);
+  if (!list.length) p.append(` ${emptyText}`);
+  for (const o of list) {
+    p.append(" ");
+    if (o === current) {
+      const b = el("strong", "", String(o.question));
+      b.setAttribute("aria-current", "page");
+      p.append(b);
     } else {
-      item.append(link(`#${questionId(other)}`, String(other.question)));
+      p.append(link(`#${questionId(o)}`, String(o.question)));
     }
-    if (hasSolution(other)) item.classList.add("has-solution");
-    numbers.append(item);
   }
-  aside.append(numbers);
-  aside.append(el("p", "sidenote__key", "Underlined numbers have solutions."));
-  return aside;
+  return p;
 }
 
 /**
@@ -324,7 +344,7 @@ function solutionSection(q) {
   }
 
   const details = el("details");
-  const summary = el("summary", "", "Solution");
+  const summary = el("summary", "", "My solution");
   summary.append(el("span", "solution__pages", ` (${plural(pages.length, "page")})`));
   details.append(summary);
 
@@ -354,6 +374,7 @@ function navLink(q, direction) {
 
 function showMessage(message) {
   document.title = "STEP Questions";
+  introEl.hidden = true;
   const p = el("p", "message", message + " ");
   p.append(link("#", "Back to all questions."));
   mainEl.className = "page";
@@ -406,7 +427,11 @@ async function init() {
 
   if (questionsResult.status === "rejected") {
     console.error("Could not load questions:", questionsResult.reason);
-    mainEl.replaceChildren(el("p", "message", "Could not load the question list."));
+    const p = el("p", "message", "Could not load the question list. ");
+    const retry = link(location.href, "Try again.");
+    retry.addEventListener("click", e => { e.preventDefault(); location.reload(); });
+    p.append(retry);
+    mainEl.replaceChildren(p);
     return;
   }
   if (tagsResult.status === "rejected") {
@@ -421,8 +446,10 @@ async function init() {
     b.year - a.year || a.paper - b.paper || a.question - b.question);
 
   const years = questions.map(q => q.year);
-  subEl.textContent =
-    `Past papers ${Math.min(...years)}–${Math.max(...years)}, with homemade solutions`;
+  introEl.textContent =
+    `Every STEP question from ${Math.min(...years)} to ${Math.max(...years)}, ` +
+    `${questions.length} in all. ${questions.filter(hasSolution).length} of them ` +
+    `have my worked solutions so far.`;
 
   route();
 }

@@ -18,18 +18,22 @@
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <header class="masthead">
-    <a class="masthead__title" href="#">STEP Questions</a>
-    <span id="masthead-sub" class="masthead__sub">Past papers, with homemade solutions</span>
-    <button id="theme-toggle" class="textbutton masthead__theme" type="button"></button>
+  <header class="site">
+    <a class="site__name" href="#">STEP Questions</a>
+    <p id="intro" class="site__intro" hidden></p>
   </header>
 
-  <main id="main" class="page">
-    <p class="message message--quiet">Loading the question list…</p>
+  <main id="main">
+    <p class="message">Loading the question list…</p>
   </main>
 
   <footer class="colophon">
-    Question images are from the published STEP papers. Solutions are my own and may contain mistakes.
+    <p>
+      The questions are from the published STEP papers. The topic tags were
+      generated automatically with Gemini and are sometimes wrong. The
+      solutions are my own and may contain mistakes.
+    </p>
+    <p><button id="theme-toggle" class="textbutton" type="button"></button></p>
   </footer>
 
   <script type="module" src="./js/main.js"></script>
