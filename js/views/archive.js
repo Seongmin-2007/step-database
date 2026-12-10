@@ -1,0 +1,283 @@
+/**
+ * The home page: the search box, the sentence saying how it was understood,
+ * the browse index, and the table of matching questions.
+ */
+
+import { state } from "../state.js";
+import { el, link, textButton, plural, setPage, mainEl, introEl } from "../dom.js";
+import { ROMAN, questionId, paperId, paperName, hasSolution, searchUrl, results } from "../questions.js";
+import { navigate } from "../router.js";
+
+export function showArchive() {
+  state.archiveUrl = searchUrl(state.query);
+  setPage(state.query.trim() ? `${state.query.trim()} · STEP Questions` : "STEP Questions", undefined, "/");
+  introEl.hidden = false;
+
+  const input = el("input", "search__input");
+  input.type = "search";
+  input.placeholder = "Try: integration paper III";
+  input.setAttribute("aria-label", "Search questions");
+  input.setAttribute("aria-describedby", "search-readback");
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  input.value = state.query;
+
+  const readback = el("p", "search__readback");
+  readback.id = "search-readback";
+  readback.setAttribute("aria-live", "polite");
+  const notes = el("p", "search__notes");
+  const index = el("details", "browse");
+  index.open = matchMedia("(min-width: 760px)").matches;
+  index.append(el("summary", "", "Browse topics, papers and years"));
+  const indexBody = el("div", "browse__body");
+  index.append(indexBody);
+  const tableHolder = el("div", "archive");
+
+  /** Change the search (from typing or a click) and redraw everything below the box. */
+  function setQuery(text, { fromInput = false } = {}) {
+    state.query = text;
+    if (!fromInput) input.value = text;
+    state.archiveUrl = searchUrl(state.query);
+    history.replaceState(null, "", state.archiveUrl);
+    setPage(state.query.trim() ? `${state.query.trim()} · STEP Questions` : "STEP Questions", undefined, "/");
+    refresh();
+  }
+
+  /** Add words to the end of the search, as a click on the index does. */
+  function addWords(words) {
+    setQuery(`${state.query.trim()} ${words}`.trim());
+  }
+
+  function refresh() {
+    const { parsed, list } = results();
+    readback.replaceChildren(...describe(parsed, list));
+    notes.replaceChildren(...explain(parsed));
+    notes.hidden = !notes.childNodes.length;
+    indexBody.replaceChildren(...browseRows(parsed, list, addWords));
+    tableHolder.replaceChildren(list.length ? archiveTable(list) : "");
+  }
+
+  /** The sentence under the box: how the search was understood, and the count. */
+  function describe(parsed, list) {
+    const parts = [];
+    if (parsed.code) {
+      if (list.length) parts.push("Question ", link(`/${parsed.code}`, parsed.code), ".");
+      else parts.push(`There is no question ${parsed.code}.`);
+    } else if (state.search.isEmpty(parsed)) {
+      parts.push(`All ${list.length} questions.`);
+    } else {
+      parts.push(`${sentenceFor(parsed)}: ${list.length}.`);
+    }
+    if (state.query.trim()) parts.push(" ", textButton("Clear", () => { setQuery(""); input.focus(); }));
+    if (list.length > 1) {
+      parts.push(" · ", textButton("Pick one for me", () => {
+        navigate(`/${questionId(list[Math.floor(Math.random() * list.length)])}`);
+      }));
+      // Only once the search has narrowed things down: nobody prints all 608.
+      // A real link, so the worksheet has its own address to share or reopen.
+      if (!state.search.isEmpty(parsed)) {
+        parts.push(" · ", link(`/print${searchUrl(state.query).slice(1)}`, `Print these ${list.length}`));
+      }
+    }
+    return parts;
+  }
+
+  /** Words the search didn't understand, with a fix to click where there is one. */
+  function explain(parsed) {
+    const out = [];
+    const replaceWord = (word, topic) =>
+      setQuery(state.query.replace(new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i"),
+                             topic.toLowerCase()));
+    for (const { word, suggestion } of parsed.unknown) {
+      if (out.length) out.push(" ");
+      out.push(state.hasText ? `No question mentions “${word}”, so it was left out.` : `Didn't recognise “${word}”.`);
+      if (suggestion) {
+        out.push(" Did you mean ", textButton(suggestion, () => replaceWord(word, suggestion)), "?");
+      }
+    }
+    for (const { word, topics: options } of parsed.ambiguous) {
+      if (out.length) out.push(" ");
+      out.push(`“${word}” could mean `);
+      options.forEach((topic, i) => {
+        if (i) out.push(i === options.length - 1 ? " or " : ", ");
+        out.push(textButton(topic, () => replaceWord(word, topic)));
+      });
+      out.push(".");
+    }
+    return out;
+  }
+
+  input.addEventListener("input", () => setQuery(input.value, { fromInput: true }));
+  input.addEventListener("keydown", e => {
+    if (e.key === "Escape") setQuery("");
+    if (e.key === "Enter") {
+      const { parsed, list } = results();
+      if (parsed.code && list.length) navigate(`/${parsed.code}`);
+    }
+  });
+
+  const box = el("div", "search");
+  box.append(input, readback, notes);
+  mainEl.replaceChildren(box, index, tableHolder);
+  refresh();
+
+  // Coming back from a question: put it back in view.
+  const row = state.lastViewedId && document.getElementById(`row-${state.lastViewedId}`);
+  if (row) {
+    row.classList.add("is-last");
+    row.scrollIntoView({ block: "center" });
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+
+/** "All questions", or what sentenceFor says: for headings outside the archive. */
+export function describeSearch(parsed) {
+  return state.search.isEmpty(parsed) ? "All questions" : sentenceFor(parsed);
+}
+
+/** "Questions on Integration and on Inequalities from Paper III, in 2015–2019, with my solution" */
+function sentenceFor(parsed) {
+  const topicText = parsed.groups.map(g => g.join(" or ")).join(" and on ");
+  const parts = [];
+
+  if (parsed.papers.size) {
+    const names = [...parsed.papers].sort().map(p => ROMAN[p]);
+    parts.push(`from ${names.length > 1 ? "Papers" : "Paper"} ${names.join(" and ")}`);
+  }
+  if (parsed.numbers.size) {
+    parts.push(`numbered ${[...parsed.numbers].sort((a, b) => a - b).join(" or ")}`);
+  }
+  const years = [...[...parsed.years].sort().map(String), ...parsed.ranges.map(([a, b]) => `${a}–${b}`)];
+  if (years.length) parts.push(`in ${years.join(" or ")}`);
+  if (parsed.yearMin !== null && parsed.yearMax !== null) parts.push(`from ${parsed.yearMin} to ${parsed.yearMax}`);
+  else if (parsed.yearMin !== null) parts.push(`from ${parsed.yearMin} on`);
+  else if (parsed.yearMax !== null) parts.push(`up to ${parsed.yearMax}`);
+
+  const applied = state.search.APPLIED.filter(t => state.topics.includes(t));
+  const pureOnly = parsed.pure && applied.every(t => parsed.excluded.has(t));
+  if (pureOnly) parts.push("pure only");
+  const left = [...parsed.excluded].filter(t => !(pureOnly && applied.includes(t)));
+  if (left.length) parts.push(`without ${left.join(" or ")}`);
+  if (parsed.withSolution) parts.push("with my solution");
+  const terms = [...parsed.words.map(w => w.label), ...parsed.phrases].map(t => `“${t}”`);
+  if (terms.length) parts.push(`mentioning ${terms.join(" and ")}`);
+  const notTerms = parsed.notWords.map(w => `“${w.label}”`);
+  if (notTerms.length) parts.push(`not mentioning ${notTerms.join(" or ")}`);
+
+  const subject = topicText ? `Questions on ${topicText}` : "Questions";
+  return [subject, parts.join(", ")].filter(Boolean).join(" ");
+}
+
+/**
+ * The browse index: what you could add to the search, with how many of the
+ * current results each would leave. Entries that would leave none are hidden.
+ */
+function browseRows(parsed, list, addWords) {
+  const rows = [];
+  const row = (label, entries) => {
+    const shown = entries.filter(e => e.count > 0 || e.count === undefined);
+    if (!shown.length) return;
+    const p = el("p", "browse__row");
+    p.append(el("span", "browse__label", label));
+    const items = el("span", "browse__items");
+    shown.forEach((e, i) => {
+      if (i) items.append(" · ");
+      items.append(textButton(e.text, () => addWords(e.words)));
+      if (e.count !== undefined) items.append(` ${e.count}`);
+    });
+    p.append(items);
+    rows.push(p);
+  };
+
+  const inSearch = new Set(parsed.groups.flat());
+  const topicEntries = [];
+  const applied = state.search.APPLIED.filter(t => state.topics.includes(t));
+  if (!parsed.pure && applied.length) {
+    topicEntries.push({
+      text: "Pure only",
+      words: "pure",
+      count: list.filter(q => !q.tags.some(t => applied.includes(t))).length,
+    });
+  }
+  for (const topic of state.topics) {
+    if (inSearch.has(topic) || parsed.excluded.has(topic)) continue;
+    topicEntries.push({
+      text: topic,
+      words: topic.toLowerCase(),
+      count: list.filter(q => q.tags.includes(topic)).length,
+    });
+  }
+  row("Topics", topicEntries);
+
+  if (!parsed.papers.size) {
+    row("Papers", [1, 2, 3].map(p => ({
+      text: ROMAN[p], words: `paper ${ROMAN[p]}`, count: list.filter(q => q.paper === p).length,
+    })));
+  }
+
+  const yearsConstrained = parsed.years.size || parsed.ranges.length ||
+    parsed.yearMin !== null || parsed.yearMax !== null;
+  if (!yearsConstrained) {
+    const years = [...new Set(list.map(q => q.year))].sort();
+    row("Years", years.map(y => ({ text: String(y), words: String(y) })));
+  }
+
+  if (!parsed.withSolution) {
+    row("Has", [{ text: "my solution", words: "with solution", count: list.filter(hasSolution).length }]);
+  }
+  return rows;
+}
+
+/** One table, a <tbody> per paper, with the year as a heading row. */
+function archiveTable(list) {
+  const table = el("table", "archive__table");
+  const head = el("thead");
+  const headRow = el("tr");
+  for (const [label, cls] of [["Question", "col-code"], [state.hasText ? "About" : "Topics", "col-topics"], ["Solution", "col-sol"]]) {
+    headRow.append(el("th", cls, label));
+  }
+  head.append(headRow);
+  table.append(head);
+
+  let year = null, paper = null, body = null;
+  for (const q of list) {
+    if (q.year !== year || q.paper !== paper) {
+      body = el("tbody");
+      const label = el("tr", "archive__paper");
+      const th = el("th");
+      th.colSpan = 3;
+      th.scope = "rowgroup";
+      if (q.year !== year) th.append(el("span", "archive__year", String(q.year)));
+      th.append(link(`/${paperId(q)}`, paperName(q.paper)));
+      label.append(th);
+      body.append(label);
+      table.append(body);
+      year = q.year;
+      paper = q.paper;
+    }
+
+    const id = questionId(q);
+    const row = el("tr");
+    row.id = `row-${id}`;
+    const code = el("td", "col-code");
+    code.append(link(`/${id}`, id));
+    row.append(
+      code,
+      aboutCell(q),
+      el("td", "col-sol", hasSolution(q) ? plural(q.solutions.length, "page") : ""),
+    );
+    body.append(row);
+  }
+  return table;
+}
+
+/** What a question is about: its one-line summary, or its topics until it has one.
+ *  Not both: two lines per row made the table hard to scan, and the topics are
+ *  still in the browse index and on the question's page. */
+function aboutCell(q) {
+  const td = el("td", "col-topics");
+  td.append(q.summary ? el("span", "about__summary", q.summary)
+                      : el("span", "about__topics", q.tags.join(", ")));
+  return td;
+}

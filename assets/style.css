@@ -137,6 +137,10 @@ a:active { color: var(--ink); }
 
 .colophon p + p { margin-top: var(--space-2); }
 
+/* Keyboard shortcuts: only worth listing where there is a keyboard. */
+kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); border-radius: 2px; }
+@media (hover: none), (pointer: coarse) { .keys { display: none; } }
+
 .message { margin-top: var(--space-5); }
 
 /* ── Archive: search box, read-back, browse index ────────────────────────── */

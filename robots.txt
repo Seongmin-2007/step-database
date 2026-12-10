@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Worksheets repeat questions that have their own pages.
+Disallow: /print
 
 Sitemap: https://steppaper.co.uk/sitemap.xml

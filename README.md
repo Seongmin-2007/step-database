@@ -17,7 +17,12 @@ Then open http://localhost:8000.
 
 ## How it works
 
-- `index.html`, `assets/style.css`, `js/main.js`: the whole site.
+- `index.html`, `assets/style.css` and `js/`: the whole site, as plain ES modules with no
+  build step. `js/main.js` loads the data and lists what every other module does: one file
+  per page in `js/views/` (archive, question, paper, worksheet), the search language in
+  `js/search.js`, and small shared pieces (`state.js`, `dom.js`, `questions.js`, `router.js`,
+  `timer.js`, `keys.js`, `maths.js`, `fullsize.js`, `theme.js`). A new page is a new file in
+  `js/views/` plus one line in `js/router.js`.
 - `data/questions.json`: the questions and their solution pages, generated from the
   image folders by `generate_questions.py` (CI runs it on every push to `main`).
 - `assets/images/questions/{year}/S{paper}/Q{n}.png`: question images.
@@ -49,6 +54,7 @@ Pages, by URL:
 - `/2021-S2-Q1`: one question.
 - `/2021-S2`: a whole paper on one page, ready to print.
 - `/?q=integration+paper+III`: a search; the words it understands are listed in `js/search.js`.
+- `/print?q=integration+paper+III`: the questions that search finds, one per printed page.
 
 ## Deploy
 
