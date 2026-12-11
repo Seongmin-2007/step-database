@@ -368,6 +368,13 @@ told not to index worksheets, since every question already has its own page.
   bookmark, share or open in a new tab.
 - **The footer says plainly** what was made with AI, where the examiners' points
   come from, and that visits are counted without cookies.
+- **Whose is what.** The footer credits the questions to Cambridge University Press &
+  Assessment, says the site is independent (not affiliated with or endorsed by them
+  or OCR), and claims only what the site wrote: the solutions, answers, summaries,
+  ideas and topics. "Own something shown here? Tell us" opens the same small form as
+  "Report a mistake", asking what to change or remove and how to reply; it is counted
+  as **rights-request**. Whether the question images may be shown at all is for
+  Cambridge to say: asking them is still to do.
 
 ---
 
@@ -394,7 +401,7 @@ told not to index worksheets, since every question already has its own page.
 
 GoatCounter, at steppaper.goatcounter.com. No cookies and nothing personal, so no
 cookie banner. It counts every page view (including pages reached without a
-reload), plus three actions: **solution-shown**, **answer-shown** and **report-mistake**.
+reload), plus four actions: **solution-shown**, **answer-shown**, **report-mistake** and **rights-request**.
 
 ### The data
 
@@ -468,6 +475,11 @@ during this review; the rest are proposals.
 
 ### Next up
 
+- **Graphs.** Draw the curves that questions and solutions only describe: the
+  sketches a part asks for, and the graphs a solution reasons with (turning points,
+  asymptotes, intercepts marked). A sketch's answer can then show the graph as well
+  as its key features. Drawn from the solution's own facts and checked against them,
+  in the site's ink and paper colours, light and dark.
 - **Hints before the solution.** A **Hint** button at the start of the solution's parts
   row, giving one short nudge per part, so a stuck student can carry on instead of
   opening the worked solution and ending the attempt. Aimed at the single clever step a

@@ -34,6 +34,7 @@ import { questionId, hasSolution } from "./questions.js";
 import { route, initRouter } from "./router.js";
 import { initTimer } from "./timer.js";
 import { initKeys } from "./keys.js";
+import { reportControl } from "./report.js";
 import "./theme.js";
 
 async function fetchJson(url) {
@@ -152,6 +153,7 @@ async function init() {
   initTimer();
   initRouter();
   initKeys();
+  rightsContact();
 
   if (!await loadData()) {
     const p = el("p", "message", "Could not load the question list. ");
@@ -180,3 +182,23 @@ async function init() {
 }
 
 init();
+
+/** The footer's line for rights holders: the same small form as "Report a mistake",
+ *  asking what they want changed or removed and how to reach them. */
+function rightsContact() {
+  const line = document.getElementById("rights");
+  if (!line) return;
+  const { opener, box } = reportControl("rights", {
+    opener: "Tell us",
+    label: "What would you like changed or removed, and how can we reach you?",
+    placeholder: "For example: the question images from 2024 Paper 3; reply to …",
+    subject: "Rights request about steppaper.co.uk",
+    sending: "Send",
+    thanks: "Thank you: sent. We will reply and act on it promptly.",
+    again: "You have already sent a request today. Thank you!",
+    event: "rights-request",
+    page: () => location.href,
+  });
+  line.append(" ", opener, ".");
+  line.after(box);
+}
