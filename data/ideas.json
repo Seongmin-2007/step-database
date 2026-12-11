@@ -217,7 +217,13 @@
     "question": "A fair die is rolled until the first six. Find the probability that more than $n$ rolls are needed, and the mean number of rolls.",
     "working": "The number of rolls $X$ is geometric with $p=\\tfrac16$. More than $n$ rolls means the first $n$ all fail: $\\mathrm{P}(X>n)=\\big(\\tfrac56\\big)^n$. The mean is $\\frac1p=6$."
    },
-   "before": []
+   "before": [],
+   "alternatives": [
+    {
+     "question": "2016-S1-Q13",
+     "how": "for the mean in (ii), use the lack of memory of the exponential distribution. After the first e-mail arrives, each of the other $n-1$ still has an exponential time to go, with the same $\\lambda$. So the wait from the first arrival to the second is the minimum of $n-1$ of them, with mean $\\frac{1}{(n-1)\\lambda}$ by (i). Adding the mean of the first arrival, $\\mathrm{E}=\\frac{1}{\\lambda}\\big(\\frac1n+\\frac{1}{n-1}\\big)$."
+    }
+   ]
   },
   {
    "slug": "vieta",
@@ -648,6 +654,10 @@
     {
      "question": "2014-S2-Q6",
      "how": "for the first sum, $\\cos x+\\dots+\\cos nx$ is the real part of the geometric series $\\sum_{r=1}^n\\mathrm{e}^{\\mathrm{i}rx}=\\frac{\\mathrm{e}^{\\mathrm{i}x}(\\mathrm{e}^{\\mathrm{i}nx}-1)}{\\mathrm{e}^{\\mathrm{i}x}-1}$. Multiplying top and bottom by $\\mathrm{e}^{-\\mathrm{i}x/2}$ gives $\\frac{\\mathrm{e}^{\\mathrm{i}(n+\\frac12)x}-\\mathrm{e}^{\\mathrm{i}x/2}}{2\\mathrm{i}\\sin\\frac12x}$, whose real part is $\\frac{\\sin(n+\\frac12)x-\\sin\\frac12x}{2\\sin\\frac12x}$."
+    },
+    {
+     "question": "2009-S1-Q7",
+     "how": "for the first result, integrate once instead of twice by parts: $\\int_0^{2\\pi}\\mathrm{e}^{(1+\\mathrm{i}m)x}\\,\\mathrm{d}x=\\frac{\\mathrm{e}^{2\\pi}\\mathrm{e}^{2\\pi\\mathrm{i}m}-1}{1+\\mathrm{i}m}=\\frac{(\\mathrm{e}^{2\\pi}-1)(1-\\mathrm{i}m)}{1+m^2}$, since $\\mathrm{e}^{2\\pi\\mathrm{i}m}=1$. Its real part is the integral of $\\mathrm{e}^x\\cos mx$, namely $\\frac{\\mathrm{e}^{2\\pi}-1}{m^2+1}$."
     }
    ]
   },
@@ -678,6 +688,10 @@
     {
      "question": "2023-S3-Q12",
      "how": "for $\\mathrm{E}(X_{n,k})$, count pairs. A given pair is wholly selected with probability $\\binom{2n-2}{2k-2}\\big/\\binom{2n}{2k}=\\frac{2k(2k-1)}{2n(2n-1)}$, and there are $n$ pairs, so $\\mathrm{E}(X_{n,k})=\\frac{k(2k-1)}{2n-1}$."
+    },
+    {
+     "question": "2018-S3-Q12",
+     "how": "for (iii), no integral is needed. The $n$ numbers cut $[0,1]$ into $n+1$ gaps. By symmetry these gaps all have the same distribution (think of $n+1$ random points on a circle of circumference $1$, cut open at one of them), and they add up to $1$, so each has mean $\\frac{1}{n+1}$. $Y_k$ is the sum of the first $k$ gaps, so $\\mathrm{E}(Y_k)=\\frac{k}{n+1}$."
     }
    ]
   }
