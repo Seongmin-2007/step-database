@@ -320,10 +320,17 @@ with one graph per case, one under another.
   its curve, every asymptote is one (the curve really runs off along it, slowly for a
   logarithm, within its drawn range for a parametric or polar curve), the window frames
   the shape rather than squashing it, and each label's maths is in the solution. Drafted
-  by Claude Haiku; a graph that failed went back once with the reason. 158 graphs for
-  90 of the 94 questions that ask for a sketch; the checker turned down 17 drafts, and
-  one more is left out by hand (2019-S2-Q6 (ii), whose question says not to find the
-  curve). A plot of a discrete distribution (2025-S2-Q12) is not a curve, so it has none.
+  by Claude Haiku; a graph that failed went back once with the reason, and two whose
+  window was still too wide were framed by hand (2010-S2-Q8, 2023-S3-Q3). 164 graphs,
+  covering all 94 questions that ask for a sketch, graph or drawing; one part is left
+  out by hand (2019-S2-Q6 (ii), whose question says not to find the curve).
+- **Not only curves.** A plot of values (a distribution, $p_r$ against $r$) is drawn as
+  lines up from the axis, and each value must be a number the solution writes. Points
+  named in the solution ($U$, $V$, $W$; $A$, $B$, $P$) are named on the drawing, with
+  straight sides in ink and no key, so a triangle in the Argand plane or a vector
+  diagram reads as a diagram. Axes can carry other names ($\mathrm{Re}$, $\mathrm{Im}$;
+  $r$, $p_r$). A sketch the whole question rests on is drawn with the solution's
+  opening, before part (i) (2019-S2-Q2). Shaded regions each have their own colour.
 - **Letters that fit:** each letter sits at the first corner around its point that is
   clear of the others and inside the figure, measured again when the column narrows.
 - **Read aloud:** each graph has a description, "Graph of y = …, marked points …,
@@ -542,8 +549,10 @@ during this review; the rest are proposals.
 
 ### Next up
 
-- **Diagrams** (left for later). Geometry figures, force diagrams and the like could be
-  drawn by the same renderer with points, segments, circles, arcs and arrows. What
+- **Diagrams** (left for later). The two diagrams sketch questions asked for (a vector
+  diagram, a triangle in the Argand plane) are drawn now, with named points and
+  segments. Geometry figures and force diagrams in general could follow, adding arcs and
+  arrows. What
   holds them back is checking: a graph can be tested against its equation, but a
   diagram can only be tested against the lengths and angles the solution states, which
   catches less. Worth it once the graphs have been used for a while. Curves given only

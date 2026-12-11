@@ -29,7 +29,7 @@ import sys
 import sympy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from answers import found, maths_in, part_texts, squash  # noqa: E402,F401
+from answers import PART, found, maths_in, part_texts, squash  # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "graphs.json")
@@ -116,20 +116,34 @@ def problems(graph, part_text):
         traces.append((curve, pts))
     # The window should frame what matters: the points and the parts of the curves that
     # are not flat against an axis should spread over a good share of it.
-    xs = [p["at"][0] for p in graph.get("points") or [] if abs(p["at"][1]) > 0.03 * h or abs(p["at"][0]) < 0.03 * w]
+    # (a point on the x-axis itself, y = 0, counts: an intercept or a root locus there)
+    xs = [p["at"][0] for p in graph.get("points") or []
+          if abs(p["at"][1]) > 0.03 * h or abs(p["at"][1]) < 1e-9 or abs(p["at"][0]) < 0.03 * w]
     for _, pts in traces:
         xs += [x for x, y in pts if math.isfinite(y) and inside(x, y) and abs(y) > 0.03 * h]
     if xs and (max(xs) - min(xs)) < 0.4 * w:
         found_problems.append("window too wide: the interesting part fills under 40% of it")
+    axes = graph.get("axes")
+    if axes is not None and not (isinstance(axes, list) and len(axes) == 2 and
+                                 all(isinstance(a, str) and len(a) <= 24 for a in axes)):
+        found_problems.append(f"bad axes: {axes}")
     if not traces:
-        return ["no curves"], notes
+        # A plot of points alone (a distribution, points in the Argand plane): with no
+        # curve to test them against, every coordinate must be a number the solution writes.
+        if not graph.get("points"):
+            return ["no curves and no points"], notes
+        numbers = [float(n) for n in re.findall(r"(?<![\\\w])\d+(?:\.\d+)?", part_text)]
+        for p in graph["points"]:
+            for v in p["at"]:
+                if not any(abs(abs(v) - n) <= 1e-4 for n in numbers + [0.0]):
+                    found_problems.append(f"point value not in the solution: {v}")
 
     for p in graph.get("points") or []:
         x, y = p["at"]
         if not inside(x, y):
             found_problems.append(f"point outside the window: {p['at']}")
             continue
-        on = False
+        on = not traces   # a plot of points alone: checked against the solution's numbers above
         for curve, pts in traces:
             if "y" in curve and "t" not in curve:
                 fy = compile_expr(curve["y"], "x")(x)
@@ -221,6 +235,16 @@ def tidy(graph):
     return graph
 
 
+def lead_text(solution):
+    """The paragraphs before the first part's "(i)", as js/views/solution.js shows them."""
+    lead = []
+    for para in (p.strip() for p in re.split(r"\n\s*\n", solution) if p.strip()):
+        if PART.match(para):
+            break
+        lead.append(para)
+    return "\n\n".join(lead)
+
+
 def main(paths):
     with open(os.path.join(ROOT, "data", "solutions_generated.json"), encoding="utf-8") as f:
         solutions = {k: v["solution"] for k, v in json.load(f).items() if not k.startswith("_")}
@@ -234,7 +258,9 @@ def main(paths):
                     drafts.setdefault(k, {}).update(v or {})
     kept, report = {}, []
     for qid, parts in sorted(drafts.items()):
-        texts = part_texts(solutions[qid])
+        # "lead": the solution's opening, before its first part (a sketch the whole
+        # question rests on, as in 2019-S2-Q2)
+        texts = {"lead": lead_text(solutions[qid]), **part_texts(solutions[qid])}
         order = list(texts)
         for label, graphs in (parts or {}).items():
             if label not in texts:

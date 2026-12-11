@@ -193,6 +193,9 @@ export function solutionSection(q) {
     labels = parts.map(p => p.label);   // the same as the index's, unless the data changed in between
     if (entry.flags.length) body.append(el("p", "solution__note", `Note: ${entry.flags.join(" ")}`));
     body.append(...paragraphs(lead));
+    // a sketch the whole question rests on, drawn with the opening that describes it
+    const leadGraphs = entry.graphs?.lead ? graphsFor(entry.graphs.lead) : null;
+    if (leadGraphs) body.append(leadGraphs);
     built = { parts: parts.map(p => ({ label: p.label, node: el("div", "solution__part") })) };
     parts.forEach((part, i) => {
       const key = part.label ?? "all";

@@ -307,7 +307,7 @@ function describe(spec) {
   const num = n => String(Number(n.toPrecision(3)));
   const curves = spec.curves.map(c =>
     "r" in c ? `r = ${expr(c.r)}` : "t" in c ? `x = ${expr(c.x)}, y = ${expr(c.y)}` : `y = ${expr(c.y)}`);
-  let text = `Graph of ${curves.join(" and ")}`;
+  let text = curves.length ? `Graph of ${curves.join(" and ")}` : "Plot";
   const points = (spec.points ?? []).map(p => `(${num(p.at[0])}, ${num(p.at[1])})`);
   if (points.length) text += `, marked points ${points.join(", ")}`;
   const lines = (spec.asymptotes ?? []).map(s => "x" in s ? `x = ${s.x}` : `y = ${typeof s.y === "string" ? expr(s.y) : s.y}`);
@@ -376,6 +376,16 @@ function isDot(curve, spec) {
   if ("t" in curve) return !/\bt\b/.test(curve.x) && !/\bt\b/.test(curve.y);
   const d = curve.domain;
   return !("r" in curve) && Array.isArray(d) && d[1] - d[0] < 0.002 * (spec.x[1] - spec.x[0]);
+}
+
+/** A straight segment, drawn as x = a + (c - a)t, y = b + (d - b)t: a side of a figure,
+ *  not a curve, so it is drawn in ink and kept out of the key. */
+function isSegment(curve) {
+  if (!("t" in curve)) return false;
+  const fx = compile(curve.x, "t"), fy = compile(curve.y, "t");
+  const [a, b] = curve.t;
+  const lerp = (f, k) => Math.abs(f(a + (b - a) * k) - (f(a) + (f(b) - f(a)) * k)) < 1e-9 * (1 + Math.abs(f(a)) + Math.abs(f(b)));
+  return [0.25, 0.5, 0.75].every(k => lerp(fx, k) && lerp(fy, k));
 }
 
 const COLOURS = 4;   // --curve-1 … --curve-4 in style.css; more groups than that reuse them
@@ -452,9 +462,13 @@ export function graphFigure(spec) {
   const sy = y => H - PAD - (y - y0) / (y1 - y0) * (H - 2 * PAD);
   const asymptotes = spec.asymptotes ?? [];
   const dot = spec.curves.map(c => isDot(c, spec));
-  const group = groups(spec.curves).map((g, i) => (dot[i] ? -1 : g));
-  const coloured = new Set(group.filter(g => g >= 0)).size > 1;
-  const paint = g => (coloured ? colour(g) : "var(--curve-1)");
+  const segment = spec.curves.map((c, i) => !dot[i] && isSegment(c));
+  // groups: -1 a point drawn as a curve, -2 a straight side; the rest are curves
+  const group = groups(spec.curves).map((g, i) => (dot[i] ? -1 : segment[i] ? -2 : g));
+  const curveGroups = [...new Set(group.filter(g => g >= 0))];
+  const coloured = curveGroups.length > 1;
+  const rank = new Map(curveGroups.map((g, k) => [g, k]));   // colours in order, none skipped
+  const paint = g => (coloured && g >= 0 ? colour(rank.get(g)) : "var(--curve-1)");
 
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, class: "graph__svg", "aria-hidden": "true" });
   const clip = `graph-clip-${Math.random().toString(36).slice(2, 8)}`;
@@ -465,7 +479,7 @@ export function graphFigure(spec) {
   svg.append(defs);
   const plot = svgEl("g", { "clip-path": `url(#${clip})` });
 
-  for (const region of spec.fill ?? []) {
+  for (const [k, region] of (spec.fill ?? []).entries()) {
     const f = compile(region.between[0], "x"), g = compile(region.between[1], "x");
     const [a, b] = region.x, top = [], bottom = [];
     for (let k = 0; k <= 300; k++) {
@@ -473,7 +487,8 @@ export function graphFigure(spec) {
       top.push(`${sx(x)},${sy(f(x))}`);
       bottom.unshift(`${sx(x)},${sy(g(x))}`);
     }
-    plot.append(svgEl("polygon", { points: [...top, ...bottom].join(" "), class: "graph__fill" }));
+    // several regions (two areas compared) each in their own colour
+    plot.append(svgEl("polygon", { points: [...top, ...bottom].join(" "), class: "graph__fill", style: `fill: ${colour(k)}` }));
   }
   // The axes: through 0, or along the nearer edge when 0 is out of view (the numbers
   // on it then say where it is).
@@ -527,6 +542,8 @@ export function graphFigure(spec) {
     else if (!marked) plot.append(svgEl("circle", { cx: sx(m.x), cy: sy(m.y), r: 3.6, class: "graph__point", style: `fill: ${paint(group[m.curve])}` }));
   }
   for (const p of points) {
+    // a plot of values (a distribution): each drawn as a line up from the axis
+    if (spec.stems) plot.append(svgEl("line", { x1: sx(p.at[0]), x2: sx(p.at[0]), y1: sy(xAxisAt), y2: sy(p.at[1]), class: "graph__stem" }));
     plot.append(svgEl("circle", { cx: sx(p.at[0]), cy: sy(p.at[1]), r: 3.6, class: "graph__point", style: `fill: ${p.paint}` }));
   }
   svg.append(plot);
@@ -540,7 +557,7 @@ export function graphFigure(spec) {
   const place = (x, y, content, cls, prefer) => {
     const label = el("span", `graph__label ${cls}`);
     label.setAttribute("aria-hidden", "true");
-    label.append(content);
+    label.append(...(typeof content === "string" ? [content] : content));
     const left = sx(x) / W * 100, top = sy(y) / H * 100;
     label.style.left = `${left}%`;
     label.style.top = `${top}%`;
@@ -551,15 +568,16 @@ export function graphFigure(spec) {
   };
   const axisName = (x, y, name, side, cls = "graph__label--axis") => {
     const label = el("span", `graph__label ${cls}`);
-    label.append(...(cls === "graph__tick" ? textWithFormatting(name) : [name]));
+    label.append(...textWithFormatting(name));
     label.setAttribute("aria-hidden", "true");
     label.style.left = `${sx(x) / W * 100}%`;
     label.style.top = `${sy(y) / H * 100}%`;
     label.style.transform = side;
     frame.append(label);
   };
-  axisName(x1, xAxisAt, "x", "translate(4px, -50%)");
-  axisName(yAxisAt, y1, "y", "translate(-50%, calc(-100% - 4px))");
+  // the axes' names: x and y, or others the data gives ("$\\mathrm{Re}$", "$r$", "$p_r$")
+  axisName(x1, xAxisAt, spec.axes?.[0] ?? "x", "translate(4px, -50%)");
+  axisName(yAxisAt, y1, spec.axes?.[1] ?? "y", "translate(-50%, calc(-100% - 4px))");
   // The numbers along each axis: below the x-axis, left of the y-axis; none at the origin,
   // where the two axes cross.
   for (const t of xTicks) {
@@ -570,7 +588,13 @@ export function graphFigure(spec) {
     if (t.at === 0 && xAxisAt === 0) continue;
     axisName(yAxisAt, t.at, t.text, "translate(calc(-100% - 6px), -50%)", "graph__tick");
   }
-  const named = points.filter(p => p.label);
+  // A point whose label is a name ("$U$", "$P_1$") is named on the drawing, as in a
+  // diagram; one whose label is its coordinates gets a letter, and the key says where.
+  const isName = label => /^\$?[A-Za-z](?:_\{?\w{1,3}\}?)?'?\$?$/.test(label.trim());
+  const named = points.filter(p => p.label && !isName(p.label));
+  for (const p of points.filter(p => p.label && isName(p.label))) {
+    place(p.at[0], p.at[1], textWithFormatting(p.label), "graph__label--point").style.color = p.paint;
+  }
   named.forEach((p, k) => {
     p.letter = String.fromCharCode(65 + k);   // A, B, C, …
     place(p.at[0], p.at[1], p.letter, "graph__label--point").style.color = p.paint;
