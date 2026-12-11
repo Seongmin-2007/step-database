@@ -401,11 +401,21 @@ during this review; the rest are proposals.
 8. **Decide what happens to your scanned solutions:** delete them, or bring them
    back as a small "My handwritten solution" link on the 18 questions that have one.
 
+### To do later
+
+- **Hints before the solution.** A **Hint** button at the start of the solution's parts
+  row, giving one short nudge per part, so a stuck student can carry on instead of
+  opening the worked solution and ending the attempt. Aimed at the single clever step a
+  question turns on. Needs a cheap Haiku run over the 608 questions and a check that
+  every hint nudges rather than solves (no answers, no later parts' methods).
+- **Save for later.** One **Save** toggle per question, kept in the browser, and one
+  "Saved: …" line on the home page; optionally a private note on a saved question.
+- **"Which idea?" spotting practice** and **sitting a whole paper as a mock** (choose
+  6 of the questions, solutions locked until the end).
+
 ### Probably not worth it
 
 - **Difficulty next to similar questions or on the paper page:** more numbers on
   screen for little gain, and on the paper page it would undermine the mock.
 - **A pop-up or sound when the timer ends:** "Time is up" in the timer line is
   enough, and a sudden sound is the kind of surprise that frustrates people.
-- **A "Report a mistake" form instead of email:** a form needs somewhere to store
-  reports and spam protection. Revisit only if emailed reports become hard to manage.

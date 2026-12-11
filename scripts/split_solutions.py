@@ -59,6 +59,7 @@ def main():
         with open(path, encoding="utf-8") as f:
             return json.load(f)
     question_ideas = {k: v for k, v in load("question_ideas.json").items() if not k.startswith("_")}
+    marking = {k: v for k, v in load("marking.json").items() if not k.startswith("_")}
     ideas = load("ideas.json").get("ideas", [])
 
     papers = {}
@@ -71,6 +72,8 @@ def main():
         }
         if examiners.get(qid):
             papers[paper][qid]["examiners"] = examiners[qid]
+        if marking.get(qid):
+            papers[paper][qid]["marking"] = marking[qid]
         # "Another way": an idea that gives a different route through this question.
         alts = [{"idea": i["slug"], "name": i["name"], "how": alt["how"]}
                 for i in ideas for alt in i.get("alternatives", []) if alt["question"] == qid]

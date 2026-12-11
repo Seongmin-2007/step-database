@@ -59,6 +59,27 @@ function paragraphs(paras) {
   });
 }
 
+/**
+ * How a part's marks go, at the end of that part: "About 6 of 20 marks. A full
+ * answer shows: ..." From the official mark scheme for 2023 on, otherwise an
+ * estimate from the worked solution (data/marking.json).
+ */
+function marksFor(marking, label) {
+  const part = marking?.parts?.[label];
+  if (!part) return [];
+  const official = marking.source === "scheme";
+  const line = el("p", "solution__marks",
+    official ? `${part.marks} of 20 marks in the mark scheme. A full answer shows:`
+             : `About ${part.marks} of 20 marks. A full answer shows:`);
+  const list = el("ul", "solution__marks-list");
+  for (const need of part.needs) {
+    const li = el("li");
+    li.append(...textWithFormatting(need));
+    list.append(li);
+  }
+  return [line, list];
+}
+
 export function solutionSection(q) {
   if (q.difficulty == null) return "";
   const id = questionId(q);
@@ -124,7 +145,7 @@ export function solutionSection(q) {
     body.append(...paragraphs(lead));
     built = { parts: parts.map(p => ({ label: p.label, node: el("div", "solution__part") })) };
     parts.forEach((part, i) => {
-      built.parts[i].node.append(...paragraphs(part.paras));
+      built.parts[i].node.append(...paragraphs(part.paras), ...marksFor(entry.marking, part.label ?? "all"));
       body.append(built.parts[i].node);
     });
     // Why it got its rating, the ideas it is built on and another way to do it: only
@@ -147,7 +168,8 @@ export function solutionSection(q) {
       built.about.append(line);
     }
     const caveat = el("p", "solution__about",
-      "Written and checked by AI, so it may still contain mistakes; the mark scheme is the official answer. ");
+      "Written and checked by AI, so it may still contain mistakes; the mark scheme is the official answer"
+      + (entry.marking?.source === "estimate" ? ", and the marks for each part are an estimate. " : ". "));
     const report = reportControl(id);
     caveat.append(report.opener, ".");
     body.append(built.about, caveat, report.box);
