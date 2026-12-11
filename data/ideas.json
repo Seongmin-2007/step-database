@@ -119,7 +119,24 @@
     "question": "Sketch $y=\\dfrac{x^2}{x-1}$.",
     "working": "Dividing, $y=x+1+\\dfrac1{x-1}$: a vertical asymptote $x=1$ and the slant asymptote $y=x+1$.\n\n$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=1-\\dfrac1{(x-1)^2}=0$ at $x=0$ and $x=2$, giving a maximum at $(0,0)$ and a minimum at $(2,4)$. The curve is below its slant asymptote for $x<1$ and above it for $x>1$."
    },
-   "before": []
+   "before": [],
+   "step": [
+    "Sketch a function from its stationary points, asymptotes and behaviour for large $|x|$, then count the solutions of an equation from the sketch. (2015-S1-Q1)",
+    "Sketch a piecewise or modulus function, such as the Min function, and read off roots and maxima from the picture. (2025-S2-Q1)",
+    "Sketch a curve with a rational factor by finding its asymptotes and stationary points, then join them up. (2010-S1-Q2)",
+    "Sketch a reciprocal or floor-type function and count the roots of $f(x)=k$ from the graph. (2013-S1-Q2)"
+   ],
+   "mistakes": [
+    "Leaving out an asymptote, or the behaviour for large $|x|$.",
+    "Finding the $x$-coordinates of stationary points without their $y$-coordinates, which are needed to place them on the sketch.",
+    "Drawing a vertex as though it were a smooth maximum, or ignoring the gradients at the endpoints of a sketch."
+   ],
+   "step_example": {
+    "id": "2010-S1-Q2",
+    "part": "(i)",
+    "question": "With $a=0$ and $b=\\tfrac12$, show that the curve $y=\\left(\\dfrac{x-a}{x-b}\\right)\\mathrm{e}^x$ has one stationary point on either side of its vertical asymptote.",
+    "working": "Using the product and quotient rules, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{\\mathrm{e}^x(2x+1)(x-1)}{2\\left(x-\\frac12\\right)^2}$.\n\nSince $\\mathrm{e}^x>0$, the stationary points satisfy $(2x+1)(x-1)=0$, so $x=-\\tfrac12$ or $x=1$.\n\nThe vertical asymptote is $x=\\tfrac12$, and $-\\tfrac12<\\tfrac12<1$.\n\nSo there is one stationary point on each side of the asymptote."
+   }
   },
   {
    "slug": "trig-identities",
@@ -181,7 +198,23 @@
    },
    "before": [
     "trig-identities"
-   ]
+   ],
+   "step": [
+    "Use the cosine rule on a triangle whose sides are in arithmetic progression to link two of its angles through an identity (2009-S1-Q4).",
+    "Find heights and angles in a regular tetrahedron by working in its triangular faces, then the radius of an inscribed sphere (2010-S2-Q6).",
+    "Use the cyclic quadrilateral property, that opposite angles sum to $\\pi$, to get started on an area question (2012-S2-Q6)."
+   ],
+   "mistakes": [
+    "Swapping the largest and smallest angles, when the largest angle is the one opposite the longest side.",
+    "Using an angle from the wrong triangle when applying the cosine rule.",
+    "Asserting that triangles are similar without giving a reason (2014-S3-Q7)."
+   ],
+   "step_example": {
+    "id": "2009-S1-Q4",
+    "part": "",
+    "question": "The sides of a triangle are $p-q$, $p$ and $p+q$ where $p>q>0$, and $\\alpha$ and $\\beta$ are its largest and smallest angles. By the cosine rule, show that $4(1-\\cos\\alpha)(1-\\cos\\beta)=\\cos\\alpha+\\cos\\beta$.",
+    "working": "By the cosine rule, $\\cos\\alpha=\\dfrac{(p-q)^2+p^2-(p+q)^2}{2p(p-q)}=\\dfrac{p-4q}{2(p-q)}$ and $\\cos\\beta=\\dfrac{p^2+(p+q)^2-(p-q)^2}{2p(p+q)}=\\dfrac{p+4q}{2(p+q)}$.\n\nHence $1-\\cos\\alpha=\\dfrac{p+2q}{2(p-q)}$ and $1-\\cos\\beta=\\dfrac{p-2q}{2(p+q)}$, so $4(1-\\cos\\alpha)(1-\\cos\\beta)=\\dfrac{p^2-4q^2}{p^2-q^2}$.\n\nAlso $\\cos\\alpha+\\cos\\beta=\\dfrac{(p-4q)(p+q)+(p+4q)(p-q)}{2(p^2-q^2)}=\\dfrac{p^2-4q^2}{p^2-q^2}$, which equals the left side, as required."
+   }
   },
   {
    "slug": "substitution",
@@ -603,7 +636,23 @@
    },
    "before": [
     "substitution"
-   ]
+   ],
+   "step": [
+    "Substitute $u=\\cosh x$ or $u=\\mathrm{e}^{-x}$ to turn an integral involving $\\cosh2x$ into a rational one. (2014-S3-Q2)",
+    "Integrate an inequality for $\\operatorname{arcosh}x$ over $[1,x]$ to obtain a sharper bound. (2008-S3-Q4)",
+    "Combine $\\sinh x$ and $\\cosh x$ into a single $\\cosh$ to find where curves intersect. (2016-S3-Q6)",
+    "Use $\\cosh$ and $\\sinh$ identities with series to evaluate infinite products. (2022-S3-Q4)"
+   ],
+   "mistakes": [
+    "Dropping modulus signs when integrating to a logarithm.",
+    "Copying a trigonometric identity without changing the sign: $\\cosh^2x-\\sinh^2x=1$."
+   ],
+   "step_example": {
+    "id": "2014-S3-Q2",
+    "part": "(iii)",
+    "question": "Using parts (i) and (ii), show that $\\displaystyle\\int_0^1\\dfrac{\\mathrm{d}u}{1+u^4}=\\dfrac{\\pi+2\\ln(\\sqrt2+1)}{4\\sqrt2}$.",
+    "working": "With $u=\\mathrm{e}^{-x}$, $\\dfrac{\\cosh x+\\sinh x}{\\cosh2x}=\\dfrac{2\\mathrm{e}^x}{\\mathrm{e}^{2x}+\\mathrm{e}^{-2x}}=\\dfrac{2u}{1+u^4}$.\n\nSince $\\mathrm{d}x=-\\dfrac{\\mathrm{d}u}{u}$ and the limits swap, $\\displaystyle\\int_0^\\infty\\dfrac{\\cosh x+\\sinh x}{\\cosh2x}\\,\\mathrm{d}x=2\\int_0^1\\dfrac{\\mathrm{d}u}{1+u^4}$.\n\nBy (i) and (ii), the left-hand side is $\\dfrac{\\pi}{2\\sqrt2}+\\dfrac{\\ln(\\sqrt2+1)}{\\sqrt2}=\\dfrac{\\pi+2\\ln(\\sqrt2+1)}{2\\sqrt2}$.\n\nHalving gives the result."
+   }
   },
   {
    "slug": "conics-loci",
@@ -624,7 +673,23 @@
    "before": [
     "completing-square",
     "implicit-parametric"
-   ]
+   ],
+   "step": [
+    "Find tangents to a parabola at a given angle, then find the locus of the point where pairs of them meet. (2024-S3-Q4)",
+    "Find the centre and radius of a circle that touches a line, then equate the perpendicular distance from the centre to the line with the radius. (2009-S1-Q8)",
+    "Eliminate a parameter to find the locus of the midpoints of chords through a fixed point. (2013-S2-Q4)",
+    "Substitute a line into a circle to reduce the intersection points to a quadratic whose roots give their coordinates. (2009-S3-Q1)"
+   ],
+   "mistakes": [
+    "Using the discriminant for tangency without explaining why a zero value means a repeated root, and proving only one direction of the equivalence.",
+    "Using implicit differentiation on a parabola where the parametric form gives the gradient more directly."
+   ],
+   "step_example": {
+    "id": "2009-S1-Q8",
+    "part": "(i)",
+    "question": "The circle $C$ has equation $(x-2t)^2+(y-t)^2=t^2$, where $t>0$. Show that $C$ touches the line $3y=4x$.",
+    "working": "$C$ has centre $(2t,t)$ and radius $t$.\n\nThe distance from $(2t,t)$ to the line $4x-3y=0$ is $\\dfrac{|4(2t)-3t|}{\\sqrt{4^2+3^2}}=\\dfrac{|8t-3t|}{5}=t$.\n\nThis distance equals the radius, so $C$ touches $3y=4x$."
+   }
   },
   {
    "slug": "reduction-formulae",
@@ -754,7 +819,23 @@
    },
    "before": [
     "binomial-series"
-   ]
+   ],
+   "step": [
+    "Expand $\\mathrm{e}^t$ as a series near $0$ to find the limit of a quotient. (2009-S3-Q3)",
+    "Put $x=\\mathrm{e}^{-t}$ to turn a limit at $0$ of $x^m(\\ln x)^n$ into a limit at infinity. (2009-S3-Q8)",
+    "Use limits to find tangents to a curve traced by a rolling circle. (2022-S3-Q6)",
+    "Bound a sum of terms by an integral, using sketches of the terms. (2016-S2-Q8)"
+   ],
+   "mistakes": [
+    "Dividing by a quantity before taking the limit without checking that it is non-zero.",
+    "Stating the preliminary limits without establishing them rigorously, so marks are lost even when the final answer looks complete."
+   ],
+   "step_example": {
+    "id": "2009-S3-Q3",
+    "part": "(i)",
+    "question": "For $t\\neq0$, $\\mathrm{f}(t)=\\dfrac{t}{\\mathrm{e}^t-1}$. By expanding $\\mathrm{e}^t$, show that $\\lim\\limits_{t\\to0}\\mathrm{f}(t)=1$.",
+    "working": "Since $\\mathrm{e}^t-1=t+\\tfrac12t^2+\\tfrac16t^3+\\cdots$, for $t\\neq0$ we can cancel a factor of $t$ from the numerator and denominator.\n\nThis gives $\\mathrm{f}(t)=\\dfrac{1}{1+\\tfrac12t+\\tfrac16t^2+\\cdots}$.\n\nThe denominator tends to $1$ as $t\\to0$, so $\\mathrm{f}(t)\\to1$."
+   }
   },
   {
    "slug": "vectors",
@@ -810,7 +891,24 @@
    },
    "before": [
     "vectors"
-   ]
+   ],
+   "step": [
+    "Build the matrix of a reflection by finding where the unit vectors go, since the columns are their images (2020-S3-Q4).",
+    "Find the invariant lines of a $2\\times2$ transformation, then use determinant conditions to pin down the matrix (2019-S3-Q3).",
+    "Use powers and products of a $2\\times2$ matrix to generate Fibonacci-type identities (2023-S2-Q6)."
+   ],
+   "mistakes": [
+    "Computing $\\mathbf{AB}$ when $\\mathbf{BA}$ is required, since matrix products do not commute.",
+    "Treating an invariant line as a line of invariant points.",
+    "Concluding from $\\mathbf{AB}=\\mathbf{0}$ that one of the matrices must be zero, which is false when both are singular.",
+    "Naming a composed transformation as a rotation about the origin without justifying it from the matrix."
+   ],
+   "step_example": {
+    "id": "2020-S3-Q4",
+    "part": "(i)",
+    "question": "Let $T$ be the reflection in the plane $ax+by+cz=0$, where $a^2+b^2+c^2=1$. Show that the image of $\\mathbf{i}$ under $T$ is $\\begin{pmatrix} b^2+c^2-a^2 \\\\ -2ab \\\\ -2ac \\end{pmatrix}$, and find the images of $\\mathbf{j}$ and $\\mathbf{k}$.",
+    "working": "The unit normal is $\\mathbf{n}=\\begin{pmatrix}a\\\\b\\\\c\\end{pmatrix}$, and the reflection of $\\mathbf{x}$ is $T(\\mathbf{x})=\\mathbf{x}-2(\\mathbf{x}\\cdot\\mathbf{n})\\mathbf{n}$, since the image lies on the far side of the plane at the same distance as $\\mathbf{x}$.\n\nFor $\\mathbf{i}$, $\\mathbf{i}\\cdot\\mathbf{n}=a$, so $T(\\mathbf{i})=\\begin{pmatrix}1-2a^2\\\\-2ab\\\\-2ac\\end{pmatrix}=\\begin{pmatrix}b^2+c^2-a^2\\\\-2ab\\\\-2ac\\end{pmatrix}$, using $a^2+b^2+c^2=1$.\n\nSimilarly $\\mathbf{j}\\cdot\\mathbf{n}=b$ and $\\mathbf{k}\\cdot\\mathbf{n}=c$, so $T(\\mathbf{j})=\\begin{pmatrix}-2ab\\\\a^2+c^2-b^2\\\\-2bc\\end{pmatrix}$ and $T(\\mathbf{k})=\\begin{pmatrix}-2ac\\\\-2bc\\\\a^2+b^2-c^2\\end{pmatrix}$."
+   }
   },
   {
    "slug": "moments",
@@ -943,7 +1041,24 @@
    "before": [
     "energy-work",
     "second-order-de"
-   ]
+   ],
+   "step": [
+    "Find when a particle on a smooth curved surface leaves it, by setting the normal reaction to zero (2010-S3-Q9).",
+    "Set up and solve the equation of motion for a floating body to show simple harmonic motion, then read off the period (2013-S3-Q9).",
+    "Use energy for the speed of a particle in a vertical circle, and the radial equation for the tension or reaction (2016-S3-Q10)."
+   ],
+   "mistakes": [
+    "Dropping the centripetal term $\\dfrac{mv^2}{r}$ when resolving towards the centre, or taking it in the wrong direction.",
+    "Using the wrong radius in the radial equation of motion.",
+    "Not justifying that the normal reaction is non-negative, which is the condition for the particle to stay in contact.",
+    "Applying the small-angle approximation to only part of the equation, or treating the wrong quantity as small."
+   ],
+   "step_example": {
+    "id": "2013-S3-Q9",
+    "part": "",
+    "question": "A sphere of radius $R$ floats in a liquid with its centre at height $x$ above the surface, and satisfies $4R^3\\rho_{\\mathrm{s}}(g+\\ddot{x})=(2R^3-3R^2x+x^3)\\rho g$. Given equilibrium at $x=\\tfrac12R$, find the period of small oscillations about this position.",
+    "working": "Let $\\mathrm f(x)=2R^3-3R^2x+x^3$, so $\\mathrm f'(x)=3x^2-3R^2$ and $\\mathrm f'(\\tfrac12R)=-\\tfrac94R^2$. Writing $x=\\tfrac12R+\\xi$ with $\\xi$ small, $\\mathrm f(\\tfrac12R+\\xi)\\approx\\tfrac58R^3-\\tfrac94R^2\\xi$.\n\nAt equilibrium $4R^3\\rho_{\\mathrm{s}}=\\tfrac58R^3\\rho$, so the equation of motion becomes $\\tfrac58R^3\\rho(g+\\ddot\\xi)\\approx\\left(\\tfrac58R^3-\\tfrac94R^2\\xi\\right)\\rho g$.\n\nHence $\\ddot\\xi\\approx-\\dfrac{18g}{5R}\\,\\xi$, which is simple harmonic motion with $\\omega^2=\\dfrac{18g}{5R}$.\n\nThe period is $\\dfrac{2\\pi}{\\omega}=\\dfrac{\\pi}{3}\\sqrt{\\dfrac{10R}{g}}$."
+   }
   },
   {
    "slug": "conditional-probability",
@@ -1003,7 +1118,23 @@
    "before": [
     "distributions",
     "expectation-indicators"
-   ]
+   ],
+   "step": [
+    "Find the mean and variance of a random sum, where the number of terms is itself random and independent of the terms (2011-S3-Q12).",
+    "Test a joint distribution for independence, then find the sign of a covariance from the same distribution (2017-S3-Q12).",
+    "Find the mean and variance of a count after a random choice of coin, where the choice changes the distribution (2018-S1-Q12)."
+   ],
+   "mistakes": [
+    "Overlooking that the variances of independent variables add, which makes the variance of a sum much simpler.",
+    "Averaging the variances of the possible distributions to get the variance after a random choice, which ignores the spread between their means.",
+    "Writing a randomly chosen variable as a fixed weighted sum such as $pX_1+qX_2$, which gives the wrong mean and variance."
+   ],
+   "step_example": {
+    "id": "2017-S3-Q12",
+    "part": "(ii)",
+    "question": "The discrete random variables $X$ and $Y$ take the values $1,\\ldots,n$ with $n\\geqslant2$, and $\\mathrm{P}(X=x,Y=y)=k(x+y)$ where $k=\\dfrac{1}{n^2(n+1)}$. Show that $\\operatorname{Cov}(X,Y)$ is negative.",
+    "working": "Summing $x\\,\\mathrm{P}(X=x)$ over the marginal distribution $\\mathrm{P}(X=x)=\\dfrac{n+1+2x}{2n(n+1)}$ gives $\\mathrm{E}(X)=\\mathrm{E}(Y)=\\dfrac{7n+5}{12}$ (using $\\sum x=\\tfrac12n(n+1)$ and $\\sum x^2=\\tfrac16n(n+1)(2n+1)$).\n\nExpanding, $\\mathrm{E}(XY)=k\\sum_x\\sum_y xy(x+y)$, and by symmetry the two terms are equal, so $\\mathrm{E}(XY)=2k\\left(\\sum_x x^2\\right)\\left(\\sum_y y\\right)=\\dfrac{(n+1)(2n+1)}{6}$.\n\nTherefore $\\operatorname{Cov}(X,Y)=\\mathrm{E}(XY)-\\mathrm{E}(X)\\mathrm{E}(Y)=\\dfrac{24(2n^2+3n+1)-(49n^2+70n+25)}{144}=-\\dfrac{(n-1)^2}{144}$.\n\nSince $n\\geqslant2$, $(n-1)^2>0$, so $\\operatorname{Cov}(X,Y)<0$."
+   }
   },
   {
    "slug": "inequalities",
@@ -1156,7 +1287,23 @@
    "before": [
     "inequalities",
     "monotonic-bounding"
-   ]
+   ],
+   "step": [
+    "Use the sign of $\\mathrm{f}''$ to find where a function is convex, reducing the test to a trigonometric inequality. (2008-S1-Q4)",
+    "Bound a function by comparing areas under it with those under a chord and a tangent, then integrate. (2012-S1-Q3)",
+    "Show a function is concave using chords, then apply the concavity inequality to chosen values. (2018-S2-Q2)"
+   ],
+   "mistakes": [
+    "Sketching a convex function when the inequality needs a concave one.",
+    "Using a concavity inequality without first showing that the function is concave.",
+    "Choosing values outside the interval stated in the question."
+   ],
+   "step_example": {
+    "id": "2008-S1-Q4",
+    "part": "(ii)",
+    "question": "The function $\\mathrm{g}(x)=\\mathrm{e}^{-k\\tan x}$ is defined for $0<x<\\tfrac12\\pi$, where $k=\\sin2\\alpha$ and $0<\\alpha<\\tfrac{\\pi}{4}$. Show that $\\mathrm{g}$ is convex in the interval $0<x<\\alpha$.",
+    "working": "$\\mathrm{g}''(x)=k\\sec^2x\\,\\mathrm{g}(x)\\left(k\\sec^2x-2\\tan x\\right)$, and $k\\sec^2x\\,\\mathrm{g}(x)>0$, so $\\mathrm{g}''(x)\\geqslant0$ exactly when $k\\sec^2x\\geqslant2\\tan x$.\n\nMultiplying by $\\cos^2x>0$ gives $k\\geqslant2\\sin x\\cos x=\\sin2x$.\n\nIf $0<x<\\alpha$ then $0<2x<2\\alpha<\\tfrac{\\pi}{2}$, and $\\sin$ is increasing on $\\left[0,\\tfrac{\\pi}{2}\\right]$, so $\\sin2x<\\sin2\\alpha=k$.\n\nHence $\\mathrm{g}''(x)>0$, and $\\mathrm{g}$ is convex in $0<x<\\alpha$."
+   }
   },
   {
    "slug": "telescoping",
@@ -1264,7 +1411,21 @@
    "before": [
     "monotonic-bounding",
     "recurrences"
-   ]
+   ],
+   "step": [
+    "Find fixed points by solving $x=f(x)$, which gives the constant sequences of a recurrence (2008-S2-Q1).",
+    "Prove convergence by showing a sequence is monotonic and bounded, or that its error shrinks by a fixed factor (2023-S2-Q5).",
+    "Find the conditions for a recurrence to be periodic with period 2 or 4, which are equations in the parameters (2017-S2-Q2)."
+   ],
+   "mistakes": [
+    "Forgetting that constant sequences are solutions of the periodicity conditions, so they are missed."
+   ],
+   "step_example": {
+    "id": "2008-S2-Q1",
+    "part": "(i)",
+    "question": "A sequence of points satisfies $x_{n+1}=x_n^2-y_n^2+a$ and $y_{n+1}=2x_ny_n+b+2$. With $a=1$ and $b=-1$, find the values of $(x_1,y_1)$ for which the sequence is constant.",
+    "working": "A constant sequence has $(x_2,y_2)=(x_1,y_1)$, so $(x,y)=(x_1,y_1)$ must satisfy $x=x^2-y^2+1$ and $y=2xy+1$.\n\nThe second equation gives $y(1-2x)=1$, so $x\\neq\\tfrac12$ and $y=\\dfrac{1}{1-2x}$. Substituting into the first gives $y^2=x^2-x+1$, so $(x^2-x+1)(1-2x)^2=1$.\n\nPut $t=x^2-x$, so $(1-2x)^2=1+4t$ and the equation becomes $(t+1)(1+4t)=1$, i.e. $4t^2+5t=0$.\n\nIf $t=-\\tfrac54$ then $x^2-x+\\tfrac54=0$ has discriminant $1-5<0$, so there is no real $x$.\n\nIf $t=0$ then $x=0$ or $x=1$, giving $(x,y)=(0,1)$ or $(1,-1)$. Both satisfy the original equations, so the sequence is constant exactly for these starting values."
+   }
   },
   {
    "slug": "second-order-de",
@@ -1295,13 +1456,7 @@
     "Treating an unknown function as a constant when a substitution is differentiated, or writing $\\frac{\\mathrm{d}^2u}{\\mathrm{d}x^2}$ as $v^2$ rather than $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$.",
     "Applying an initial condition on $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ at $t=0$ as though it held for all $t$.",
     "Mixing up the extension of a spring with its total length, which gives the wrong equations of motion, and forgetting that the particles start from rest."
-   ],
-   "step_example": {
-    "id": "2013-S3-Q9",
-    "part": "",
-    "question": "A sphere of radius $R$ floats with its centre a distance $x$ above the liquid surface, and its motion satisfies $4R^3\\rho_{\\mathrm{s}}(g+\\ddot x)=(2R^3-3R^2x+x^3)\\rho g$. Given that equilibrium occurs at $x=\\frac12R$, find in terms of $R$ and $g$ the period of small oscillations about this position.",
-    "working": "Put $x=\\frac12R+\\xi$ with $\\xi$ small, and let $f(x)=2R^3-3R^2x+x^3$, so $f'(x)=3x^2-3R^2$ and $f'\\left(\\frac12R\\right)=-\\frac94R^2$.\n\nThen $f\\left(\\frac12R+\\xi\\right)\\approx\\frac58R^3-\\frac94R^2\\xi$, since $f\\left(\\frac12R\\right)=\\frac58R^3$.\n\nAt equilibrium $4R^3\\rho_{\\mathrm{s}}g=\\frac58R^3\\rho g$, so $4R^3\\rho_{\\mathrm{s}}=\\frac58R^3\\rho$, and the equation becomes $\\frac58R^3\\rho(g+\\ddot\\xi)\\approx\\left(\\frac58R^3-\\frac94R^2\\xi\\right)\\rho g$.\n\nHence $\\ddot\\xi\\approx-\\frac{18g}{5R}\\,\\xi$, which is simple harmonic motion with $\\omega^2=\\dfrac{18g}{5R}$.\n\nThe period is $\\dfrac{2\\pi}{\\omega}=2\\pi\\sqrt{\\dfrac{5R}{18g}}=\\dfrac{\\pi}{3}\\sqrt{\\dfrac{10R}{g}}$."
-   }
+   ]
   },
   {
    "slug": "number-theory",
@@ -1441,7 +1596,23 @@
    "before": [
     "trig-identities",
     "curve-sketching"
-   ]
+   ],
+   "step": [
+    "Find the area inside a polar curve, or between two polar curves, using $\\tfrac12\\int r^2\\,\\mathrm{d}\\theta$ (2023-S3-Q2).",
+    "Find a polar curve from a condition on where it meets another, such as meeting it at right angles (2017-S3-Q5).",
+    "Convert a differential equation to polar form using $x=r\\cos\\theta$ and $y=r\\sin\\theta$, giving an equation in $r$ and $\\theta$ (2015-S3-Q8)."
+   ],
+   "mistakes": [
+    "Sketching $r=f(\\theta)$ without first finding $r$ at $\\theta=0$, $\\tfrac12\\pi$ and $\\pi$.",
+    "Treating $r$ as a constant when differentiating with respect to $\\theta$.",
+    "Leaving out the factor $\\tfrac12$ in the area formula, or using the wrong limits."
+   ],
+   "step_example": {
+    "id": "2023-S3-Q2",
+    "part": "(ii)",
+    "question": "The region $A$ is given by $0\\leqslant\\theta\\leqslant\\alpha$ and $r\\leqslant k(1+\\sin\\theta)$, where $k>1$ and $\\tan\\alpha=\\dfrac1k$. Show that the area of $A$ is $\\dfrac{k^2}{4}(3\\alpha-\\sin\\alpha\\cos\\alpha)+k^2(1-\\cos\\alpha)$.",
+    "working": "The area is $\\dfrac12\\displaystyle\\int_0^\\alpha r^2\\,\\mathrm{d}\\theta=\\dfrac{k^2}{2}\\int_0^\\alpha(1+2\\sin\\theta+\\sin^2\\theta)\\,\\mathrm{d}\\theta$.\n\nUsing $\\sin^2\\theta=\\tfrac12(1-\\cos2\\theta)$, the integrand has antiderivative $\\tfrac32\\theta-2\\cos\\theta-\\tfrac14\\sin2\\theta$.\n\nSubstituting the limits $0$ and $\\alpha$ gives $\\dfrac{k^2}{2}\\left(\\tfrac32\\alpha-2\\cos\\alpha-\\tfrac12\\sin\\alpha\\cos\\alpha+2\\right)$.\n\nSimplifying gives $\\dfrac{k^2}{4}(3\\alpha-\\sin\\alpha\\cos\\alpha)+k^2(1-\\cos\\alpha)$, as required."
+   }
   },
   {
    "slug": "expectation-indicators",
@@ -1510,7 +1681,23 @@
    "before": [
     "distributions",
     "geometric-series"
-   ]
+   ],
+   "step": [
+    "Differentiate a composed pgf $\\mathrm{G}(\\mathrm{H}(t))$ with the chain rule to get the mean of a random sum. (2011-S3-Q12)",
+    "Compare coefficients of $t^n$ in a functional equation for $\\mathrm{G}(t)$ to find a probability formula. (2014-S3-Q13)",
+    "Use a generating function to track the remainder of a random total on division by a number. (2015-S3-Q12)",
+    "Read off the coefficients of a series such as $(1-x^6)^{-2}$ to count the ways of making a total. (2012-S2-Q1)"
+   ],
+   "mistakes": [
+    "Mixing up the labels of the random variables and of their generating functions.",
+    "Using the wrong generating function for a count, such as the number of tosses up to the first head."
+   ],
+   "step_example": {
+    "id": "2011-S3-Q12",
+    "part": "",
+    "question": "A fair coin is tossed until a head occurs, and $N$ is the total number of tosses. The coin is then tossed $N$ further times, and $Y$ is the number of heads in these tosses. Find the probability generating function of $Y$.",
+    "working": "$N$ is geometric with $\\mathrm{P}(N=n)=\\left(\\tfrac12\\right)^n$ for $n\\geqslant1$, so $\\mathrm{G}(t)=\\displaystyle\\sum_{n\\geqslant1}\\left(\\tfrac t2\\right)^n=\\dfrac{t}{2-t}$.\n\nGiven $N$, $Y$ is a sum of $N$ independent indicators of a head, each with pgf $\\mathrm{H}(t)=\\tfrac12(1+t)$.\n\nSo the pgf of $Y$ is $\\mathrm{G}(\\mathrm{H}(t))=\\dfrac{\\tfrac12(1+t)}{2-\\tfrac12(1+t)}=\\dfrac{1+t}{3-t}$."
+   }
   },
   {
    "slug": "symmetry",
