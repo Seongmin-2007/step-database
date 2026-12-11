@@ -79,6 +79,8 @@ urls += ["/topics"] + [f"/topics/{re.sub(r'[^a-z0-9]+', '-', name.lower().replac
 # A page per idea (made by scripts/build_pages.py from data/ideas.json).
 with open("data/ideas.json") as f:
     urls += ["/ideas"] + [f"/ideas/{idea['slug']}" for idea in json.load(f)["ideas"]]
+# The past papers and grade boundaries (js/views/papers.js).
+urls += ["/past-papers", "/grade-boundaries"]
 with open("sitemap.xml", "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n')
     f.write('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')

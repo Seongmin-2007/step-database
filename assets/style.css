@@ -296,20 +296,6 @@ kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); b
   mix-blend-mode: var(--img-blend);
 }
 
-/* The question as text, folded under the image. */
-.as-text summary {
-  padding-top: var(--space-3);
-  color: var(--link);
-  cursor: pointer;
-}
-
-.as-text summary:hover { text-decoration: underline; }
-
-.as-text__body p { margin-top: var(--space-3); }
-
-.as-text__body .katex { font-size: 1.05em; }   /* KaTeX's maths sits a touch small beside Computer Modern */
-
-.as-text__note { font-size: var(--text-sm); color: var(--quiet); }
 
 .question__enlarge { display: none; }
 
@@ -332,7 +318,6 @@ kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); b
 
 /* A long equation scrolls sideways on its own rather than widening the page. */
 .solution__body .katex-display,
-.as-text__body .katex-display { overflow-x: auto; overflow-y: hidden; padding: var(--space-1) 0; }
 
 
 .question__nav {
@@ -551,3 +536,10 @@ body:has(.timer:not([hidden])) { padding-bottom: var(--space-7); }
 .report__status:empty { display: none; }
 /* The bot trap: off-screen rather than display:none, which some bots skip. */
 .report__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* /past-papers and /grade-boundaries: booktabs-style tables, thin rules only. */
+.papers__table { border-collapse: collapse; margin: var(--space-3) 0; font-variant-numeric: tabular-nums; }
+.papers__table th, .papers__table td { padding: 2px var(--space-4) 2px 0; text-align: left; }
+.papers__table th { font-weight: normal; font-variant: small-caps; color: var(--quiet); border-bottom: 1px solid var(--rule); }
+.papers__table tr:last-child td { border-bottom: 1px solid var(--rule); }
+.papers__note { font-size: var(--text-sm); color: var(--quiet); }

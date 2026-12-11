@@ -3,4 +3,18 @@ Allow: /
 # Worksheets repeat questions that have their own pages.
 Disallow: /print
 
+# Crawlers that collect pages to train AI models. Blocking them does not affect
+# search engines (Google, Bing) or the site showing up in their results.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: CCBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bytespider
+User-agent: Meta-ExternalAgent
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+Disallow: /
+
 Sitemap: https://steppaper.co.uk/sitemap.xml

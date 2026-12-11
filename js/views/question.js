@@ -1,5 +1,5 @@
 /**
- * One question: its summary, topics and difficulty, the image, the text version,
+ * One question: its summary, topics and difficulty, the image,
  * the worked solution (views/solution.js), links to the examiners' report and mark scheme, and the way to the
  * previous and next question.
  */
@@ -8,7 +8,7 @@ import { state } from "../state.js";
 import { el, link, textButton, setPage, mainEl, introEl } from "../dom.js";
 import { questionId, paperId, paperName, searchName, hasSolution, findById, officialFor, topicLink, results } from "../questions.js";
 import { navigate } from "../router.js";
-import { renderMaths, tagEquations, textWithFormatting } from "../maths.js";
+import { renderMaths, textWithFormatting } from "../maths.js";
 import { openFullSize } from "../fullsize.js";
 import { solutionSection, paperSolutions } from "./solution.js";
 
@@ -35,10 +35,11 @@ export function showQuestion(q) {
   const index = list.indexOf(q);
   state.lastViewedId = id;
   const name = `${searchName(q.year, q.paper)} Question ${q.question}`;
-  setPage(`${name} (${id}) · STEP Questions`,
-          `${searchName(q.year, q.paper)} (${paperName(q.paper)}), Question ${q.question}` +
-          (q.summary ? `: ${q.summary}.` : ".") +
-          (hasSolution(q) ? " Worked solution and difficulty rating." : ""));
+  // Titles and descriptions as people search: "STEP 2 2021 Question 4 solution".
+  // Kept the same as scripts/build_pages.py makes them for the static page.
+  setPage(`${name} Solution (${id}) · STEP Questions`,
+          `${name} (${paperName(q.paper)})` + (q.summary ? `: ${q.summary}.` : ".") +
+          (hasSolution(q) ? " Worked solution part by part, how the marks go, and what the examiners said." : ""));
   introEl.hidden = true;
 
   const crumbs = el("p", "crumbs");
@@ -66,7 +67,7 @@ export function showQuestion(q) {
   figure.append(el("figcaption", "question__enlarge", "Tap the question to enlarge it."));
 
   const article = el("article", "question");
-  article.append(crumbs, heading, topicsLine, figure, textVersion(q),
+  article.append(crumbs, heading, topicsLine, figure,
                  solutionSection(q), examinersLine(q), similarQuestions(q), nav, paperLinks(q));
 
   mainEl.replaceChildren(article);
@@ -88,33 +89,6 @@ export function questionFigure(q, alt = `STEP ${q.year} ${paperName(q.paper)}, Q
   });
   figure.append(img);
   return figure;
-}
-
-/**
- * The question as text, folded under the image: for screen readers, copying,
- * and search engines. Maths is rendered with KaTeX, loaded the first time it
- * is opened (KaTeX also writes MathML, which screen readers read aloud).
- */
-function textVersion(q) {
-  if (!q.text) return "";
-  const details = el("details", "as-text");
-  details.append(el("summary", "", "Question as text"));
-  const body = el("div", "as-text__body");
-  for (const para of tagEquations(q.text).split(/\n\s*\n/)) {
-    const p = el("p");
-    p.append(...textWithFormatting(para.trim()));
-    body.append(p);
-  }
-  body.append(el("p", "as-text__note",
-    "Transcribed automatically. If it differs from the image, the image is right."));
-  details.append(body);
-  details.addEventListener("toggle", () => {
-    if (details.open && !body.dataset.rendered) {
-      body.dataset.rendered = "yes";
-      renderMaths(body);
-    }
-  });
-  return details;
 }
 
 /**

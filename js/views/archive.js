@@ -177,7 +177,7 @@ export function showArchive({ topic } = {}) {
   }
 }
 
-export const HOME_TITLE = "STEP Questions: every STEP maths question, searchable, with solutions";
+export const HOME_TITLE = "STEP Questions: every STEP maths past paper question, with worked solutions";
 
 /** Heading, title and description for a topic's page. */
 function topicHeading(topic) {

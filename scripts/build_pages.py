@@ -163,6 +163,65 @@ def topics_main(counts):
     return "\n".join("    " + p for p in parts)
 
 
+OCR_STEP_PAGE = "https://www.ocr.org.uk/students/step-mathematics/"
+
+
+def past_papers_main(papers):
+    """/past-papers, as showPastPapers in js/views/papers.js."""
+    years = sorted({y for y, _ in papers}, reverse=True)
+    parts = ['<article class="papers">', '<p class="crumbs"><a href="/">All questions</a> / Past papers</p>',
+             '<h1 class="page__title">STEP past papers</h1>',
+             f"<p>Every STEP Mathematics paper from {years[-1]} to {years[0]}. Each paper's page has all its "
+             "questions with worked solutions, what the examiners said about each one, the official examiners' "
+             "report and mark scheme, and the grade boundaries. STEP 1 was last set in 2019.</p>",
+             '<table class="papers__table">', "<tr><th>Year</th><th>STEP 1</th><th>STEP 2</th><th>STEP 3</th></tr>"]
+    for y in years:
+        cells = "".join(f'<td><a href="/{y}-S{p}">Paper {ROMAN[p]}</a></td>' if (y, p) in papers else "<td>–</td>"
+                        for p in (1, 2, 3))
+        parts.append(f"<tr><td>{y}</td>{cells}</tr>")
+    parts += ["</table>",
+              f'<p class="papers__note">The question papers themselves are published by <a href="{OCR_STEP_PAGE}">OCR</a>. '
+              'See also the <a href="/grade-boundaries">grade boundaries</a> for every year, and the '
+              '<a href="/ideas">ideas</a> the questions are built on.</p>', "</article>"]
+    return "\n".join("    " + p for p in parts)
+
+
+def boundaries_main(papers, links):
+    """/grade-boundaries, as showBoundaries in js/views/papers.js."""
+    parts = ['<article class="papers">', '<p class="crumbs"><a href="/">All questions</a> / Grade boundaries</p>',
+             '<h1 class="page__title">STEP grade boundaries</h1>',
+             "<p>The lowest mark out of 120 for each grade: your best six answers count, each out of 20. "
+             "S (Outstanding) is the top grade, then 1, 2 and 3. A typical Cambridge maths offer asks for grade 1 "
+             "in both STEP 2 and STEP 3. Boundaries for 2017 and 2018 were not published with the reports.</p>"]
+    for p in (2, 3, 1):
+        rows = [(y, links.get(f"{y}-S{p}", {}).get("boundaries")) for y in sorted({y for y, q in papers if q == p}, reverse=True)]
+        rows = [(y, b) for y, b in rows if b]
+        if not rows:
+            continue
+        parts += [f"<h2>STEP {p}</h2>", '<table class="papers__table">',
+                  "<tr><th>Year</th>" + "".join(f"<th>{g}</th>" for g in "S123") + "</tr>"]
+        parts += [f'<tr><td><a href="/{y}-S{p}">{y}</a></td>' + "".join(f"<td>{b[g]}</td>" for g in "S123") + "</tr>"
+                  for y, b in rows]
+        parts.append("</table>")
+        ones = [b["1"] for y, b in rows if y >= 2019]
+        if len(ones) > 1:
+            parts.append(f'<p class="papers__note">Since 2019 a 1 in STEP {p} has needed between {min(ones)} and {max(ones)}.</p>')
+    parts += ['<p class="papers__note">From the examiners\' reports up to 2016 and OCR\'s explanation of results from '
+              f'2019, linked on each paper\'s page. Official information: <a href="{OCR_STEP_PAGE}">OCR</a>.</p>',
+              "</article>"]
+    return "\n".join("    " + p for p in parts)
+
+
+def paper_title(year, paper, count, official):
+    """As paperTitle in js/views/paper.js: "STEP 2 2021 Paper: Questions and Solutions"."""
+    has = [x for x, ok in (("the examiners' report", official.get("links", {}).get("Examiners' report") or official.get("ocr_zip")),
+                           ("mark scheme", official.get("links", {}).get("Mark scheme") or official.get("ocr_zip")),
+                           ("grade boundaries", official.get("boundaries"))) if ok]
+    return (f"{search_name(year, paper)} Paper: Questions and Solutions · STEP Questions",
+            f"All {count} questions of {search_name(year, paper)} (Paper {ROMAN[paper]}) with worked solutions"
+            + (", " + ", ".join(has[:-1]) + (" and " if len(has) > 1 else "") + has[-1] if has else "") + ".")
+
+
 def paper_main(year, paper, paper_list, texts):
     parts = ['<article class="paper">',
              f'<p class="crumbs"><a href="/">All questions</a> / {year}</p>',
@@ -280,6 +339,7 @@ def main():
     tags_by_file = load("question_tags.json", {})
     solutions = load("solutions_generated.json", {})
     examiners = load("examiners.json", {})
+    links = {k: v for k, v in load("paper_links.json", {}).items() if not k.startswith("_")}
     topic_groups = {k: v for k, v in load("topics.json", {}).items() if not k.startswith("_")}
     topic_of = {tag: name for name, tags in topic_groups.items() for tag in tags}
     order = list(topic_groups)
@@ -299,10 +359,11 @@ def main():
         info = texts.get(qid(q), {})
         topics = sorted({topic_of[t] for t in tags_by_file.get(q["file"], []) if t in topic_of}, key=order.index)
         name = f"{search_name(q['year'], q['paper'])} Question {q['question']}"
-        title = f"{name} ({qid(q)}) · STEP Questions"
-        description = (f"{search_name(q['year'], q['paper'])} (Paper {ROMAN[q['paper']]}), Question {q['question']}" +
+        title = f"{name} Solution ({qid(q)}) · STEP Questions"   # as js/views/question.js
+        description = (f"{name} (Paper {ROMAN[q['paper']]})" +
                        (f": {info['summary']}." if info.get("summary") else ".") +
-                       (" Worked solution and difficulty rating." if qid(q) in solutions else ""))
+                       (" Worked solution part by part, how the marks go, and what the examiners said."
+                        if qid(q) in solutions else ""))
         main_html = question_main(q, info, topics, related, by_id, papers[(q["year"], q["paper"])],
                                   solutions.get(qid(q)), examiners.get(qid(q)))
         for t in topics:
@@ -312,12 +373,24 @@ def main():
         written += 1
 
     for (year, paper), lst in sorted(papers.items()):
-        name = f"{search_name(year, paper)} (Paper {ROMAN[paper]})"
-        description = f"All {len(lst)} questions of {name}, each with a one-line summary."
+        title, description = paper_title(year, paper, len(lst), links.get(f"{year}-S{paper}", {}))
         with open(os.path.join(out_dir, f"{year}-S{paper}.html"), "w", encoding="utf-8") as f:
-            f.write(page(template, f"{name} · STEP Questions", description, f"/{year}-S{paper}",
+            f.write(page(template, title, description, f"/{year}-S{paper}",
                          paper_main(year, paper, lst, texts)))
         written += 1
+
+    # /past-papers and /grade-boundaries: the most searched-for pages.
+    first, last = min(y for y, _ in papers), max(y for y, _ in papers)
+    with open(os.path.join(out_dir, "past-papers.html"), "w", encoding="utf-8") as f:
+        f.write(page(template, f"STEP Past Papers with Solutions ({first}–{last}) · STEP Questions",
+                     f"Every STEP maths past paper from {first} to {last}, STEP 1, 2 and 3, with worked solutions to "
+                     "every question, the examiners' reports, mark schemes and grade boundaries.", "/past-papers",
+                     past_papers_main(papers)))
+    with open(os.path.join(out_dir, "grade-boundaries.html"), "w", encoding="utf-8") as f:
+        f.write(page(template, "STEP Grade Boundaries for Every Year · STEP Questions",
+                     "STEP 2 and STEP 3 grade boundaries (and STEP 1 to 2019) for every year since 2008: the lowest "
+                     "mark out of 120 for grades S, 1, 2 and 3.", "/grade-boundaries", boundaries_main(papers, links)))
+    written += 2
 
     # /topics/integration and /topics: the pages people searching for a topic land on.
     for topic in order:

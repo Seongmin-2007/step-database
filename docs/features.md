@@ -204,8 +204,9 @@ Top to bottom, in the order a student needs them:
 No summary and no difficulty here: the question is right below, so the summary
 only repeats it, and either can tell you how hard it is or how to start before you
 have tried. The summary is still the page's title in Google and the row in the list.
-5. **"Question as text"**, folded: for copying, screen readers and search
-   engines. Says it was transcribed automatically and the image wins if they differ.
+5. **No "Question as text" fold.** It was removed so the page doesn't offer the
+   transcription for copying; the text still drives search, and the static page
+   search engines read still has it.
 6. **The solution** (below).
 7. **"What the examiners said"**, folded (below).
 8. **The official PDFs** for this question: the examiners' report and mark scheme,
@@ -318,14 +319,20 @@ told not to index worksheets, since every question already has its own page.
 
 ### Search engines
 
-- **A plain HTML page for every question, paper and topic** (672 pages), built at
-  each deploy, with the title, summary, topics, question text, worked
-  solution and examiners' points, so Google sees the content without running
-  JavaScript. Visitors get the interactive page on top.
-- **Titles match how people search:** "STEP 2 2021 Question 4 (2021-S2-Q4)", with
-  "Paper II" in the description.
-- **sitemap.xml** lists all 673 addresses; **robots.txt** points to it and keeps
-  worksheets out.
+- **A plain HTML page for every question, paper, topic and idea**, built at each
+  deploy, with the title, summary, topics, question text, worked solution and
+  examiners' points, so Google sees the content without running JavaScript.
+  Visitors get the interactive page on top.
+- **Titles match how people search:** "STEP 2 2021 Question 4 Solution (2021-S2-Q4)",
+  "STEP 2 2021 Paper: Questions and Solutions", and a home page title with "past
+  paper". Descriptions name what the page has (worked solution, how the marks go,
+  examiners' report, mark scheme, grade boundaries).
+- **Pages for the biggest searches:** `/past-papers` (every paper by year, STEP 1–3)
+  and `/grade-boundaries` (every year's boundaries in booktabs tables, with "since
+  2019 a 1 has needed between … and …"), linked from the footer.
+- **sitemap.xml** lists every address; **robots.txt** points to it, keeps worksheets
+  out, and blocks crawlers that collect pages to train AI models (GPTBot, ClaudeBot,
+  CCBot, Google-Extended and others) without affecting search engines.
 
 ### Visitor counts
 

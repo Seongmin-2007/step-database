@@ -17,12 +17,25 @@ function boundariesLine(id, year) {
   return p;
 }
 
+/** As paper_title in scripts/build_pages.py: "STEP 2 2021 Paper: Questions and Solutions". */
+export function paperTitle(year, number, count) {
+  const official = officialFor(year, number) ?? {};
+  const has = [
+    (official.links?.["Examiners' report"] || official.ocr_zip) && "the examiners' report",
+    (official.links?.["Mark scheme"] || official.ocr_zip) && "mark scheme",
+    official.boundaries && "grade boundaries",
+  ].filter(Boolean);
+  const list = has.length > 1 ? `${has.slice(0, -1).join(", ")} and ${has.at(-1)}` : has[0];
+  return [`${searchName(year, number)} Paper: Questions and Solutions · STEP Questions`,
+          `All ${count} questions of ${searchName(year, number)} (${paperName(number)}) with worked solutions` +
+          (list ? `, ${list}.` : ".")];
+}
+
 export function showPaper(id) {
   const paper = state.questions.filter(q => paperId(q) === id);
   if (!paper.length) return showMessage(`There is no paper called “${id}”.`);
   const { year, paper: number } = paper[0];
-  setPage(`${searchName(year, number)} (${paperName(number)}) · STEP Questions`,
-          `All ${paper.length} questions of ${searchName(year, number)} (${paperName(number)}) on one page, ready to print.`);
+  setPage(...paperTitle(year, number, paper.length));
   introEl.hidden = true;
 
   const crumbs = el("p", "crumbs");

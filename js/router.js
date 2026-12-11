@@ -12,6 +12,7 @@ import { showQuestion } from "./views/question.js";
 import { showWorksheet, showIdeaWorksheet } from "./views/worksheet.js";
 import { showTopics } from "./views/topics.js";
 import { showIdeas, showIdea, findIdea } from "./views/ideas.js";
+import { showPastPapers, showBoundaries } from "./views/papers.js";
 import { countPage } from "./analytics.js";
 
 /** Go to a page of this site without reloading. */
@@ -37,6 +38,8 @@ export function route() {
   }
   if (/^\d{4}-S[1-3]$/.test(path)) return showPaper(path);
   if (path === "topics") return showTopics();
+  if (path === "past-papers") return showPastPapers();
+  if (path === "grade-boundaries") return showBoundaries();
   if (path === "ideas") return showIdeas();
   if (path.startsWith("ideas/")) {
     // Ideas that were merged into another keep their old address working.
