@@ -281,6 +281,25 @@ with one graph per case, one under another.
   it on a phone). Marked points carry a letter on the drawing, **A**, **B**, **C**, and
   the key gives their coordinates as the solution writes them, so the drawing stays
   clear however many points there are.
+- **A scale you can read.** Both axes are numbered: about one number every 70 units
+  of drawing, at 1, 2 or 5 times a power of ten, or in multiples of $\pi$ where the
+  solution's own coordinates on that axis are. Curves whose shape is geometry
+  (parametric, polar, a circle written as $y = \pm\sqrt{\dots}$) keep equal scales, so
+  a circle is round; the window is widened for them, never squashed. A plain
+  $y = f(x)$ may use different scales on its axes, as printed graphs often do, and
+  its numbers show it.
+- **Always on its axes.** An axis that only just misses the drafter's window (within
+  a third of it) is brought in; one far away is drawn along the edge, with its
+  numbers saying where it is.
+- **Jumps and holes as in a textbook.** Each piece of a function defined piece by
+  piece ends in a filled dot where it includes its end and an open circle where it
+  does not; a point a function skips, like $x/(\mathrm{e}^x - 1)$ at $0$, is an open
+  circle. Near an asymptote, a gap in the domain or a jump the curve is sampled
+  again closer and closer, so it runs right up to it.
+- **Equations as a solution writes them.** The key prints each curve from the same
+  expression it is drawn from, tidied: a curve drawn as $x = t$, $y = f(t)$ is
+  given as $y = f(x)$, and numbers are shown as fractions and multiples of $\pi$,
+  $\sqrt2$ and $\sqrt3$ where they are ($0.785398$ is $\tfrac{\pi}{4}$).
 - **Colour only when it tells curves apart.** One curve is drawn in the page's ink.
   Several are blue, red and green as well, and the key gives each one's equation in its
   colour; a point takes the colour of the curve it is on. Pieces of one piecewise
