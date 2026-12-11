@@ -93,16 +93,17 @@ function answerFirst(label, answer, working, onToggle) {
   const box = el("div", "solution__working");
   box.hidden = true;
   box.append(...working);
-  const toggle = textButton("Show the working", () => {
-    box.hidden = !box.hidden;
-    toggle.textContent = box.hidden ? "Show the working" : "Hide the working";
-    toggle.setAttribute("aria-expanded", String(!box.hidden));
-    onToggle();
-  });
+  const toggle = textButton("Show the working", onToggle);
   toggle.setAttribute("aria-expanded", "false");
   const controls = el("p", "solution__working-toggle");
   controls.append(toggle);
-  return [line, controls, box];
+  /** Fold or unfold the working, as the section's state says. */
+  const set = open => {
+    box.hidden = !open;
+    toggle.textContent = open ? "Hide the working" : "Show the working";
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+  return { nodes: [line, controls, box], box, set };
 }
 
 export function solutionSection(q) {
@@ -111,8 +112,12 @@ export function solutionSection(q) {
   // The part labels come with the question list (data/solution_index.json), so the
   // row of parts is on screen before the solution itself has loaded.
   let labels = q.parts?.length >= 2 ? q.parts : [null];   // null: a question in one part
+  // Each part is closed, open at its answer, or open with its working: `shown` holds the
+  // open parts and `full` those whose working is open too. A part with no answer is
+  // never at its answer: opening it opens its working.
   let shown = new Set();
-  let built = null;      // { parts: [{ label, node }], about }, once the paper's file is in
+  let full = new Set();
+  let built = null;      // { parts: [{ label, node, working? }], about }, once the paper's file is in
   let loading = null;
   let status = "";       // "Loading…" or a failure, after the buttons
 
@@ -137,8 +142,9 @@ export function solutionSection(q) {
     return loading;
   }
 
-  /** Show exactly these parts, loading the solution first if need be. */
-  async function show(next) {
+  /** Open exactly these parts, with the working of those in `nextFull`, loading the
+   *  solution first if need be. */
+  async function show(next, nextFull = []) {
     if (!built) {
       status = "Loading…";
       renderControls();
@@ -154,9 +160,15 @@ export function solutionSection(q) {
     }
     const before = shown;
     shown = new Set([...next].filter(l => labels.includes(l)));
-    if (built.parts.some(p => p.hasAnswer && shown.has(p.label) && !before.has(p.label))) countEvent("answer-shown");
-    for (const part of built.parts) part.node.hidden = !shown.has(part.label);
-    showAbout();
+    full = new Set([...nextFull].filter(l => shown.has(l)));
+    if (built.parts.some(p => p.working && shown.has(p.label) && !before.has(p.label))) countEvent("answer-shown");
+    for (const part of built.parts) {
+      part.node.hidden = !shown.has(part.label);
+      part.working?.set(full.has(part.label));
+    }
+    // Why it got its rating and the ideas it uses name the method, so they wait until
+    // the whole solution is open: every part, and every answer's working.
+    built.about.hidden = !labels.every(complete);
     body.hidden = !shown.size;
     if (shown.size && !body.dataset.rendered) {
       body.dataset.rendered = "yes";
@@ -165,11 +177,9 @@ export function solutionSection(q) {
     renderControls();
   }
 
-  /** Why it got its rating and the ideas it uses name the method, so they wait until
-   *  every part is open and every answer's working is shown. */
-  function showAbout() {
-    built.about.hidden = shown.size < built.parts.length ||
-      [...body.querySelectorAll(".solution__working")].some(w => w.hidden);
+  /** Whether this part is open as far as it goes: its working is on screen. */
+  function complete(label) {
+    return shown.has(label) && (full.has(label) || !built.parts.find(p => p.label === label)?.working);
   }
 
   function build(entry) {
@@ -181,8 +191,15 @@ export function solutionSection(q) {
     parts.forEach((part, i) => {
       const working = [...paragraphs(part.paras), ...marksFor(entry.marking, part.label ?? "all")];
       const answer = entry.answers?.[part.label ?? "all"];
-      built.parts[i].hasAnswer = Boolean(answer);
-      built.parts[i].node.append(...(answer ? answerFirst(part.label, answer, working, showAbout) : working));
+      if (answer) {
+        const label = part.label;
+        const first = answerFirst(label, answer, working,
+          () => show(shown, full.has(label) ? [...full].filter(l => l !== label) : [...full, label]));
+        built.parts[i].working = first;
+        built.parts[i].node.append(...first.nodes);
+      } else {
+        built.parts[i].node.append(...working);
+      }
       body.append(built.parts[i].node);
     });
     // Why it got its rating, the ideas it is built on and another way to do it: only
@@ -225,23 +242,37 @@ export function solutionSection(q) {
       controls.append("Show part ");
       for (const label of labels) {
         const on = shown.has(label);
-        const b = textButton(`(${label})`, () => show(on ? [...shown].filter(l => l !== label) : [...shown, label]));
+        // Opening a part shows its answer first; closing it folds its working again.
+        const b = textButton(`(${label})`, () => on ? show([...shown].filter(l => l !== label), full)
+                                                    : show([...shown, label], full));
         b.setAttribute("aria-pressed", String(on));
         b.setAttribute("aria-label", `Part (${label})`);
         controls.append(b, " ");
       }
-      const all = shown.size === labels.length;
-      controls.append("· ", textButton(all ? "hide all" : "all", () => show(all ? [] : labels)));
+      // "all" is for reading the whole solution: every part, with its working.
+      const all = built ? labels.every(complete) : false;
+      controls.append("· ", textButton(all ? "hide all" : "all", () => show(all ? [] : labels, all ? [] : labels)));
     }
     if (status) controls.append(el("span", "solution__error", ` ${status}`));
   }
 
-  /** The S key: show the next hidden part, or hide everything once all are shown. */
+  /**
+   * The S key: one step further through the solution, in the order it reads, as the
+   * buttons would go: open the next part (at its answer, if it has one), then its
+   * working, then the part after; once everything is open, close it all.
+   */
   section.revealNext = async () => {
-    const next = labels.find(l => !shown.has(l));
-    await show(next === undefined ? [] : [...shown, next]);
-    const node = built?.parts.find(p => p.label === next)?.node;
-    if (node && labels.length > 1) node.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (!built) {
+      await show(shown, full);   // load it first: which parts have answers is in the file
+      if (!built) return;
+    }
+    const next = labels.find(l => !complete(l));
+    if (next === undefined) return show([], []);
+    const opening = !shown.has(next);
+    await show(opening ? [...shown, next] : shown, opening ? full : [...full, next]);
+    const part = built.parts.find(p => p.label === next);
+    const target = opening ? part.node : part.working?.box;
+    target?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
   return section;
 }

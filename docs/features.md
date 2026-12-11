@@ -238,7 +238,9 @@ have tried. The summary is still the page's title in Google and the row in the l
   part starts.
 - **Long equations scroll sideways** inside their own box on phones instead of
   widening the page.
-- **Keyboard:** S shows the next part, and hides everything once all are shown.
+- **Keyboard:** S takes the next step, in the order the solution reads: the next
+  part's answer, then its working, then the part after (a part with no answer opens
+  straight to its working). Once everything is open, S closes it all.
 
 ### Answers to check
 
@@ -251,6 +253,11 @@ part with no answer ("show that" parts and proofs) opens straight to its working
   the answer lets them, without seeing how it was done.
 - **No extra row of buttons:** it uses the part buttons already there, and it will
   suit sketch answers once diagrams exist.
+- **Each part is closed, at its answer, or open with its working.** A part button
+  opens its part at the answer; closing the part folds the working again, so it
+  reopens at the answer. **all** is for reading the whole solution, so it opens every
+  part with its working. The difficulty's reason and the ideas used wait until all of
+  it is open, as they name the method.
 - **The answer and the working cannot disagree.** Each answer was drafted by
   Claude Haiku from the worked solution and kept only if every piece of its maths
   appears in that same part of the solution (an equation's sides in the same
@@ -356,7 +363,7 @@ told not to index worksheets, since every question already has its own page.
 - **Dark mode:** follows your device, with a switch in the footer that is
   remembered. Question images are recoloured to sit on the dark page.
 - **Keyboard shortcuts** (listed in the footer only on devices with a keyboard):
-  `/` search, `←` `→` previous and next question, `S` the solution a part at a time.
+  `/` search, `←` `→` previous and next question, `S` the solution a step at a time.
 - **Links don't reload the page**, but every page has a real address you can
   bookmark, share or open in a new tab.
 - **The footer says plainly** what was made with AI, where the examiners' points
