@@ -15,15 +15,40 @@
       "serviceAccountKey.json",
       "pages/**",
       "data/solutions_generated.json",
-      "data/question_ideas.json", "data/marking.json"
+      "data/question_ideas.json",
+      "data/marking.json"
     ],
     "redirects": [
-      { "source": "/ideas/convexity-jensen", "destination": "/ideas/inequalities", "type": 301 }
+      {
+        "source": "/ideas/convexity-jensen",
+        "destination": "/ideas/inequalities",
+        "type": 301
+      }
     ],
     "rewrites": [
       {
         "source": "**",
         "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(js|css|json|html)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "source": "/assets/images/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
       }
     ]
   }
