@@ -39,6 +39,12 @@
   --img-filter: none;
   --img-blend:  normal;
 
+  /* Curves on a graph, told apart when there are several. Each is at least 4.5:1. */
+  --curve-1: var(--ink);
+  --curve-2: #1f5fa8;  /* blue   6.5:1 */
+  --curve-3: #b03a2e;  /* red    6.0:1 */
+  --curve-4: #2a7a4a;  /* green  5.4:1 */
+
   --measure: 880px;    /* question images show at about the page's text size */
   color-scheme: light;
 }
@@ -52,6 +58,9 @@
   --link:    #8ab4f8;  /*  8.4:1 */
   --visited: #c9a3f5;  /*  8.5:1 */
   --here:    #33301c;  /* grey topics on it: 5.0:1 */
+  --curve-2: #8ab4f8;
+  --curve-3: #f28b7d;
+  --curve-4: #7fcf9b;
 
   /* Invert to light ink on near-black; lighten blends that near-black
      away into the page. */
@@ -553,16 +562,23 @@ body:has(.timer:not([hidden])) { padding-bottom: var(--space-7); }
 .papers__note { font-size: var(--text-sm); color: var(--quiet); }
 
 /* Graphs: a textbook figure in the page's ink, labels typeset over it. */
-.graphs { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-3) 0; }
-.graph { margin: 0; flex: 1 1 260px; max-width: 420px; }
-.graph__frame { position: relative; }
+.graphs { display: flex; flex-direction: column; gap: var(--space-4); margin: var(--space-3) 0; }
+/* The drawing, with its key beside it on a wide screen and under it on a phone. */
+.graph { margin: 0; display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: var(--space-4); row-gap: var(--space-2); }
+.graph__frame { position: relative; flex: 3 1 320px; max-width: 560px; }
 .graph__svg { display: block; width: 100%; height: auto; overflow: visible; }
 .graph__axis { stroke: var(--quiet); stroke-width: 1; }
 .graph__asymptote { stroke: var(--quiet); stroke-width: 1; stroke-dasharray: 5 4; }
-.graph__curve { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-.graph__point { fill: currentColor; }
-.graph__fill { fill: currentColor; opacity: 0.12; }
-.graph__label { position: absolute; font-size: var(--text-sm); line-height: 1.1; white-space: nowrap; pointer-events: none;
-  background: var(--paper); padding: 0 2px; border-radius: 2px; }
-.graph__label--axis { color: var(--quiet); font-style: italic; }
+.graph__curve { fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+.graph__fill { fill: var(--curve-1); opacity: 0.12; }
+.graph__label { position: absolute; line-height: 1; white-space: nowrap; pointer-events: none; }
+.graph__label--point { font-size: var(--text-sm); font-weight: bold; background: var(--paper); padding: 0 2px; border-radius: 2px; }
+.graph__label--axis { font-size: var(--text-sm); color: var(--quiet); font-style: italic; }
+.graph__key { flex: 1 1 200px; margin: 0; display: grid; grid-template-columns: auto 1fr;
+  column-gap: var(--space-2); row-gap: var(--space-1); align-items: baseline; font-size: var(--text-sm); }
+.graph__key dd { margin: 0; }
+.graph__key-point { font-weight: bold; text-align: center; }
+/* A short stroke in the curve's colour, standing for the curve. */
+.graph__key-curve { width: 1.6em; border-top: 3px solid; align-self: center; }
+.graph__caption { flex-basis: 100%; }
 .graph__caption { font-size: var(--text-sm); color: var(--quiet); margin-top: var(--space-1); }

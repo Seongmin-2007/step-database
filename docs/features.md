@@ -272,10 +272,20 @@ part with no answer ("show that" parts and proofs) opens straight to its working
 ### Graphs
 
 **What it is.** A part that asks for a sketch opens to the graph, drawn: "(i) The
-graph:" or, when the part also has an answer, under "(i) Answer: …". The curve, its
-key points labelled as the solution writes them, asymptotes dashed, a region shaded
-when the question asks about one. Where the question has constants, the graph picks
-typical values and says so ("With $a = 1$."), with one graph per case side by side.
+graph:" or, when the part also has an answer, under "(i) Answer: …". The curve,
+asymptotes dashed, a region shaded when the question asks about one. Where the
+question has constants, the graph picks typical values and says so ("With $a = 1$."),
+with one graph per case, one under another.
+
+- **Easy to read.** Each graph is drawn up to 560px wide, with a key beside it (under
+  it on a phone). Marked points carry a letter on the drawing, **A**, **B**, **C**, and
+  the key gives their coordinates as the solution writes them, so the drawing stays
+  clear however many points there are.
+- **Colour only when it tells curves apart.** One curve is drawn in the page's ink.
+  Several are blue, red and green as well, and the key gives each one's equation in its
+  colour; a point takes the colour of the curve it is on. Pieces of one piecewise
+  function, and the branches either side of an asymptote, share a colour. The colours
+  are at least 4.5:1 against the page, with lighter ones in dark mode.
 
 - **The graph is the answer, so no new button.** For a sketch, the picture is what
   you check your own against, so it takes the answer's place: the part buttons, **S**,
@@ -295,10 +305,8 @@ typical values and says so ("With $a = 1$."), with one graph per case side by si
   90 of the 94 questions that ask for a sketch; the checker turned down 17 drafts, and
   one more is left out by hand (2019-S2-Q6 (ii), whose question says not to find the
   curve). A plot of a discrete distribution (2025-S2-Q12) is not a curve, so it has none.
-- **Labels that fit:** each label sits at the first corner around its point that is clear
-  of the others and inside the figure, measured again when the column narrows. One with
-  no clear corner is not drawn (5 of 261 at full width): the point stays, and so does its
-  description.
+- **Letters that fit:** each letter sits at the first corner around its point that is
+  clear of the others and inside the figure, measured again when the column narrows.
 - **Read aloud:** each graph has a description, "Graph of y = …, marked points …,
   asymptotes …", built from the same data.
 - **Found:** "graph" in the search, and the Graphs row in the browse index.
