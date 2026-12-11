@@ -9,7 +9,7 @@ import { findById, searchUrl, slugOf } from "./questions.js";
 import { showArchive } from "./views/archive.js";
 import { showPaper } from "./views/paper.js";
 import { showQuestion } from "./views/question.js";
-import { showWorksheet } from "./views/worksheet.js";
+import { showWorksheet, showIdeaWorksheet } from "./views/worksheet.js";
 import { showTopics } from "./views/topics.js";
 import { showIdeas, showIdea, findIdea } from "./views/ideas.js";
 import { countPage } from "./analytics.js";
@@ -30,7 +30,11 @@ export function route() {
     state.query = new URLSearchParams(location.search).get("q") ?? "";
     return showArchive();
   }
-  if (path === "print") return showWorksheet(new URLSearchParams(location.search).get("q") ?? "");
+  if (path === "print") {
+    const params = new URLSearchParams(location.search);
+    if (params.has("idea")) return showIdeaWorksheet(params.get("idea"));
+    return showWorksheet(params.get("q") ?? "");
+  }
   if (/^\d{4}-S[1-3]$/.test(path)) return showPaper(path);
   if (path === "topics") return showTopics();
   if (path === "ideas") return showIdeas();

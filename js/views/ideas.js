@@ -147,7 +147,7 @@ function loadIdeas() {
 
 /** The list an idea's page works through: a thin idea's also has the questions
  *  that use it along the way, after the key ones. */
-function practiceFor(slug) {
+export function practiceFor(slug) {
   const { key, uses } = ideaQuestions(slug);
   return key.length >= FIRST ? key : [...key, ...uses];
 }
@@ -191,10 +191,15 @@ export async function showIdea(slug) {
   practice.forEach((q, i) => {
     const li = el("li");
     li.append(link(`/${questionId(q)}`, questionId(q)), " ", q.summary ?? "");
+    // The easiest one: somewhere to begin, without a number to put anyone off.
+    if (i === 0 && practice.length > 1) li.append(" ", el("span", "idea__start", "Start here"));
     if (i >= FIRST) li.hidden = true;
     list.append(li);
   });
   practiceSection.append(list);
+  // On paper: the same list as a worksheet, one question per printed page.
+  const sheet = el("p", "idea__print");
+  sheet.append(link(`/print?idea=${slug}`, `Print these ${practice.length}`), " (one question per page)");
   if (practice.length > FIRST) {
     const more = textButton(`Show all ${practice.length}`, () => {
       for (const li of list.children) li.hidden = false;
@@ -204,6 +209,7 @@ export async function showIdea(slug) {
     p.append(more);
     practiceSection.append(p);
   }
+  practiceSection.append(sheet);
   if (also.length) {
     const p = el("p", "idea__also", "Also uses it along the way: ");
     also.forEach((q, i) => p.append(i ? ", " : "", link(`/${questionId(q)}`, questionId(q))));

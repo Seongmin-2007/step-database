@@ -13,8 +13,7 @@ import { el, link, textButton } from "../dom.js";
 import { questionId, paperId } from "../questions.js";
 import { renderMaths, tagEquations, textWithFormatting } from "../maths.js";
 import { countEvent } from "../analytics.js";
-
-const REPORT_TO = "overpoweredassassin325@gmail.com";
+import { reportControl } from "../report.js";
 
 const papers = new Map();   // "2021-S2" → promise of that paper's solutions
 
@@ -149,12 +148,9 @@ export function solutionSection(q) {
     }
     const caveat = el("p", "solution__about",
       "Written and checked by AI, so it may still contain mistakes; the mark scheme is the official answer. ");
-    const report = link(`mailto:${REPORT_TO}?subject=${encodeURIComponent(`Mistake in the solution to ${id}`)}` +
-                       `&body=${encodeURIComponent(`Question: https://steppaper.co.uk/${id}\nPart: \nWhat is wrong: `)}`,
-                       "Report a mistake");
-    report.addEventListener("click", () => countEvent("report-mistake"));
-    caveat.append(report, ".");
-    body.append(built.about, caveat);
+    const report = reportControl(id);
+    caveat.append(report.opener, ".");
+    body.append(built.about, caveat, report.box);
   }
 
   /** "Show part (i) (ii) (iii) · all" or, with one part, "Show solution" / "Hide solution". */

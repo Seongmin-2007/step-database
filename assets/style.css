@@ -505,3 +505,41 @@ body:has(.timer:not([hidden])) { padding-bottom: var(--space-7); }
   .question__figure { border: 0; padding: 0; }
 }
 .maths-nowrap { white-space: nowrap; }
+
+/* An idea page's first practice question, and its worksheet link. */
+.idea__start { color: var(--quiet); font-size: var(--text-sm); font-variant: small-caps; white-space: nowrap; }
+.idea__print { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--quiet); }
+
+/* "Report a mistake": a small form under the solution, opened from the link. */
+.report { margin-top: var(--space-2); font-size: var(--text-sm); }
+.report__label { display: block; color: var(--quiet); }
+.report__note {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-1);
+  padding: var(--space-2);
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  resize: vertical;
+}
+.report__note:focus { outline: 2px solid var(--link); outline-offset: 0; border-color: var(--link); }
+.report__actions { margin-top: var(--space-2); }
+.report__send {
+  padding: var(--space-1) var(--space-3);
+  font: inherit;
+  color: var(--paper);
+  background: var(--link);
+  border: 1px solid var(--link);
+  border-radius: 2px;
+  cursor: pointer;
+}
+.report__send:hover { background: var(--ink); border-color: var(--ink); }
+.report__send:active { transform: translateY(1px); }
+.report__send:disabled { opacity: 0.5; cursor: default; transform: none; }
+.report__status { margin-top: var(--space-1); color: var(--quiet); }
+.report__status:empty { display: none; }
+/* The bot trap: off-screen rather than display:none, which some bots skip. */
+.report__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

@@ -142,6 +142,8 @@ first, and ends with "Now try one without being told the method: Pick one for me
   difficulty is hidden elsewhere.
 - **"Pick one for me"** picks a random question from the same area (pure, mechanics or
   probability): the method-spotting practice that labelling every question takes away.
+- **"Start here"** marks the easiest practice question, and **"Print these N"** prints
+  the list as a worksheet, one question per page, in the same order (`/print?idea=…`).
 - **Working through the list.** Opening a question from an idea page makes Previous and
   Next (and the arrow keys) follow that idea's list, and the crumbs read "Ideas /
   Telescoping sums and products". Going back to the question list ends it.
@@ -212,6 +214,22 @@ have tried. The summary is still the page's title in Google and the row in the l
 - **Long equations scroll sideways** inside their own box on phones instead of
   widening the page.
 - **Keyboard:** S shows the next part, and hides everything once all are shown.
+
+### Reporting a mistake
+
+**What it is.** "Report a mistake" under a solution opens a small box: an optional
+note ("What's wrong?") and **Send report**. The report reaches the owner's inbox
+through a form service (Formspree), so the visitor needs no email app and the
+address is never shown. Until the form's ID is set in `js/report.js`, the link opens
+an email instead.
+
+- **Kept from flooding the inbox, in three layers.** This browser can send at most
+  one report per question a day, 5 a day in all, 30 seconds apart, with notes cut to
+  1,000 characters. A hidden field that only bots fill in makes their reports vanish.
+  And the form service filters spam and, on its free plan, stops after a fixed number
+  of reports a month, a hard ceiling whatever happens.
+- **The note is optional**, so reporting costs one click for someone in a hurry; the
+  question's code and address are sent with it either way.
 
 ### What the examiners said
 

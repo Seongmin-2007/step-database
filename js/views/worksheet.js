@@ -1,6 +1,7 @@
 /**
  * /print?q=<words>: every question a search finds, one per printed page, like
  * a paper page. "Print these" under the search box links here.
+ * /print?idea=<slug>: an idea page's practice list, in its order (easier first).
  */
 
 import { state } from "../state.js";
@@ -8,6 +9,7 @@ import { el, link, textButton, plural, setPage, mainEl, introEl } from "../dom.j
 import { questionId, searchUrl, results } from "../questions.js";
 import { describeSearch } from "./archive.js";
 import { questionFigure } from "./question.js";
+import { findIdea, practiceFor, ideaUrl } from "./ideas.js";
 
 export function showWorksheet(query) {
   state.query = query;
@@ -24,13 +26,23 @@ export function showWorksheet(query) {
     mainEl.replaceChildren(p);
     return;
   }
-  const what = describeSearch(parsed);
+  showSheet(describeSearch(parsed), list, link(state.archiveUrl, "Back to the search"));
+}
+
+export function showIdeaWorksheet(slug) {
+  const idea = findIdea(slug);
+  if (!idea) return showWorksheet("");
+  showSheet(`Questions on ${idea.name.toLowerCase()}, easier first`, practiceFor(slug),
+            link(ideaUrl(slug), `Back to ${idea.name}`));
+}
+
+function showSheet(what, list, back) {
   setPage(`Worksheet: ${what} · STEP Questions`,
           `${what}: ${plural(list.length, "STEP question")} on one page, ready to print.`);
   introEl.hidden = true;
 
   const crumbs = el("p", "crumbs");
-  crumbs.append(link(state.archiveUrl, "Back to the search"));
+  crumbs.append(back);
 
   const heading = el("h1", "page__title", "Worksheet");
   const about = el("p", "paper__rules", `${what}: ${plural(list.length, "question")}, one per printed page.`);

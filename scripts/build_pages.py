@@ -69,8 +69,22 @@ def readable(text):
     return text
 
 
-def page(template, title, description, path, main):
+def page(template, title, description, path, main, image=None):
     out = template
+    # Link previews: the same title, description and address, and the question's image if any.
+    # (The home page passes no title and keeps index.html's own.)
+    if title:
+        out = re.sub(r'(<meta property="og:title" content=")[^"]*(")',
+                     lambda m: m.group(1) + e(title.replace(" · STEP Questions", "")) + m.group(2), out, count=1)
+        out = re.sub(r'(<meta property="og:description" content=")[^"]*(")',
+                     lambda m: m.group(1) + e(description) + m.group(2), out, count=1)
+        out = re.sub(r'(<meta property="og:url" content=")[^"]*(")',
+                     lambda m: m.group(1) + SITE + path + m.group(2), out, count=1)
+    if image:
+        out = out.replace('<meta name="twitter:card" content="summary">',
+                          f'<meta name="twitter:card" content="summary_large_image">\n'
+                          f'  <meta property="og:image" content="{SITE}/{e(image)}">\n'
+                          f'  <meta property="og:image:alt" content="{e(title.split(" (")[0])}">', 1)
     out = re.sub(r"<title>.*?</title>", f"<title>{e(title)}</title>", out, count=1, flags=re.S)
     out = re.sub(r'(<meta name="description" content=")[^"]*(")',
                  lambda m: m.group(1) + e(description) + m.group(2), out, count=1)
@@ -263,7 +277,7 @@ def main():
         for t in topics:
             by_topic.setdefault(t, []).append((q, info))
         with open(os.path.join(out_dir, f"{qid(q)}.html"), "w", encoding="utf-8") as f:
-            f.write(page(template, title, description, f"/{qid(q)}", main_html))
+            f.write(page(template, title, description, f"/{qid(q)}", main_html, image=q["file"]))
         written += 1
 
     for (year, paper), lst in sorted(papers.items()):
