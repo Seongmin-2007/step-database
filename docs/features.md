@@ -122,26 +122,44 @@ with a heading, a one-line introduction and a title of its own.
 
 ### Ideas: the methods, and a light roadmap
 
-**What it is.** `/ideas` lists 33 methods STEP questions are built on (Completing the
-square … Symmetry) in three stages, *Foundations*, *Core* and *Harder*:
-one ruled line per idea with its question count and a one-line description.
-`/ideas/telescoping` explains one idea in about 70 words, lists cues for when to reach
-for it, works a small example, then lists real STEP questions that need it, easier
-first, and ends with "Now try one without being told the method: Pick one for me" and
-"Next idea".
+**What it is.** `/ideas` lists 45 methods STEP questions are built on (Completing the
+square … Polar coordinates) in three stages, *Foundations*, *Core* and *Harder*:
+one ruled line per idea with its question count and a one-line description, and a quiet
+"All · Pure · Mechanics · Probability" filter row.
+`/ideas/telescoping` explains one idea in short paragraphs, lists cues for when to reach
+for it, says how STEP uses it (with links to example questions), works a small example
+and then one real part of a STEP question, lists the common mistakes from the examiners'
+reports, then lists real STEP questions that need it in three bands (*To start*, *Then*,
+*Harder*), and ends with "Now try one without being told the method: Pick one for me" and
+"Next idea". A line such as "Mostly Paper III questions." appears when one paper has 60%
+or more of the idea's questions.
+
+- **Longer ideas get sections.** Inequalities has sections (squares, AM-GM, Cauchy–Schwarz,
+  the triangle inequality, rearrangement), each with its own worked example, and an "On
+  this page" line at the top. Ideas without sections look as before.
+- **Where the extra content comes from.** "How STEP uses it", "Common mistakes" and the
+  STEP example were drafted by Claude Haiku from the tagged questions, their examiners'
+  points and their worked solutions, then read and checked by hand: mistakes that were
+  about one question only, or misleading, were cut, and every worked example's algebra was
+  checked. The AoPS wiki refused automated access, so it was not used.
 
 - **Why a roadmap, but a light one.** A first-time visitor sees 608 questions and no
   place to start; an order answers that. A NeetCode-style map with progress ticks was
   rejected: STEP questions mix 2–3 ideas, the real skill is spotting the method unaided,
   and ticks are state to manage. So it's a plain list, with no tracking.
 - **The questions are tagged, not guessed from words.** Each question's key ideas (at
-  most 2) and the ideas it uses along the way (at most 3) were tagged by AI from the
-  question and its solution (`data/question_ideas.json`). A thin idea (fewer than 8 key
+  most 3) and the ideas it uses along the way (at most 3) were tagged by AI from the
+  question and its solution (`data/question_ideas.json`), then rechecked against the
+  worked solutions in a second pass, which also tagged the 12 newer ideas. A thin idea (fewer than 8 key
   questions) also lists the questions that use it along the way, after the key ones.
 - **No difficulty numbers on the list**, only the order, for the same reason the
   difficulty is hidden elsewhere.
 - **"Pick one for me"** picks a random question from the same area (pure, mechanics or
-  probability): the method-spotting practice that labelling every question takes away.
+  probability) whose key ideas are all this one or earlier on the path, so it never needs
+  an idea not yet met (any question in the area if that leaves fewer than 5): the
+  method-spotting practice that labelling every question takes away.
+- **"Next idea"** stays in the same area (pure, mechanics, probability), with "or switch
+  to …" when the path's next idea is in another area.
 - **"Start here"** marks the easiest practice question, and **"Print these N"** prints
   the list as a worksheet, one question per page, in the same order (`/print?idea=…`).
 - **Working through the list.** Opening a question from an idea page makes Previous and

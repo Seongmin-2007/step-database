@@ -240,7 +240,10 @@ def idea_main(idea, practice, by_slug, difficulty):
         if s.get("example"):
             parts += static_paras(s["example"]["question"]) + static_paras(s["example"]["working"])
     def bullets(title, items):
-        return [f"<h2>{e(title)}</h2>", "<ul>", *[f"<li>{e(readable(c))}</li>" for c in items], "</ul>"]
+        def li(c):
+            html = e(readable(c))
+            return "<li>" + re.sub(r"\b(\d{4}-S[123]-Q\d+)\b", r'<a href="/\1">\1</a>', html) + "</li>"
+        return [f"<h2>{e(title)}</h2>", "<ul>", *[li(c) for c in items], "</ul>"]
     parts += bullets("When to reach for it", idea["cues"])
     if idea.get("step"):
         parts += bullets("How STEP uses it", idea["step"])

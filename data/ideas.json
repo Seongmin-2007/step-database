@@ -17,7 +17,23 @@
     "question": "Find the least value of $x^2-6x+13$, and the range of $\\dfrac{1}{x^2-6x+13}$.",
     "working": "$x^2-6x+13=(x-3)^2+4\\geqslant 4$, with equality at $x=3$, so the least value is $4$. The expression takes every value from $4$ upwards, so its reciprocal takes every value in $0<y\\leqslant\\tfrac14$."
    },
-   "before": []
+   "before": [],
+   "step": [
+    "Write a quadratic in two variables as a sum of squares, then solve the simultaneous equations that the squares give. (2010-S1-Q1)",
+    "Treat an expression as a quadratic in one parameter, complete the square, and read off the maximum value and the parameter value at which it occurs. (2014-S2-Q10)",
+    "Write an expression as a square plus a constant to show it is positive or to find its range, often as the opening step of an inequality. (2024-S2-Q5)",
+    "Complete the square in an expression with trigonometric coefficients before sketching a curve or solving an inequality. (2019-S1-Q6)"
+   ],
+   "mistakes": [
+    "Taking the square root of $(y-2x)^2=4$ and keeping only the positive root.",
+    "Completing the square when the coefficient of $x^2$ is not 1, without taking that coefficient out first."
+   ],
+   "step_example": {
+    "id": "2014-S2-Q10",
+    "part": "",
+    "question": "A projectile is launched from $O$ with speed $u$ at angle $\\theta$, where $\\lambda=\\tan\\theta$, so its trajectory is $y=\\lambda x-\\dfrac{gx^2}{2u^2}(1+\\lambda^2)$. For fixed $x$, show that $y$ can take all values up to a maximum $Y$, and find $Y$ in terms of $x$, $u$ and $g$.",
+    "working": "For fixed $x$, regard $y$ as a quadratic in $\\lambda$: $y=-\\dfrac{gx^2}{2u^2}\\lambda^2+x\\lambda-\\dfrac{gx^2}{2u^2}$.\n\nCompleting the square in $\\lambda$ gives $y=\\dfrac{u^2}{2g}-\\dfrac{gx^2}{2u^2}-\\dfrac{gx^2}{2u^2}\\left(\\lambda-\\dfrac{u^2}{gx}\\right)^2$.\n\nThe squared term is never positive, so $y$ is largest when $\\lambda=\\dfrac{u^2}{gx}$, which is positive and so an allowed angle. Hence $Y=\\dfrac{u^2}{2g}-\\dfrac{gx^2}{2u^2}$.\n\nAs $\\lambda$ increases from $\\dfrac{u^2}{gx}$ to $\\infty$, $y$ decreases continuously towards $-\\infty$, so every value $y\\leqslant Y$ is attained."
+   }
   },
   {
    "slug": "discriminant",
@@ -37,7 +53,22 @@
    },
    "before": [
     "completing-square"
-   ]
+   ],
+   "step": [
+    "Require a quadratic obtained from a derivative to have two distinct real roots, so that its discriminant is positive, to show a curve has two stationary points. (2010-S1-Q2)",
+    "Decide whether two complex numbers are real by treating them as the roots of a real quadratic, whose discriminant must be non-negative. (2015-S3-Q6)",
+    "Show that a line or family of lines touches a parabola by requiring a quadratic in a parameter to have a repeated root. (2024-S3-Q8)"
+   ],
+   "mistakes": [
+    "Allowing the discriminant to be zero where two distinct roots are needed, or stating that it is positive without justification.",
+    "Assuming that squaring an equation with a square root keeps exactly the same solutions."
+   ],
+   "step_example": {
+    "id": "2010-S1-Q2",
+    "part": "",
+    "question": "The curve $y=\\left(\\dfrac{x-a}{x-b}\\right)\\mathrm{e}^x$, where $a$ and $b$ are constants, has two stationary points. Show that $a-b<0$ or $a-b>4$.",
+    "working": "Using the product and quotient rules, $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{\\mathrm{e}^x\\left((x-a)(x-b)+a-b\\right)}{(x-b)^2}$.\n\nSince $\\mathrm{e}^x>0$, stationary points correspond to roots of $x^2-(a+b)x+ab+a-b=0$. Two stationary points need two distinct real roots, so the discriminant is positive.\n\nThe discriminant is $(a+b)^2-4(ab+a-b)=(a-b)^2-4(a-b)=(a-b)(a-b-4)$.\n\nSo $(a-b)(a-b-4)>0$, which holds exactly when $a-b<0$ or $a-b>4$."
+   }
   },
   {
    "slug": "factor-theorem",
@@ -54,6 +85,39 @@
    "example": {
     "question": "Factorise $x^3-6x^2+11x-6$.",
     "working": "$p(1)=1-6+11-6=0$, so $(x-1)$ is a factor. Dividing, $p(x)=(x-1)(x^2-5x+6)=(x-1)(x-2)(x-3)$."
+   },
+   "before": [],
+   "step": [
+    "Use the factor theorem to write a polynomial that takes a fixed value at several points as a constant multiple of a product of linear factors. (2018-S1-Q5)",
+    "Factorise a symmetric polynomial using the factor theorem, rather than expanding, and then solve the resulting cubic. (2016-S2-Q2)",
+    "Turn a condition such as divisibility by $(x-1)^5$ into values of the polynomial and its derivative at the root, and combine the conditions at two roots. (2009-S2-Q4)"
+   ],
+   "mistakes": [
+    "Assuming that the polynomial is monic, so that its leading coefficient is taken to be $1$.",
+    "Listing only the positive integer factors of a constant, and missing negative ones."
+   ],
+   "step_example": {
+    "id": "2018-S1-Q5",
+    "part": "(ii)",
+    "question": "The polynomial $\\mathrm{P}(x)$ has degree $N$, where $N\\geqslant1$, and satisfies $\\mathrm{P}(1)=\\mathrm{P}(2)=\\cdots=\\mathrm{P}(N)=1$. Show that $\\mathrm{P}(N+1)\\neq1$.",
+    "working": "Since $\\mathrm{P}(x)-1$ has degree $N$ and the $N$ distinct roots $1,2,\\ldots,N$, the factor theorem gives $\\mathrm{P}(x)=1+k(x-1)(x-2)\\cdots(x-N)$ for some constant $k\\neq0$.\n\nSubstituting $x=N+1$ gives $\\mathrm{P}(N+1)=1+k\\cdot N!$, which is not $1$ because $k\\neq0$."
+   }
+  },
+  {
+   "slug": "curve-sketching",
+   "name": "Curve sketching",
+   "stage": 1,
+   "area": "pure",
+   "blurb": "Asymptotes, stationary points and large-$x$ behaviour, and using a sketch to count roots.",
+   "explanation": "A sketch is a summary of a function: where it crosses the axes, where it turns, what happens near its asymptotes and what it does for large $|x|$. Find those few facts and join them up; you rarely need many plotted points.\n\nFor a rational function, divide first: $\\dfrac{x^2}{x-1}=x+1+\\dfrac1{x-1}$ shows the slant asymptote at once. Transformations ($y=f(x-a)$, $y=|f(x)|$, $y=\\dfrac1{f(x)}$) let you sketch a new curve from an old one.\n\nSTEP often uses a sketch as a tool: the number of solutions of $f(x)=k$ is the number of times the horizontal line $y=k$ meets the curve.",
+   "cues": [
+    "‘Sketch the curve’, often with ‘showing the coordinates of any turning points’.",
+    "The number of real roots of an equation with a parameter.",
+    "A function built from a known one by shifting, stretching, taking a modulus or a reciprocal."
+   ],
+   "example": {
+    "question": "Sketch $y=\\dfrac{x^2}{x-1}$.",
+    "working": "Dividing, $y=x+1+\\dfrac1{x-1}$: a vertical asymptote $x=1$ and the slant asymptote $y=x+1$.\n\n$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=1-\\dfrac1{(x-1)^2}=0$ at $x=0$ and $x=2$, giving a maximum at $(0,0)$ and a minimum at $(2,4)$. The curve is below its slant asymptote for $x<1$ and above it for $x>1$."
    },
    "before": []
   },
@@ -79,6 +143,44 @@
      "question": "2015-S2-Q6",
      "how": "for the integral in (i), multiply top and bottom by $1-\\sin x$: $\\frac{1}{1+\\sin x}=\\frac{1-\\sin x}{\\cos^2x}=\\sec^2x-\\sec x\\tan x$, which integrates to $\\tan x-\\sec x+c$. (This agrees with $-\\tan\\big(\\tfrac14\\pi-\\tfrac12x\\big)$, by the identity in 2009-S2-Q3.)"
     }
+   ],
+   "step": [
+    "Apply a compound-angle identity with two angles that are multiples of one variable, such as $3a$ and $a$, to a product of cosines and sines. (2021-S2-Q1)",
+    "Shift each angle by a multiple of $\\pi$ into a fixed range before solving a trigonometric equation with several terms. (2023-S2-Q2)",
+    "Expand the sine or cosine of a difference to express a rotated coordinate in terms of the original coordinates. (2008-S1-Q7)",
+    "Prove a product identity for trigonometric ratios, then differentiate it and divide by the original identity to obtain a second result. (2011-S1-Q3)"
+   ],
+   "mistakes": [
+    "Going straight to double-angle formulae and a quadratic when $\\sin A=\\cos(90^\\circ-A)$ is the simpler first step.",
+    "Forcing several angles into one interval, which loses solutions.",
+    "Keeping values such as $x=\\pm\\dfrac{\\pi}{2}$ where $\\tan x$ is undefined, instead of discarding them.",
+    "Turning a trigonometric equation into a polynomial in $\\cos a$ when a standard identity solves it more directly."
+   ],
+   "step_example": {
+    "id": "2008-S1-Q7",
+    "part": "",
+    "question": "The point $P$ has coordinates $(x,y)$ with respect to the origin $O$. Show that if $OP$ is rotated clockwise through $60^\\circ$ about $O$, the new $y$-coordinate of $P$ is $\\tfrac12\\left(y-\\sqrt3x\\right)$.",
+    "working": "Write $x=r\\cos\\theta$ and $y=r\\sin\\theta$. The rotated point has the same $r$ and polar angle $\\theta-60^\\circ$.\n\nIts $y$-coordinate is $r\\sin(\\theta-60^\\circ)=r\\sin\\theta\\cos60^\\circ-r\\cos\\theta\\sin60^\\circ$.\n\nSubstituting $\\cos60^\\circ=\\tfrac12$ and $\\sin60^\\circ=\\tfrac{\\sqrt3}{2}$ gives $\\tfrac12y-\\tfrac{\\sqrt3}{2}x=\\tfrac12\\left(y-\\sqrt3x\\right)$."
+   }
+  },
+  {
+   "slug": "triangle-geometry",
+   "name": "Triangle geometry",
+   "stage": 1,
+   "area": "pure",
+   "blurb": "Sine and cosine rules, areas, and the angle facts about circles.",
+   "explanation": "Most triangle questions need only a few tools: the sine rule $\\dfrac a{\\sin A}=\\dfrac b{\\sin B}=\\dfrac c{\\sin C}=2R$ (with $R$ the radius of the circumcircle), the cosine rule $a^2=b^2+c^2-2bc\\cos A$, and the area $\\tfrac12bc\\sin A$.\n\nFrom circle geometry: the angle in a semicircle is a right angle, angles in the same segment are equal, opposite angles of a cyclic quadrilateral add to $\\pi$, and a tangent is perpendicular to the radius.\n\nChoose the rule by what you know: two sides and the angle between them, or three sides, suggest the cosine rule; a side and its opposite angle suggest the sine rule.",
+   "cues": [
+    "A triangle with some sides and angles given, and another to find.",
+    "Points on a circle, or a circle through the vertices of a triangle.",
+    "An area to compare with a product of sides."
+   ],
+   "example": {
+    "question": "A triangle has sides $a=7$, $b=5$ and $c=3$. Find the angle $A$ and the area.",
+    "working": "$\\cos A=\\dfrac{b^2+c^2-a^2}{2bc}=\\dfrac{25+9-49}{30}=-\\dfrac12$, so $A=120^\\circ$.\n\nThe area is $\\tfrac12bc\\sin A=\\tfrac12\\cdot5\\cdot3\\cdot\\dfrac{\\sqrt3}2=\\dfrac{15\\sqrt3}4$."
+   },
+   "before": [
+    "trig-identities"
    ]
   },
   {
@@ -97,7 +199,24 @@
     "question": "Evaluate $\\displaystyle I=\\int_0^{\\pi/2}\\frac{\\sin x}{\\sin x+\\cos x}\\,\\mathrm{d}x$.",
     "working": "With $x\\to\\tfrac{\\pi}{2}-x$, $I=\\int_0^{\\pi/2}\\frac{\\cos x}{\\cos x+\\sin x}\\,\\mathrm{d}x$. Adding the two forms, $2I=\\int_0^{\\pi/2}1\\,\\mathrm{d}x=\\tfrac{\\pi}{2}$, so $I=\\tfrac{\\pi}{4}$."
    },
-   "before": []
+   "before": [],
+   "step": [
+    "Substitute a new variable defined through a square root, find its derivative, and reduce the integral to a standard logarithm. (2008-S1-Q2)",
+    "Use the reciprocal substitution $x=1/t$ to transform an integral of a power of $1+x^2$. (2023-S2-Q1)",
+    "Use the symmetry $x\\to a-x$ over $[0,a]$ to show that a trigonometric ratio integral equals a related one. (2016-S2-Q7)"
+   ],
+   "mistakes": [
+    "Forgetting to change the limits, or changing them wrongly after a reciprocal substitution.",
+    "Dropping modulus signs when integrating $\\dfrac{1}{u}$, writing $\\ln(t+b)$ rather than $\\ln|t+b|$.",
+    "Simplifying $\\sqrt{x^2}$ to $x$ without checking the sign, rather than writing $|x|$.",
+    "Forgetting that $x$ need not be the dummy variable of an integrand, and overlooking how a variable upper limit changes."
+   ],
+   "step_example": {
+    "id": "2008-S1-Q2",
+    "part": "",
+    "question": "The variables $t$ and $x$ satisfy $t=x+\\sqrt{x^2+2bx+c}$, where $b^2<c$. Show that $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=\\dfrac{t-x}{t+b}$, and hence integrate $\\dfrac{1}{\\sqrt{x^2+2bx+c}}$ with respect to $x$.",
+    "working": "Let $S=\\sqrt{x^2+2bx+c}$, so $t=x+S$ and $S=t-x$. Differentiating, $\\dfrac{\\mathrm{d}t}{\\mathrm{d}x}=1+\\dfrac{x+b}{S}=\\dfrac{S+x+b}{S}=\\dfrac{t+b}{t-x}$.\n\nSince $S^2=(x+b)^2+(c-b^2)>(x+b)^2$, we have $t+b=S+x+b>0$, so the reciprocal $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=\\dfrac{t-x}{t+b}$ is valid.\n\nSubstituting, $\\displaystyle\\int\\frac{\\mathrm{d}x}{S}=\\int\\frac{1}{t-x}\\cdot\\frac{t-x}{t+b}\\,\\mathrm{d}t=\\int\\frac{\\mathrm{d}t}{t+b}=\\ln(t+b)+C$.\n\nTherefore $\\displaystyle\\int\\frac{\\mathrm{d}x}{\\sqrt{x^2+2bx+c}}=\\ln\\left(x+b+\\sqrt{x^2+2bx+c}\\right)+C$."
+   }
   },
   {
    "slug": "integration-by-parts",
@@ -115,7 +234,24 @@
     "question": "Find $\\displaystyle\\int_0^1 x\\,\\mathrm{e}^x\\,\\mathrm{d}x$ and $\\displaystyle\\int\\ln x\\,\\mathrm{d}x$.",
     "working": "$\\int_0^1x\\mathrm{e}^x\\,\\mathrm{d}x=\\big[x\\mathrm{e}^x\\big]_0^1-\\int_0^1\\mathrm{e}^x\\,\\mathrm{d}x=\\mathrm{e}-(\\mathrm{e}-1)=1$. And $\\int1\\cdot\\ln x\\,\\mathrm{d}x=x\\ln x-\\int x\\cdot\\tfrac1x\\,\\mathrm{d}x=x\\ln x-x+c$."
    },
-   "before": []
+   "before": [],
+   "step": [
+    "Integrate the product of a derivative and a power of a function by parts, then use a differential equation to evaluate the remaining integral. (2011-S2-Q6)",
+    "Integrate a logarithm of a trigonometric function by parts, then reduce the remaining integral with a trigonometric identity. (2012-S1-Q5)",
+    "Integrate an exponential times a product of trigonometric functions by parts, where the original integral returns and must be collected. (2009-S1-Q7)",
+    "Use parts on one term so that the original integral reappears, then combine the two integrals. (2022-S2-Q1)"
+   ],
+   "mistakes": [
+    "Dropping the boundary terms when integrating by parts over a definite integral, or forgetting the limits.",
+    "Treating the integral of a product as the product of the integrals.",
+    "Stopping after one application of parts, when a second application is needed to finish."
+   ],
+   "step_example": {
+    "id": "2011-S2-Q6",
+    "part": "",
+    "question": "For a function $\\mathrm{f}$ with $\\mathrm{f}''=k\\mathrm{f}\\mathrm{f}'$, show that $I=\\int[\\mathrm{f}'(x)]^2[\\mathrm{f}(x)]^n\\,\\mathrm{d}x$, where $n$ is a positive integer, can be integrated to give $I$ in terms of $\\mathrm{f}$, $\\mathrm{f}'$, $k$ and $n$.",
+    "working": "Let $u=\\mathrm{f}'(x)$ and $\\mathrm{d}v=\\mathrm{f}'(x)[\\mathrm{f}(x)]^n\\,\\mathrm{d}x$, so $v=\\dfrac{[\\mathrm{f}(x)]^{n+1}}{n+1}$. Then $I=\\dfrac{\\mathrm{f}'(x)[\\mathrm{f}(x)]^{n+1}}{n+1}-\\dfrac{1}{n+1}\\displaystyle\\int\\mathrm{f}''(x)[\\mathrm{f}(x)]^{n+1}\\,\\mathrm{d}x$.\n\nSubstituting $\\mathrm{f}''=k\\mathrm{f}\\mathrm{f}'$, the remaining integral is $k\\displaystyle\\int\\mathrm{f}'(x)[\\mathrm{f}(x)]^{n+2}\\,\\mathrm{d}x=\\dfrac{k[\\mathrm{f}(x)]^{n+3}}{n+3}$.\n\nTherefore $I=\\dfrac{\\mathrm{f}'(x)[\\mathrm{f}(x)]^{n+1}}{n+1}-\\dfrac{k[\\mathrm{f}(x)]^{n+3}}{(n+1)(n+3)}+C$."
+   }
   },
   {
    "slug": "partial-fractions",
@@ -135,7 +271,22 @@
    },
    "before": [
     "factor-theorem"
-   ]
+   ],
+   "step": [
+    "Split a rational function with a squared linear factor and a quadratic factor into partial fractions, then expand each term as a power series to read off coefficients. (2008-S2-Q2)",
+    "Write a fraction with a quadratic numerator and a product of two linear factors as a constant plus two simple fractions, so that a series sums to logarithms. (2012-S3-Q4)",
+    "Decompose the reciprocal of $x^n(x-k)$, and its square, into partial fractions before integrating over an improper range. (2020-S3-Q5)"
+   ],
+   "mistakes": [
+    "Fitting the general term to a given value, rather than deriving it from the partial fraction form.",
+    "Using one term for a repeated factor: $(x-a)^2$ needs both $\\dfrac A{x-a}$ and $\\dfrac B{(x-a)^2}$."
+   ],
+   "step_example": {
+    "id": "2012-S3-Q4",
+    "part": "(ii)",
+    "question": "Sum the series $\\displaystyle\\sum_{n=0}^{\\infty}\\frac{(n^2+1)2^{-n}}{(n+1)(n+2)}$, giving your answer in terms of natural logarithms.",
+    "working": "Write $\\dfrac{n^2+1}{(n+1)(n+2)}=1+\\dfrac{2}{n+1}-\\dfrac{5}{n+2}$, since $n^2+1=(n+1)(n+2)+A(n+2)+B(n+1)$ gives $A=2$ (put $n=-1$) and $B=-5$ (put $n=-2$).\n\nFor $|x|<1$, $-\\ln(1-x)=\\displaystyle\\sum_{n\\geqslant0}\\frac{x^{n+1}}{n+1}$. With $x=\\tfrac12$, $\\displaystyle\\sum_{n\\geqslant0}\\frac{2^{-n}}{n+1}=2\\ln2$ and $\\displaystyle\\sum_{n\\geqslant0}\\frac{2^{-n}}{n+2}=4\\ln2-2$, the second because $\\displaystyle\\sum_{j\\geqslant2}\\frac{(1/2)^j}{j}=\\ln2-\\tfrac12$.\n\nAlso $\\displaystyle\\sum_{n\\geqslant0}2^{-n}=2$, so the sum is $2+2(2\\ln2)-5(4\\ln2-2)=12-16\\ln2$."
+   }
   },
   {
    "slug": "geometric-series",
@@ -153,7 +304,23 @@
     "question": "Find $\\displaystyle\\sum_{k=1}^{\\infty}\\frac{k}{2^k}$.",
     "working": "For $|x|<1$, $\\sum_{k\\geqslant1}kx^{k}=x\\frac{\\mathrm{d}}{\\mathrm{d}x}\\frac{1}{1-x}=\\frac{x}{(1-x)^2}$. At $x=\\tfrac12$ this is $\\frac{1/2}{1/4}=2$."
    },
-   "before": []
+   "before": [],
+   "step": [
+    "Write an expectation as a sum of tail probabilities, then evaluate the resulting sum as a geometric series in two probabilities. (2010-S1-Q12)",
+    "Split a series into pieces that are powers of a constant, each of which sums as a geometric series, rather than working term by term. (2011-S2-Q7)",
+    "Sum a series of areas that shrink by a fixed factor each period, such as the areas between successive oscillations of $\\mathrm{e}^{-x}\\sin x$. (2010-S2-Q8)",
+    "Sum a set of roots of unity as a geometric progression. (2013-S3-Q8)"
+   ],
+   "mistakes": [
+    "Working through algebra term by term when the sum splits into geometric series.",
+    "Missing that alternate terms of a sequence, such as its odd-indexed terms, also form a geometric series."
+   ],
+   "step_example": {
+    "id": "2010-S1-Q12",
+    "part": "",
+    "question": "Each box contains a daddy penguin with probability $p$ or a mummy penguin with probability $q=1-p$, where $p\\neq0$ and $q\\neq0$, and $X$ is the number of boxes opened to get one of each kind. Using $\\mathrm{E}(X)=\\sum_{n\\geqslant1}\\mathrm{P}(X\\geqslant n)$, show that $\\mathrm{E}(X)=\\dfrac{1}{pq}-1$.",
+    "working": "For $n\\geqslant2$, $X\\geqslant n$ exactly when the first $n-1$ boxes are all of the same kind, so $\\mathrm{P}(X\\geqslant n)=p^{n-1}+q^{n-1}$. Also $\\mathrm{P}(X\\geqslant1)=1$.\n\nSince $0<p,q<1$, two geometric series give $\\mathrm{E}(X)=1+\\displaystyle\\sum_{n\\geqslant2}\\left(p^{n-1}+q^{n-1}\\right)=1+\\dfrac{p}{1-p}+\\dfrac{q}{1-q}$.\n\nAs $1-p=q$ and $1-q=p$, this is $1+\\dfrac{p}{q}+\\dfrac{q}{p}=1+\\dfrac{p^2+q^2}{pq}$.\n\nUsing $p^2+q^2=(p+q)^2-2pq=1-2pq$ gives $\\mathrm{E}(X)=1+\\dfrac{1-2pq}{pq}=\\dfrac{1}{pq}-1$."
+   }
   },
   {
    "slug": "forces-friction",
@@ -171,7 +338,25 @@
     "question": "A block rests on a rough plane inclined at $\\alpha$, on the point of slipping down. Find $\\mu$.",
     "working": "Perpendicular to the plane, $R=mg\\cos\\alpha$. Along it, friction up the slope balances $mg\\sin\\alpha$, and it is limiting, so $\\mu mg\\cos\\alpha=mg\\sin\\alpha$ and $\\mu=\\tan\\alpha$."
    },
-   "before": []
+   "before": [],
+   "step": [
+    "Find a friction coefficient by equating the tensions from limiting equilibrium on two connected particles, each on a rough plane. (2012-S1-Q11)",
+    "Resolve twice and take moments once for a rod or lamina on the point of slipping, applying the friction law at its limit. (2016-S1-Q9)",
+    "Decide whether a body is in equilibrium or limiting equilibrium by checking that the friction required is at most $\\mu R$. (2025-S3-Q10)",
+    "Show that two friction forces are equal by taking moments about the axis of a cylinder. (2015-S1-Q11)"
+   ],
+   "mistakes": [
+    "Treating friction as always equal to $\\mu R$, when it is only a maximum unless the body is sliding or on the point of sliding.",
+    "Drawing friction in the wrong direction, or omitting it from one body in a connected system.",
+    "Confusing the forces a body exerts on another with the forces other bodies exert on it.",
+    "Assuming limiting equilibrium without justifying why the body is in equilibrium rather than on the point of moving."
+   ],
+   "step_example": {
+    "id": "2012-S1-Q11",
+    "part": "(i)",
+    "question": "Particles $A$ (mass $5m$) and $B$ (mass $3m$) lie on rough planes inclined at $\\alpha$ and $\\beta$, with $\\tan\\alpha=\\tfrac{7}{24}$ and $\\tan\\beta=\\tfrac43$, and are joined by a light string that passes over smooth pulleys and under a pulley $P$ of mass $M$. Both particles are on the point of moving up their planes with coefficient of friction $\\mu$; find $\\mu$ and show that $M=6m$.",
+    "working": "Resolving along each plane, with limiting friction $\\mu R$ acting down the plane, and using $R_A=5mg\\cos\\alpha=\\tfrac{24}{5}mg$ and $R_B=3mg\\cos\\beta=\\tfrac95mg$:\n\n$A$: $T=5mg\\cdot\\tfrac{7}{25}+\\tfrac{24}{5}\\mu mg$, and $B$: $T=3mg\\cdot\\tfrac45+\\tfrac95\\mu mg$.\n\nEquating these gives $7+24\\mu=12+9\\mu$, so $\\mu=\\tfrac13$ and then $T=3mg$.\n\nFor the pulley $P$ in equilibrium, two vertical string segments each carry $T$, so $2T=Mg$, giving $Mg=6mg$ and $M=6m$."
+   }
   },
   {
    "slug": "projectiles",
@@ -199,7 +384,25 @@
      "question": "2020-S2-Q9",
      "how": "for the first result, watch from a frame falling freely with both particles: each then moves in a straight line at constant velocity. They collide exactly when the velocity of $B$'s particle relative to $A$'s, $(-U\\cos\\theta-V,\\;U\\sin\\theta)$ (with $x$ from $N$ towards $B$), points along $\\overrightarrow{BA}=(-d,\\;h)$. Setting the cross product to zero, $-dU\\sin\\theta+h(U\\cos\\theta+V)=0$, which rearranges to $d\\sin\\theta-h\\cos\\theta=\\frac{Vh}{U}$."
     }
-   ]
+   ],
+   "step": [
+    "Derive the Cartesian trajectory and treat it as a quadratic in $\\tan\\theta$, so that the number of angles reaching a given point comes from the discriminant (2009-S3-Q9).",
+    "Equate heights for two projectiles that meet in the air, which forces equal vertical velocity components before the horizontal distances are compared (2010-S2-Q9).",
+    "Find the greatest range or the reachable region by optimising over the angle or a parameter, which may need calculus or an endpoint of the allowed domain (2014-S2-Q10, 2016-S1-Q11).",
+    "Require a projectile to clear fixed obstacles or land between them, which turns into inequalities in $\\tan\\alpha$ (2024-S2-Q9)."
+   ],
+   "mistakes": [
+    "Assigning the wrong sign to the vertical acceleration in the suvat equations (2022-S2-Q10).",
+    "Choosing a root of the time-of-flight quadratic without explaining why the other root is not a valid time (2012-S1-Q9).",
+    "Treating displacement as position, or measuring it from an unstated origin, when the particle starts above the ground (2009-S1-Q9, 2020-S2-Q9).",
+    "Overlooking that a maximum of the range over a restricted domain can occur at an endpoint, even where the derivative there is not zero (2014-S2-Q10)."
+   ],
+   "step_example": {
+    "id": "2008-S2-Q9",
+    "part": "(i)",
+    "question": "A bowler projects a ball at $40\\,\\mathrm{m\\,s^{-1}}$ from a point $h\\,\\mathrm{m}$ above horizontal ground, at angle $\\alpha$ above the horizontal, so that the ball reaches ground level 20 m horizontally from the point of projection. Take $g=10\\,\\mathrm{m\\,s^{-2}}$. Find the two possible values of $\\tan\\alpha$ in terms of $h$, and say which is appropriate.",
+    "working": "Take the origin on the ground below the point of projection. Then $x=40t\\cos\\alpha$ and $y=h+40t\\sin\\alpha-5t^2$.\n\nThe ball is at $x=20$ when $t=\\dfrac{1}{2\\cos\\alpha}$, and it is at ground level there, so $h+20\\tan\\alpha-\\tfrac54\\left(1+\\tan^2\\alpha\\right)=0$.\n\nMultiplying by $\\tfrac45$ gives $\\tan^2\\alpha-16\\tan\\alpha+1-\\tfrac45h=0$, so $\\tan\\alpha=8\\pm\\sqrt{63+\\tfrac45h}$.\n\nThe plus-sign root is about 16, a steep lob at about $86^\\circ$ taking about 8 seconds, which is unrealistic for a fast bowler. So take $\\tan\\alpha=8-\\sqrt{63+\\tfrac45h}$, which is close to 0, giving a small angle and a flight time of about $\\tfrac12$ second."
+   }
   },
   {
    "slug": "distributions",
@@ -223,7 +426,25 @@
      "question": "2016-S1-Q13",
      "how": "for the mean in (ii), use the lack of memory of the exponential distribution. After the first e-mail arrives, each of the other $n-1$ still has an exponential time to go, with the same $\\lambda$. So the wait from the first arrival to the second is the minimum of $n-1$ of them, with mean $\\frac{1}{(n-1)\\lambda}$ by (i). Adding the mean of the first arrival, $\\mathrm{E}=\\frac{1}{\\lambda}\\big(\\frac1n+\\frac{1}{n-1}\\big)$."
     }
-   ]
+   ],
+   "step": [
+    "Find a density or median from a cumulative distribution function, or by differentiating it, then compute moments from the density (2024-S3-Q12, 2009-S2-Q12).",
+    "Split a Poisson count into pieces, such as odd and even values, and find the mean and variance of each piece (2013-S2-Q12).",
+    "Work with the largest or smallest of independent variables by writing the event as a condition on every variable, then multiplying probabilities or differentiating (2023-S2-Q12, 2016-S1-Q13).",
+    "Model a repeated game or test with a parameter, find the expected value, then optimise over an integer (2018-S2-Q12, 2018-S1-Q13)."
+   ],
+   "mistakes": [
+    "Concluding that a count is Poisson because its mean equals its variance: this is necessary but does not prove the distribution (2017-S2-Q12, 2019-S3-Q11).",
+    "Applying $\\mathrm{E}[f(X)]=f(\\mathrm{E}[X])$ for a non-linear function $f$ (2019-S3-Q11).",
+    "Writing a mixture of two random variables as a weighted sum $Y=pX_1+qX_2$ rather than a variable that equals one of them at random (2023-S2-Q11).",
+    "Omitting the probability density function, or its constant, when finding an expected value (2022-S3-Q12, 2018-S3-Q12)."
+   ],
+   "step_example": {
+    "id": "2008-S1-Q12",
+    "part": "(i)",
+    "question": "Independent random variables $X_1$ and $X_2$ each take the values $1,2,\\ldots,N$, each equally likely. Let $X$ be the larger of $X_1$ and $X_2$. Show that $\\mathrm{P}(X=r)=\\dfrac{2r-1}{N^2}$ for $r=1,2,\\ldots,N$.",
+    "working": "$X$ is the larger of $X_1$ and $X_2$, so $X\\leqslant r$ if and only if both $X_1\\leqslant r$ and $X_2\\leqslant r$.\n\nBy independence, $\\mathrm{P}(X\\leqslant r)=\\left(\\dfrac{r}{N}\\right)^2$ for $r=0,1,\\ldots,N$.\n\nHence $\\mathrm{P}(X=r)=\\mathrm{P}(X\\leqslant r)-\\mathrm{P}(X\\leqslant r-1)=\\dfrac{r^2-(r-1)^2}{N^2}=\\dfrac{2r-1}{N^2}$."
+   }
   },
   {
    "slug": "vieta",
@@ -243,7 +464,24 @@
    },
    "before": [
     "factor-theorem"
-   ]
+   ],
+   "step": [
+    "Read sums and products of roots directly from the coefficients, for example to find $st$ and $s+t$ from a quadratic satisfied by both $s$ and $t$ (2009-S3-Q1).",
+    "Build the polynomial whose roots are given sums and products, such as roots that are sums of square roots or cube roots (2023-S2-Q4).",
+    "Reduce power sums of roots to a recurrence, because each root satisfies the cubic, so a high power can be replaced by lower ones (2009-S3-Q5)."
+   ],
+   "mistakes": [
+    "Dividing by a quantity that may be zero when applying the relations between roots and coefficients, which loses solutions (2019-S3-Q4).",
+    "Dropping the minus sign in a relation such as $\\alpha+\\beta+\\gamma=-p$ for the cubic $x^3+px^2+qx+r$ (2017-S3-Q3).",
+    "Forming a quadratic from a sum and product of roots without allowing for a leading coefficient that is not 1 (2009-S3-Q1).",
+    "Checking a discriminant as if the roots were real, and so missing complex roots (2021-S2-Q2)."
+   ],
+   "step_example": {
+    "id": "2009-S3-Q1",
+    "part": "",
+    "question": "The points $S(s,ms)$ and $T(t,mt)$ are distinct and lie on the circle $x^2+(y-c)^2=r^2$. Find a quadratic equation satisfied by $s$ and by $t$, and hence find $st$ and $s+t$ in terms of $m$, $c$ and $r$.",
+    "working": "Substituting $y=ms$ into the circle gives $s^2+(ms-c)^2=r^2$, that is $(1+m^2)s^2-2mcs+c^2-r^2=0$.\n\nThe same substitution with $t$ gives the same quadratic. Since $S$ and $T$ are the two distinct intersections of the line $y=mx$ with the circle, $s$ and $t$ are its two roots.\n\nFor a quadratic $Ax^2+Bx+C=0$ with roots $s$ and $t$, $s+t=-\\tfrac{B}{A}$ and $st=\\tfrac{C}{A}$. Hence $st=\\dfrac{c^2-r^2}{1+m^2}$ and $s+t=\\dfrac{2mc}{1+m^2}$."
+   }
   },
   {
    "slug": "induction",
@@ -261,7 +499,23 @@
     "question": "Prove that $3^n>n^2$ for all $n\\geqslant2$.",
     "working": "For $n=2$: $9>4$. Suppose $3^k>k^2$ for some $k\\geqslant2$. Then $3^{k+1}>3k^2$, and $3k^2\\geqslant(k+1)^2$ because $2k^2-2k-1\\geqslant 3>0$ for $k\\geqslant2$. So $3^{k+1}>(k+1)^2$, and the result follows by induction."
    },
-   "before": []
+   "before": [],
+   "step": [
+    "Show a quantity is constant in $n$ using a three-term recurrence, where the induction step rewrites the $(n+1)$ case using the recurrence (2008-S3-Q5).",
+    "Prove a form such as $A_n+B_n\\sqrt{a(a+1)}$ for all even $n$, where the induction step multiplies by a fixed expression and must keep the coefficients integers (2011-S3-Q7).",
+    "Prove a bound or inequality for all $n$ when a guessed bound looks plausible, since induction is needed to show it holds for every $n$ (2017-S2-Q6)."
+   ],
+   "mistakes": [
+    "Choosing a base case at which the statement is not true, so the induction does not start from a valid value (2024-S2-Q6).",
+    "Assuming the result being proved within the induction step, so that the implications between the steps are unclear (2017-S2-Q6).",
+    "Failing to recognise the key term needed to pass from the $k$ case to the $(k+1)$ case (2011-S3-Q7)."
+   ],
+   "step_example": {
+    "id": "2008-S3-Q5",
+    "part": "",
+    "question": "The functions $\\mathrm{T}_n(x)$ satisfy $\\mathrm{T}_{n+1}(x)-2x\\mathrm{T}_n(x)+\\mathrm{T}_{n-1}(x)=0$ for $n\\geqslant1$. Show by induction that $(\\mathrm{T}_n(x))^2-\\mathrm{T}_{n-1}(x)\\mathrm{T}_{n+1}(x)=f(x)$ for all $n\\geqslant1$, where $f(x)=(\\mathrm{T}_1(x))^2-\\mathrm{T}_0(x)\\mathrm{T}_2(x)$.",
+    "working": "Let $D_n=(\\mathrm{T}_n(x))^2-\\mathrm{T}_{n-1}(x)\\mathrm{T}_{n+1}(x)$. The base case $D_1=\\mathrm{T}_1^2-\\mathrm{T}_0\\mathrm{T}_2=f(x)$ holds by definition.\n\nAssume $D_n=f(x)$ for some $n\\geqslant1$. The recurrence with $n+1$ in place of $n$ gives $\\mathrm{T}_{n+2}=2x\\mathrm{T}_{n+1}-\\mathrm{T}_n$, so $D_{n+1}=\\mathrm{T}_{n+1}^2-\\mathrm{T}_n\\left(2x\\mathrm{T}_{n+1}-\\mathrm{T}_n\\right)=\\mathrm{T}_{n+1}\\left(\\mathrm{T}_{n+1}-2x\\mathrm{T}_n\\right)+\\mathrm{T}_n^2$.\n\nThe recurrence with $n$ in place of $n+1$ gives $\\mathrm{T}_{n+1}-2x\\mathrm{T}_n=-\\mathrm{T}_{n-1}$, so $D_{n+1}=\\mathrm{T}_n^2-\\mathrm{T}_{n-1}\\mathrm{T}_{n+1}=D_n=f(x)$.\n\nBy induction, $D_n=f(x)$ for all $n\\geqslant1$."
+   }
   },
   {
    "slug": "contradiction",
@@ -279,7 +533,22 @@
     "question": "Prove that $\\log_2 3$ is irrational.",
     "working": "Suppose $\\log_2 3=\\frac pq$ with $p,q$ positive integers. Then $2^{p/q}=3$, so $2^p=3^q$. The left side is even and the right side is odd, which is impossible. So $\\log_2 3$ is irrational."
    },
-   "before": []
+   "before": [],
+   "step": [
+    "Prove that a sum of surds is irrational by assuming it equals a fraction in lowest terms, squaring to clear the surds, and finding a divisibility contradiction (2019-S1-Q7).",
+    "Show an equation has no non-zero integer solutions by taking a solution with $|a|+|b|+|c|$ smallest, dividing by a prime to get a smaller solution, and reaching a contradiction (2010-S1-Q8, 2022-S3-Q2).",
+    "Prove an existence or sign result by assuming the opposite and deriving an impossible consequence, such as a continuous function with zero integral that must change sign (2017-S1-Q6)."
+   ],
+   "mistakes": [
+    "Concluding irrationality after one contradiction without checking the other cases, such as $a$ not being a multiple of 3 (2019-S1-Q7).",
+    "Missing a case when checking squares modulo a prime, such as forgetting the residues $5k\\pm2$ when working mod 5 (2019-S1-Q7)."
+   ],
+   "step_example": {
+    "id": "2010-S1-Q8",
+    "part": "(i)",
+    "question": "Suppose $a$, $b$ and $c$ are integers with $a^3+3b^3=9c^3$. Explain why $a$ must be divisible by 3, and show that $b$ and $c$ must also be divisible by 3. Hence show that the only integer solution is $a=b=c=0$.",
+    "working": "From $a^3=9c^3-3b^3=3(3c^3-b^3)$, we have $3\\mid a^3$, and since 3 is prime, $3\\mid a$. Write $a=3a_1$; then $b^3=3(c^3-3a_1^3)$, so $3\\mid b$. Write $b=3b_1$; then $c^3=3(a_1^3+3b_1^3)$, so $3\\mid c$.\n\nWriting $c=3c_1$ and dividing by 3 gives $a_1^3+3b_1^3=9c_1^3$, so $(a/3,\\,b/3,\\,c/3)$ is again an integer solution.\n\nIf a non-zero solution existed, choose one with $|a|+|b|+|c|$ least. Then $(a/3,\\,b/3,\\,c/3)$ is a non-zero integer solution with a smaller sum, which is a contradiction. So the only solution is $a=b=c=0$."
+   }
   },
   {
    "slug": "implicit-parametric",
@@ -297,7 +566,65 @@
     "question": "Find the gradient of $x^2+xy+y^2=3$ at $(1,1)$, and of $x=t^2$, $y=t^3$ at a general point.",
     "working": "Differentiating, $2x+y+x\\frac{\\mathrm{d}y}{\\mathrm{d}x}+2y\\frac{\\mathrm{d}y}{\\mathrm{d}x}=0$; at $(1,1)$, $3+3\\frac{\\mathrm{d}y}{\\mathrm{d}x}=0$, so the gradient is $-1$. For the parametric curve, $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{3t^2}{2t}=\\frac{3t}{2}$ ($t\\neq0$)."
    },
-   "before": []
+   "before": [],
+   "step": [
+    "Find the tangent to an implicit curve at a given point by differentiating implicitly and substituting the point’s coordinates into the gradient (2009-S1-Q2).",
+    "Find tangents, normals or perpendicular tangents to parametric curves, where the gradient is $\\dfrac{\\mathrm{d}y/\\mathrm{d}t}{\\mathrm{d}x/\\mathrm{d}t}$ and the parameters satisfy a stated condition (2018-S3-Q4, 2019-S1-Q2).",
+    "Find the curves whose gradient satisfies a given relation, by differentiating that relation once more and factorising (2008-S1-Q8).",
+    "Find when a line or circle touches a curve, by setting a discriminant to zero or requiring a repeated root (2025-S2-Q6)."
+   ],
+   "mistakes": [
+    "Using the gradient function without substituting the coordinates of the point, so the tangent obtained is not a straight line (2009-S1-Q2, 2011-S1-Q4).",
+    "Using the gradient of the curve where the gradient of a rod or line is needed (2015-S1-Q4).",
+    "Omitting the chain-rule factor when differentiating a term involving $y$, such as forgetting the $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ on the right-hand side (2022-S2-Q6, 2017-S3-Q7)."
+   ],
+   "step_example": {
+    "id": "2009-S1-Q2",
+    "part": "",
+    "question": "A curve has equation $y^3=x^3+a^3+b^3$, where $a$ and $b$ are positive constants. Show that the tangent to the curve at the point $(-a,b)$ is $b^2y-a^2x=a^3+b^3$.",
+    "working": "The point lies on the curve, since $(-a)^3+a^3+b^3=b^3$.\n\nDifferentiating implicitly, $3y^2\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=3x^2$, so $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{x^2}{y^2}$, which at $(-a,b)$ equals $\\dfrac{a^2}{b^2}$.\n\nThe tangent is therefore $y-b=\\dfrac{a^2}{b^2}(x+a)$.\n\nMultiplying by $b^2$ gives $b^2y-b^3=a^2x+a^3$, which rearranges to $b^2y-a^2x=a^3+b^3$."
+   }
+  },
+  {
+   "slug": "hyperbolic-functions",
+   "name": "Hyperbolic functions",
+   "stage": 2,
+   "area": "pure",
+   "blurb": "$\\sinh$, $\\cosh$ and $\\tanh$: identities, inverses as logarithms, and the integrals they make easy.",
+   "explanation": "$\\cosh x=\\tfrac12(\\mathrm{e}^x+\\mathrm{e}^{-x})$ and $\\sinh x=\\tfrac12(\\mathrm{e}^x-\\mathrm{e}^{-x})$. They satisfy $\\cosh^2x-\\sinh^2x=1$, and most trigonometric identities have a hyperbolic version with a sign change wherever a product of two sines appears.\n\nTheir inverses are logarithms: $\\operatorname{arsinh}x=\\ln\\big(x+\\sqrt{x^2+1}\\big)$ and, for $x\\geqslant1$, $\\operatorname{arcosh}x=\\ln\\big(x+\\sqrt{x^2-1}\\big)$.\n\nThey make some integrals easy: $x=\\sinh u$ removes $\\sqrt{x^2+1}$, and $x=\\cosh u$ removes $\\sqrt{x^2-1}$, just as $x=\\sin u$ removes $\\sqrt{1-x^2}$.",
+   "cues": [
+    "$\\mathrm{e}^x$ and $\\mathrm{e}^{-x}$ appearing together.",
+    "An integrand with $\\sqrt{x^2+a^2}$ or $\\sqrt{x^2-a^2}$.",
+    "An equation in $\\cosh x$ and $\\sinh x$ to solve exactly."
+   ],
+   "example": {
+    "question": "Solve $\\cosh x=2$.",
+    "working": "Multiply $\\mathrm{e}^x+\\mathrm{e}^{-x}=4$ by $\\mathrm{e}^x$: $(\\mathrm{e}^x)^2-4\\mathrm{e}^x+1=0$, so $\\mathrm{e}^x=2\\pm\\sqrt3$.\n\nSince $(2-\\sqrt3)(2+\\sqrt3)=1$, the solutions are $x=\\pm\\ln\\big(2+\\sqrt3\\big)$."
+   },
+   "before": [
+    "substitution"
+   ]
+  },
+  {
+   "slug": "conics-loci",
+   "name": "Conics and loci",
+   "stage": 2,
+   "area": "pure",
+   "blurb": "Circles, parabolas, ellipses and hyperbolas, their tangents, and the locus of a moving point.",
+   "explanation": "The standard forms are the circle $(x-a)^2+(y-b)^2=r^2$, the parabola $y^2=4ax$, the ellipse $\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1$ and the hyperbola $\\dfrac{x^2}{a^2}-\\dfrac{y^2}{b^2}=1$. Completing the square puts an equation into one of them.\n\nA parameter usually makes the algebra easier: $(at^2,2at)$ on the parabola, $(a\\cos\\theta,b\\sin\\theta)$ on the ellipse. Tangents then come from $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$, or from the condition that a line meets the curve at a repeated root.\n\nFor a locus, write the moving point as $(x,y)$ in terms of a parameter, then eliminate the parameter.",
+   "cues": [
+    "A tangent or normal to a curve with a quadratic equation.",
+    "‘Find the locus of’ a midpoint, a foot of a perpendicular or an intersection.",
+    "A line that touches a curve: a repeated root."
+   ],
+   "example": {
+    "question": "Find the tangent to $y^2=4ax$ at the point $(at^2,2at)$.",
+    "working": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{2a}{2at}=\\dfrac1t$, so the tangent is $y-2at=\\dfrac1t\\big(x-at^2\\big)$.\n\nMultiplying by $t$: $ty=x+at^2$."
+   },
+   "before": [
+    "completing-square",
+    "implicit-parametric"
+   ]
   },
   {
    "slug": "reduction-formulae",
@@ -317,7 +644,22 @@
    },
    "before": [
     "integration-by-parts"
-   ]
+   ],
+   "step": [
+    "Derive a recurrence for $I_n$ in terms of $I_{n-1}$ by integration by parts or a substitution, then use it to find a closed form for integer $n$ (2013-S2-Q2).",
+    "Combine $I_{n+1}$ and $I_n$ into a single integrand, which gives a reduction that steps up from a known value such as $I_0$ (2013-S3-Q1).",
+    "Use a recurrence to bound a sequence of integrals or find its limit, rather than finding a closed form (2021-S2-Q8, 2009-S3-Q8)."
+   ],
+   "mistakes": [
+    "Splitting the integrand unnecessarily before integrating by parts, which makes the resulting integral harder (2009-S3-Q8).",
+    "Forgetting to substitute the limits after a substitution or integration (2016-S3-Q1)."
+   ],
+   "step_example": {
+    "id": "2013-S2-Q2",
+    "part": "(i)",
+    "question": "For $n\\geqslant0$, let $I_n=\\int_0^1x^n(1-x)^n\\,\\mathrm{d}x$. For $n\\geqslant1$, show that $2\\int_0^1x^{n-1}(1-x)^n\\,\\mathrm{d}x=I_{n-1}$, and hence that $I_n=\\dfrac{n}{2(2n+1)}I_{n-1}$.",
+    "working": "Substituting $x=1-u$ turns $\\int_0^1x^{n-1}(1-x)^n\\,\\mathrm{d}x$ into $\\int_0^1x^n(1-x)^{n-1}\\,\\mathrm{d}x$, so $2\\int_0^1x^{n-1}(1-x)^n\\,\\mathrm{d}x=\\int_0^1x^{n-1}(1-x)^{n-1}\\left[(1-x)+x\\right]\\mathrm{d}x=I_{n-1}$.\n\nIntegrating $I_n$ by parts, the boundary term vanishes for $n\\geqslant1$, so $I_n=\\dfrac{n}{n+1}\\int_0^1x^{n-1}(1-x)^{n+1}\\,\\mathrm{d}x$.\n\nWriting $(1-x)^{n+1}=(1-x)^n-x(1-x)^n$ gives $\\int_0^1x^{n-1}(1-x)^{n+1}\\,\\mathrm{d}x=\\tfrac12I_{n-1}-I_n$.\n\nSubstituting, $I_n=\\dfrac{n}{n+1}\\left(\\tfrac12I_{n-1}-I_n\\right)$, and rearranging gives $I_n=\\dfrac{n}{2(2n+1)}I_{n-1}$."
+   }
   },
   {
    "slug": "first-order-de",
@@ -338,7 +680,24 @@
    "before": [
     "substitution",
     "integration-by-parts"
-   ]
+   ],
+   "step": [
+    "Separate variables, or use a substitution such as $y=vx$ for a homogeneous equation, then fix the constant from an initial condition (2012-S1-Q8, 2014-S2-Q5).",
+    "Solve a linear equation with an integrating factor, sometimes after treating $x$ as a function of $p=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$ (2008-S3-Q6).",
+    "Model a physical situation, such as a tank filling or a train against resistance, by writing an equation for a rate and solving it (2011-S1-Q7, 2009-S2-Q11).",
+    "Find stationary points from the differential equation directly by setting $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=0$, without solving it (2019-S2-Q6)."
+   ],
+   "mistakes": [
+    "Dropping the arbitrary constant or the modulus when integrating, which leads to wrong final answers (2018-S2-Q8, 2021-S2-Q5).",
+    "Assuming a quantity falls to a limiting value when it actually rises to it, which gives the wrong differential equation (2011-S1-Q7).",
+    "Omitting to check the initial condition when verifying a solution (2020-S2-Q2)."
+   ],
+   "step_example": {
+    "id": "2008-S3-Q6",
+    "part": "(i)",
+    "question": "$p$ denotes $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$. Given that $y=p^2+2xp$, show that $\\dfrac{\\mathrm{d}x}{\\mathrm{d}p}=-2-\\dfrac{2x}{p}$. Hence show that $x=-\\tfrac23p+Ap^{-2}$, where $A$ is an arbitrary constant.",
+    "working": "Differentiate $y=p^2+2xp$ with respect to $x$, using $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=p$: $p=2p\\dfrac{\\mathrm{d}p}{\\mathrm{d}x}+2p+2x\\dfrac{\\mathrm{d}p}{\\mathrm{d}x}$, so $-p=(2p+2x)\\dfrac{\\mathrm{d}p}{\\mathrm{d}x}$.\n\nTaking reciprocals (for $p\\neq0$) gives $\\dfrac{\\mathrm{d}x}{\\mathrm{d}p}=-2-\\dfrac{2x}{p}$, that is, $\\dfrac{\\mathrm{d}x}{\\mathrm{d}p}+\\dfrac{2}{p}x=-2$.\n\nThe integrating factor is $\\mathrm{e}^{\\int 2/p\\,\\mathrm{d}p}=p^2$, so $\\dfrac{\\mathrm{d}}{\\mathrm{d}p}\\left(p^2x\\right)=-2p^2$.\n\nIntegrating gives $p^2x=-\\tfrac23p^3+A$, so $x=-\\tfrac23p+Ap^{-2}$."
+   }
   },
   {
    "slug": "binomial-series",
@@ -358,6 +717,43 @@
    },
    "before": [
     "geometric-series"
+   ],
+   "step": [
+    "Expand a rational function as a binomial or power series, then read off a coefficient or sum a series of coefficients (2011-S1-Q6, 2012-S2-Q1).",
+    "Obtain identities for sums of binomial coefficients by substituting a value into $(1+x)^n$, then differentiating or integrating to bring in weights such as $k$ or $\\tfrac{1}{k+1}$ (2010-S1-Q5).",
+    "Sum an infinite series by splitting its terms with partial fractions, then using the series for $\\mathrm{e}^x$ or $\\ln(1+x)$ (2012-S3-Q4, 2024-S2-Q2).",
+    "Find a Maclaurin series by integrating or differentiating a known expansion, then evaluate it at a point to find a sum (2013-S3-Q2)."
+   ],
+   "mistakes": [
+    "Forgetting the sign in the general term when expanding a negative power such as $(1-x)^{-3}$, or missing the special cases $r=0$ and $r=1$ (2011-S1-Q6).",
+    "Indexing the $(k+1)$th term of a binomial expansion as the term in $x^{k+1}$ instead of $x^k$ (2019-S2-Q12).",
+    "Forgetting the constant of integration when integrating a series term by term (2010-S1-Q5, 2018-S2-Q5)."
+   ],
+   "step_example": {
+    "id": "2010-S1-Q5",
+    "part": "(ii)",
+    "question": "By considering the expansion of $(1+x)^n$ where $n$ is a positive integer, or otherwise, show that $\\binom n1+2\\binom n2+3\\binom n3+\\cdots+n\\binom nn=n2^{n-1}$.",
+    "working": "Expand $(1+x)^n=\\sum_{k=0}^{n}\\binom nk x^k$ for all real $x$, then differentiate both sides with respect to $x$: $n(1+x)^{n-1}=\\sum_{k=1}^{n}k\\binom nk x^{k-1}$.\n\nPut $x=1$. The left side is $n\\cdot2^{n-1}$ and the right side is $\\binom n1+2\\binom n2+\\cdots+n\\binom nn$, so $\\binom n1+2\\binom n2+\\cdots+n\\binom nn=n2^{n-1}$."
+   }
+  },
+  {
+   "slug": "limits-approximations",
+   "name": "Limits and approximations",
+   "stage": 2,
+   "area": "pure",
+   "blurb": "Standard limits, small-angle and series approximations, and what happens for large $n$.",
+   "explanation": "Near $x=0$: $\\sin x\\approx x$, $\\cos x\\approx1-\\tfrac12x^2$, $\\tan x\\approx x$, $\\mathrm{e}^x\\approx1+x$ and $\\ln(1+x)\\approx x$. Each is the start of a series, and the next term tells you the size of the error.\n\nFor large $n$, compare growth: any power of $\\ln n$ is eventually smaller than any power of $n$, which is smaller than $\\mathrm{e}^n$. Divide top and bottom by the largest term to find a limit.\n\nA standard limit worth knowing: $\\Big(1+\\dfrac xn\\Big)^n\\to\\mathrm{e}^x$ as $n\\to\\infty$.",
+   "cues": [
+    "‘Show that, for small $x$, ... $\\approx$ ...’.",
+    "‘What happens as $n\\to\\infty$?’ or a limit of a ratio.",
+    "An approximate value to find without a calculator."
+   ],
+   "example": {
+    "question": "Find the limit of $\\dfrac{1-\\cos x}{x^2}$ as $x\\to0$.",
+    "working": "Using $\\cos x=1-\\tfrac12x^2+O(x^4)$, the expression is $\\dfrac{\\tfrac12x^2+O(x^4)}{x^2}=\\tfrac12+O(x^2)$.\n\nSo the limit is $\\tfrac12$."
+   },
+   "before": [
+    "binomial-series"
    ]
   },
   {
@@ -376,7 +772,45 @@
     "question": "Find the angle between $\\mathbf a=(1,2,2)$ and $\\mathbf b=(2,-1,2)$.",
     "working": "$\\mathbf a\\cdot\\mathbf b=2-2+4=4$ and $|\\mathbf a|=|\\mathbf b|=3$, so $\\cos\\theta=\\frac49$ and $\\theta\\approx63.6^\\circ$."
    },
-   "before": []
+   "before": [],
+   "step": [
+    "Find where two lines meet by equating their position vectors and comparing coefficients of two non-parallel vectors (2016-S1-Q6).",
+    "Use position vectors of points that divide a segment in a given ratio, then find where the lines joining them meet in a triangle (2014-S1-Q7).",
+    "Show that lines are perpendicular, or find an angle, with the scalar product in three dimensions, often using unit vectors or a regular solid (2019-S2-Q7).",
+    "Describe motion by a vector-valued position and test the angle between velocity and displacement, or whether acceleration is perpendicular to displacement (2010-S1-Q10)."
+   ],
+   "mistakes": [
+    "Writing incorrect position vectors for points defined by a ratio or an intersection, which stops the working at the opening lines.",
+    "Mixing vectors and scalars, such as dividing one vector by another or adding a vector to a scalar.",
+    "Treating a length such as $CQ$ as a vector, or using the product symbol inconsistently for scalar multiplication, scalar product and vector product.",
+    "Failing to see which lines are parallel to the given vectors."
+   ],
+   "step_example": {
+    "id": "2009-S2-Q8",
+    "part": "",
+    "question": "The non-collinear points $A$, $B$, $C$ have position vectors $\\mathbf a$, $\\mathbf b$, $\\mathbf c$. Points $P$ and $Q$ have position vectors $\\lambda\\mathbf a+(1-\\lambda)\\mathbf b$ and $\\frac1\\lambda\\mathbf a+\\bigl(1-\\frac1\\lambda\\bigr)\\mathbf c$, where $0<\\lambda<1$. Show that, for every $\\lambda$, the line $PQ$ passes through the fixed point $D$ with position vector $-\\mathbf a+\\mathbf b+\\mathbf c$.",
+    "working": "Points of the line $PQ$ have position vectors $s\\mathbf p+(1-s)\\mathbf q$. Take $s=\\dfrac{1}{1-\\lambda}$, so that $1-s=-\\dfrac{\\lambda}{1-\\lambda}$.\n\nThen $s\\mathbf p+(1-s)\\mathbf q=\\dfrac{1}{1-\\lambda}\\Bigl[\\lambda\\mathbf a+(1-\\lambda)\\mathbf b-\\mathbf a-(\\lambda-1)\\mathbf c\\Bigr]=-\\mathbf a+\\mathbf b+\\mathbf c$.\n\nThe choice of $s$ is forced by the coefficient of $\\mathbf b$, which needs $s(1-\\lambda)=1$. The coefficients of $\\mathbf a$ and $\\mathbf c$ then agree automatically.\n\nThe position vector $-\\mathbf a+\\mathbf b+\\mathbf c$ does not involve $\\lambda$, so $PQ$ passes through $D$ for every $\\lambda$ in $(0,1)$."
+   }
+  },
+  {
+   "slug": "matrices",
+   "name": "Matrices and transformations",
+   "stage": 2,
+   "area": "pure",
+   "blurb": "Matrices as transformations: invariant lines and points, determinants and powers.",
+   "explanation": "A $2\\times2$ matrix is a linear transformation of the plane: its columns are the images of $(1,0)$ and $(0,1)$. The determinant is the factor by which areas are multiplied, negative when orientation is reversed.\n\nA line through the origin is invariant when every point on it is mapped to a point on it. For $y=mx$, the image of $(1,m)$ must again satisfy $y=mx$, which gives an equation for $m$.\n\nProducts of matrices are transformations done one after another, the right-hand one first. Powers $M^n$ are often found by spotting a pattern and proving it by induction.",
+   "cues": [
+    "Rotations, reflections, enlargements or shears given as matrices.",
+    "Points or lines that are unchanged by a transformation.",
+    "$M^n$ for a general $n$."
+   ],
+   "example": {
+    "question": "Find the invariant lines through the origin of $M=\\begin{pmatrix}3&1\\\\2&2\\end{pmatrix}$.",
+    "working": "The image of $(1,m)$ is $(3+m,\\,2+2m)$, which lies on $y=mx$ when $2+2m=m(3+m)$, that is $m^2+m-2=0$.\n\nSo $m=1$ or $m=-2$: the lines $y=x$ and $y=-2x$."
+   },
+   "before": [
+    "vectors"
+   ]
   },
   {
    "slug": "moments",
@@ -396,7 +830,25 @@
    },
    "before": [
     "forces-friction"
-   ]
+   ],
+   "step": [
+    "Find an unknown reaction or angle by taking moments about the point where the other unknown forces act, then resolving to eliminate the rest (2010-S2-Q11).",
+    "Locate a centre of mass by summing the moments of simple pieces, then use it in an equilibrium condition (2009-S2-Q9).",
+    "Decide whether a body topples or slides first by finding where the reaction acts at the point of toppling and comparing the friction needed with its limit (2019-S1-Q9).",
+    "Find a range for a coefficient of friction from limiting equilibrium, checking the direction of the inequality in each case (2016-S2-Q10)."
+   ],
+   "mistakes": [
+    "Misjudging the perpendicular distance from a force to the pivot, for instance using $\\cos\\alpha$ where $\\sin\\alpha$ is needed.",
+    "Using limiting friction $\\mu R$ throughout, when it applies only if the body is in limiting equilibrium (2014-S2-Q9).",
+    "Placing friction in the wrong direction, such as assuming it pulls backwards when the motion is driven forwards (2018-S2-Q11).",
+    "Using the equilateral triangle formula for the centre of mass of an isosceles triangle (2016-S2-Q10)."
+   ],
+   "step_example": {
+    "id": "2010-S2-Q11",
+    "part": "",
+    "question": "A uniform rod $AB$ of length $4L$ and weight $W$ is inclined at angle $\\theta$ to the horizontal, with end $A$ resting on a fixed support. It is held in equilibrium by a string attached at $C$, where $AC=3L$; the reaction at $A$ makes angle $\\alpha$ with $AC$ and the string makes angle $\\beta$ with $CA$. Show that $\\cot\\alpha=3\\tan\\theta+2\\cot\\beta$.",
+    "working": "Moments about $A$: only the components perpendicular to the rod have a moment, so $T\\sin\\beta\\cdot3L=W\\cos\\theta\\cdot2L$, giving $T\\sin\\beta=\\tfrac23W\\cos\\theta$.\n\nResolving perpendicular to the rod: $R\\sin\\alpha+T\\sin\\beta=W\\cos\\theta$, so $R\\sin\\alpha=\\tfrac13W\\cos\\theta$.\n\nResolving along the rod: $R\\cos\\alpha=T\\cos\\beta+W\\sin\\theta=\\tfrac23W\\cos\\theta\\cot\\beta+W\\sin\\theta$.\n\nDividing the last two results gives $\\cot\\alpha=\\dfrac{\\tfrac23W\\cos\\theta\\cot\\beta+W\\sin\\theta}{\\tfrac13W\\cos\\theta}=2\\cot\\beta+3\\tan\\theta$."
+   }
   },
   {
    "slug": "momentum-collisions",
@@ -414,7 +866,25 @@
     "question": "A particle of mass $2$ moving at $3$ m/s hits a particle of mass $1$ at rest, with $e=\\tfrac12$. Find the speeds afterwards.",
     "working": "Momentum: $6=2v_A+v_B$. Restitution: $v_B-v_A=\\tfrac12\\cdot3$. So $6=3v_A+1.5$, giving $v_A=1.5$ and $v_B=3$ m/s. (Kinetic energy falls from $9$ to $6.75$ J.)"
    },
-   "before": []
+   "before": [],
+   "step": [
+    "Find both velocities after a direct collision by solving conservation of momentum and the restitution equation together, with signs fixed by a labelled diagram (2011-S2-Q9).",
+    "Track a sequence of impacts with a wall or between particles, writing the speeds after each round as a recurrence or geometric sequence (2017-S1-Q10).",
+    "Use the signs of the velocities after an impact to show that a particle moves upwards, or to decide when a string becomes taut again (2011-S1-Q10, 2025-S2-Q9).",
+    "In an oblique impact, apply restitution to the speeds along the line of contact, not to the total or horizontal speeds (2024-S3-Q9)."
+   ],
+   "mistakes": [
+    "Using the law of restitution upside down, as speed of approach over speed of separation (2009-S1-Q11).",
+    "Writing the loss of kinetic energy as $\\tfrac12m(u-p)^2$ instead of $\\tfrac12m(u^2-p^2)$ (2009-S1-Q11).",
+    "Applying restitution to total or horizontal speeds in an oblique impact, rather than to the speeds along the line of contact (2024-S3-Q9).",
+    "Assuming two particles have equal kinetic energy at collision, which holds only when their masses are equal (2011-S1-Q10)."
+   ],
+   "step_example": {
+    "id": "2011-S2-Q9",
+    "part": "",
+    "question": "Particles $A$ (mass $2m$, speed $2u$) and $B$ (mass $m$, speed $u$) move towards each other in a straight line on a smooth horizontal plane and collide directly, with coefficient of restitution $e$, where $0<e\\leqslant1$. Find the speeds of $A$ and $B$ after the collision.",
+    "working": "Take the direction of $A$’s initial motion as positive, so before the collision $A$ has velocity $2u$ and $B$ has velocity $-u$. Let their velocities after the collision be $v_A$ and $v_B$.\n\nConservation of momentum: $2m(2u)+m(-u)=2mv_A+mv_B$, so $2v_A+v_B=3u$.\n\nRestitution: $v_B-v_A=e\\bigl(2u-(-u)\\bigr)=3eu$.\n\nSubtracting the second equation from the first gives $3v_A=3(1-e)u$, so $v_A=(1-e)u$ and $v_B=(1+2e)u$."
+   }
   },
   {
    "slug": "energy-work",
@@ -434,6 +904,45 @@
    },
    "before": [
     "forces-friction"
+   ],
+   "step": [
+    "Find the speed at a point on a smooth curved surface by energy, then use it with the normal reaction to find when contact is lost (2019-S3-Q9).",
+    "Include elastic strings and springs by adding $\\frac{\\lambda x^2}{2l}$ to the energy equation, with the correct sign for each potential energy (2022-S3-Q10).",
+    "For a wheel or rotating body, add rotational kinetic energy and the work done against a constant resisting couple over the turns (2008-S3-Q11).",
+    "Use energy for a rolling hoop with attached particles, where the particles’ speeds come from the angle turned (2008-S1-Q9)."
+   ],
+   "mistakes": [
+    "Forgetting the kinetic energy of a body that is free to move, such as a hemisphere on a smooth table (2019-S3-Q9).",
+    "Getting the signs of potential energies wrong, or not fixing a zero level for potential energy (2022-S3-Q10, 2018-S3-Q10).",
+    "Assuming connected particles have equal speeds, or that elastic energy is zero, without showing either (2017-S3-Q9).",
+    "Dropping the gravitational potential energy, or evaluating the elastic potential energy incorrectly, in the final energy equation (2013-S3-Q11)."
+   ],
+   "step_example": {
+    "id": "2008-S3-Q11",
+    "part": "",
+    "question": "A wheel of radius $r$ and moment of inertia $I$ has a light string wound round it, with a particle of mass $m$ hanging from the free end. After $n_1$ revolutions the string detaches, the wheel has angular speed $\\omega_0$, and it turns through $n_2$ further revolutions in time $T$ against a constant resisting couple $G$ before stopping. Show that $I=\\dfrac{mgrn_1T^2-4\\pi mr^2n_2^2}{4\\pi n_2(n_1+n_2)}$.",
+    "working": "After detachment the angular deceleration is constant, so the average angular speed over time $T$ is $\\tfrac12\\omega_0$. Hence $\\tfrac12\\omega_0T=2\\pi n_2$, giving $\\omega_0=\\dfrac{4\\pi n_2}{T}$.\n\nThe kinetic energy $\\tfrac12I\\omega_0^2$ is removed by the couple $G$ working through $2\\pi n_2$, so $\\tfrac12I\\omega_0^2=2\\pi n_2G$.\n\nBefore detachment the particle descends $2\\pi rn_1$, so energy gives $mg\\cdot2\\pi rn_1=\\tfrac12I\\omega_0^2+\\tfrac12m(r\\omega_0)^2+2\\pi n_1G$. Substituting $2\\pi n_1G=\\dfrac{n_1}{2n_2}I\\omega_0^2$ and multiplying by $2n_2$ gives $4\\pi mgrn_1n_2=\\omega_0^2\\bigl[I(n_1+n_2)+mr^2n_2\\bigr]$.\n\nPutting $\\omega_0^2=\\dfrac{16\\pi^2n_2^2}{T^2}$ and rearranging gives the result."
+   }
+  },
+  {
+   "slug": "circular-motion-shm",
+   "name": "Circular motion and SHM",
+   "stage": 2,
+   "area": "mechanics",
+   "blurb": "Motion in a circle, vertical circles, and simple harmonic motion.",
+   "explanation": "A particle moving in a circle of radius $r$ with speed $v$ has an acceleration $\\dfrac{v^2}r$ towards the centre, whatever else it is doing. Resolve forces towards the centre and set the total equal to $\\dfrac{mv^2}r$.\n\nIn a vertical circle, the speed changes, so use energy for the speed and the radial equation for the tension or reaction. A string goes slack, or a particle leaves a surface, when the tension or reaction reaches zero.\n\nSimple harmonic motion is $\\ddot x=-\\omega^2x$: it has period $\\dfrac{2\\pi}\\omega$ and $v^2=\\omega^2(a^2-x^2)$ for amplitude $a$. For small oscillations, approximate the equation of motion until it has this form.",
+   "cues": [
+    "A particle on a string, or on the inside or outside of a sphere.",
+    "‘Show that the particle performs simple harmonic motion’ or ‘small oscillations’.",
+    "When does a string go slack, or a particle leave a surface?"
+   ],
+   "example": {
+    "question": "A particle hangs on a light string of length $l$ and is given a horizontal speed $u$. Find the least $u$ for which it completes a vertical circle.",
+    "working": "By energy, its speed at the top satisfies $v^2=u^2-4gl$. There, $T+mg=\\dfrac{mv^2}l$, and the string stays taut if $T\\geqslant0$, so $v^2\\geqslant gl$.\n\nSo $u^2\\geqslant5gl$, and the least speed is $\\sqrt{5gl}$."
+   },
+   "before": [
+    "energy-work",
+    "second-order-de"
    ]
   },
   {
@@ -455,15 +964,54 @@
    "before": [
     "distributions"
    ],
-   "alternatives": []
+   "alternatives": [],
+   "step": [
+    "Find a probability by splitting into cases on the first event, such as a first toss or a first switch, and weighting each case by its probability (2020-S2-Q11).",
+    "Reverse a condition with Bayes’ theorem, for instance finding the probability that a particular switch was pressed given that the light is on (2012-S2-Q12).",
+    "Integrate a probability density over time windows to get probabilities, then form a conditional probability from them (2012-S1-Q12).",
+    "Derive a density from a hazard function, and check both directions of an if and only if result (2014-S2-Q12)."
+   ],
+   "mistakes": [
+    "Adding the conditional probabilities given each first outcome, rather than weighting each by the probability of that outcome (2020-S2-Q11).",
+    "Forgetting one of the possible first outcomes, such as a game that can start with heads or with tails (2020-S2-Q11).",
+    "Using a density value as a probability, when probabilities come from integrating the density over an interval (2012-S1-Q12).",
+    "Using the wrong events in the numerator or denominator of a conditional probability (2012-S1-Q12)."
+   ],
+   "step_example": {
+    "id": "2012-S2-Q12",
+    "part": "(i)",
+    "question": "The hallway switches are either all on, with probability $p$, or all off, with probability $1-p$. Each of the four kitchen switches is on with probability $\\tfrac12$, independently. A guest presses one hallway switch and one kitchen switch at random, and the pool light is on only when both pool switches are on. Show that the probability the guest pressed the hallway pool switch, given that the light is on, is $\\dfrac{1-p}{1+2p}$.",
+    "working": "Pressing a switch changes its state. Let $H$ and $K$ be the pool switches in the hallway and kitchen. The guest presses $H$ with probability $\\tfrac14$. If $H$ is pressed it ends on only if it started off, probability $1-p$; if not pressed it ends on only if it started on, probability $p$.\n\n$K$ ends on with probability $\\tfrac12$ whether or not it is pressed, independently of the hallway. So $\\mathrm P(\\text{light on})=\\tfrac12\\bigl(\\tfrac14(1-p)+\\tfrac34p\\bigr)=\\dfrac{1+2p}{8}$.\n\n$\\mathrm P(H\\text{ pressed and light on})=\\tfrac14(1-p)\\cdot\\tfrac12=\\dfrac{1-p}{8}$.\n\nDividing, $\\mathrm P(H\\text{ pressed}\\mid\\text{light on})=\\dfrac{(1-p)/8}{(1+2p)/8}=\\dfrac{1-p}{1+2p}$."
+   }
+  },
+  {
+   "slug": "variance-covariance",
+   "name": "Variance and covariance",
+   "stage": 2,
+   "area": "probability",
+   "blurb": "Variance of sums, covariance, and independence.",
+   "explanation": "$\\mathrm{Var}(X)=\\mathrm{E}(X^2)-\\big(\\mathrm{E}(X)\\big)^2$, and $\\mathrm{Var}(aX+b)=a^2\\,\\mathrm{Var}(X)$.\n\nFor a sum, $\\mathrm{Var}(X+Y)=\\mathrm{Var}(X)+\\mathrm{Var}(Y)+2\\,\\mathrm{Cov}(X,Y)$, where $\\mathrm{Cov}(X,Y)=\\mathrm{E}(XY)-\\mathrm{E}(X)\\mathrm{E}(Y)$. If $X$ and $Y$ are independent the covariance is zero, but zero covariance does not imply independence.\n\nFor a count written as a sum of indicators, the variance needs the covariances of each pair, which come from the probability that two events both happen.",
+   "cues": [
+    "The variance of a total, or of a count made of many parts.",
+    "‘Are $X$ and $Y$ independent?’",
+    "$\\mathrm{E}(X^2)$ or $\\mathrm{E}(XY)$ to compute."
+   ],
+   "example": {
+    "question": "$X$ takes the values $-1$, $0$ and $1$, each with probability $\\tfrac13$, and $Y=X^2$. Find $\\mathrm{Cov}(X,Y)$. Are $X$ and $Y$ independent?",
+    "working": "$\\mathrm{Cov}(X,Y)=\\mathrm{E}(X^3)-\\mathrm{E}(X)\\mathrm{E}(X^2)=0-0\\cdot\\tfrac23=0$.\n\nBut $\\mathrm{P}(X=0,\\,Y=1)=0\\neq\\mathrm{P}(X=0)\\,\\mathrm{P}(Y=1)=\\tfrac29$, so they are not independent."
+   },
+   "before": [
+    "distributions",
+    "expectation-indicators"
+   ]
   },
   {
    "slug": "inequalities",
    "name": "Inequalities without calculus",
    "stage": 3,
    "area": "pure",
-   "blurb": "AM-GM, sums of squares, Cauchy-Schwarz and the triangle inequality.",
-   "explanation": "A square is never negative, and that alone proves a great deal: $(a-b)^2\\geqslant0$ gives $a^2+b^2\\geqslant2ab$, and so $x+\\frac1x\\geqslant2$ for $x>0$. The AM-GM inequality, $\\frac{a+b}{2}\\geqslant\\sqrt{ab}$ for $a,b\\geqslant0$ (and its versions for more numbers), the Cauchy-Schwarz inequality and the triangle inequality $|a+b|\\leqslant|a|+|b|$ are the usual tools. Always say when equality holds: it tells you the bound is the best possible.",
+   "blurb": "Sums of squares, AM-GM, Cauchy–Schwarz, the triangle inequality and rearrangement.",
+   "explanation": "A square is never negative, and nearly every inequality in STEP comes back to that fact. The named inequalities below are all ways of using it efficiently: each one turns a hard comparison into a standard one.\n\nChoose the tool by the shape of the expression: a sum and a product of the same quantities suggests AM-GM; a sum of products, or a sum of fractions, suggests Cauchy–Schwarz; a modulus of a sum suggests the triangle inequality; two lists in the same order suggest rearrangement.\n\nAlways find when equality holds. It tells you which tool will work (the tool must be exact at that point), and it shows that the bound you have proved is the best possible.",
    "cues": [
     "‘Show that ... $\\geqslant$ ...’ for all positive (or real) values.",
     "A sum and a product of the same quantities.",
@@ -485,7 +1033,67 @@
      "question": "2019-S1-Q1",
      "how": "for the least area in (i), $A=\\tfrac12(1+k\\cot\\theta)(k+\\tan\\theta)=k+\\tfrac12\\big(\\tan\\theta+k^2\\cot\\theta\\big)$, and by AM-GM $\\tan\\theta+k^2\\cot\\theta\\geqslant2\\sqrt{k^2}=2k$. So $A\\geqslant2k$, with equality when $\\tan\\theta=k$."
     }
-   ]
+   ],
+   "sections": [
+    {
+     "title": "Squares and sums of squares",
+     "text": "Write the difference of the two sides as a sum of squares. From $(a-b)^2\\geqslant0$ comes $a^2+b^2\\geqslant2ab$, and so $x+\\dfrac1x\\geqslant2$ for $x>0$.\n\nCompleting the square does the same job for a quadratic in one variable; for several variables, look for a symmetric way of splitting the difference into squares.",
+     "example": {
+      "question": "Show that $a^2+b^2+c^2\\geqslant ab+bc+ca$ for all real $a,b,c$.",
+      "working": "Twice the difference is $2a^2+2b^2+2c^2-2ab-2bc-2ca=(a-b)^2+(b-c)^2+(c-a)^2\\geqslant0$.\n\nEquality holds exactly when $a=b=c$."
+     }
+    },
+    {
+     "title": "AM-GM",
+     "text": "For non-negative $a_1,\\dots,a_n$, $\\dfrac{a_1+\\dots+a_n}{n}\\geqslant\\sqrt[n]{a_1a_2\\cdots a_n}$, with equality exactly when all the $a_i$ are equal. The numbers must be non-negative: $(-1)+(-1)<2\\sqrt{(-1)(-1)}$.\n\nTo find a least value, split the terms so that their product is constant and they can all be equal at once. There is a weighted version: if $w_1+\\dots+w_n=1$ with each $w_i>0$, then $w_1a_1+\\dots+w_na_n\\geqslant a_1^{w_1}\\cdots a_n^{w_n}$.\n\nFor two positive numbers the means come in a chain: $\\sqrt{\\dfrac{a^2+b^2}{2}}\\geqslant\\dfrac{a+b}{2}\\geqslant\\sqrt{ab}\\geqslant\\dfrac{2}{\\frac1a+\\frac1b}$, with equality throughout when $a=b$.",
+     "example": {
+      "question": "Find the least value of $x^2+\\dfrac2x$ for $x>0$.",
+      "working": "Split $\\dfrac2x$ into two equal terms so that the product is constant: $x^2+\\dfrac1x+\\dfrac1x\\geqslant3\\sqrt[3]{x^2\\cdot\\dfrac1x\\cdot\\dfrac1x}=3$.\n\nEquality needs $x^2=\\dfrac1x$, that is $x=1$, which is allowed, so the least value is $3$."
+     }
+    },
+    {
+     "title": "Cauchy–Schwarz",
+     "text": "For real numbers, $\\big(a_1b_1+\\dots+a_nb_n\\big)^2\\leqslant\\big(a_1^2+\\dots+a_n^2\\big)\\big(b_1^2+\\dots+b_n^2\\big)$, with equality exactly when the two lists are proportional. One proof: the quadratic $\\sum(a_it+b_i)^2$ in $t$ is never negative, so its discriminant is at most zero.\n\nThe same argument gives the integral version, $\\Big(\\displaystyle\\int_a^b fg\\,\\mathrm{d}x\\Big)^2\\leqslant\\displaystyle\\int_a^b f^2\\,\\mathrm{d}x\\int_a^b g^2\\,\\mathrm{d}x$, which STEP often asks for by name.\n\nA useful form for sums of fractions: for positive $y_i$, $\\dfrac{x_1^2}{y_1}+\\dots+\\dfrac{x_n^2}{y_n}\\geqslant\\dfrac{(x_1+\\dots+x_n)^2}{y_1+\\dots+y_n}$.",
+     "example": {
+      "question": "Positive numbers $a,b,c$ have $a+b+c=1$. Show that $\\dfrac1a+\\dfrac1b+\\dfrac1c\\geqslant9$.",
+      "working": "By the fractions form with each $x_i=1$: $\\dfrac{1^2}a+\\dfrac{1^2}b+\\dfrac{1^2}c\\geqslant\\dfrac{(1+1+1)^2}{a+b+c}=9$.\n\nEquality holds when $a=b=c=\\tfrac13$."
+     }
+    },
+    {
+     "title": "The triangle inequality",
+     "text": "For real numbers, vectors or complex numbers, $|a+b|\\leqslant|a|+|b|$: one side of a triangle is no longer than the other two together. Equality holds when $a$ and $b$ point the same way.\n\nThe reverse form, $\\big||a|-|b|\\big|\\leqslant|a-b|$, gives lower bounds, and it is the one that is easy to forget.",
+     "example": {
+      "question": "Show that $3\\leqslant|z^2-1|\\leqslant5$ when $|z|=2$.",
+      "working": "Upper bound: $|z^2-1|\\leqslant|z^2|+1=5$, with equality at $z=2\\mathrm{i}$. Lower bound: $|z^2-1|\\geqslant|z^2|-1=3$, with equality at $z=2$."
+     }
+    },
+    {
+     "title": "Rearrangement and Chebyshev",
+     "text": "If $a_1\\leqslant\\dots\\leqslant a_n$ and $b_1\\leqslant\\dots\\leqslant b_n$, then $a_1b_1+\\dots+a_nb_n$ is the largest of all the sums made by pairing the $a$s with the $b$s in some order, and pairing them in opposite orders gives the smallest.\n\nA consequence (Chebyshev): for two lists in the same order, the average of the products is at least the product of the averages. With just two terms, both say that $(a_1-a_2)(b_1-b_2)\\geqslant0$.",
+     "example": {
+      "question": "Show that $a^3+b^3\\geqslant a^2b+ab^2$ for positive $a,b$.",
+      "working": "The lists $a,b$ and $a^2,b^2$ are in the same order, so $(a^2-b^2)(a-b)\\geqslant0$.\n\nExpanding, $a^3-a^2b-ab^2+b^3\\geqslant0$, with equality when $a=b$."
+     }
+    }
+   ],
+   "step": [
+    "Bound an expression below by writing it as a sum of squares plus a non-negative term, which also gives the equality case (2010-S3-Q1).",
+    "Prove an inequality with a monotonic function, differentiating the difference and checking the value at the starting point (2011-S2-Q3).",
+    "Apply the Schwarz inequality to a pair of integrals, where the right choice of functions is what makes the bound work (2017-S2-Q4).",
+    "Use concavity, defined by chords, to compare a function at three values, checking that the chosen values lie in the stated interval (2018-S2-Q2)."
+   ],
+   "mistakes": [
+    "Using AM-GM on numbers that may be negative.",
+    "Multiplying or dividing inequalities without checking the sign of the factor, which may be negative or zero (2008-S1-Q3).",
+    "Squaring an inequality without first checking that both sides are non-negative (2021-S3-Q8).",
+    "Claiming a bound is best possible because the function is always at least a value, without showing equality for some $x$ (2008-S1-Q5)."
+   ],
+   "step_example": {
+    "id": "2010-S3-Q1",
+    "part": "(iii)",
+    "question": "The numbers $A$ and $B$ are the mean and variance of $x_1,\\dots,x_n$, and $C$ and $D$ are the mean and variance of $x_1,\\dots,x_{n+1}$, where $x_{n+1}$ is an extra value. Express $D$ in terms of $B$, $A$, $x_{n+1}$ and $n$, and hence show that $(n+1)D\\geqslant nB$ for all values of $x_{n+1}$.",
+    "working": "From part (ii), $\\sum_{k=1}^{n}x_k^2=n(B+A^2)$. Applying the same identity to the $n+1$ numbers, with $x=x_{n+1}$ and $C=\\dfrac{nA+x}{n+1}$, this gives $D=\\dfrac{n(B+A^2)+x^2}{n+1}-\\dfrac{(nA+x)^2}{(n+1)^2}$.\n\nMultiplying by $(n+1)^2$ and expanding gives $(n+1)^2D=n(n+1)B+n(x-A)^2$.\n\nHence $(n+1)D=nB+\\dfrac{n(x_{n+1}-A)^2}{n+1}$.\n\nSince a square is never negative, the last term is non-negative, so $(n+1)D\\geqslant nB$ for every $x_{n+1}$."
+   }
   },
   {
    "slug": "monotonic-bounding",
@@ -509,6 +1117,45 @@
      "question": "2017-S2-Q6",
      "how": "for (i), compare the sum with an integral. As $\\frac{1}{\\sqrt x}$ decreases, $\\frac{1}{\\sqrt r}\\leqslant\\int_{r-1}^{r}\\frac{\\mathrm{d}x}{\\sqrt x}=2\\sqrt r-2\\sqrt{r-1}$ for $r\\geqslant2$. Adding these for $r=2,\\dots,n$ (the right-hand sides telescope), $S_n-1\\leqslant2\\sqrt n-2$, which is the result."
     }
+   ],
+   "step": [
+    "Prove $f(x)\\geqslant g(x)$ by differentiating $f-g$, showing the derivative is non-negative on the interval, and comparing with the value at the start point (2011-S2-Q3).",
+    "Bound a sum of a decreasing function by integrals over unit intervals, which trap the sum between two bounds (2016-S2-Q8).",
+    "Find the greatest value of a function on an interval by comparing its endpoints with its turning points (2015-S1-Q7).",
+    "Show that an iterated sequence converges by proving that the gap between two sequences tends to zero, since a lower bound alone does not give this (2024-S2-Q8)."
+   ],
+   "mistakes": [
+    "Dividing by a factor when finding stationary points without checking that the factor can be zero (2011-S1-Q5).",
+    "Concluding that $f$ is increasing from the fact that $f'$ is increasing, which does not follow (2011-S2-Q3).",
+    "Concluding a maximum from a stationary point without checking the second-order condition (2013-S3-Q7).",
+    "Wrongly assuming a function tends to zero at both ends of its domain, when it does so at only one end (2024-S2-Q11)."
+   ],
+   "step_example": {
+    "id": "2011-S2-Q3",
+    "part": "(i)",
+    "question": "Let $\\mathrm f(x)=\\sin x-x\\cos x$. Show that $\\mathrm f$ is increasing for $0\\leqslant x\\leqslant\\tfrac12\\pi$ and deduce that $\\mathrm f(x)\\geqslant0$ there, given that $\\mathrm f'(x)\\geqslant0$ implies $\\mathrm f$ is increasing.",
+    "working": "Differentiating, $\\mathrm f'(x)=\\cos x-(\\cos x-x\\sin x)=x\\sin x$.\n\nFor $0\\leqslant x\\leqslant\\tfrac12\\pi$, both $x$ and $\\sin x$ are non-negative, so $\\mathrm f'(x)\\geqslant0$ and $\\mathrm f$ is increasing on this interval.\n\nSince $\\mathrm f$ is increasing and $\\mathrm f(0)=0$, it follows that $\\mathrm f(x)\\geqslant0$ for $0\\leqslant x\\leqslant\\tfrac12\\pi$."
+   }
+  },
+  {
+   "slug": "convexity-jensen",
+   "name": "Convexity and Jensen",
+   "stage": 3,
+   "area": "pure",
+   "blurb": "Curves that bend one way: chords above, tangents below, and Jensen’s inequality.",
+   "explanation": "A function with $f''(x)\\geqslant0$ is convex: every chord lies on or above the curve, and every tangent on or below it. With $f''\\leqslant0$ (concave), both are reversed.\n\nThe tangent fact alone gives many bounds: $\\mathrm{e}^x\\geqslant1+x$ and $\\ln x\\leqslant x-1$ are the tangents at $x=0$ and $x=1$.\n\nJensen’s inequality is the chord fact for several points: for convex $f$, $f\\Big(\\dfrac{x_1+\\dots+x_n}n\\Big)\\leqslant\\dfrac{f(x_1)+\\dots+f(x_n)}n$, with the inequality reversed for concave $f$. Applied to the concave $\\ln$, it gives AM-GM.",
+   "cues": [
+    "A sum $f(x_1)+\\dots+f(x_n)$ with $x_1+\\dots+x_n$ fixed.",
+    "A bound by a straight line, such as $\\sin x\\geqslant\\dfrac{2x}\\pi$ on $\\big[0,\\tfrac\\pi2\\big]$.",
+    "A second derivative of fixed sign."
+   ],
+   "example": {
+    "question": "Show that $\\sin A+\\sin B+\\sin C\\leqslant\\dfrac{3\\sqrt3}2$ for the angles of a triangle.",
+    "working": "$\\sin$ is concave on $[0,\\pi]$, since its second derivative $-\\sin x\\leqslant0$ there. By Jensen, $\\dfrac{\\sin A+\\sin B+\\sin C}3\\leqslant\\sin\\dfrac{A+B+C}3=\\sin\\dfrac\\pi3=\\dfrac{\\sqrt3}2$.\n\nEquality holds for an equilateral triangle."
+   },
+   "before": [
+    "inequalities",
+    "monotonic-bounding"
    ]
   },
   {
@@ -535,7 +1182,23 @@
      "question": "2015-S2-Q5",
      "how": "for (i), no induction is needed. Since $\\frac{(2m+1)-(2m-1)}{1+(2m+1)(2m-1)}=\\frac{2}{4m^2}=\\frac{1}{2m^2}$, each term is $\\arctan(2m+1)-\\arctan(2m-1)$, so the sum telescopes: $S_n=\\arctan(2n+1)-\\tfrac14\\pi$. Then $\\tan S_n=\\frac{2n+1-1}{1+(2n+1)}=\\frac{n}{n+1}$, and $0\\leqslant S_n<\\tfrac14\\pi$ gives $S_n=\\arctan\\frac{n}{n+1}$."
     }
-   ]
+   ],
+   "step": [
+    "Sum a trigonometric series after a product-to-sum identity turns each term into a difference of two cosines (2018-S1-Q6).",
+    "Use partial fractions to write each term as a difference, then take the limit of the partial sum as $N\\to\\infty$ (2024-S3-Q1).",
+    "Prove a difference identity for each term, then sum it to evaluate an infinite series of arctangents (2012-S3-Q8)."
+   ],
+   "mistakes": [
+    "Treating the harmonic series as convergent, or substituting infinity into an expression as if it were a number (2024-S3-Q1).",
+    "Running a telescoping sum or product over the wrong range, so that the wrong boundary terms are left over (2019-S2-Q4).",
+    "Writing $N=\\infty$ in a finite partial sum, instead of taking the limit of the partial sum as $N\\to\\infty$ (2016-S3-Q4)."
+   ],
+   "step_example": {
+    "id": "2018-S1-Q6",
+    "part": "",
+    "question": "Use the identity $2\\sin P\\sin Q=\\cos(Q-P)-\\cos(Q+P)$ to show that $2\\sin\\theta\\bigl(\\sin\\theta+\\sin3\\theta+\\cdots+\\sin(2n-1)\\theta\\bigr)=1-\\cos2n\\theta$.",
+    "working": "Put $P=\\theta$ and $Q=(2k-1)\\theta$ in the identity, giving $2\\sin\\theta\\sin(2k-1)\\theta=\\cos(2k-2)\\theta-\\cos2k\\theta$.\n\nSum over $k=1,2,\\dots,n$. Each cosine term cancels against the next, so only the first and last survive, leaving $\\cos0-\\cos2n\\theta$.\n\nSince $\\cos0=1$, the sum is $1-\\cos2n\\theta$."
+   }
   },
   {
    "slug": "recurrences",
@@ -562,6 +1225,45 @@
      "question": "2010-S2-Q3",
      "how": "for (iii), skip the formula. Part (i) shows $\\lambda$ and $\\mu$ are the roots of $x^2=x+1$, so $F_n=F_{n-1}+F_{n-2}$. Writing $S$ for the sum and using this for $n\\geqslant2$: $S-\\frac{F_1}{4}=\\frac12S+\\frac14S$, so $S=1$ (the series converges since $|\\lambda|,|\\mu|<2$)."
     }
+   ],
+   "step": [
+    "Show that an iteration converges by bounding its error at each step, and check how quickly the error shrinks (2023-S2-Q5).",
+    "Find constant and period-2 sequences of a quadratic map by solving $u_{n+1}=u_n$ and $u_{n+2}=u_n$, then check each solution against the original rule (2008-S2-Q1).",
+    "Find when a Möbius-type recurrence is periodic by imposing the conditions for period 2 and period 4 (2017-S2-Q2).",
+    "Set up a recurrence for the probability after each move of a random process, and use symmetry between the players to relate the probabilities (2018-S2-Q13)."
+   ],
+   "mistakes": [
+    "Omitting constant sequences, which are also solutions, when listing the periodic solutions of a recurrence (2025-S2-Q3).",
+    "Substituting the variables into the recurrence in the wrong order (2012-S1-Q7).",
+    "Stating the limit of a recurrence, such as the golden ratio, without any calculation or a monotonic and bounded argument (2013-S2-Q6).",
+    "Using a messy induction in the middle parts when the earlier result should be applied directly (2012-S2-Q8)."
+   ],
+   "step_example": {
+    "id": "2012-S2-Q8",
+    "part": "",
+    "question": "The sequence $u_0,u_1,\\dots$ is defined by $u_0=\\alpha$, $u_1=\\beta$ and $u_{n+1}=\\dfrac{u_n^2-q^2}{u_{n-1}}$ for $n\\geqslant1$, where $\\alpha,\\beta,q>0$. Show that $u_{n+1}-pu_n+u_{n-1}=0$ for some constant $p$, and find $p$ in terms of $\\alpha$, $\\beta$ and $q$.",
+    "working": "From the recurrence, $u_{n+1}u_{n-1}=u_n^2-q^2$, and replacing $n$ by $n+1$ gives $u_{n+2}u_n=u_{n+1}^2-q^2$. Subtracting, $u_nu_{n+2}-u_{n+1}u_{n-1}=u_{n+1}^2-u_n^2$, which rearranges to $u_n(u_n+u_{n+2})=u_{n+1}(u_{n-1}+u_{n+1})$.\n\nNo term is zero, so dividing by $u_nu_{n+1}$ gives $\\dfrac{u_{n-1}+u_{n+1}}{u_n}=\\dfrac{u_n+u_{n+2}}{u_{n+1}}$. Hence $\\dfrac{u_{n-1}+u_{n+1}}{u_n}$ takes the same value $p$ for every $n\\geqslant1$.\n\nUsing $n=1$, with $u_0=\\alpha$, $u_1=\\beta$ and $u_2=\\dfrac{\\beta^2-q^2}{\\alpha}$, gives $p=\\dfrac{\\alpha^2+\\beta^2-q^2}{\\alpha\\beta}$."
+   }
+  },
+  {
+   "slug": "fixed-points-iteration",
+   "name": "Fixed points and iteration",
+   "stage": 3,
+   "area": "pure",
+   "blurb": "Sequences $x_{n+1}=f(x_n)$: fixed points, convergence, cobwebs and Newton–Raphson.",
+   "explanation": "If $x_{n+1}=f(x_n)$ converges, its limit $\\alpha$ satisfies $\\alpha=f(\\alpha)$: a fixed point. Near $\\alpha$, $x_{n+1}-\\alpha\\approx f'(\\alpha)(x_n-\\alpha)$, so the iteration is drawn in when $|f'(\\alpha)|<1$ and pushed away when $|f'(\\alpha)|>1$.\n\nA cobweb diagram (the curve $y=f(x)$, the line $y=x$, and steps between them) shows the behaviour at a glance. To prove convergence, show the sequence is monotonic and bounded, or that the distance to $\\alpha$ shrinks by a fixed factor.\n\nNewton–Raphson, $x_{n+1}=x_n-\\dfrac{g(x_n)}{g'(x_n)}$, is the iteration whose fixed points are the roots of $g$, and it converges very fast because $f'(\\alpha)=0$ there.",
+   "cues": [
+    "A sequence defined by $x_{n+1}=f(x_n)$ and ‘show that it converges’.",
+    "‘Find the possible limits’.",
+    "Approximating a root by repeated steps."
+   ],
+   "example": {
+    "question": "Let $x_1=1$ and $x_{n+1}=\\tfrac12\\Big(x_n+\\dfrac2{x_n}\\Big)$. Find the possible limit, and show that $x_n\\geqslant\\sqrt2$ for $n\\geqslant2$.",
+    "working": "A limit satisfies $\\alpha=\\tfrac12\\Big(\\alpha+\\dfrac2\\alpha\\Big)$, so $\\alpha^2=2$, and $\\alpha=\\sqrt2$ since every term is positive.\n\nBy AM-GM, $x_{n+1}=\\tfrac12\\Big(x_n+\\dfrac2{x_n}\\Big)\\geqslant\\sqrt{x_n\\cdot\\dfrac2{x_n}}=\\sqrt2$. (This is Newton–Raphson for $x^2-2$.)"
+   },
+   "before": [
+    "monotonic-bounding",
+    "recurrences"
    ]
   },
   {
@@ -582,7 +1284,24 @@
    },
    "before": [
     "first-order-de"
-   ]
+   ],
+   "step": [
+    "Reduce a coupled pair of linear equations for two linked quantities, such as drug levels in blood and brain, to a single second-order equation (2012-S3-Q7).",
+    "Recognise simple harmonic motion from a restoring force proportional to the displacement, and read the period from the coefficient of the displacement (2013-S3-Q9).",
+    "Decouple two oscillators linked by springs by a suitable change of variables before solving (2014-S3-Q10).",
+    "Solve Euler-type or power-series equations, where the general solution may need separate cases or a recurrence for the coefficients (2018-S3-Q3, 2009-S3-Q2)."
+   ],
+   "mistakes": [
+    "Treating an unknown function as a constant when a substitution is differentiated, or writing $\\frac{\\mathrm{d}^2u}{\\mathrm{d}x^2}$ as $v^2$ rather than $\\frac{\\mathrm{d}v}{\\mathrm{d}x}$.",
+    "Applying an initial condition on $\\frac{\\mathrm{d}x}{\\mathrm{d}t}$ at $t=0$ as though it held for all $t$.",
+    "Mixing up the extension of a spring with its total length, which gives the wrong equations of motion, and forgetting that the particles start from rest."
+   ],
+   "step_example": {
+    "id": "2013-S3-Q9",
+    "part": "",
+    "question": "A sphere of radius $R$ floats with its centre a distance $x$ above the liquid surface, and its motion satisfies $4R^3\\rho_{\\mathrm{s}}(g+\\ddot x)=(2R^3-3R^2x+x^3)\\rho g$. Given that equilibrium occurs at $x=\\frac12R$, find in terms of $R$ and $g$ the period of small oscillations about this position.",
+    "working": "Put $x=\\frac12R+\\xi$ with $\\xi$ small, and let $f(x)=2R^3-3R^2x+x^3$, so $f'(x)=3x^2-3R^2$ and $f'\\left(\\frac12R\\right)=-\\frac94R^2$.\n\nThen $f\\left(\\frac12R+\\xi\\right)\\approx\\frac58R^3-\\frac94R^2\\xi$, since $f\\left(\\frac12R\\right)=\\frac58R^3$.\n\nAt equilibrium $4R^3\\rho_{\\mathrm{s}}g=\\frac58R^3\\rho g$, so $4R^3\\rho_{\\mathrm{s}}=\\frac58R^3\\rho$, and the equation becomes $\\frac58R^3\\rho(g+\\ddot\\xi)\\approx\\left(\\frac58R^3-\\frac94R^2\\xi\\right)\\rho g$.\n\nHence $\\ddot\\xi\\approx-\\frac{18g}{5R}\\,\\xi$, which is simple harmonic motion with $\\omega^2=\\dfrac{18g}{5R}$.\n\nThe period is $\\dfrac{2\\pi}{\\omega}=2\\pi\\sqrt{\\dfrac{5R}{18g}}=\\dfrac{\\pi}{3}\\sqrt{\\dfrac{10R}{g}}$."
+   }
   },
   {
    "slug": "number-theory",
@@ -602,6 +1321,17 @@
    },
    "before": [
     "contradiction"
+   ],
+   "step": [
+    "Show that a prime divides a variable from a divisibility statement about its power, then divide through by that prime and repeat to force the only integer solution to be zero (2010-S1-Q8).",
+    "Use the possible final digits of powers, or the possible residues of squares modulo 5, to show that a variable must be divisible by 5 (2010-S1-Q8, 2019-S1-Q7).",
+    "Factorise a product of integers so that the factors are very limited, then count the divisors from the exponents of the prime factorisation (2009-S1-Q1)."
+   ],
+   "mistakes": [
+    "Asserting that $3\\mid a$ follows from $3\\mid a^3$ without using that $3$ is prime.",
+    "Believing that $3\\mid(r+s)$ forces $3\\mid r$ and $3\\mid s$.",
+    "Checking squares modulo 5 only for $5k\\pm1$ and forgetting the residues $5k\\pm2$, or not treating $5\\mid p$ separately from $5\\nmid p$ (2019-S1-Q7, 2010-S1-Q8).",
+    "Forgetting that $0$ is an integer, so that solutions with a zero exponent must be included when counting divisors (2009-S1-Q1)."
    ]
   },
   {
@@ -620,7 +1350,25 @@
     "question": "How many of the numbers $1$ to $100$ are divisible by $2$ or $3$?",
     "working": "$50$ are divisible by $2$ and $33$ by $3$, but the $16$ multiples of $6$ have been counted twice: $50+33-16=67$."
    },
-   "before": []
+   "before": [],
+   "step": [
+    "Treat a group that must stay together as a single block, then count the positions the block can take and the orders within it (2009-S1-Q13).",
+    "Find the probability that exactly $k$ of several events occur by inclusion-exclusion over the intersections of the events (2016-S2-Q12).",
+    "For a random ordering, count the favourable position sets rather than the orderings, so the probabilities reduce to binomial coefficients (2009-S1-Q13).",
+    "Count pairs of objects that satisfy a condition, such as rods that form a triangle, without double counting (2019-S2-Q11)."
+   ],
+   "mistakes": [
+    "Miscounting the number of positions a block can occupy within a line (2009-S1-Q13).",
+    "Missing pairwise intersections when taking the union of several events, so that the inclusion-exclusion count is incomplete (2016-S2-Q12).",
+    "Double counting some pairs of rods but not the pairs that form triangles (2019-S2-Q11).",
+    "Assuming outcomes are equally likely when they are not, such as taking each integer to be equally likely to be the largest rod (2019-S2-Q11)."
+   ],
+   "step_example": {
+    "id": "2009-S1-Q13",
+    "part": "(i)",
+    "question": "$n$ boys and $3$ girls are seated at random in a line, with every order equally likely. Let $K$ be the maximum number of consecutive girls. Find $\\mathrm{P}(K=3)$.",
+    "working": "Only the set of positions occupied by the girls matters, and each of the $\\binom{n+3}{3}$ sets of three positions is equally likely.\n\n$K=3$ exactly when the girls occupy three consecutive positions $\\{j,j+1,j+2\\}$ with $1\\leqslant j\\leqslant n+1$, which gives $n+1$ sets.\n\nHence $\\mathrm{P}(K=3)=\\dfrac{n+1}{\\binom{n+3}{3}}=\\dfrac{6(n+1)}{(n+3)(n+2)(n+1)}=\\dfrac{6}{(n+2)(n+3)}$."
+   }
   },
   {
    "slug": "complex-numbers",
@@ -654,6 +1402,45 @@
      "question": "2009-S1-Q7",
      "how": "for the first result, integrate once instead of twice by parts: $\\int_0^{2\\pi}\\mathrm{e}^{(1+\\mathrm{i}m)x}\\,\\mathrm{d}x=\\frac{\\mathrm{e}^{2\\pi}\\mathrm{e}^{2\\pi\\mathrm{i}m}-1}{1+\\mathrm{i}m}=\\frac{(\\mathrm{e}^{2\\pi}-1)(1-\\mathrm{i}m)}{1+m^2}$, since $\\mathrm{e}^{2\\pi\\mathrm{i}m}=1$. Its real part is the integral of $\\mathrm{e}^x\\cos mx$, namely $\\frac{\\mathrm{e}^{2\\pi}-1}{m^2+1}$."
     }
+   ],
+   "step": [
+    "Map a line in the Argand diagram under a Möbius map such as $w=\\dfrac{2}{z-2}$, and identify the image as a circle with a centre and radius found by completing the modulus (2020-S2-Q7).",
+    "Use multiplication by $\\mathrm{e}^{\\mathrm{i}\\alpha}$ as a rotation about a point, and build relations between centroids or vertices of triangles from it (2020-S3-Q3, 2017-S3-Q2).",
+    "Factorise $z^n\\pm1$ or $z^{2n}+1$ using roots of unity, then read off products of cosines or the distances from a point to the vertices of a regular polygon (2013-S3-Q4, 2016-S3-Q7).",
+    "Sum the roots of unity as a geometric progression, using that they add to $0$ (2013-S3-Q8)."
+   ],
+   "mistakes": [
+    "Cancelling or dividing by a complex quantity, such as $\\omega-\\omega^*$, without first showing that it is non-zero (2020-S3-Q3, 2018-S3-Q6).",
+    "Treating complex quantities $a$, $b$ and $c$ as real numbers when simplifying (2020-S3-Q3, 2023-S3-Q3).",
+    "Rotating in the wrong sense, anticlockwise rather than clockwise, or leaving out the translation $+a$ when converting back to the original point (2020-S3-Q3).",
+    "Forgetting excluded points on a locus, or omitting the absolute value signs when finding the radius of a circle (2011-S3-Q8, 2020-S2-Q7)."
+   ],
+   "step_example": {
+    "id": "2020-S2-Q7",
+    "part": "(i)",
+    "question": "Let $w=\\dfrac{2}{z-2}$ where $z=3+\\mathrm{i}t$ with $t$ real. Show that $|w-1|$ does not depend on $t$, and hence show that when $z$ lies on the line $\\operatorname{Re}(z)=3$, $w$ lies on a circle in the Argand diagram with centre $1$.",
+    "working": "With $z=3+\\mathrm{i}t$, $w=\\dfrac{2}{1+\\mathrm{i}t}$, so $w-1=\\dfrac{2-(1+\\mathrm{i}t)}{1+\\mathrm{i}t}=\\dfrac{1-\\mathrm{i}t}{1+\\mathrm{i}t}$.\n\nSince $1-\\mathrm{i}t$ and $1+\\mathrm{i}t$ have the same modulus $\\sqrt{1+t^2}$, we get $|w-1|=\\dfrac{\\sqrt{1+t^2}}{\\sqrt{1+t^2}}=1$, which does not depend on $t$.\n\nEvery $z$ on $\\operatorname{Re}(z)=3$ has the form $3+\\mathrm{i}t$, so $w$ lies on the circle $|w-1|=1$, with centre $1$ and radius $1$."
+   }
+  },
+  {
+   "slug": "polar-coordinates",
+   "name": "Polar coordinates",
+   "stage": 3,
+   "area": "pure",
+   "blurb": "Curves $r=f(\\theta)$: sketching them, and areas by $\\tfrac12\\int r^2\\,\\mathrm{d}\\theta$.",
+   "explanation": "A point is given by its distance $r$ from the origin and the angle $\\theta$ from the positive $x$-axis: $x=r\\cos\\theta$, $y=r\\sin\\theta$ and $r^2=x^2+y^2$.\n\nTo sketch $r=f(\\theta)$, find where $r$ is largest, smallest and zero, and use any symmetry: if $f(-\\theta)=f(\\theta)$ the curve is symmetric in the $x$-axis.\n\nThe area swept out between $\\theta=\\alpha$ and $\\theta=\\beta$ is $\\tfrac12\\displaystyle\\int_\\alpha^\\beta r^2\\,\\mathrm{d}\\theta$: a sum of thin sectors.",
+   "cues": [
+    "A curve given as $r=f(\\theta)$.",
+    "An area bounded by a curve and two lines through the origin.",
+    "A Cartesian equation that simplifies with $x^2+y^2=r^2$."
+   ],
+   "example": {
+    "question": "Find the area enclosed by the cardioid $r=a(1+\\cos\\theta)$.",
+    "working": "$\\tfrac12\\displaystyle\\int_0^{2\\pi}a^2(1+\\cos\\theta)^2\\,\\mathrm{d}\\theta=\\tfrac12a^2\\displaystyle\\int_0^{2\\pi}\\big(1+2\\cos\\theta+\\cos^2\\theta\\big)\\,\\mathrm{d}\\theta$.\n\nThe three terms integrate to $2\\pi$, $0$ and $\\pi$, so the area is $\\tfrac12a^2\\cdot3\\pi=\\dfrac{3\\pi a^2}2$."
+   },
+   "before": [
+    "trig-identities",
+    "curve-sketching"
    ]
   },
   {
@@ -684,6 +1471,45 @@
      "question": "2023-S3-Q12",
      "how": "for $\\mathrm{E}(X_{n,k})$, count pairs. A given pair is wholly selected with probability $\\binom{2n-2}{2k-2}\\big/\\binom{2n}{2k}=\\frac{2k(2k-1)}{2n(2n-1)}$, and there are $n$ pairs, so $\\mathrm{E}(X_{n,k})=\\frac{k(2k-1)}{2n-1}$."
     }
+   ],
+   "step": [
+    "Find an expected count without its distribution by writing the count as a sum of indicators and using linearity, as for the number of distinct digits in a random number (2012-S1-Q13).",
+    "Find the mean and variance of a count built from random choices by writing it as a sum of indicators, one for each coin or pair, and multiplying indicators to get joint probabilities (2018-S1-Q12).",
+    "Count the expected number of adjacent pairs of a given type in a random arrangement, such as the pairs BA in a sequence of letters (2013-S3-Q12).",
+    "Find the mean and variance of a total by splitting it into simpler parts, using that the variances of independent variables add (2021-S3-Q12)."
+   ],
+   "mistakes": [
+    "Treating a count as binomial, or ignoring which items were chosen at random, when finding its distribution (2018-S1-Q12).",
+    "Averaging the means of the chosen coins to find the variance, which gives the right mean but rarely the right variance (2018-S1-Q12).",
+    "Checking whether two variables are independent for only one combination of values, rather than for all of them (2021-S3-Q12).",
+    "Not noticing that the number of free ends after the first step is the same whatever happened before (2008-S3-Q13)."
+   ],
+   "step_example": {
+    "id": "2012-S1-Q13",
+    "part": "",
+    "question": "An integer is chosen at random from $10000$ to $99999$, with all choices equally likely, given that it contains none of the digits $0$, $6$, $7$, $8$ or $9$. Show that the expected number of different digits it contains is $3.3616$.",
+    "working": "Each digit is then uniform on $\\{1,2,3,4,5\\}$, and the five digits are independent. For $d=1,\\dots,5$ let $I_d=1$ if digit $d$ appears and $I_d=0$ otherwise, so the number of different digits is $N=I_1+\\dots+I_5$.\n\nDigit $d$ is absent exactly when each of the five places shows one of the other four digits, so $\\mathrm{P}(I_d=1)=1-\\left(\\tfrac45\\right)^5=\\dfrac{2101}{3125}$.\n\nBy linearity of expectation, $\\mathrm{E}(N)=5\\times\\dfrac{2101}{3125}=\\dfrac{2101}{625}=3.3616$."
+   }
+  },
+  {
+   "slug": "generating-functions",
+   "name": "Generating functions",
+   "stage": 3,
+   "area": "probability",
+   "blurb": "Probability generating functions, and power series that count.",
+   "explanation": "The probability generating function of a random variable $X$ taking values $0,1,2,\\dots$ is $G(t)=\\mathrm{E}(t^X)=\\sum_k\\mathrm{P}(X=k)\\,t^k$. It packs the whole distribution into one function.\n\n$G(1)=1$, $\\mathrm{E}(X)=G'(1)$ and $\\mathrm{Var}(X)=G''(1)+G'(1)-G'(1)^2$. For independent $X$ and $Y$, the generating function of $X+Y$ is the product of theirs, which makes sums of random variables easy.\n\nThe same idea counts: the number of ways to make a total $n$ is the coefficient of $t^n$ in a product of power series, such as $(1+t+t^2+\\dots)(1+t^2+t^4+\\dots)$ for totals made from 1s and 2s.",
+   "cues": [
+    "‘The probability generating function of $X$ is ...’.",
+    "The distribution of a sum of independent random variables.",
+    "Counting the ways to make a total."
+   ],
+   "example": {
+    "question": "$\\mathrm{P}(X=k)=pq^{k-1}$ for $k\\geqslant1$, where $q=1-p$. Find $G(t)$ and use it to find $\\mathrm{E}(X)$.",
+    "working": "$G(t)=\\sum_{k\\geqslant1}pq^{k-1}t^k=\\dfrac{pt}{1-qt}$, a geometric series, for $|qt|<1$.\n\n$G'(t)=\\dfrac{p(1-qt)+pqt}{(1-qt)^2}=\\dfrac p{(1-qt)^2}$, so $\\mathrm{E}(X)=G'(1)=\\dfrac p{p^2}=\\dfrac1p$."
+   },
+   "before": [
+    "distributions",
+    "geometric-series"
    ]
   },
   {
@@ -716,7 +1542,25 @@
      "question": "2018-S3-Q12",
      "how": "for (iii), no integral is needed. The $n$ numbers cut $[0,1]$ into $n+1$ gaps. By symmetry these gaps all have the same distribution (think of $n+1$ random points on a circle of circumference $1$, cut open at one of them), and they add up to $1$, so each has mean $\\frac{1}{n+1}$. $Y_k$ is the sum of the first $k$ gaps, so $\\mathrm{E}(Y_k)=\\frac{k}{n+1}$."
     }
-   ]
+   ],
+   "step": [
+    "Evaluate an integral of $\\dfrac{f(x)}{f(x)+f(a-x)}$ over $[0,a]$ by adding it to its image under $x\\to a-x$, so the awkward part cancels (2010-S2-Q4, 2016-S2-Q7).",
+    "Use the reciprocal substitution $x\\to\\dfrac1x$ on an interval $\\left[\\dfrac1m,m\\right]$ to turn one rational integral into a related one (2009-S1-Q6).",
+    "On a symmetric interval, use $x\\to-x$ to show that a function is even or odd, so part of the integral can be found without evaluating it (2022-S3-Q5).",
+    "In probability, treat outcomes that play the same role as equally likely, so that a long calculation reduces to a symmetry argument (2013-S1-Q12)."
+   ],
+   "mistakes": [
+    "Changing the variable in an integral but missing some places where the old variable still appears (2015-S2-Q6).",
+    "Forgetting the factor of $2$ when symmetry is used to change the limits of an integral back to the original range (2025-S3-Q1).",
+    "Concluding from an integral over a symmetric interval being zero that the integrand itself is zero (2022-S3-Q5).",
+    "Missing that the reciprocal substitution is needed when the limits are $\\dfrac1m$ and $m$ (2009-S1-Q6)."
+   ],
+   "step_example": {
+    "id": "2010-S2-Q4",
+    "part": "(i)",
+    "question": "Let $I=\\displaystyle\\int_0^a\\frac{f(x)}{f(x)+f(a-x)}\\,\\mathrm{d}x$. Use a substitution to show that $I$ is also equal to $\\displaystyle\\int_0^a\\frac{f(a-x)}{f(x)+f(a-x)}\\,\\mathrm{d}x$, and hence evaluate $I$ in terms of $a$.",
+    "working": "Substitute $x=a-u$, so $\\mathrm{d}x=-\\mathrm{d}u$ and the limits $0,a$ become $a,0$. Then $I=\\displaystyle\\int_0^a\\frac{f(a-u)}{f(a-u)+f(u)}\\,\\mathrm{d}u$, which is the required form after renaming $u$ as $x$.\n\nAdding the two expressions for $I$ gives $2I=\\displaystyle\\int_0^a\\frac{f(x)+f(a-x)}{f(x)+f(a-x)}\\,\\mathrm{d}x=\\int_0^a 1\\,\\mathrm{d}x=a$, assuming $f(x)+f(a-x)\\neq0$ on $[0,a]$.\n\nHence $I=\\dfrac{a}{2}$."
+   }
   }
  ]
 }

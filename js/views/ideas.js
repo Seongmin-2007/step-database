@@ -44,16 +44,28 @@ const SPOT = {
   "momentum-collisions": ["momentum", "collision", "restitution"],
   "energy-work": ["energy", "work done", "work energy"],
   "conditional-probability": ["conditional", "bayes"],
-  "inequalities": ["am gm", "amgm", "inequalit"],
+  "inequalities": ["am gm", "amgm", "inequalit", "cauchy schwarz", "triangle inequality", "rearrangement"],
   "monotonic-bounding": ["monotonic", "increasing function", "decreasing function", "bounding"],
   "telescoping": ["telescop"],
   "recurrences": ["recurrence"],
-  "second-order-de": ["second order", "auxiliary equation", "simple harmonic"],
+  "second-order-de": ["second order", "auxiliary equation"],
   "number-theory": ["modular", "modulo", "divisib", "congruen", "number theory"],
   "counting": ["inclusion exclusion", "combinatori", "counting"],
   "complex-numbers": ["complex number", "de moivre", "argand", "roots of unity"],
   "expectation-indicators": ["indicator", "linearity of expectation"],
   "symmetry": ["symmetr"],
+  "curve-sketching": ["sketch", "asymptote", "stationary point", "turning point"],
+  "triangle-geometry": ["sine rule", "cosine rule", "cyclic quadrilateral", "circumcircle", "incircle"],
+  "hyperbolic-functions": ["hyperbolic", "sinh", "cosh", "tanh", "arsinh", "arcosh"],
+  "conics-loci": ["conic", "ellipse", "parabola", "hyperbola", "locus", "loci"],
+  "matrices": ["matrix", "matrices", "invariant line", "determinant", "transformation"],
+  "limits-approximations": ["limit", "approximation", "small angle"],
+  "circular-motion-shm": ["circular motion", "simple harmonic", "shm", "oscillation", "pendulum"],
+  "variance-covariance": ["variance", "covariance", "correlation"],
+  "convexity-jensen": ["convex", "concave", "jensen"],
+  "fixed-points-iteration": ["fixed point", "iteration", "newton raphson", "cobweb"],
+  "generating-functions": ["generating function", "pgf", "mgf"],
+  "polar-coordinates": ["polar"],
 };
 
 /** The first idea a search seems to be asking about, if any. */
@@ -104,12 +116,18 @@ function paras(text, cls = "") {
   return String(text).split(/\n\s*\n/).map(t => para(t.trim(), cls));
 }
 
+/** Formatted text in which question codes such as 2013-S3-Q8 become links. */
+function withCodes(text) {
+  return String(text).split(/(\b\d{4}-S[123]-Q\d+\b)/).flatMap((part, i) =>
+    i % 2 && findById(part) ? [link(`/${part}`, part)] : textWithFormatting(part));
+}
+
 /** A bulleted list of formatted lines. */
 function bullets(items, cls) {
   const list = el("ul", cls);
   for (const item of items) {
     const li = el("li");
-    li.append(...textWithFormatting(item));
+    li.append(...withCodes(item));
     list.append(li);
   }
   return list;
@@ -295,7 +313,12 @@ export async function showIdea(slug) {
 
   // Then: spot it unaided (STEP never says which method), or move on.
   const then = el("section", "idea__then");
-  const pool = state.questions.filter(q => areaOf(q) === idea.area);
+  // Only questions built on this idea or ones before it on the path, so the practice
+  // matches what has been covered; any question in the area if that leaves too few.
+  const covered = new Set(state.ideas.slice(0, state.ideas.indexOf(idea) + 1).map(i => i.slug));
+  const inArea = state.questions.filter(q => areaOf(q) === idea.area);
+  const reachable = inArea.filter(q => q.ideas?.length && q.ideas.every(s => covered.has(s)));
+  const pool = reachable.length >= 5 ? reachable : inArea;
   const pick = el("p");
   pick.append("Now try one without being told the method: ",
     textButton("Pick one for me", () => {

@@ -48,6 +48,9 @@ function keepPunctuationWithMaths(container) {
                   !katex.parentNode.className ? katex.parentNode : katex;
     const next = maths.nextSibling;
     if (maths.parentNode.classList?.contains("maths-nowrap") || next?.nodeType !== Node.TEXT_NODE) continue;
+    // A long formula that KaTeX can break (after = or +) stays breakable: gluing it whole to
+    // its comma would push it off a phone screen. Only single, unbreakable pieces are glued.
+    if (katex.querySelectorAll(".katex-html > .base").length > 1) continue;
     const m = /^[,.;:)!?\u2019\u201d]+/.exec(next.data);
     if (!m) continue;
     const span = document.createElement("span");

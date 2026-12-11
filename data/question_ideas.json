@@ -1,5 +1,5 @@
 {
- "_about": "For each question, the ideas (methods) it needs, from the list in data/ideas.json: \"key\" are the ideas the question is built around (at most 2), \"uses\" ideas used along the way (at most 3). Tagged with Claude Haiku from the question text and the start of the worked solution; spot-checked. Tags were checked by hand against the summaries; ones that clearly did not fit were removed.",
+ "_about": "For each question, the ideas (methods) it needs, from the list in data/ideas.json: \"key\" are the ideas the question is built around (at most 3), \"uses\" ideas used along the way (at most 3). Tagged with Claude Haiku from the question text and the start of the worked solution; spot-checked. Tags were checked by hand against the summaries; ones that clearly did not fit were removed.",
  "2008-S1-Q1": {
   "key": [
    "contradiction"
@@ -14,10 +14,10 @@
  },
  "2008-S1-Q11": {
   "key": [
-   "forces-friction"
+   "forces-friction",
+   "moments"
   ],
   "uses": [
-   "moments",
    "trig-identities"
   ]
  },
@@ -46,7 +46,9 @@
   "uses": []
  },
  "2008-S1-Q4": {
-  "key": [],
+  "key": [
+   "convexity-jensen"
+  ],
   "uses": []
  },
  "2008-S1-Q5": {
@@ -59,7 +61,9 @@
   "key": [
    "integration-by-parts"
   ],
-  "uses": []
+  "uses": [
+   "symmetry"
+  ]
  },
  "2008-S1-Q7": {
   "key": [
@@ -83,27 +87,25 @@
  },
  "2008-S2-Q1": {
   "key": [
-   "recurrences"
+   "fixed-points-iteration"
   ],
   "uses": [
-   "discriminant"
+   "discriminant",
+   "recurrences"
   ]
  },
  "2008-S2-Q10": {
   "key": [
    "momentum-collisions"
   ],
-  "uses": [
-   "trig-identities"
-  ]
+  "uses": []
  },
  "2008-S2-Q11": {
   "key": [
-   "forces-friction"
-  ],
-  "uses": [
+   "forces-friction",
    "momentum-collisions"
-  ]
+  ],
+  "uses": []
  },
  "2008-S2-Q12": {
   "key": [
@@ -117,7 +119,9 @@
   "key": [
    "conditional-probability"
   ],
-  "uses": []
+  "uses": [
+   "counting"
+  ]
  },
  "2008-S2-Q2": {
   "key": [
@@ -129,28 +133,26 @@
  },
  "2008-S2-Q3": {
   "key": [
-   "monotonic-bounding"
+   "monotonic-bounding",
+   "contradiction"
   ],
   "uses": [
-   "contradiction",
    "inequalities"
   ]
  },
  "2008-S2-Q4": {
   "key": [
-   "implicit-parametric"
-  ],
-  "uses": [
+   "implicit-parametric",
    "vectors"
-  ]
+  ],
+  "uses": []
  },
  "2008-S2-Q5": {
   "key": [
-   "substitution"
-  ],
-  "uses": [
+   "substitution",
    "binomial-series"
-  ]
+  ],
+  "uses": []
  },
  "2008-S2-Q6": {
   "key": [
@@ -198,7 +200,8 @@
  },
  "2008-S3-Q12": {
   "key": [
-   "distributions"
+   "distributions",
+   "generating-functions"
   ],
   "uses": []
  },
@@ -207,7 +210,7 @@
    "expectation-indicators"
   ],
   "uses": [
-   "recurrences"
+   "limits-approximations"
   ]
  },
  "2008-S3-Q2": {
@@ -219,14 +222,15 @@
   ]
  },
  "2008-S3-Q3": {
-  "key": [],
-  "uses": [
-   "trig-identities"
-  ]
+  "key": [
+   "conics-loci"
+  ],
+  "uses": []
  },
  "2008-S3-Q4": {
   "key": [
-   "monotonic-bounding"
+   "monotonic-bounding",
+   "hyperbolic-functions"
   ],
   "uses": [
    "substitution"
@@ -234,11 +238,10 @@
  },
  "2008-S3-Q5": {
   "key": [
-   "induction"
-  ],
-  "uses": [
+   "induction",
    "recurrences"
-  ]
+  ],
+  "uses": []
  },
  "2008-S3-Q6": {
   "key": [
@@ -256,10 +259,10 @@
  },
  "2008-S3-Q8": {
   "key": [
-   "geometric-series"
+   "geometric-series",
+   "recurrences"
   ],
   "uses": [
-   "recurrences",
    "partial-fractions"
   ]
  },
@@ -303,21 +306,27 @@
  },
  "2009-S1-Q2": {
   "key": [
-   "implicit-parametric"
+   "implicit-parametric",
+   "factor-theorem"
   ],
   "uses": []
  },
  "2009-S1-Q3": {
   "key": [
-   "discriminant"
+   "discriminant",
+   "factor-theorem"
   ],
   "uses": [
    "vieta"
   ]
  },
  "2009-S1-Q4": {
-  "key": [],
-  "uses": []
+  "key": [
+   "triangle-geometry"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
  },
  "2009-S1-Q5": {
   "key": [],
@@ -326,11 +335,10 @@
  "2009-S1-Q6": {
   "key": [
    "substitution",
-   "symmetry"
-  ],
-  "uses": [
+   "symmetry",
    "partial-fractions"
-  ]
+  ],
+  "uses": []
  },
  "2009-S1-Q7": {
   "key": [
@@ -342,7 +350,8 @@
  },
  "2009-S1-Q8": {
   "key": [
-   "trig-identities"
+   "trig-identities",
+   "conics-loci"
   ],
   "uses": []
  },
@@ -350,9 +359,7 @@
   "key": [
    "projectiles"
   ],
-  "uses": [
-   "inequalities"
-  ]
+  "uses": []
  },
  "2009-S2-Q1": {
   "key": [
@@ -371,7 +378,7 @@
    "first-order-de"
   ],
   "uses": [
-   "energy-work"
+   "limits-approximations"
   ]
  },
  "2009-S2-Q12": {
@@ -384,14 +391,14 @@
   "key": [
    "distributions"
   ],
-  "uses": [
-   "expectation-indicators"
-  ]
+  "uses": []
  },
  "2009-S2-Q2": {
-  "key": [],
+  "key": [
+   "curve-sketching"
+  ],
   "uses": [
-   "binomial-series"
+   "limits-approximations"
   ]
  },
  "2009-S2-Q3": {
@@ -423,7 +430,9 @@
  },
  "2009-S2-Q7": {
   "key": [],
-  "uses": []
+  "uses": [
+   "factor-theorem"
+  ]
  },
  "2009-S2-Q8": {
   "key": [
@@ -439,13 +448,15 @@
  },
  "2009-S3-Q1": {
   "key": [
-   "vieta"
+   "vieta",
+   "conics-loci"
   ],
   "uses": []
  },
  "2009-S3-Q10": {
   "key": [
-   "second-order-de"
+   "second-order-de",
+   "circular-motion-shm"
   ],
   "uses": [
    "forces-friction"
@@ -460,76 +471,83 @@
   ]
  },
  "2009-S3-Q12": {
-  "key": [],
-  "uses": [
-   "geometric-series",
+  "key": [
+   "generating-functions",
    "distributions"
+  ],
+  "uses": [
+   "geometric-series"
   ]
  },
  "2009-S3-Q13": {
   "key": [
-   "distributions"
+   "distributions",
+   "variance-covariance"
   ],
   "uses": []
  },
  "2009-S3-Q2": {
   "key": [
+   "recurrences",
    "second-order-de"
-  ],
-  "uses": [
-   "recurrences"
-  ]
- },
- "2009-S3-Q3": {
-  "key": [
-   "binomial-series"
   ],
   "uses": []
  },
- "2009-S3-Q4": {
-  "key": [],
+ "2009-S3-Q3": {
+  "key": [
+   "limits-approximations"
+  ],
   "uses": [
-   "integration-by-parts",
+   "binomial-series"
+  ]
+ },
+ "2009-S3-Q4": {
+  "key": [
+   "integration-by-parts"
+  ],
+  "uses": [
    "substitution"
   ]
  },
  "2009-S3-Q5": {
   "key": [
-   "vieta"
-  ],
-  "uses": [
+   "vieta",
    "recurrences"
-  ]
+  ],
+  "uses": []
  },
  "2009-S3-Q6": {
   "key": [
    "complex-numbers"
   ],
-  "uses": []
+  "uses": [
+   "trig-identities"
+  ]
  },
  "2009-S3-Q7": {
-  "key": [],
-  "uses": [
+  "key": [
    "recurrences"
+  ],
+  "uses": [
+   "induction"
   ]
  },
  "2009-S3-Q8": {
   "key": [
-   "reduction-formulae"
+   "reduction-formulae",
+   "limits-approximations"
   ],
   "uses": [
-   "integration-by-parts",
-   "substitution"
+   "integration-by-parts"
   ]
  },
  "2009-S3-Q9": {
   "key": [
-   "projectiles"
-  ],
-  "uses": [
+   "projectiles",
    "vieta",
    "trig-identities"
-  ]
+  ],
+  "uses": []
  },
  "2010-S1-Q1": {
   "key": [
@@ -555,22 +573,19 @@
   "key": [
    "geometric-series"
   ],
-  "uses": [
-   "inequalities"
-  ]
+  "uses": []
  },
  "2010-S1-Q13": {
   "key": [
-   "distributions"
+   "distributions",
+   "discriminant"
   ],
-  "uses": [
-   "discriminant",
-   "vieta"
-  ]
+  "uses": []
  },
  "2010-S1-Q2": {
   "key": [
-   "discriminant"
+   "discriminant",
+   "curve-sketching"
   ],
   "uses": []
  },
@@ -624,7 +639,8 @@
  },
  "2010-S2-Q1": {
   "key": [
-   "implicit-parametric"
+   "implicit-parametric",
+   "conics-loci"
   ],
   "uses": []
  },
@@ -681,22 +697,25 @@
   "uses": []
  },
  "2010-S2-Q6": {
-  "key": [],
+  "key": [
+   "triangle-geometry"
+  ],
   "uses": []
  },
  "2010-S2-Q7": {
   "key": [
    "vieta"
   ],
-  "uses": []
+  "uses": [
+   "curve-sketching"
+  ]
  },
  "2010-S2-Q8": {
   "key": [
-   "geometric-series"
-  ],
-  "uses": [
+   "geometric-series",
    "integration-by-parts"
-  ]
+  ],
+  "uses": []
  },
  "2010-S2-Q9": {
   "key": [
@@ -713,11 +732,12 @@
  },
  "2010-S3-Q10": {
   "key": [
-   "forces-friction"
+   "forces-friction",
+   "circular-motion-shm"
   ],
   "uses": [
    "trig-identities",
-   "second-order-de"
+   "limits-approximations"
   ]
  },
  "2010-S3-Q11": {
@@ -735,7 +755,9 @@
   ]
  },
  "2010-S3-Q13": {
-  "key": [],
+  "key": [
+   "variance-covariance"
+  ],
   "uses": []
  },
  "2010-S3-Q2": {
@@ -743,6 +765,7 @@
    "partial-fractions"
   ],
   "uses": [
+   "hyperbolic-functions",
    "substitution"
   ]
  },
@@ -756,10 +779,10 @@
   ]
  },
  "2010-S3-Q4": {
-  "key": [],
-  "uses": [
+  "key": [
    "factor-theorem"
-  ]
+  ],
+  "uses": []
  },
  "2010-S3-Q5": {
   "key": [],
@@ -767,28 +790,31 @@
  },
  "2010-S3-Q6": {
   "key": [
-   "vectors"
+   "vectors",
+   "matrices"
   ],
   "uses": []
  },
  "2010-S3-Q7": {
   "key": [
+   "induction",
    "binomial-series"
   ],
   "uses": [
-   "second-order-de",
-   "recurrences"
+   "recurrences",
+   "second-order-de"
   ]
  },
  "2010-S3-Q8": {
-  "key": [],
-  "uses": [
+  "key": [
    "first-order-de"
-  ]
+  ],
+  "uses": []
  },
  "2010-S3-Q9": {
   "key": [
-   "energy-work"
+   "energy-work",
+   "circular-motion-shm"
   ],
   "uses": [
    "forces-friction",
@@ -813,7 +839,9 @@
   "key": [
    "moments"
   ],
-  "uses": []
+  "uses": [
+   "triangle-geometry"
+  ]
  },
  "2011-S1-Q12": {
   "key": [
@@ -829,6 +857,7 @@
  },
  "2011-S1-Q2": {
   "key": [
+   "partial-fractions",
    "substitution"
   ],
   "uses": [
@@ -843,11 +872,10 @@
  },
  "2011-S1-Q4": {
   "key": [
-   "implicit-parametric"
-  ],
-  "uses": [
+   "implicit-parametric",
    "vectors"
-  ]
+  ],
+  "uses": []
  },
  "2011-S1-Q5": {
   "key": [
@@ -859,19 +887,24 @@
   "key": [
    "binomial-series"
   ],
-  "uses": []
+  "uses": [
+   "geometric-series",
+   "generating-functions"
+  ]
  },
  "2011-S1-Q7": {
   "key": [
    "first-order-de"
   ],
-  "uses": []
+  "uses": [
+   "limits-approximations"
+  ]
  },
  "2011-S1-Q8": {
-  "key": [],
-  "uses": [
+  "key": [
    "number-theory"
-  ]
+  ],
+  "uses": []
  },
  "2011-S1-Q9": {
   "key": [
@@ -881,6 +914,7 @@
  },
  "2011-S2-Q1": {
   "key": [
+   "curve-sketching",
    "monotonic-bounding"
   ],
   "uses": []
@@ -889,23 +923,23 @@
   "key": [
    "projectiles"
   ],
-  "uses": []
+  "uses": [
+   "momentum-collisions"
+  ]
  },
  "2011-S2-Q11": {
   "key": [
-   "vectors"
-  ],
-  "uses": [
+   "vectors",
    "forces-friction"
-  ]
+  ],
+  "uses": []
  },
  "2011-S2-Q12": {
   "key": [
-   "conditional-probability"
-  ],
-  "uses": [
+   "conditional-probability",
    "geometric-series"
-  ]
+  ],
+  "uses": []
  },
  "2011-S2-Q13": {
   "key": [
@@ -915,10 +949,10 @@
  },
  "2011-S2-Q2": {
   "key": [
-   "completing-square"
+   "number-theory"
   ],
   "uses": [
-   "number-theory"
+   "completing-square"
   ]
  },
  "2011-S2-Q3": {
@@ -981,18 +1015,24 @@
   "key": [
    "second-order-de"
   ],
-  "uses": []
+  "uses": [
+   "circular-motion-shm"
+  ]
  },
  "2011-S3-Q11": {
   "key": [
-   "moments"
+   "moments",
+   "forces-friction"
   ],
   "uses": [
    "energy-work"
   ]
  },
  "2011-S3-Q12": {
-  "key": [],
+  "key": [
+   "generating-functions",
+   "variance-covariance"
+  ],
   "uses": [
    "distributions"
   ]
@@ -1005,20 +1045,19 @@
  },
  "2011-S3-Q2": {
   "key": [
-   "number-theory"
+   "number-theory",
+   "contradiction"
   ],
   "uses": [
-   "factor-theorem",
-   "contradiction"
+   "factor-theorem"
   ]
  },
  "2011-S3-Q3": {
   "key": [
-   "vieta"
-  ],
-  "uses": [
+   "vieta",
    "complex-numbers"
-  ]
+  ],
+  "uses": []
  },
  "2011-S3-Q4": {
   "key": [
@@ -1038,7 +1077,8 @@
  },
  "2011-S3-Q6": {
   "key": [
-   "substitution"
+   "substitution",
+   "hyperbolic-functions"
   ],
   "uses": []
  },
@@ -1058,7 +1098,8 @@
  },
  "2011-S3-Q9": {
   "key": [
-   "energy-work"
+   "energy-work",
+   "circular-motion-shm"
   ],
   "uses": [
    "forces-friction"
@@ -1066,15 +1107,17 @@
  },
  "2012-S1-Q1": {
   "key": [
-   "inequalities"
+   "monotonic-bounding"
   ],
-  "uses": []
+  "uses": [
+   "inequalities"
+  ]
  },
  "2012-S1-Q10": {
-  "key": [],
-  "uses": [
+  "key": [
    "projectiles"
-  ]
+  ],
+  "uses": []
  },
  "2012-S1-Q11": {
   "key": [
@@ -1100,12 +1143,13 @@
  },
  "2012-S1-Q2": {
   "key": [
-   "monotonic-bounding"
+   "curve-sketching"
   ],
   "uses": []
  },
  "2012-S1-Q3": {
   "key": [
+   "convexity-jensen",
    "monotonic-bounding"
   ],
   "uses": [
@@ -1113,20 +1157,22 @@
   ]
  },
  "2012-S1-Q4": {
-  "key": [],
+  "key": [
+   "conics-loci"
+  ],
   "uses": []
  },
  "2012-S1-Q5": {
   "key": [
-   "integration-by-parts"
-  ],
-  "uses": [
+   "integration-by-parts",
    "substitution"
-  ]
+  ],
+  "uses": []
  },
  "2012-S1-Q6": {
   "key": [
-   "trig-identities"
+   "trig-identities",
+   "triangle-geometry"
   ],
   "uses": [
    "inequalities"
@@ -1158,7 +1204,8 @@
  },
  "2012-S2-Q1": {
   "key": [
-   "binomial-series"
+   "binomial-series",
+   "generating-functions"
   ],
   "uses": [
    "counting"
@@ -1168,7 +1215,9 @@
   "key": [
    "forces-friction"
   ],
-  "uses": []
+  "uses": [
+   "moments"
+  ]
  },
  "2012-S2-Q11": {
   "key": [
@@ -1194,7 +1243,9 @@
  },
  "2012-S2-Q2": {
   "key": [],
-  "uses": []
+  "uses": [
+   "factor-theorem"
+  ]
  },
  "2012-S2-Q3": {
   "key": [
@@ -1206,21 +1257,24 @@
  },
  "2012-S2-Q4": {
   "key": [
-   "monotonic-bounding"
-  ],
-  "uses": [
+   "monotonic-bounding",
    "binomial-series"
-  ]
+  ],
+  "uses": []
  },
  "2012-S2-Q5": {
-  "key": [],
+  "key": [
+   "curve-sketching"
+  ],
   "uses": []
  },
  "2012-S2-Q6": {
   "key": [
-   "trig-identities"
+   "triangle-geometry"
   ],
-  "uses": []
+  "uses": [
+   "trig-identities"
+  ]
  },
  "2012-S2-Q7": {
   "key": [
@@ -1233,26 +1287,29 @@
    "recurrences"
   ],
   "uses": [
-   "inequalities"
+   "inequalities",
+   "monotonic-bounding"
   ]
  },
  "2012-S2-Q9": {
   "key": [
    "projectiles"
   ],
-  "uses": []
+  "uses": [
+   "inequalities"
+  ]
  },
  "2012-S3-Q1": {
   "key": [
-   "second-order-de"
-  ],
-  "uses": [
+   "second-order-de",
    "first-order-de"
-  ]
+  ],
+  "uses": []
  },
  "2012-S3-Q10": {
   "key": [
-   "energy-work"
+   "energy-work",
+   "circular-motion-shm"
   ],
   "uses": [
    "forces-friction"
@@ -1265,10 +1322,11 @@
   "uses": []
  },
  "2012-S3-Q12": {
-  "key": [
-   "distributions"
-  ],
-  "uses": []
+  "key": [],
+  "uses": [
+   "distributions",
+   "triangle-geometry"
+  ]
  },
  "2012-S3-Q13": {
   "key": [
@@ -1284,7 +1342,8 @@
  },
  "2012-S3-Q3": {
   "key": [
-   "implicit-parametric"
+   "implicit-parametric",
+   "curve-sketching"
   ],
   "uses": [
    "factor-theorem"
@@ -1322,7 +1381,8 @@
    "telescoping"
   ],
   "uses": [
-   "induction"
+   "induction",
+   "trig-identities"
   ]
  },
  "2012-S3-Q9": {
@@ -1358,7 +1418,9 @@
   "key": [
    "counting"
   ],
-  "uses": []
+  "uses": [
+   "symmetry"
+  ]
  },
  "2013-S1-Q13": {
   "key": [
@@ -1367,7 +1429,9 @@
   "uses": []
  },
  "2013-S1-Q2": {
-  "key": [],
+  "key": [
+   "curve-sketching"
+  ],
   "uses": []
  },
  "2013-S1-Q3": {
@@ -1380,27 +1444,24 @@
  },
  "2013-S1-Q4": {
   "key": [
-   "integration-by-parts"
-  ],
-  "uses": [
+   "integration-by-parts",
    "substitution"
-  ]
+  ],
+  "uses": []
  },
  "2013-S1-Q5": {
   "key": [
-   "completing-square"
+   "completing-square",
+   "conics-loci"
   ],
-  "uses": [
-   "symmetry"
-  ]
+  "uses": []
  },
  "2013-S1-Q6": {
   "key": [
-   "binomial-series"
-  ],
-  "uses": [
+   "binomial-series",
    "recurrences"
-  ]
+  ],
+  "uses": []
  },
  "2013-S1-Q7": {
   "key": [
@@ -1410,19 +1471,21 @@
  },
  "2013-S1-Q8": {
   "key": [],
-  "uses": []
+  "uses": [
+   "curve-sketching"
+  ]
  },
  "2013-S1-Q9": {
   "key": [
-   "projectiles"
-  ],
-  "uses": [
+   "projectiles",
    "momentum-collisions"
-  ]
+  ],
+  "uses": []
  },
  "2013-S2-Q1": {
   "key": [
-   "monotonic-bounding"
+   "monotonic-bounding",
+   "curve-sketching"
   ],
   "uses": []
  },
@@ -1430,7 +1493,9 @@
   "key": [
    "projectiles"
   ],
-  "uses": []
+  "uses": [
+   "trig-identities"
+  ]
  },
  "2013-S2-Q11": {
   "key": [
@@ -1447,32 +1512,36 @@
   ]
  },
  "2013-S2-Q13": {
-  "key": [],
+  "key": [
+   "geometric-series"
+  ],
   "uses": [
-   "counting",
+   "distributions",
    "inequalities"
   ]
  },
  "2013-S2-Q2": {
   "key": [
    "reduction-formulae",
-   "symmetry"
+   "symmetry",
+   "substitution"
   ],
   "uses": [
-   "integration-by-parts",
-   "substitution"
+   "integration-by-parts"
   ]
  },
  "2013-S2-Q3": {
   "key": [
-   "vieta"
+   "vieta",
+   "discriminant"
   ],
   "uses": [
-   "discriminant"
+   "curve-sketching"
   ]
  },
  "2013-S2-Q4": {
   "key": [
+   "conics-loci",
    "vieta"
   ],
   "uses": [
@@ -1480,18 +1549,19 @@
   ]
  },
  "2013-S2-Q5": {
-  "key": [],
-  "uses": [
-   "factor-theorem"
-  ]
+  "key": [
+   "symmetry",
+   "curve-sketching"
+  ],
+  "uses": []
  },
  "2013-S2-Q6": {
   "key": [
-   "recurrences"
+   "recurrences",
+   "monotonic-bounding"
   ],
   "uses": [
-   "induction",
-   "monotonic-bounding"
+   "induction"
   ]
  },
  "2013-S2-Q7": {
@@ -1516,11 +1586,11 @@
  },
  "2013-S3-Q1": {
   "key": [
-   "trig-identities",
+   "substitution",
    "reduction-formulae"
   ],
   "uses": [
-   "substitution"
+   "trig-identities"
   ]
  },
  "2013-S3-Q10": {
@@ -1533,11 +1603,10 @@
  },
  "2013-S3-Q11": {
   "key": [
-   "energy-work"
-  ],
-  "uses": [
+   "energy-work",
    "forces-friction"
-  ]
+  ],
+  "uses": []
  },
  "2013-S3-Q12": {
   "key": [
@@ -1556,7 +1625,9 @@
   "key": [
    "binomial-series"
   ],
-  "uses": []
+  "uses": [
+   "recurrences"
+  ]
  },
  "2013-S3-Q3": {
   "key": [
@@ -1568,7 +1639,9 @@
   "key": [
    "complex-numbers"
   ],
-  "uses": []
+  "uses": [
+   "factor-theorem"
+  ]
  },
  "2013-S3-Q5": {
   "key": [
@@ -1579,32 +1652,37 @@
  },
  "2013-S3-Q6": {
   "key": [
-   "inequalities"
-  ],
-  "uses": [
+   "inequalities",
    "complex-numbers"
-  ]
+  ],
+  "uses": []
  },
  "2013-S3-Q7": {
   "key": [
    "monotonic-bounding"
   ],
   "uses": [
-   "second-order-de"
+   "second-order-de",
+   "hyperbolic-functions"
   ]
  },
  "2013-S3-Q8": {
   "key": [
-   "complex-numbers",
-   "geometric-series"
+   "complex-numbers"
   ],
-  "uses": []
+  "uses": [
+   "geometric-series",
+   "polar-coordinates",
+   "conics-loci"
+  ]
  },
  "2013-S3-Q9": {
   "key": [
-   "second-order-de"
+   "circular-motion-shm"
   ],
-  "uses": []
+  "uses": [
+   "second-order-de"
+  ]
  },
  "2014-S1-Q1": {
   "key": [
@@ -1628,7 +1706,9 @@
  },
  "2014-S1-Q12": {
   "key": [],
-  "uses": []
+  "uses": [
+   "number-theory"
+  ]
  },
  "2014-S1-Q13": {
   "key": [
@@ -1640,28 +1720,31 @@
  },
  "2014-S1-Q2": {
   "key": [
-   "integration-by-parts"
+   "integration-by-parts",
+   "curve-sketching"
   ],
   "uses": [
    "substitution"
   ]
  },
  "2014-S1-Q3": {
-  "key": [],
+  "key": [
+   "inequalities"
+  ],
   "uses": [
-   "inequalities",
-   "factor-theorem"
+   "curve-sketching"
   ]
  },
  "2014-S1-Q4": {
-  "key": [],
-  "uses": [
+  "key": [
    "implicit-parametric"
-  ]
+  ],
+  "uses": []
  },
  "2014-S1-Q5": {
   "key": [
-   "inequalities"
+   "inequalities",
+   "curve-sketching"
   ],
   "uses": [
    "factor-theorem"
@@ -1673,7 +1756,8 @@
    "recurrences"
   ],
   "uses": [
-   "induction"
+   "induction",
+   "fixed-points-iteration"
   ]
  },
  "2014-S1-Q7": {
@@ -1683,8 +1767,12 @@
   "uses": []
  },
  "2014-S1-Q8": {
-  "key": [],
-  "uses": []
+  "key": [
+   "conics-loci"
+  ],
+  "uses": [
+   "limits-approximations"
+  ]
  },
  "2014-S1-Q9": {
   "key": [
@@ -1694,9 +1782,12 @@
  },
  "2014-S2-Q1": {
   "key": [
-   "discriminant"
+   "triangle-geometry"
   ],
-  "uses": []
+  "uses": [
+   "discriminant",
+   "trig-identities"
+  ]
  },
  "2014-S2-Q10": {
   "key": [
@@ -1752,14 +1843,15 @@
  },
  "2014-S2-Q6": {
   "key": [
-   "telescoping"
-  ],
-  "uses": [
+   "telescoping",
    "trig-identities"
-  ]
+  ],
+  "uses": []
  },
  "2014-S2-Q7": {
-  "key": [],
+  "key": [
+   "curve-sketching"
+  ],
   "uses": []
  },
  "2014-S2-Q8": {
@@ -1785,16 +1877,19 @@
  },
  "2014-S3-Q10": {
   "key": [
-   "second-order-de"
+   "second-order-de",
+   "circular-motion-shm"
   ],
   "uses": []
  },
  "2014-S3-Q11": {
   "key": [
+   "circular-motion-shm",
    "forces-friction"
   ],
   "uses": [
-   "inequalities"
+   "inequalities",
+   "trig-identities"
   ]
  },
  "2014-S3-Q12": {
@@ -1807,6 +1902,7 @@
  },
  "2014-S3-Q13": {
   "key": [
+   "generating-functions",
    "recurrences"
   ],
   "uses": [
@@ -1815,7 +1911,8 @@
  },
  "2014-S3-Q2": {
   "key": [
-   "substitution"
+   "substitution",
+   "hyperbolic-functions"
   ],
   "uses": [
    "partial-fractions"
@@ -1823,7 +1920,8 @@
  },
  "2014-S3-Q3": {
   "key": [
-   "completing-square"
+   "completing-square",
+   "conics-loci"
   ],
   "uses": []
  },
@@ -1845,11 +1943,14 @@
   "key": [
    "monotonic-bounding"
   ],
-  "uses": []
+  "uses": [
+   "hyperbolic-functions"
+  ]
  },
  "2014-S3-Q7": {
   "key": [
-   "vectors"
+   "vectors",
+   "triangle-geometry"
   ],
   "uses": []
  },
@@ -1870,12 +1971,16 @@
  },
  "2015-S1-Q1": {
   "key": [
-   "monotonic-bounding"
+   "curve-sketching"
   ],
-  "uses": []
+  "uses": [
+   "limits-approximations"
+  ]
  },
  "2015-S1-Q10": {
-  "key": [],
+  "key": [
+   "vectors"
+  ],
   "uses": []
  },
  "2015-S1-Q11": {
@@ -1894,10 +1999,10 @@
  },
  "2015-S1-Q13": {
   "key": [
+   "geometric-series",
    "distributions"
   ],
   "uses": [
-   "geometric-series",
    "binomial-series",
    "symmetry"
   ]
@@ -1911,7 +2016,9 @@
   ]
  },
  "2015-S1-Q3": {
-  "key": [],
+  "key": [
+   "triangle-geometry"
+  ],
   "uses": []
  },
  "2015-S1-Q4": {
@@ -1923,7 +2030,9 @@
   ]
  },
  "2015-S1-Q5": {
-  "key": [],
+  "key": [
+   "curve-sketching"
+  ],
   "uses": [
    "substitution"
   ]
@@ -1932,7 +2041,10 @@
   "key": [
    "vectors"
   ],
-  "uses": []
+  "uses": [
+   "matrices",
+   "trig-identities"
+  ]
  },
  "2015-S1-Q7": {
   "key": [
@@ -1942,11 +2054,10 @@
  },
  "2015-S1-Q8": {
   "key": [
-   "number-theory"
-  ],
-  "uses": [
+   "number-theory",
    "factor-theorem"
-  ]
+  ],
+  "uses": []
  },
  "2015-S1-Q9": {
   "key": [
@@ -1958,11 +2069,10 @@
  },
  "2015-S2-Q1": {
   "key": [
-   "monotonic-bounding"
-  ],
-  "uses": [
+   "monotonic-bounding",
    "telescoping"
-  ]
+  ],
+  "uses": []
  },
  "2015-S2-Q10": {
   "key": [
@@ -1980,11 +2090,10 @@
  },
  "2015-S2-Q12": {
   "key": [
+   "conditional-probability",
    "recurrences"
   ],
-  "uses": [
-   "conditional-probability"
-  ]
+  "uses": []
  },
  "2015-S2-Q13": {
   "key": [
@@ -1996,29 +2105,30 @@
  },
  "2015-S2-Q2": {
   "key": [
-   "trig-identities"
+   "trig-identities",
+   "triangle-geometry"
   ],
   "uses": []
  },
  "2015-S2-Q3": {
   "key": [
-   "counting"
-  ],
-  "uses": [
+   "counting",
    "induction"
-  ]
+  ],
+  "uses": []
  },
  "2015-S2-Q4": {
-  "key": [],
+  "key": [
+   "curve-sketching"
+  ],
   "uses": []
  },
  "2015-S2-Q5": {
   "key": [
-   "induction"
-  ],
-  "uses": [
+   "induction",
    "trig-identities"
-  ]
+  ],
+  "uses": []
  },
  "2015-S2-Q6": {
   "key": [
@@ -2030,19 +2140,24 @@
   ]
  },
  "2015-S2-Q7": {
-  "key": [],
+  "key": [
+   "conics-loci"
+  ],
   "uses": []
  },
  "2015-S2-Q8": {
-  "key": [],
+  "key": [
+   "triangle-geometry"
+  ],
   "uses": []
  },
  "2015-S2-Q9": {
   "key": [
-   "moments"
+   "moments",
+   "energy-work"
   ],
   "uses": [
-   "energy-work"
+   "circular-motion-shm"
   ]
  },
  "2015-S3-Q1": {
@@ -2050,7 +2165,9 @@
    "reduction-formulae",
    "substitution"
   ],
-  "uses": []
+  "uses": [
+   "integration-by-parts"
+  ]
  },
  "2015-S3-Q10": {
   "key": [
@@ -2062,7 +2179,8 @@
  },
  "2015-S3-Q11": {
   "key": [
-   "moments"
+   "moments",
+   "circular-motion-shm"
   ],
   "uses": [
    "forces-friction"
@@ -2070,7 +2188,8 @@
  },
  "2015-S3-Q12": {
   "key": [
-   "number-theory"
+   "number-theory",
+   "generating-functions"
   ],
   "uses": []
  },
@@ -2092,53 +2211,60 @@
   ]
  },
  "2015-S3-Q3": {
-  "key": [],
+  "key": [
+   "polar-coordinates",
+   "curve-sketching"
+  ],
   "uses": []
  },
  "2015-S3-Q4": {
   "key": [
-   "vieta"
-  ],
-  "uses": [
+   "vieta",
    "complex-numbers"
-  ]
+  ],
+  "uses": []
  },
  "2015-S3-Q5": {
   "key": [
    "contradiction"
   ],
-  "uses": []
+  "uses": [
+   "number-theory"
+  ]
  },
  "2015-S3-Q6": {
   "key": [
    "vieta",
    "discriminant"
   ],
-  "uses": []
+  "uses": [
+   "factor-theorem"
+  ]
  },
  "2015-S3-Q7": {
-  "key": [],
+  "key": [
+   "induction"
+  ],
   "uses": [
    "binomial-series",
-   "induction"
+   "factor-theorem"
   ]
  },
  "2015-S3-Q8": {
   "key": [
-   "first-order-de"
+   "first-order-de",
+   "polar-coordinates"
   ],
   "uses": [
-   "substitution",
-   "implicit-parametric"
+   "implicit-parametric",
+   "substitution"
   ]
  },
  "2015-S3-Q9": {
   "key": [
    "energy-work"
   ],
-  "uses": [
-   "substitution"
-  ]
+  "uses": []
  },
  "2016-S1-Q1": {
   "key": [
@@ -2154,7 +2280,8 @@
  },
  "2016-S1-Q11": {
   "key": [
-   "projectiles"
+   "projectiles",
+   "implicit-parametric"
   ],
   "uses": [
    "trig-identities"
@@ -2162,7 +2289,8 @@
  },
  "2016-S1-Q12": {
   "key": [
-   "distributions"
+   "distributions",
+   "symmetry"
   ],
   "uses": [
    "conditional-probability"
@@ -2181,15 +2309,23 @@
   "uses": []
  },
  "2016-S1-Q3": {
-  "key": [],
+  "key": [
+   "curve-sketching"
+  ],
   "uses": []
  },
  "2016-S1-Q4": {
-  "key": [],
-  "uses": []
+  "key": [
+   "first-order-de"
+  ],
+  "uses": [
+   "substitution"
+  ]
  },
  "2016-S1-Q5": {
-  "key": [],
+  "key": [
+   "conics-loci"
+  ],
   "uses": []
  },
  "2016-S1-Q6": {
@@ -2202,14 +2338,18 @@
   "key": [
    "number-theory"
   ],
-  "uses": []
+  "uses": [
+   "induction"
+  ]
  },
  "2016-S1-Q8": {
   "key": [
-   "binomial-series",
-   "recurrences"
+   "generating-functions",
+   "binomial-series"
   ],
-  "uses": []
+  "uses": [
+   "recurrences"
+  ]
  },
  "2016-S1-Q9": {
   "key": [
@@ -2220,10 +2360,11 @@
  },
  "2016-S2-Q1": {
   "key": [
-   "implicit-parametric"
+   "implicit-parametric",
+   "vectors"
   ],
   "uses": [
-   "vectors"
+   "curve-sketching"
   ]
  },
  "2016-S2-Q10": {
@@ -2251,7 +2392,9 @@
   "key": [
    "distributions"
   ],
-  "uses": []
+  "uses": [
+   "limits-approximations"
+  ]
  },
  "2016-S2-Q2": {
   "key": [
@@ -2261,6 +2404,7 @@
  },
  "2016-S2-Q3": {
   "key": [
+   "curve-sketching",
    "monotonic-bounding"
   ],
   "uses": []
@@ -2277,15 +2421,15 @@
   "key": [
    "binomial-series"
   ],
-  "uses": []
+  "uses": [
+   "generating-functions"
+  ]
  },
  "2016-S2-Q6": {
   "key": [
    "first-order-de"
   ],
-  "uses": [
-   "substitution"
-  ]
+  "uses": []
  },
  "2016-S2-Q7": {
   "key": [
@@ -2296,9 +2440,12 @@
  },
  "2016-S2-Q8": {
   "key": [
-   "monotonic-bounding"
+   "monotonic-bounding",
+   "limits-approximations"
   ],
-  "uses": []
+  "uses": [
+   "convexity-jensen"
+  ]
  },
  "2016-S2-Q9": {
   "key": [
@@ -2309,7 +2456,8 @@
  },
  "2016-S3-Q1": {
   "key": [
-   "reduction-formulae"
+   "reduction-formulae",
+   "induction"
   ],
   "uses": [
    "substitution"
@@ -2317,6 +2465,7 @@
  },
  "2016-S3-Q10": {
   "key": [
+   "circular-motion-shm",
    "forces-friction"
   ],
   "uses": [
@@ -2329,24 +2478,30 @@
    "first-order-de"
   ],
   "uses": [
-   "substitution"
+   "substitution",
+   "partial-fractions"
   ]
  },
  "2016-S3-Q12": {
   "key": [
    "distributions"
   ],
-  "uses": []
+  "uses": [
+   "inequalities"
+  ]
  },
  "2016-S3-Q13": {
-  "key": [],
-  "uses": [
+  "key": [
    "distributions",
+   "variance-covariance"
+  ],
+  "uses": [
    "integration-by-parts"
   ]
  },
  "2016-S3-Q2": {
   "key": [
+   "conics-loci",
    "vieta"
   ],
   "uses": [
@@ -2363,7 +2518,9 @@
   "key": [
    "telescoping"
   ],
-  "uses": []
+  "uses": [
+   "hyperbolic-functions"
+  ]
  },
  "2016-S3-Q5": {
   "key": [
@@ -2376,6 +2533,7 @@
  },
  "2016-S3-Q6": {
   "key": [
+   "hyperbolic-functions",
    "trig-identities"
   ],
   "uses": [
@@ -2386,7 +2544,9 @@
   "key": [
    "complex-numbers"
   ],
-  "uses": []
+  "uses": [
+   "factor-theorem"
+  ]
  },
  "2016-S3-Q8": {
   "key": [],
@@ -2394,6 +2554,7 @@
  },
  "2016-S3-Q9": {
   "key": [
+   "circular-motion-shm",
    "second-order-de"
   ],
   "uses": [
@@ -2408,11 +2569,10 @@
  },
  "2017-S1-Q10": {
   "key": [
-   "momentum-collisions"
-  ],
-  "uses": [
+   "momentum-collisions",
    "recurrences"
-  ]
+  ],
+  "uses": []
  },
  "2017-S1-Q11": {
   "key": [
@@ -2426,7 +2586,8 @@
    "distributions"
   ],
   "uses": [
-   "expectation-indicators"
+   "expectation-indicators",
+   "limits-approximations"
   ]
  },
  "2017-S1-Q13": {
@@ -2443,16 +2604,17 @@
  },
  "2017-S1-Q3": {
   "key": [
+   "conics-loci",
    "implicit-parametric"
   ],
   "uses": []
  },
  "2017-S1-Q4": {
   "key": [
-   "geometric-series"
+   "geometric-series",
+   "completing-square"
   ],
   "uses": [
-   "completing-square",
    "discriminant"
   ]
  },
@@ -2462,22 +2624,26 @@
  },
  "2017-S1-Q6": {
   "key": [
-   "contradiction"
+   "contradiction",
+   "inequalities"
   ],
   "uses": []
  },
  "2017-S1-Q7": {
-  "key": [],
+  "key": [
+   "triangle-geometry"
+  ],
   "uses": [
    "trig-identities"
   ]
  },
  "2017-S1-Q8": {
   "key": [
-   "induction"
+   "induction",
+   "recurrences"
   ],
   "uses": [
-   "recurrences"
+   "limits-approximations"
   ]
  },
  "2017-S1-Q9": {
@@ -2490,11 +2656,11 @@
  },
  "2017-S2-Q1": {
   "key": [
-   "reduction-formulae"
+   "reduction-formulae",
+   "induction"
   ],
   "uses": [
-   "integration-by-parts",
-   "induction"
+   "integration-by-parts"
   ]
  },
  "2017-S2-Q10": {
@@ -2525,18 +2691,20 @@
    "distributions"
   ],
   "uses": [
-   "partial-fractions"
+   "telescoping"
   ]
  },
  "2017-S2-Q2": {
   "key": [
-   "recurrences"
+   "recurrences",
+   "fixed-points-iteration"
   ],
   "uses": []
  },
  "2017-S2-Q3": {
   "key": [
-   "implicit-parametric"
+   "implicit-parametric",
+   "curve-sketching"
   ],
   "uses": []
  },
@@ -2554,18 +2722,21 @@
  },
  "2017-S2-Q6": {
   "key": [
-   "induction"
+   "induction",
+   "telescoping"
   ],
   "uses": [
-   "inequalities",
-   "telescoping"
+   "inequalities"
   ]
  },
  "2017-S2-Q7": {
   "key": [
    "monotonic-bounding"
   ],
-  "uses": []
+  "uses": [
+   "limits-approximations",
+   "curve-sketching"
+  ]
  },
  "2017-S2-Q8": {
   "key": [
@@ -2575,11 +2746,10 @@
  },
  "2017-S2-Q9": {
   "key": [
-   "forces-friction"
-  ],
-  "uses": [
+   "forces-friction",
    "moments"
-  ]
+  ],
+  "uses": []
  },
  "2017-S3-Q1": {
   "key": [
@@ -2591,10 +2761,10 @@
  },
  "2017-S3-Q10": {
   "key": [
-   "energy-work"
+   "energy-work",
+   "forces-friction"
   ],
   "uses": [
-   "forces-friction",
    "moments"
   ]
  },
@@ -2607,11 +2777,15 @@
   ]
  },
  "2017-S3-Q12": {
-  "key": [],
+  "key": [
+   "variance-covariance"
+  ],
   "uses": []
  },
  "2017-S3-Q13": {
-  "key": [],
+  "key": [
+   "variance-covariance"
+  ],
   "uses": [
    "distributions"
   ]
@@ -2637,7 +2811,8 @@
  "2017-S3-Q5": {
   "key": [
    "implicit-parametric",
-   "first-order-de"
+   "first-order-de",
+   "polar-coordinates"
   ],
   "uses": []
  },
@@ -2649,10 +2824,11 @@
  },
  "2017-S3-Q7": {
   "key": [
-   "implicit-parametric",
+   "conics-loci",
    "discriminant"
   ],
   "uses": [
+   "implicit-parametric",
    "vieta"
   ]
  },
@@ -2671,7 +2847,9 @@
   "uses": []
  },
  "2018-S1-Q1": {
-  "key": [],
+  "key": [
+   "curve-sketching"
+  ],
   "uses": [
    "inequalities"
   ]
@@ -2692,7 +2870,8 @@
  },
  "2018-S1-Q12": {
   "key": [
-   "expectation-indicators"
+   "expectation-indicators",
+   "variance-covariance"
   ],
   "uses": [
    "conditional-probability",
@@ -2708,14 +2887,15 @@
   ]
  },
  "2018-S1-Q2": {
-  "key": [],
-  "uses": [
+  "key": [
    "monotonic-bounding"
-  ]
+  ],
+  "uses": []
  },
  "2018-S1-Q3": {
   "key": [
-   "trig-identities"
+   "trig-identities",
+   "conics-loci"
   ],
   "uses": []
  },
@@ -2723,11 +2903,14 @@
   "key": [
    "substitution"
   ],
-  "uses": []
+  "uses": [
+   "curve-sketching"
+  ]
  },
  "2018-S1-Q5": {
   "key": [
-   "factor-theorem"
+   "factor-theorem",
+   "number-theory"
   ],
   "uses": []
  },
@@ -2740,10 +2923,10 @@
   ]
  },
  "2018-S1-Q7": {
-  "key": [],
-  "uses": [
+  "key": [
    "discriminant"
-  ]
+  ],
+  "uses": []
  },
  "2018-S1-Q8": {
   "key": [
@@ -2760,11 +2943,11 @@
   "uses": []
  },
  "2018-S2-Q1": {
-  "key": [],
-  "uses": [
+  "key": [
    "factor-theorem",
    "discriminant"
-  ]
+  ],
+  "uses": []
  },
  "2018-S2-Q10": {
   "key": [
@@ -2774,11 +2957,10 @@
  },
  "2018-S2-Q11": {
   "key": [
-   "moments"
-  ],
-  "uses": [
+   "moments",
    "forces-friction"
-  ]
+  ],
+  "uses": []
  },
  "2018-S2-Q12": {
   "key": [
@@ -2796,6 +2978,7 @@
  },
  "2018-S2-Q2": {
   "key": [
+   "convexity-jensen",
    "inequalities"
   ],
   "uses": [
@@ -2853,16 +3036,17 @@
  },
  "2018-S3-Q1": {
   "key": [
-   "vieta"
+   "vieta",
+   "curve-sketching"
   ],
   "uses": [
-   "discriminant",
-   "inequalities"
+   "discriminant"
   ]
  },
  "2018-S3-Q10": {
   "key": [
-   "moments"
+   "moments",
+   "circular-motion-shm"
   ],
   "uses": [
    "energy-work"
@@ -2870,11 +3054,10 @@
  },
  "2018-S3-Q11": {
   "key": [
-   "projectiles"
+   "projectiles",
+   "circular-motion-shm"
   ],
-  "uses": [
-   "forces-friction"
-  ]
+  "uses": []
  },
  "2018-S3-Q12": {
   "key": [
@@ -2886,19 +3069,19 @@
  },
  "2018-S3-Q13": {
   "key": [
+   "generating-functions",
    "distributions"
   ],
   "uses": [
-   "inequalities"
+   "hyperbolic-functions"
   ]
  },
  "2018-S3-Q2": {
   "key": [
-   "induction"
-  ],
-  "uses": [
+   "induction",
    "recurrences"
-  ]
+  ],
+  "uses": []
  },
  "2018-S3-Q3": {
   "key": [
@@ -2908,6 +3091,7 @@
  },
  "2018-S3-Q4": {
   "key": [
+   "conics-loci",
    "implicit-parametric"
   ],
   "uses": [
@@ -2916,11 +3100,10 @@
  },
  "2018-S3-Q5": {
   "key": [
-   "inequalities"
-  ],
-  "uses": [
+   "inequalities",
    "monotonic-bounding"
-  ]
+  ],
+  "uses": []
  },
  "2018-S3-Q6": {
   "key": [
@@ -2930,15 +3113,15 @@
  },
  "2018-S3-Q7": {
   "key": [
-   "complex-numbers"
-  ],
-  "uses": [
+   "complex-numbers",
    "vieta"
-  ]
+  ],
+  "uses": []
  },
  "2018-S3-Q8": {
   "key": [
    "substitution",
+   "telescoping",
    "symmetry"
   ],
   "uses": [
@@ -2982,7 +3165,9 @@
   "key": [
    "implicit-parametric"
   ],
-  "uses": []
+  "uses": [
+   "curve-sketching"
+  ]
  },
  "2019-S1-Q3": {
   "key": [
@@ -2994,19 +3179,20 @@
   "key": [
    "vieta"
   ],
-  "uses": []
+  "uses": [
+   "factor-theorem"
+  ]
  },
  "2019-S1-Q5": {
   "key": [
    "vectors"
   ],
-  "uses": [
-   "inequalities"
-  ]
+  "uses": []
  },
  "2019-S1-Q6": {
   "key": [
-   "completing-square"
+   "completing-square",
+   "curve-sketching"
   ],
   "uses": [
    "monotonic-bounding"
@@ -3034,16 +3220,17 @@
   ]
  },
  "2019-S2-Q1": {
-  "key": [],
+  "key": [
+   "factor-theorem"
+  ],
   "uses": []
  },
  "2019-S2-Q10": {
   "key": [
-   "moments"
-  ],
-  "uses": [
+   "moments",
    "forces-friction"
-  ]
+  ],
+  "uses": []
  },
  "2019-S2-Q11": {
   "key": [
@@ -3080,15 +3267,14 @@
  },
  "2019-S2-Q4": {
   "key": [
-   "telescoping"
-  ],
-  "uses": [
+   "telescoping",
    "trig-identities"
-  ]
+  ],
+  "uses": []
  },
  "2019-S2-Q5": {
   "key": [
-   "recurrences"
+   "fixed-points-iteration"
   ],
   "uses": [
    "factor-theorem",
@@ -3110,7 +3296,9 @@
   "uses": []
  },
  "2019-S2-Q8": {
-  "key": [],
+  "key": [
+   "matrices"
+  ],
   "uses": []
  },
  "2019-S2-Q9": {
@@ -3142,7 +3330,9 @@
   "key": [
    "distributions"
   ],
-  "uses": []
+  "uses": [
+   "generating-functions"
+  ]
  },
  "2019-S3-Q12": {
   "key": [
@@ -3152,14 +3342,17 @@
  },
  "2019-S3-Q2": {
   "key": [
-   "first-order-de"
+   "first-order-de",
+   "trig-identities"
   ],
   "uses": [
    "partial-fractions"
   ]
  },
  "2019-S3-Q3": {
-  "key": [],
+  "key": [
+   "matrices"
+  ],
   "uses": []
  },
  "2019-S3-Q4": {
@@ -3167,8 +3360,8 @@
    "vieta"
   ],
   "uses": [
-   "inequalities",
-   "number-theory"
+   "number-theory",
+   "inequalities"
   ]
  },
  "2019-S3-Q5": {
@@ -3181,10 +3374,13 @@
   "key": [
    "complex-numbers"
   ],
-  "uses": []
+  "uses": [
+   "conics-loci"
+  ]
  },
  "2019-S3-Q7": {
   "key": [
+   "curve-sketching",
    "discriminant"
   ],
   "uses": [
@@ -3204,7 +3400,9 @@
    "energy-work",
    "momentum-collisions"
   ],
-  "uses": []
+  "uses": [
+   "circular-motion-shm"
+  ]
  },
  "2020-S2-Q1": {
   "key": [
@@ -3240,15 +3438,17 @@
    "first-order-de",
    "symmetry"
   ],
-  "uses": []
+  "uses": [
+   "curve-sketching"
+  ]
  },
  "2020-S2-Q3": {
   "key": [
-   "recurrences"
+   "recurrences",
+   "inequalities"
   ],
   "uses": [
-   "induction",
-   "inequalities"
+   "induction"
   ]
  },
  "2020-S2-Q4": {
@@ -3268,18 +3468,22 @@
   ]
  },
  "2020-S2-Q6": {
-  "key": [],
+  "key": [
+   "matrices"
+  ],
   "uses": []
  },
  "2020-S2-Q7": {
   "key": [
    "complex-numbers"
   ],
-  "uses": []
+  "uses": [
+   "conics-loci"
+  ]
  },
  "2020-S2-Q8": {
   "key": [
-   "substitution"
+   "curve-sketching"
   ],
   "uses": [
    "factor-theorem"
@@ -3295,7 +3499,8 @@
  },
  "2020-S3-Q1": {
   "key": [
-   "reduction-formulae"
+   "reduction-formulae",
+   "induction"
   ],
   "uses": [
    "integration-by-parts"
@@ -3303,7 +3508,8 @@
  },
  "2020-S3-Q10": {
   "key": [
-   "second-order-de"
+   "second-order-de",
+   "circular-motion-shm"
   ],
   "uses": []
  },
@@ -3323,9 +3529,11 @@
  },
  "2020-S3-Q2": {
   "key": [
-   "implicit-parametric"
+   "implicit-parametric",
+   "hyperbolic-functions"
   ],
   "uses": [
+   "curve-sketching",
    "discriminant"
   ]
  },
@@ -3337,7 +3545,8 @@
  },
  "2020-S3-Q4": {
   "key": [
-   "vectors"
+   "vectors",
+   "matrices"
   ],
   "uses": []
  },
@@ -3350,9 +3559,13 @@
   ]
  },
  "2020-S3-Q6": {
-  "key": [],
+  "key": [
+   "polar-coordinates",
+   "curve-sketching"
+  ],
   "uses": [
-   "symmetry"
+   "symmetry",
+   "limits-approximations"
   ]
  },
  "2020-S3-Q7": {
@@ -3399,8 +3612,8 @@
    "recurrences"
   ],
   "uses": [
-   "induction",
-   "conditional-probability"
+   "conditional-probability",
+   "induction"
   ]
  },
  "2021-S2-Q12": {
@@ -3425,7 +3638,9 @@
   "uses": []
  },
  "2021-S2-Q4": {
-  "key": [],
+  "key": [
+   "curve-sketching"
+  ],
   "uses": [
    "monotonic-bounding"
   ]
@@ -3434,24 +3649,30 @@
   "key": [
    "first-order-de"
   ],
-  "uses": []
+  "uses": [
+   "substitution"
+  ]
  },
  "2021-S2-Q6": {
-  "key": [],
+  "key": [
+   "triangle-geometry"
+  ],
   "uses": [
    "trig-identities"
   ]
  },
  "2021-S2-Q7": {
-  "key": [],
+  "key": [
+   "matrices"
+  ],
   "uses": []
  },
  "2021-S2-Q8": {
   "key": [
+   "integration-by-parts",
    "reduction-formulae"
   ],
   "uses": [
-   "integration-by-parts",
    "monotonic-bounding"
   ]
  },
@@ -3470,7 +3691,9 @@
   "uses": []
  },
  "2021-S3-Q10": {
-  "key": [],
+  "key": [
+   "circular-motion-shm"
+  ],
   "uses": [
    "forces-friction"
   ]
@@ -3485,22 +3708,24 @@
  },
  "2021-S3-Q12": {
   "key": [
-   "expectation-indicators"
+   "expectation-indicators",
+   "variance-covariance"
   ],
   "uses": []
  },
  "2021-S3-Q2": {
   "key": [
+   "matrices",
    "inequalities"
   ],
   "uses": []
  },
  "2021-S3-Q3": {
   "key": [
-   "substitution"
+   "substitution",
+   "reduction-formulae"
   ],
   "uses": [
-   "reduction-formulae",
    "trig-identities",
    "inequalities"
   ]
@@ -3513,6 +3738,7 @@
  },
  "2021-S3-Q5": {
   "key": [
+   "polar-coordinates",
    "discriminant"
   ],
   "uses": [
@@ -3520,21 +3746,28 @@
   ]
  },
  "2021-S3-Q6": {
-  "key": [],
-  "uses": []
+  "key": [
+   "hyperbolic-functions",
+   "curve-sketching"
+  ],
+  "uses": [
+   "trig-identities"
+  ]
  },
  "2021-S3-Q7": {
   "key": [
    "complex-numbers"
   ],
-  "uses": []
+  "uses": [
+   "trig-identities"
+  ]
  },
  "2021-S3-Q8": {
   "key": [
-   "recurrences"
+   "recurrences",
+   "induction"
   ],
   "uses": [
-   "induction",
    "inequalities"
   ]
  },
@@ -3543,34 +3776,41 @@
    "momentum-collisions"
   ],
   "uses": [
-   "trig-identities"
+   "trig-identities",
+   "triangle-geometry"
   ]
  },
  "2022-S2-Q1": {
   "key": [
    "integration-by-parts"
   ],
-  "uses": []
+  "uses": [
+   "curve-sketching"
+  ]
  },
  "2022-S2-Q10": {
   "key": [
-   "projectiles"
+   "projectiles",
+   "discriminant"
   ],
   "uses": [
-   "discriminant"
+   "completing-square"
   ]
  },
  "2022-S2-Q11": {
-  "key": [],
-  "uses": [
+  "key": [
    "distributions",
    "monotonic-bounding"
-  ]
+  ],
+  "uses": []
  },
  "2022-S2-Q12": {
-  "key": [],
-  "uses": [
+  "key": [
+   "distributions",
    "monotonic-bounding"
+  ],
+  "uses": [
+   "binomial-series"
   ]
  },
  "2022-S2-Q2": {
@@ -3583,42 +3823,49 @@
  },
  "2022-S2-Q3": {
   "key": [
-   "telescoping"
+   "telescoping",
+   "recurrences"
   ],
   "uses": [
-   "induction",
-   "recurrences"
+   "induction"
   ]
  },
  "2022-S2-Q4": {
-  "key": [],
+  "key": [
+   "curve-sketching"
+  ],
   "uses": []
  },
  "2022-S2-Q5": {
   "key": [
    "inequalities"
   ],
-  "uses": []
+  "uses": [
+   "triangle-geometry"
+  ]
  },
  "2022-S2-Q6": {
   "key": [
-   "implicit-parametric"
+   "implicit-parametric",
+   "first-order-de"
   ],
   "uses": [
-   "first-order-de"
+   "conics-loci"
   ]
  },
  "2022-S2-Q7": {
   "key": [
-   "complex-numbers"
+   "complex-numbers",
+   "contradiction"
   ],
   "uses": [
-   "contradiction",
    "vieta"
   ]
  },
  "2022-S2-Q8": {
-  "key": [],
+  "key": [
+   "matrices"
+  ],
   "uses": [
    "discriminant",
    "trig-identities"
@@ -3626,13 +3873,15 @@
  },
  "2022-S2-Q9": {
   "key": [
+   "moments",
    "forces-friction"
   ],
   "uses": []
  },
  "2022-S3-Q1": {
   "key": [
-   "vieta"
+   "vieta",
+   "conics-loci"
   ],
   "uses": []
  },
@@ -3669,18 +3918,18 @@
  },
  "2022-S3-Q3": {
   "key": [
-   "implicit-parametric"
-  ],
-  "uses": [
+   "implicit-parametric",
    "discriminant"
-  ]
+  ],
+  "uses": []
  },
  "2022-S3-Q4": {
   "key": [
+   "hyperbolic-functions",
    "induction"
   ],
   "uses": [
-   "binomial-series"
+   "limits-approximations"
   ]
  },
  "2022-S3-Q5": {
@@ -3692,6 +3941,7 @@
  },
  "2022-S3-Q6": {
   "key": [
+   "limits-approximations",
    "implicit-parametric"
   ],
   "uses": [
@@ -3706,10 +3956,11 @@
  },
  "2022-S3-Q8": {
   "key": [
-   "complex-numbers"
+   "complex-numbers",
+   "contradiction"
   ],
   "uses": [
-   "contradiction"
+   "trig-identities"
   ]
  },
  "2022-S3-Q9": {
@@ -3726,14 +3977,14 @@
  },
  "2023-S2-Q10": {
   "key": [
-   "projectiles"
-  ],
-  "uses": [
+   "projectiles",
    "discriminant"
-  ]
+  ],
+  "uses": []
  },
  "2023-S2-Q11": {
   "key": [
+   "variance-covariance",
    "distributions"
   ],
   "uses": []
@@ -3768,7 +4019,8 @@
  },
  "2023-S2-Q5": {
   "key": [
-   "recurrences"
+   "recurrences",
+   "fixed-points-iteration"
   ],
   "uses": [
    "induction",
@@ -3777,28 +4029,25 @@
  },
  "2023-S2-Q6": {
   "key": [
-   "binomial-series"
+   "matrices",
+   "induction"
   ],
   "uses": [
-   "induction",
    "recurrences"
   ]
  },
  "2023-S2-Q7": {
   "key": [
-   "complex-numbers"
-  ],
-  "uses": [
+   "complex-numbers",
    "number-theory"
-  ]
+  ],
+  "uses": []
  },
  "2023-S2-Q8": {
   "key": [
    "vectors"
   ],
-  "uses": [
-   "inequalities"
-  ]
+  "uses": []
  },
  "2023-S2-Q9": {
   "key": [
@@ -3808,10 +4057,11 @@
  },
  "2023-S3-Q1": {
   "key": [
-   "vieta"
+   "conics-loci",
+   "discriminant"
   ],
   "uses": [
-   "discriminant"
+   "vieta"
   ]
  },
  "2023-S3-Q10": {
@@ -3841,7 +4091,9 @@
   ]
  },
  "2023-S3-Q2": {
-  "key": [],
+  "key": [
+   "polar-coordinates"
+  ],
   "uses": [
    "trig-identities"
   ]
@@ -3856,7 +4108,8 @@
  },
  "2023-S3-Q4": {
   "key": [
-   "complex-numbers"
+   "complex-numbers",
+   "binomial-series"
   ],
   "uses": [
    "factor-theorem"
@@ -3872,7 +4125,8 @@
  },
  "2023-S3-Q6": {
   "key": [
-   "monotonic-bounding"
+   "monotonic-bounding",
+   "curve-sketching"
   ],
   "uses": [
    "binomial-series"
@@ -3883,8 +4137,8 @@
    "substitution"
   ],
   "uses": [
-   "inequalities",
-   "integration-by-parts"
+   "integration-by-parts",
+   "inequalities"
   ]
  },
  "2023-S3-Q8": {
@@ -3907,9 +4161,7 @@
   "key": [
    "number-theory"
   ],
-  "uses": [
-   "recurrences"
-  ]
+  "uses": []
  },
  "2024-S2-Q10": {
   "key": [
@@ -3921,10 +4173,10 @@
  },
  "2024-S2-Q11": {
   "key": [
-   "monotonic-bounding"
+   "monotonic-bounding",
+   "distributions"
   ],
   "uses": [
-   "distributions",
    "binomial-series"
   ]
  },
@@ -3970,8 +4222,8 @@
  },
  "2024-S2-Q6": {
   "key": [
-   "induction",
-   "binomial-series"
+   "binomial-series",
+   "induction"
   ],
   "uses": [
    "recurrences"
@@ -3979,7 +4231,8 @@
  },
  "2024-S2-Q7": {
   "key": [
-   "discriminant"
+   "discriminant",
+   "curve-sketching"
   ],
   "uses": [
    "completing-square",
@@ -4013,17 +4266,17 @@
  },
  "2024-S3-Q10": {
   "key": [
-   "moments",
-   "forces-friction"
+   "forces-friction",
+   "moments"
   ],
   "uses": []
  },
  "2024-S3-Q11": {
   "key": [
-   "counting"
+   "distributions",
+   "symmetry"
   ],
   "uses": [
-   "distributions",
    "monotonic-bounding"
   ]
  },
@@ -4037,7 +4290,8 @@
  },
  "2024-S3-Q2": {
   "key": [
-   "inequalities"
+   "inequalities",
+   "limits-approximations"
   ],
   "uses": [
    "completing-square"
@@ -4045,31 +4299,35 @@
  },
  "2024-S3-Q3": {
   "key": [
+   "curve-sketching",
    "monotonic-bounding"
   ],
   "uses": [
-   "inequalities"
+   "inequalities",
+   "limits-approximations"
   ]
  },
  "2024-S3-Q4": {
-  "key": [],
-  "uses": [
+  "key": [
+   "conics-loci",
    "trig-identities"
-  ]
+  ],
+  "uses": []
  },
  "2024-S3-Q5": {
-  "key": [],
+  "key": [
+   "matrices"
+  ],
   "uses": [
    "first-order-de"
   ]
  },
  "2024-S3-Q6": {
   "key": [
-   "second-order-de"
-  ],
-  "uses": [
+   "second-order-de",
    "first-order-de"
-  ]
+  ],
+  "uses": []
  },
  "2024-S3-Q7": {
   "key": [
@@ -4098,17 +4356,19 @@
   ]
  },
  "2025-S2-Q1": {
-  "key": [],
+  "key": [
+   "curve-sketching"
+  ],
   "uses": [
    "inequalities"
   ]
  },
  "2025-S2-Q10": {
   "key": [
-   "moments"
+   "moments",
+   "forces-friction"
   ],
   "uses": [
-   "forces-friction",
    "trig-identities"
   ]
  },
@@ -4137,7 +4397,8 @@
  },
  "2025-S2-Q3": {
   "key": [
-   "monotonic-bounding"
+   "monotonic-bounding",
+   "curve-sketching"
   ],
   "uses": []
  },
@@ -4149,16 +4410,18 @@
  },
  "2025-S2-Q5": {
   "key": [
-   "substitution"
+   "substitution",
+   "symmetry"
   ],
   "uses": []
  },
  "2025-S2-Q6": {
   "key": [
-   "implicit-parametric"
+   "conics-loci",
+   "discriminant"
   ],
   "uses": [
-   "completing-square"
+   "implicit-parametric"
   ]
  },
  "2025-S2-Q7": {
@@ -4177,10 +4440,10 @@
  },
  "2025-S2-Q9": {
   "key": [
-   "momentum-collisions"
+   "momentum-collisions",
+   "circular-motion-shm"
   ],
   "uses": [
-   "vieta",
    "energy-work"
   ]
  },
@@ -4195,7 +4458,8 @@
  },
  "2025-S3-Q10": {
   "key": [
-   "forces-friction"
+   "forces-friction",
+   "circular-motion-shm"
   ],
   "uses": [
    "second-order-de",
@@ -4207,7 +4471,7 @@
    "distributions"
   ],
   "uses": [
-   "binomial-series"
+   "limits-approximations"
   ]
  },
  "2025-S3-Q12": {
@@ -4220,10 +4484,11 @@
  },
  "2025-S3-Q2": {
   "key": [
+   "fixed-points-iteration",
    "recurrences"
   ],
   "uses": [
-   "inequalities"
+   "curve-sketching"
   ]
  },
  "2025-S3-Q3": {
@@ -4235,7 +4500,10 @@
   ]
  },
  "2025-S3-Q4": {
-  "key": [],
+  "key": [
+   "matrices",
+   "conics-loci"
+  ],
   "uses": []
  },
  "2025-S3-Q5": {
@@ -4246,27 +4514,28 @@
  },
  "2025-S3-Q6": {
   "key": [
-   "vieta"
+   "vieta",
+   "contradiction"
   ],
   "uses": [
-   "complex-numbers",
-   "contradiction"
+   "complex-numbers"
   ]
  },
  "2025-S3-Q7": {
   "key": [
-   "trig-identities"
+   "trig-identities",
+   "binomial-series"
   ],
   "uses": [
-   "binomial-series"
+   "curve-sketching"
   ]
  },
  "2025-S3-Q8": {
   "key": [
-   "induction"
+   "induction",
+   "complex-numbers"
   ],
   "uses": [
-   "complex-numbers",
    "telescoping"
   ]
  },
@@ -4275,7 +4544,6 @@
    "moments"
   ],
   "uses": [
-   "implicit-parametric",
    "substitution"
   ]
  }
