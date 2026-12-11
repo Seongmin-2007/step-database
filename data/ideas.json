@@ -1141,8 +1141,8 @@
    "name": "Inequalities without calculus",
    "stage": 3,
    "area": "pure",
-   "blurb": "Sums of squares, AM-GM, Cauchy–Schwarz, the triangle inequality and rearrangement.",
-   "explanation": "A square is never negative, and nearly every inequality in STEP comes back to that fact. The named inequalities below are all ways of using it efficiently: each one turns a hard comparison into a standard one.\n\nChoose the tool by the shape of the expression: a sum and a product of the same quantities suggests AM-GM; a sum of products, or a sum of fractions, suggests Cauchy–Schwarz; a modulus of a sum suggests the triangle inequality; two lists in the same order suggest rearrangement.\n\nAlways find when equality holds. It tells you which tool will work (the tool must be exact at that point), and it shows that the bound you have proved is the best possible.",
+   "blurb": "Sums of squares, AM-GM, Cauchy–Schwarz, the triangle inequality, rearrangement and convexity.",
+   "explanation": "A square is never negative, and nearly every inequality in STEP comes back to that fact. The named inequalities below are all ways of using it efficiently: each one turns a hard comparison into a standard one.\n\nChoose the tool by the shape of the expression: a sum and a product of the same quantities suggests AM-GM; a sum of products, or a sum of fractions, suggests Cauchy–Schwarz; a modulus of a sum suggests the triangle inequality; two lists in the same order suggest rearrangement; a sum of values of one function suggests convexity.\n\nAlways find when equality holds. It tells you which tool will work (the tool must be exact at that point), and it shows that the bound you have proved is the best possible.",
    "cues": [
     "‘Show that ... $\\geqslant$ ...’ for all positive (or real) values.",
     "A sum and a product of the same quantities.",
@@ -1205,19 +1205,29 @@
       "question": "Show that $a^3+b^3\\geqslant a^2b+ab^2$ for positive $a,b$.",
       "working": "The lists $a,b$ and $a^2,b^2$ are in the same order, so $(a^2-b^2)(a-b)\\geqslant0$.\n\nExpanding, $a^3-a^2b-ab^2+b^3\\geqslant0$, with equality when $a=b$."
      }
+    },
+    {
+     "title": "Convexity and Jensen",
+     "text": "A function with $f''(x)\\geqslant0$ is convex: every chord lies on or above the curve, and every tangent on or below it. With $f''\\leqslant0$ (concave) both are reversed.\n\nThe tangent fact alone gives many bounds: $\\mathrm{e}^x\\geqslant1+x$ and $\\ln x\\leqslant x-1$ are the tangents at $x=0$ and $x=1$, and on $\\big[0,\\tfrac\\pi2\\big]$ the chord gives $\\sin x\\geqslant\\dfrac{2x}\\pi$.\n\nJensen’s inequality is the chord fact for several points: for convex $f$, $f\\Big(\\dfrac{x_1+\\dots+x_n}n\\Big)\\leqslant\\dfrac{f(x_1)+\\dots+f(x_n)}n$, reversed for concave $f$. Applied to the concave $\\ln$, it gives AM-GM. It suits a sum $f(x_1)+\\dots+f(x_n)$ with $x_1+\\dots+x_n$ fixed.",
+     "example": {
+      "question": "Show that $\\sin A+\\sin B+\\sin C\\leqslant\\dfrac{3\\sqrt3}2$ for the angles of a triangle.",
+      "working": "$\\sin$ is concave on $[0,\\pi]$, since its second derivative $-\\sin x\\leqslant0$ there. By Jensen, $\\dfrac{\\sin A+\\sin B+\\sin C}3\\leqslant\\sin\\dfrac{A+B+C}3=\\sin\\dfrac\\pi3=\\dfrac{\\sqrt3}2$.\n\nEquality holds for an equilateral triangle."
+     }
     }
    ],
    "step": [
     "Bound an expression below by writing it as a sum of squares plus a non-negative term, which also gives the equality case (2010-S3-Q1).",
     "Prove an inequality with a monotonic function, differentiating the difference and checking the value at the starting point (2011-S2-Q3).",
     "Apply the Schwarz inequality to a pair of integrals, where the right choice of functions is what makes the bound work (2017-S2-Q4).",
-    "Use concavity, defined by chords, to compare a function at three values, checking that the chosen values lie in the stated interval (2018-S2-Q2)."
+    "Use concavity, defined by chords, to compare a function at three values, checking that the chosen values lie in the stated interval (2018-S2-Q2).",
+    "Show a function is concave using chords, then apply the concavity inequality to chosen values. (2018-S2-Q2)"
    ],
    "mistakes": [
     "Using AM-GM on numbers that may be negative.",
     "Multiplying or dividing inequalities without checking the sign of the factor, which may be negative or zero (2008-S1-Q3).",
     "Squaring an inequality without first checking that both sides are non-negative (2021-S3-Q8).",
-    "Claiming a bound is best possible because the function is always at least a value, without showing equality for some $x$ (2008-S1-Q5)."
+    "Claiming a bound is best possible because the function is always at least a value, without showing equality for some $x$ (2008-S1-Q5).",
+    "Using a convexity inequality without first showing the function is convex (or concave) on the interval."
    ],
    "step_example": {
     "id": "2010-S3-Q1",
@@ -1266,43 +1276,6 @@
     "part": "(i)",
     "question": "Let $\\mathrm f(x)=\\sin x-x\\cos x$. Show that $\\mathrm f$ is increasing for $0\\leqslant x\\leqslant\\tfrac12\\pi$ and deduce that $\\mathrm f(x)\\geqslant0$ there, given that $\\mathrm f'(x)\\geqslant0$ implies $\\mathrm f$ is increasing.",
     "working": "Differentiating, $\\mathrm f'(x)=\\cos x-(\\cos x-x\\sin x)=x\\sin x$.\n\nFor $0\\leqslant x\\leqslant\\tfrac12\\pi$, both $x$ and $\\sin x$ are non-negative, so $\\mathrm f'(x)\\geqslant0$ and $\\mathrm f$ is increasing on this interval.\n\nSince $\\mathrm f$ is increasing and $\\mathrm f(0)=0$, it follows that $\\mathrm f(x)\\geqslant0$ for $0\\leqslant x\\leqslant\\tfrac12\\pi$."
-   }
-  },
-  {
-   "slug": "convexity-jensen",
-   "name": "Convexity and Jensen",
-   "stage": 3,
-   "area": "pure",
-   "blurb": "Curves that bend one way: chords above, tangents below, and Jensen’s inequality.",
-   "explanation": "A function with $f''(x)\\geqslant0$ is convex: every chord lies on or above the curve, and every tangent on or below it. With $f''\\leqslant0$ (concave), both are reversed.\n\nThe tangent fact alone gives many bounds: $\\mathrm{e}^x\\geqslant1+x$ and $\\ln x\\leqslant x-1$ are the tangents at $x=0$ and $x=1$.\n\nJensen’s inequality is the chord fact for several points: for convex $f$, $f\\Big(\\dfrac{x_1+\\dots+x_n}n\\Big)\\leqslant\\dfrac{f(x_1)+\\dots+f(x_n)}n$, with the inequality reversed for concave $f$. Applied to the concave $\\ln$, it gives AM-GM.",
-   "cues": [
-    "A sum $f(x_1)+\\dots+f(x_n)$ with $x_1+\\dots+x_n$ fixed.",
-    "A bound by a straight line, such as $\\sin x\\geqslant\\dfrac{2x}\\pi$ on $\\big[0,\\tfrac\\pi2\\big]$.",
-    "A second derivative of fixed sign."
-   ],
-   "example": {
-    "question": "Show that $\\sin A+\\sin B+\\sin C\\leqslant\\dfrac{3\\sqrt3}2$ for the angles of a triangle.",
-    "working": "$\\sin$ is concave on $[0,\\pi]$, since its second derivative $-\\sin x\\leqslant0$ there. By Jensen, $\\dfrac{\\sin A+\\sin B+\\sin C}3\\leqslant\\sin\\dfrac{A+B+C}3=\\sin\\dfrac\\pi3=\\dfrac{\\sqrt3}2$.\n\nEquality holds for an equilateral triangle."
-   },
-   "before": [
-    "inequalities",
-    "monotonic-bounding"
-   ],
-   "step": [
-    "Use the sign of $\\mathrm{f}''$ to find where a function is convex, reducing the test to a trigonometric inequality. (2008-S1-Q4)",
-    "Bound a function by comparing areas under it with those under a chord and a tangent, then integrate. (2012-S1-Q3)",
-    "Show a function is concave using chords, then apply the concavity inequality to chosen values. (2018-S2-Q2)"
-   ],
-   "mistakes": [
-    "Sketching a convex function when the inequality needs a concave one.",
-    "Using a concavity inequality without first showing that the function is concave.",
-    "Choosing values outside the interval stated in the question."
-   ],
-   "step_example": {
-    "id": "2008-S1-Q4",
-    "part": "(ii)",
-    "question": "The function $\\mathrm{g}(x)=\\mathrm{e}^{-k\\tan x}$ is defined for $0<x<\\tfrac12\\pi$, where $k=\\sin2\\alpha$ and $0<\\alpha<\\tfrac{\\pi}{4}$. Show that $\\mathrm{g}$ is convex in the interval $0<x<\\alpha$.",
-    "working": "$\\mathrm{g}''(x)=k\\sec^2x\\,\\mathrm{g}(x)\\left(k\\sec^2x-2\\tan x\\right)$, and $k\\sec^2x\\,\\mathrm{g}(x)>0$, so $\\mathrm{g}''(x)\\geqslant0$ exactly when $k\\sec^2x\\geqslant2\\tan x$.\n\nMultiplying by $\\cos^2x>0$ gives $k\\geqslant2\\sin x\\cos x=\\sin2x$.\n\nIf $0<x<\\alpha$ then $0<2x<2\\alpha<\\tfrac{\\pi}{2}$, and $\\sin$ is increasing on $\\left[0,\\tfrac{\\pi}{2}\\right]$, so $\\sin2x<\\sin2\\alpha=k$.\n\nHence $\\mathrm{g}''(x)>0$, and $\\mathrm{g}$ is convex in $0<x<\\alpha$."
    }
   },
   {

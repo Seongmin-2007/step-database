@@ -17,6 +17,9 @@
       "data/solutions_generated.json",
       "data/question_ideas.json"
     ],
+    "redirects": [
+      { "source": "/ideas/convexity-jensen", "destination": "/ideas/inequalities", "type": 301 }
+    ],
     "rewrites": [
       {
         "source": "**",

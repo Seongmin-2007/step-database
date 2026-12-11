@@ -47,7 +47,7 @@
  },
  "2008-S1-Q4": {
   "key": [
-   "convexity-jensen"
+   "inequalities"
   ],
   "uses": []
  },
@@ -1149,7 +1149,6 @@
  },
  "2012-S1-Q3": {
   "key": [
-   "convexity-jensen",
    "monotonic-bounding"
   ],
   "uses": [
@@ -2444,7 +2443,7 @@
    "limits-approximations"
   ],
   "uses": [
-   "convexity-jensen"
+   "inequalities"
   ]
  },
  "2016-S2-Q9": {
@@ -2978,7 +2977,6 @@
  },
  "2018-S2-Q2": {
   "key": [
-   "convexity-jensen",
    "inequalities"
   ],
   "uses": [

@@ -39,7 +39,9 @@ export function route() {
   if (path === "topics") return showTopics();
   if (path === "ideas") return showIdeas();
   if (path.startsWith("ideas/")) {
-    const slug = path.slice("ideas/".length);
+    // Ideas that were merged into another keep their old address working.
+    const moved = { "convexity-jensen": "inequalities" };
+    const slug = moved[path.slice("ideas/".length)] ?? path.slice("ideas/".length);
     if (!findIdea(slug)) return showMessage(`There is no idea called “${slug}”.`);
     return showIdea(slug);
   }
