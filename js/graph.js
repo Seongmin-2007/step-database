@@ -306,9 +306,11 @@ function describe(spec) {
   const expr = s => s.replace(/\*/g, "").replace(/\s+/g, " ");
   const num = n => String(Number(n.toPrecision(3)));
   const curves = spec.curves.map(c =>
-    "r" in c ? `r = ${expr(c.r)}` : "t" in c ? `x = ${expr(c.x)}, y = ${expr(c.y)}` : `y = ${expr(c.y)}`);
-  let text = curves.length ? `Graph of ${curves.join(" and ")}` : "Plot";
-  const points = (spec.points ?? []).map(p => `(${num(p.at[0])}, ${num(p.at[1])})`);
+    c.equation ? c.equation.replace(/\$/g, "").replace(/\\[a-z]+/gi, "").replace(/[{}]/g, "") : "r" in c ? `r = ${expr(c.r)}` : "t" in c ? `x = ${expr(c.x)}, y = ${expr(c.y)}` : `y = ${expr(c.y)}`);
+  // each curve once, however many pieces it is drawn in
+  const unique = [...new Set(curves)];
+  let text = unique.length ? `Graph of ${unique.join(" and ")}` : "Plot";
+  const points = (spec.points ?? []).map(p => `(${num(p.at[0])}, ${num(p.at[1])})${p.open ? " (left out)" : ""}`);
   if (points.length) text += `, marked points ${points.join(", ")}`;
   const lines = (spec.asymptotes ?? []).map(s => "x" in s ? `x = ${s.x}` : `y = ${typeof s.y === "string" ? expr(s.y) : s.y}`);
   if (lines.length) text += `, asymptotes ${lines.join(", ")}`;
@@ -356,7 +358,9 @@ function untangle(frame) {
 function groups(curves) {
   const out = [], made = [];   // made: [{ label, keys: Set, spans: [[a, b]] }]
   // y = f and y = -f are the two halves of one curve (y^2 = …): the same thing
-  const keyOf = c => JSON.stringify("r" in c ? ["r", c.r] : "t" in c ? ["t", c.x, c.y] : ["y", unsigned(c.y)]);
+  // and pieces with one written equation ("x(x^2+y^2) = -1") are one curve
+  const keyOf = c => JSON.stringify(c.equation ? ["eq", c.equation]
+    : "r" in c ? ["r", c.r] : "t" in c ? ["t", c.x, c.y] : ["y", unsigned(c.y)]);
   const spanOf = c => ("y" in c && !("t" in c) ? c.domain ?? [-Infinity, Infinity] : null);
   for (const curve of curves) {
     const key = keyOf(curve), span = spanOf(curve);
@@ -558,7 +562,10 @@ export function graphFigure(spec) {
   for (const p of points) {
     // a plot of values (a distribution): each drawn as a line up from the axis
     if (spec.stems) plot.append(svgEl("line", { x1: sx(p.at[0]), x2: sx(p.at[0]), y1: sy(xAxisAt), y2: sy(p.at[1]), class: "graph__stem" }));
-    plot.append(svgEl("circle", { cx: sx(p.at[0]), cy: sy(p.at[1]), r: 3.6, class: "graph__point", style: `fill: ${p.paint}` }));
+    // "open": a point marked because the curve leaves it out (a hole), drawn hollow
+    plot.append(svgEl("circle", p.open
+      ? { cx: sx(p.at[0]), cy: sy(p.at[1]), r: 3.6, class: "graph__end", style: `stroke: ${p.paint}` }
+      : { cx: sx(p.at[0]), cy: sy(p.at[1]), r: 3.6, class: "graph__point", style: `fill: ${p.paint}` }));
   }
   svg.append(plot);
 
@@ -627,7 +634,7 @@ export function graphFigure(spec) {
   // The key: each curve (once per colour) with its equation, then the lettered points.
   const key = el("dl", "graph__key");
   key.setAttribute("aria-hidden", "true");   // the frame's description says all this
-  if (coloured || spec.curves.some(c => c.label)) {
+  if (coloured || spec.curves.some(c => c.label || c.equation)) {
     const seen = new Set();
     spec.curves.forEach((curve, i) => {
       if (group[i] < 0 || seen.has(group[i])) return;
@@ -641,7 +648,10 @@ export function graphFigure(spec) {
       const plusMinus = () => equation(pieces.find(c => !c.y.trim().startsWith("-")) ?? curve).replace(/^y = /, "y = \\pm ");
       // one equation when every piece has it (a curve broken only by its asymptotes)
       const same = pieces.every(c => equation(c) === equation(curve));
-      const eq = same ? equation(curve) : both ? plusMinus() : "";
+      // the equation as the question or solution writes it, when the data gives it
+      // (checked to fit the curve); otherwise the one the curve is drawn from
+      const written = pieces.every(c => c.equation === curve.equation) && curve.equation?.replace(/^\$|\$$/g, "");
+      const eq = written || (same ? equation(curve) : both ? plusMinus() : "");
       const shown = name ? `$${name}${eq ? `: ${eq}` : ""}$` : eq ? `$${eq}$` : "";
       if (!shown) return;   // a piecewise curve with no name: its colour says enough
       dd.append(...textWithFormatting(shown));

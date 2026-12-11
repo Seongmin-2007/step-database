@@ -337,12 +337,28 @@ with one graph per case, one under another.
   with $\pm$; a curve on an axis (a locus along the real axis) is never drawn in ink,
   where it would vanish into the axis; points with the same label, such as $(\pm2,-16)$,
   share a letter.
-- **On the ideas pages too.** The worked examples on an idea's page are drawn when a
-  picture is what the working describes: all six on Curve sketching (the quick
-  example, one for each section, and the STEP example). They are kept in
-  `data/idea_graphs.json` and checked the same way, against the example's own text
-  (`scripts/graphs.py --ideas`). A STEP example reuses its question's graph when it is
-  the same part, so Completing the square and Vectors have one as well.
+- **Equations as the question writes them.** The key names a curve by the equation the
+  question or solution gives it: $x(x^2+y^2)=-1$, $(x+1)^2+y^2=1$, $r=2+\sec\theta$,
+  not the $y=\pm\sqrt{\dots}$ or parametric form it is drawn from. Each such curve carries
+  the written equation and a plain form $F(x,y)$ that is $0$ on it; the checker keeps the
+  equation only if it is in the text and every drawn point satisfies $F=0$ (its distance
+  from the curve, $|F|/|\nabla F|$, under 0.5% of the window), otherwise the key falls
+  back to the drawn form. 47 curves in 20 parts carry one. The check also found a wrong
+  graph: the oval in 2020-S2-Q2 (ii) had been drawn too thin, through the right two
+  points but off its equation everywhere else; it is now drawn from the equation.
+- **Points off the curves** are allowed only when the text writes them out, both
+  values among its numbers: a circle's centre, a centre of mass. A point the curve
+  leaves out (a locus with a point missing) is drawn hollow.
+- **On the ideas pages too.** Worked examples on 28 ideas' pages are drawn (73 graphs)
+  when a picture is what the working describes: curves and their key points, areas,
+  intersections, tangents and normals, loci, polar curves, trajectories, cobwebs,
+  distributions, the Argand plane, triangles. All six on Curve sketching; examples that
+  are pure algebra, counting or proof have none. Drafted by Claude Haiku (Curve
+  sketching by hand), kept in `data/idea_graphs.json` and checked the same way, against
+  the example's own text (`scripts/graphs.py --ideas`). A STEP example reuses its
+  question's graph when it is the same part. Looked over by eye as well: two were
+  dropped (a lamina whose shading did not match its centres, velocities that need
+  arrows), two reframed.
 - **Letters that fit:** each letter sits at the first corner around its point that is
   clear of the others and inside the figure, measured again when the column narrows.
 - **Read aloud:** each graph has a description, "Graph of y = …, marked points …,

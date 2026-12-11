@@ -74,6 +74,47 @@ def compile_expr(text, variable):
     return safe
 
 
+def compile_implicit(text):
+    """F(x, y) for a curve F(x, y) = 0, as a float function; raises on anything not allowed."""
+    for token in TOKEN.findall(text):
+        if token.isalpha() and token not in FUNCTIONS and token not in ("x", "y", "pi", "e"):
+            raise ValueError(f'"{token}" is not allowed in {text}')
+    x, y = sympy.symbols("x y")
+    expr = sympy.sympify(text.replace("^", "**"), locals={**FUNCTIONS, "x": x, "y": y, "pi": sympy.pi, "e": sympy.E})
+    if expr.free_symbols - {x, y}:
+        raise ValueError(f"unknown names in {text}")
+    f = sympy.lambdify((x, y), expr, modules="math")
+
+    def safe(a, b):
+        try:
+            v = complex(f(a, b))
+            return v.real if abs(v.imag) < 1e-9 else math.nan
+        except (ValueError, ZeroDivisionError, OverflowError, TypeError):
+            return math.nan
+    return safe
+
+
+def fits_equation(curve, implicit, window):
+    """Whether the drawn curve lies on F(x, y) = 0: each sample's distance from it,
+    |F| / |grad F|, is under 0.5% of the window's diagonal."""
+    F = compile_implicit(implicit)
+    (x0, x1), (y0, y1) = window
+    diag = math.hypot(x1 - x0, y1 - y0)
+    pts = [p for p in samples({**curve, "_window": (x0, x1)}, 400) if all(map(math.isfinite, p))
+           and x0 <= p[0] <= x1 and y0 <= p[1] <= y1]
+    if not pts:
+        return False
+    h, bad = 1e-6 * diag, 0
+    for a, b in pts:
+        v = F(a, b)
+        gx = (F(a + h, b) - F(a - h, b)) / (2 * h)
+        gy = (F(a, b + h) - F(a, b - h)) / (2 * h)
+        g = math.hypot(gx, gy)
+        if not math.isfinite(v) or (abs(v) > 1e-9 and (not g or abs(v) / g > 0.005 * diag)):
+            bad += 1
+    return bad <= 0.02 * len(pts)
+
+
 def samples(curve, n=4000):
     """Points (x, y) along a curve, NaN where it is undefined."""
     if "r" in curve:
@@ -92,6 +133,17 @@ def samples(curve, n=4000):
     f = compile_expr(curve["y"], "x")
     a, b = curve.get("domain", curve["_window"])
     return [(a + (b - a) * k / n, f(a + (b - a) * k / n)) for k in range(n + 1)]
+
+
+def text_numbers(text):
+    """Every number the text writes: decimals, and fractions such as \\frac{5}{36}."""
+    numbers = [float(n) for n in re.findall(r"(?<![\\\w])\d+(?:\.\d+)?", text)]
+    # and fractions as the text writes them: \frac{5}{36}, \tfrac13, 5/36
+    for a, b, c, d, e, f in re.findall(r"\\[dt]?frac\{(\d+)\}\{(\d+)\}|\\[dt]?frac(\d)(\d)|(?<![\w.])(\d+)/(\d+)(?![\d.])", text):
+        num, den = (a, b) if a else (c, d) if c else (e, f)
+        if int(den):
+            numbers.append(int(num) / int(den))
+    return numbers
 
 
 def problems(graph, part_text):
@@ -125,14 +177,14 @@ def problems(graph, part_text):
         found_problems.append("window too wide: the interesting part fills under 40% of it")
     axes = graph.get("axes")
     if axes is not None and not (isinstance(axes, list) and len(axes) == 2 and
-                                 all(isinstance(a, str) and len(a) <= 24 for a in axes)):
+                                 all(isinstance(a, str) and len(a) <= 40 for a in axes)):
         found_problems.append(f"bad axes: {axes}")
     if not traces:
         # A plot of points alone (a distribution, points in the Argand plane): with no
         # curve to test them against, every coordinate must be a number the solution writes.
         if not graph.get("points"):
             return ["no curves and no points"], notes
-        numbers = [float(n) for n in re.findall(r"(?<![\\\w])\d+(?:\.\d+)?", part_text)]
+        numbers = text_numbers(part_text)
         for p in graph["points"]:
             for v in p["at"]:
                 if not any(abs(abs(v) - n) <= 1e-4 for n in numbers + [0.0]):
@@ -151,7 +203,10 @@ def problems(graph, part_text):
             else:
                 on = on or min((math.hypot((px - x) / w, (py - y) / h) for px, py in pts
                                 if math.isfinite(px) and math.isfinite(py)), default=9) <= 0.01
-        if not on:
+        written = p.get("label") and all(found(m, [squash(s) for s in maths_in(part_text)]) for m in maths_in(p["label"]))
+        if not on and not (written and all(any(abs(abs(v) - n) <= 1e-4 for n in text_numbers(part_text) + [0.0]) for v in p["at"])):
+            # off every curve: allowed only for a point the text writes out, such as a
+            # circle's centre or a centre of mass, with both values among its numbers
             found_problems.append(f"point not on a curve: {p['at']}")
         if p.get("label") and not all(found(m, [squash(s) for s in maths_in(part_text)]) for m in maths_in(p["label"])):
             notes.append(f"label not in the solution, dropped: {p['label']}")
@@ -175,6 +230,22 @@ def problems(graph, part_text):
                 gap = abs(c - e)
                 if 0.002 * w < gap < 0.15 * w and x0 < e < x1 and math.isfinite(f(e)) and y0 < f(e) < y1:
                     found_problems.append(f"curve stops short of its asymptote x = {c}: {curve['y']} ends at x = {e}")
+    for curve, _ in traces:
+        # The equation as the question or solution writes it ("$x(x^2+y^2)=-1$"), shown in
+        # the key in place of the computed y = …: it must be in the text, and the drawn
+        # curve must satisfy its plain form, "implicit" (F, with F(x, y) = 0 on the curve).
+        if "equation" not in curve:
+            continue
+        written = all(found(m, [squash(t) for t in maths_in(part_text)]) for m in maths_in(curve["equation"]))
+        try:
+            fits = bool(curve.get("implicit")) and fits_equation(curve, curve["implicit"], (graph["x"], graph["y"]))
+        except (ValueError, TypeError, sympy.SympifyError) as err:
+            fits = False
+            notes.append(f"implicit form not allowed: {err}")
+        if not (written and fits):
+            notes.append(f"equation {'not in the text' if not written else 'does not fit the curve'}, dropped: {curve['equation']}")
+            curve.pop("equation", None)
+            curve.pop("implicit", None)
     for curve, _ in traces:
         # a curve's name, like a point's, must be the solution's own
         if curve.get("label") and not all(found(m, [squash(t) for t in maths_in(part_text)]) for m in maths_in(curve["label"])):
@@ -267,7 +338,7 @@ def lead_text(solution):
     return "\n\n".join(lead)
 
 
-def main(paths):
+def main(paths, write=True):
     with open(os.path.join(ROOT, "data", "solutions_generated.json"), encoding="utf-8") as f:
         solutions = {k: v["solution"] for k, v in json.load(f).items() if not k.startswith("_")}
     drafts = {}
@@ -278,6 +349,8 @@ def main(paths):
             for k, v in json.load(f).items():
                 if not k.startswith("_"):
                     drafts.setdefault(k, {}).update(v or {})
+    with open(os.path.join(ROOT, "data", "question_text.json"), encoding="utf-8") as f:
+        questions = {k: v["text"] for k, v in json.load(f).items() if not k.startswith("_")}
     kept, report = {}, []
     for qid, parts in sorted(drafts.items()):
         # "lead": the solution's opening, before its first part (a sketch the whole
@@ -290,7 +363,8 @@ def main(paths):
                 continue
             # Labels may come from this part or an earlier one ("use your graph from (i)"),
             # never a later one, which would give its results away.
-            so_far = "\n\n".join(texts[k] for k in order[:order.index(label) + 1])
+            # (and the question, which names its curves: "the curve x(x^2+y^2) = -1")
+            so_far = "\n\n".join([questions.get(qid, "")] + [texts[k] for k in order[:order.index(label) + 1]])
             if (qid, label) in LEFT_OUT:
                 report.append(f"left out {qid} ({label}): {LEFT_OUT[qid, label]}")
                 continue
@@ -301,8 +375,9 @@ def main(paths):
                     report.append(f"dropped {qid} ({label}) #{i + 1}: {'; '.join(why)}")
                 else:
                     kept.setdefault(qid, {}).setdefault(label, []).append(graph)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({"_about": ABOUT, **kept}, f, ensure_ascii=False, indent=1)
+    if write:
+        with open(OUT, "w", encoding="utf-8") as f:
+            json.dump({"_about": ABOUT, **kept}, f, ensure_ascii=False, indent=1)
     total = sum(len(g) for parts in kept.values() for g in parts.values())
     print(f"kept {total} graphs for {len(kept)} questions")
     print("\n".join(report))
@@ -320,7 +395,7 @@ def example_text(example, intro=""):
     return "\n\n".join(t for t in (intro, example.get("question", ""), example.get("working", "")) if t)
 
 
-def main_ideas(paths):
+def main_ideas(paths, write=True):
     """Check graphs drafted for the ideas' examples; write data/idea_graphs.json."""
     with open(os.path.join(ROOT, "data", "ideas.json"), encoding="utf-8") as f:
         ideas = {i["slug"]: i for i in json.load(f)["ideas"]}
@@ -357,15 +432,21 @@ def main_ideas(paths):
         part = re.sub(r"[()]", "", ex.get("part") or "") or "all"
         if question_graphs.get(ex.get("id"), {}).get(part):
             kept.setdefault(slug, {})["step_example"] = question_graphs[ex["id"]][part]
-    with open(IDEAS_OUT, "w", encoding="utf-8") as f:
-        json.dump({"_about": IDEAS_ABOUT, **kept}, f, ensure_ascii=False, indent=1)
+    if write:
+        with open(IDEAS_OUT, "w", encoding="utf-8") as f:
+            json.dump({"_about": IDEAS_ABOUT, **kept}, f, ensure_ascii=False, indent=1)
     total = sum(len(g) for parts in kept.values() for g in parts.values())
     print(f"kept {total} graphs for {len(kept)} ideas")
     print("\n".join(report))
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["--ideas"]:
-        main_ideas(sys.argv[2:])
+    # --check-only: report what would be kept, without writing the data file (for trying
+    # out drafts, or planted mistakes, without replacing the real graphs)
+    args = sys.argv[1:]
+    write = "--check-only" not in args
+    args = [a for a in args if a != "--check-only"]
+    if args[:1] == ["--ideas"]:
+        main_ideas(args[1:], write)
     else:
-        main(sys.argv[1:])
+        main(args, write)

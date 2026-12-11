@@ -2043,7 +2043,9 @@
       "t": [
        0,
        6.283185
-      ]
+      ],
+      "equation": "$(x+1)^2+y^2=1$",
+      "implicit": "x^2+y^2+2*x"
      }
     ],
     "points": [
@@ -2071,14 +2073,18 @@
       "domain": [
        -1,
        -0.0005
-      ]
+      ],
+      "equation": "$x(x^2+y^2)=-1$",
+      "implicit": "x*(x^2+y^2)+1"
      },
      {
       "y": "-sqrt(-1/x-x^2)",
       "domain": [
        -1,
        -0.0005
-      ]
+      ],
+      "equation": "$x(x^2+y^2)=-1$",
+      "implicit": "x*(x^2+y^2)+1"
      },
      {
       "y": "0",
@@ -2430,7 +2436,9 @@
       "t": [
        -4.5,
        1.9
-      ]
+      ],
+      "equation": "$(x+y)^2+3x+y=0$",
+      "implicit": "(x+y)^2+3*x+y"
      },
      {
       "y": "-1-x"
@@ -2846,7 +2854,9 @@
       "t": [
        0,
        6.283185
-      ]
+      ],
+      "equation": "$x^2 + y^2 = 1$",
+      "implicit": "x^2+y^2-1"
      },
      {
       "x": "0.5*t",
@@ -2892,7 +2902,9 @@
       "t": [
        0,
        6.283185
-      ]
+      ],
+      "equation": "$x^2 + y^2 = 1$",
+      "implicit": "x^2+y^2-1"
      },
      {
       "x": "0.25+0.25*cos(t)",
@@ -2930,7 +2942,9 @@
       "t": [
        0,
        6.283185
-      ]
+      ],
+      "equation": "$x^2 + y^2 = 1$",
+      "implicit": "x^2+y^2-1"
      },
      {
       "x": "0.5*cos(t)",
@@ -2938,7 +2952,9 @@
       "t": [
        -1.570796,
        0
-      ]
+      ],
+      "equation": "$x^2 + y^2 + y = 0$",
+      "implicit": "x^2+y^2+y"
      }
     ],
     "points": [
@@ -4583,7 +4599,9 @@
       "t": [
        -1.2,
        1.2
-      ]
+      ],
+      "equation": "$r = 2 + \\sec\\theta$",
+      "implicit": "(x-1)^2*(x^2+y^2)-4*x^2"
      },
      {
       "x": "1-2*cos(t)",
@@ -4591,7 +4609,9 @@
       "t": [
        1.047198,
        1.2
-      ]
+      ],
+      "equation": "$r = 2 + \\sec\\theta$",
+      "implicit": "(x-1)^2*(x^2+y^2)-4*x^2"
      },
      {
       "x": "1-2*cos(t)",
@@ -4599,7 +4619,9 @@
       "t": [
        -1.2,
        -1.047198
-      ]
+      ],
+      "equation": "$r = 2 + \\sec\\theta$",
+      "implicit": "(x-1)^2*(x^2+y^2)-4*x^2"
      },
      {
       "x": "1+2*cos(t)",
@@ -4607,7 +4629,9 @@
       "t": [
        2.094395,
        4.18879
-      ]
+      ],
+      "equation": "$r = 2 + \\sec\\theta$",
+      "implicit": "(x-1)^2*(x^2+y^2)-4*x^2"
      }
     ],
     "points": [
@@ -5182,7 +5206,9 @@
        -1.2,
        1.2
       ],
-      "label": "$C_1$"
+      "label": "$C_1$",
+      "equation": "$y^2=x^3$",
+      "implicit": "y^2-x^3"
      },
      {
       "x": "(4*t^2+1)/3",
@@ -5191,7 +5217,9 @@
        -1.6,
        1.6
       ],
-      "label": "$C_2$"
+      "label": "$C_2$",
+      "equation": "$4y^2 = 3x - 1$",
+      "implicit": "4*y^2-3*x+1"
      }
     ],
     "points": [
@@ -5476,7 +5504,9 @@
       "domain": [
        0,
        1.5708
-      ]
+      ],
+      "equation": "$\\sin y = \\frac{1}{2}\\sin x$",
+      "implicit": "sin(y)-0.5*sin(x)"
      }
     ],
     "points": [
@@ -5512,21 +5542,27 @@
       "domain": [
        -3.14159,
        3.14159
-      ]
+      ],
+      "equation": "$\\sin y = \\frac{1}{2}\\sin x$",
+      "implicit": "sin(y)-0.5*sin(x)"
      },
      {
       "y": "pi-asin(0.5*sin(x))",
       "domain": [
        0,
        3.14159
-      ]
+      ],
+      "equation": "$\\sin y = \\frac{1}{2}\\sin x$",
+      "implicit": "sin(y)-0.5*sin(x)"
      },
      {
       "y": "-1*pi-asin(0.5*sin(x))",
       "domain": [
        -3.14159,
        0
-      ]
+      ],
+      "equation": "$\\sin y = \\frac{1}{2}\\sin x$",
+      "implicit": "sin(y)-0.5*sin(x)"
      },
      {
       "x": "pi",
@@ -5653,10 +5689,14 @@
     ],
     "curves": [
      {
-      "y": "asin(0.5*sin(x))-pi/2"
+      "y": "asin(0.5*sin(x))-pi/2",
+      "equation": "$\\cos y = \\frac{1}{2}\\sin x$",
+      "implicit": "cos(y)-0.5*sin(x)"
      },
      {
-      "y": "pi/2-asin(0.5*sin(x))"
+      "y": "pi/2-asin(0.5*sin(x))",
+      "equation": "$\\cos y = \\frac{1}{2}\\sin x$",
+      "implicit": "cos(y)-0.5*sin(x)"
      }
     ],
     "points": [
@@ -6352,7 +6392,9 @@
        -1.4,
        1.4
       ],
-      "label": "$C$"
+      "label": "$C$",
+      "equation": "$4x^3 = 27y^2$",
+      "implicit": "4*x^3-27*y^2"
      },
      {
       "x": "t^2 + 1",
@@ -6361,7 +6403,9 @@
        -2.2,
        2.2
       ],
-      "label": "$\\tilde{C}$"
+      "label": "$\\tilde{C}$",
+      "equation": "$x = y^2 + 1$",
+      "implicit": "x-y^2-1"
      }
     ],
     "points": [
@@ -6882,14 +6926,18 @@
       "domain": [
        0,
        2
-      ]
+      ],
+      "equation": "$y^4-5y^2=x^4-4x^2$",
+      "implicit": "y^4-5*y^2-x^4+4*x^2"
      },
      {
       "y": "sqrt((5+sqrt(4*x^4-16*x^2+25))/2)",
       "domain": [
        0,
        3.2
-      ]
+      ],
+      "equation": "$y^4-5y^2=x^4-4x^2$",
+      "implicit": "y^4-5*y^2-x^4+4*x^2"
      }
     ],
     "points": [
@@ -6951,28 +6999,36 @@
       "domain": [
        -3.2,
        3.2
-      ]
+      ],
+      "equation": "$y^4-5y^2=x^4-4x^2$",
+      "implicit": "y^4-5*y^2-x^4+4*x^2"
      },
      {
       "y": "-sqrt((5+sqrt(4*x^4-16*x^2+25))/2)",
       "domain": [
        -3.2,
        3.2
-      ]
+      ],
+      "equation": "$y^4-5y^2=x^4-4x^2$",
+      "implicit": "y^4-5*y^2-x^4+4*x^2"
      },
      {
       "y": "sqrt((5-sqrt(4*x^4-16*x^2+25))/2)",
       "domain": [
        -2,
        2
-      ]
+      ],
+      "equation": "$y^4-5y^2=x^4-4x^2$",
+      "implicit": "y^4-5*y^2-x^4+4*x^2"
      },
      {
       "y": "-sqrt((5-sqrt(4*x^4-16*x^2+25))/2)",
       "domain": [
        -2,
        2
-      ]
+      ],
+      "equation": "$y^4-5y^2=x^4-4x^2$",
+      "implicit": "y^4-5*y^2-x^4+4*x^2"
      }
     ],
     "points": [
@@ -7136,13 +7192,26 @@
     ],
     "curves": [
      {
-      "x": "((3-cos(t))+sin(t)*sqrt((3-cos(t))^2-2^(3-cos(t))))/2",
-      "y": "((3-cos(t))-sin(t)*sqrt((3-cos(t))^2-2^(3-cos(t))))/2",
+      "x": "(t+sqrt(t^2-2^t))/2",
+      "y": "(t-sqrt(t^2-2^t))/2",
       "t": [
-       0,
-       6.283185
+       2,
+       4
       ],
-      "label": "$C_1$"
+      "label": "$C_1$",
+      "equation": "$(x - y)^2 = (x + y)^2 - 2^{x+y}$",
+      "implicit": "(x-y)^2-(x+y)^2+2^(x+y)"
+     },
+     {
+      "x": "(t-sqrt(t^2-2^t))/2",
+      "y": "(t+sqrt(t^2-2^t))/2",
+      "t": [
+       2,
+       4
+      ],
+      "label": "$C_1$",
+      "equation": "$(x - y)^2 = (x + y)^2 - 2^{x+y}$",
+      "implicit": "(x-y)^2-(x+y)^2+2^(x+y)"
      }
     ],
     "points": [
@@ -7182,7 +7251,9 @@
        2,
        5
       ],
-      "label": "$C_2$"
+      "label": "$C_2$",
+      "equation": "$(x - y)^2 = (x + y)^2 - 2^{x+y+4}$",
+      "implicit": "(x-y)^2-(x+y)^2+2^(x+y+4)"
      },
      {
       "x": "(-t-sqrt(t^2-2^(4-t)))/2",
@@ -7191,7 +7262,9 @@
        2,
        5
       ],
-      "label": "$C_2$"
+      "label": "$C_2$",
+      "equation": "$(x - y)^2 = (x + y)^2 - 2^{x+y+4}$",
+      "implicit": "(x-y)^2-(x+y)^2+2^(x+y+4)"
      }
     ],
     "points": [
@@ -7411,7 +7484,9 @@
        -0.785398,
        0.785398
       ],
-      "label": "$C_2$"
+      "label": "$C_2$",
+      "equation": "$r^2 - 2r\\cos\\theta + \\sin^2\\theta = 0$",
+      "implicit": "(x^2+y^2)^2-2*x*(x^2+y^2)+y^2"
      },
      {
       "r": "cos(theta)-sqrt(cos(2*theta))",
@@ -7419,7 +7494,9 @@
        -0.785398,
        0.785398
       ],
-      "label": "$C_2$"
+      "label": "$C_2$",
+      "equation": "$r^2 - 2r\\cos\\theta + \\sin^2\\theta = 0$",
+      "implicit": "(x^2+y^2)^2-2*x*(x^2+y^2)+y^2"
      }
     ],
     "points": [
@@ -7630,14 +7707,18 @@
       "theta": [
        -1.823477,
        1.823477
-      ]
+      ],
+      "equation": "$r=\\tfrac12+2\\cos\\theta$",
+      "implicit": "x^2+y^2-2*x-0.5*sqrt(x^2+y^2)"
      },
      {
       "r": "2 + cos(2*theta)",
       "theta": [
        0,
        6.283185
-      ]
+      ],
+      "equation": "$r = 2 + \\cos 2\\theta$",
+      "implicit": "(x^2+y^2)*sqrt(x^2+y^2)-3*x^2-y^2"
      }
     ],
     "points": [
@@ -7727,14 +7808,18 @@
       "theta": [
        -2.094395,
        2.094395
-      ]
+      ],
+      "equation": "$r=1+2\\cos\\theta$",
+      "implicit": "x^2+y^2-2*x-sqrt(x^2+y^2)"
      },
      {
       "r": "2 + cos(2*theta)",
       "theta": [
        0,
        6.283185
-      ]
+      ],
+      "equation": "$r = 2 + \\cos 2\\theta$",
+      "implicit": "(x^2+y^2)*sqrt(x^2+y^2)-3*x^2-y^2"
      }
     ],
     "points": [
@@ -7784,14 +7869,18 @@
       "theta": [
        0,
        6.283185
-      ]
+      ],
+      "equation": "$r=5+2\\cos\\theta$",
+      "implicit": "x^2+y^2-2*x-5*sqrt(x^2+y^2)"
      },
      {
       "r": "2 + cos(2*theta)",
       "theta": [
        0,
        6.283185
-      ]
+      ],
+      "equation": "$r = 2 + \\cos 2\\theta$",
+      "implicit": "(x^2+y^2)*sqrt(x^2+y^2)-3*x^2-y^2"
      }
     ],
     "points": [
@@ -8481,7 +8570,9 @@
        0,
        6.283185
       ],
-      "label": "$C_1$"
+      "label": "$C_1$",
+      "equation": "$(x-1)^2 + y^2 = 1$",
+      "implicit": "(x-1)^2+y^2-1"
      },
      {
       "x": "-1+cos(t)",
@@ -8490,7 +8581,9 @@
        0,
        6.283185
       ],
-      "label": "$C_1$"
+      "label": "$C_1$",
+      "equation": "$(x+1)^2 + y^2 = 1$",
+      "implicit": "(x+1)^2+y^2-1"
      }
     ],
     "points": [
@@ -8558,7 +8651,9 @@
        0,
        6.283185
       ],
-      "label": "$C_1$"
+      "label": "$C_1$",
+      "equation": "$(x-1)^2 + y^2 = 1$",
+      "implicit": "(x-1)^2+y^2-1"
      },
      {
       "x": "-1+cos(t)",
@@ -8567,7 +8662,9 @@
        0,
        6.283185
       ],
-      "label": "$C_1$"
+      "label": "$C_1$",
+      "equation": "$(x+1)^2 + y^2 = 1$",
+      "implicit": "(x+1)^2+y^2-1"
      },
      {
       "y": "sqrt(sqrt(4*x^2+1/16)-x^2)",
@@ -8575,7 +8672,9 @@
        -2.003886,
        2.003886
       ],
-      "label": "$C_2$"
+      "label": "$C_2$",
+      "equation": "$\\left(y^2 + (x - 1)^2 - 1\\right)\\left(y^2 + (x + 1)^2 - 1\\right) = \\frac{1}{16}$",
+      "implicit": "(x^2+y^2)^2-4*x^2-1/16"
      },
      {
       "y": "-sqrt(sqrt(4*x^2+1/16)-x^2)",
@@ -8583,7 +8682,9 @@
        -2.003886,
        2.003886
       ],
-      "label": "$C_2$"
+      "label": "$C_2$",
+      "equation": "$\\left(y^2 + (x - 1)^2 - 1\\right)\\left(y^2 + (x + 1)^2 - 1\\right) = \\frac{1}{16}$",
+      "implicit": "(x^2+y^2)^2-4*x^2-1/16"
      }
     ],
     "points": [
@@ -8695,7 +8796,9 @@
     ],
     "curves": [
      {
-      "y": "sqrt(4*x^2-8*x+64)"
+      "y": "sqrt(4*x^2-8*x+64)",
+      "equation": "$y^2-4(x-1)^2=60$",
+      "implicit": "y^2-4*(x-1)^2-60"
      },
      {
       "y": "2*(x-1)"
@@ -9356,7 +9459,9 @@
       "t": [
        -3,
        3
-      ]
+      ],
+      "equation": "$0.8x + 0.6y = 2^{-0.6x+0.8y}$",
+      "implicit": "0.8*x+0.6*y-2^(-0.6*x+0.8*y)"
      }
     ],
     "points": [
@@ -9435,7 +9540,9 @@
       "t": [
        0,
        6.283185
-      ]
+      ],
+      "equation": "$y = \\sin(x - 2y)$",
+      "implicit": "y-sin(x-2*y)"
      }
     ],
     "points": [
