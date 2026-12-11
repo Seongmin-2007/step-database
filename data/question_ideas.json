@@ -325,7 +325,8 @@
  },
  "2009-S1-Q6": {
   "key": [
-   "substitution"
+   "substitution",
+   "symmetry"
   ],
   "uses": [
    "partial-fractions"
@@ -354,7 +355,9 @@
   ]
  },
  "2009-S2-Q1": {
-  "key": [],
+  "key": [
+   "symmetry"
+  ],
   "uses": []
  },
  "2009-S2-Q10": {
@@ -664,7 +667,8 @@
  },
  "2010-S2-Q4": {
   "key": [
-   "substitution"
+   "substitution",
+   "symmetry"
   ],
   "uses": [
    "trig-identities"
@@ -1386,7 +1390,9 @@
   "key": [
    "completing-square"
   ],
-  "uses": []
+  "uses": [
+   "symmetry"
+  ]
  },
  "2013-S1-Q6": {
   "key": [
@@ -1449,7 +1455,8 @@
  },
  "2013-S2-Q2": {
   "key": [
-   "reduction-formulae"
+   "reduction-formulae",
+   "symmetry"
   ],
   "uses": [
    "integration-by-parts",
@@ -1891,7 +1898,8 @@
   ],
   "uses": [
    "geometric-series",
-   "binomial-series"
+   "binomial-series",
+   "symmetry"
   ]
  },
  "2015-S1-Q2": {
@@ -2014,7 +2022,8 @@
  },
  "2015-S2-Q6": {
   "key": [
-   "substitution"
+   "substitution",
+   "symmetry"
   ],
   "uses": [
    "trig-identities"
@@ -2070,7 +2079,8 @@
    "distributions"
   ],
   "uses": [
-   "substitution"
+   "substitution",
+   "symmetry"
   ]
  },
  "2015-S3-Q2": {
@@ -2279,7 +2289,8 @@
  },
  "2016-S2-Q7": {
   "key": [
-   "substitution"
+   "substitution",
+   "symmetry"
   ],
   "uses": []
  },
@@ -2793,7 +2804,8 @@
  },
  "2018-S2-Q3": {
   "key": [
-   "substitution"
+   "substitution",
+   "symmetry"
   ],
   "uses": [
    "trig-identities"
@@ -2926,7 +2938,8 @@
  },
  "2018-S3-Q8": {
   "key": [
-   "substitution"
+   "substitution",
+   "symmetry"
   ],
   "uses": [
    "partial-fractions"
@@ -3224,7 +3237,8 @@
  },
  "2020-S2-Q2": {
   "key": [
-   "first-order-de"
+   "first-order-de",
+   "symmetry"
   ],
   "uses": []
  },
@@ -3337,7 +3351,9 @@
  },
  "2020-S3-Q6": {
   "key": [],
-  "uses": []
+  "uses": [
+   "symmetry"
+  ]
  },
  "2020-S3-Q7": {
   "key": [
@@ -3631,7 +3647,8 @@
  },
  "2022-S3-Q11": {
   "key": [
-   "distributions"
+   "distributions",
+   "symmetry"
   ],
   "uses": []
  },
@@ -3668,7 +3685,8 @@
  },
  "2022-S3-Q5": {
   "key": [
-   "substitution"
+   "substitution",
+   "symmetry"
   ],
   "uses": []
  },
@@ -3915,7 +3933,8 @@
    "counting"
   ],
   "uses": [
-   "distributions"
+   "distributions",
+   "symmetry"
   ]
  },
  "2024-S2-Q2": {
@@ -4167,7 +4186,8 @@
  },
  "2025-S3-Q1": {
   "key": [
-   "substitution"
+   "substitution",
+   "symmetry"
   ],
   "uses": [
    "trig-identities"

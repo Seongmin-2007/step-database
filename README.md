@@ -70,7 +70,7 @@ Then open http://localhost:8000.
   listed in its `<main>` (locally, `pages/index.html`), which the app replaces on load. It also makes a
   page per topic (`/topics/integration`) and `/topics`, and per idea (`/ideas/telescoping`)
   and `/ideas`, all of which the sitemap lists.
-- `data/ideas.json`: the 32 ideas (methods) of the Ideas pages, in roadmap order, each
+- `data/ideas.json`: the 33 ideas (methods) of the Ideas pages, in roadmap order, each
   with an explanation, cues for when to use it, a worked example, the ideas to learn
   first (`before`) and optional `alternatives` (a question this idea gives another route
   through, shown at the end of that question's solution as "Another way"). Written by

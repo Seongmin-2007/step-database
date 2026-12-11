@@ -455,12 +455,7 @@
    "before": [
     "distributions"
    ],
-   "alternatives": [
-    {
-     "question": "2021-S2-Q11",
-     "how": "$P_n=\\tfrac12$ for every $n\\geqslant2$, by symmetry. Whenever someone chooses at random, seats $S_1$ and $S_n$ are both still free and equally likely to be chosen. The first time either is taken decides everything: if it is $S_1$, everyone after sits in their own seat and $T_n$ gets $S_n$; if it is $S_n$, $T_n$ does not. So each happens with probability $\\tfrac12$."
-    }
-   ]
+   "alternatives": []
   },
   {
    "slug": "inequalities",
@@ -688,6 +683,34 @@
     {
      "question": "2023-S3-Q12",
      "how": "for $\\mathrm{E}(X_{n,k})$, count pairs. A given pair is wholly selected with probability $\\binom{2n-2}{2k-2}\\big/\\binom{2n}{2k}=\\frac{2k(2k-1)}{2n(2n-1)}$, and there are $n$ pairs, so $\\mathrm{E}(X_{n,k})=\\frac{k(2k-1)}{2n-1}$."
+    }
+   ]
+  },
+  {
+   "slug": "symmetry",
+   "name": "Symmetry",
+   "stage": 3,
+   "area": "pure",
+   "blurb": "Swapping $x$ for $a-x$, or two outcomes for each other, to get an answer without computing it.",
+   "explanation": "If a substitution or a relabelling leaves a problem unchanged, any answer must be unchanged too, and that is often enough to find it. For integrals: $x\\to a-x$ on $[0,a]$, $x\\to-x$ on $[-a,a]$ (odd functions integrate to $0$), $x\\to\\frac1x$ on $[\\frac1a,a]$; add the original to its image and the awkward part often cancels. In probability: if two outcomes play the same role, they are equally likely, so a long calculation can become ‘each has probability $\\tfrac12$’. For curves: replacing $x$ by $-x$, or swapping $x$ and $y$, shows a sketch's symmetry before you draw it.",
+   "cues": [
+    "Limits that match a reflection: $0$ to $\\tfrac12\\pi$, $0$ to $\\pi$, $-a$ to $a$, $\\frac1a$ to $a$.",
+    "An integrand built from $f(x)$ and $f(a-x)$, or from $\\sin x$ and $\\cos x$ in matching places.",
+    "Two players, seats or outcomes that are only distinguished by their labels.",
+    "A curve whose equation is unchanged when $x$ and $y$ swap, or when $x$ becomes $-x$."
+   ],
+   "example": {
+    "question": "Evaluate $\\displaystyle I=\\int_0^{\\pi}x\\sin x\\,\\mathrm{d}x$ without integrating by parts.",
+    "working": "With $x\\to\\pi-x$, $I=\\int_0^\\pi(\\pi-x)\\sin x\\,\\mathrm{d}x$, since $\\sin(\\pi-x)=\\sin x$. Adding the two forms, $2I=\\pi\\int_0^\\pi\\sin x\\,\\mathrm{d}x=2\\pi$, so $I=\\pi$."
+   },
+   "before": [
+    "substitution",
+    "distributions"
+   ],
+   "alternatives": [
+    {
+     "question": "2021-S2-Q11",
+     "how": "$P_n=\\tfrac12$ for every $n\\geqslant2$, by symmetry. Whenever someone chooses at random, seats $S_1$ and $S_n$ are both still free and equally likely to be chosen. The first time either is taken decides everything: if it is $S_1$, everyone after sits in their own seat and $T_n$ gets $S_n$; if it is $S_n$, $T_n$ does not. So each happens with probability $\\tfrac12$."
     },
     {
      "question": "2018-S3-Q12",

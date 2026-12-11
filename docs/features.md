@@ -122,8 +122,8 @@ with a heading, a one-line introduction and a title of its own.
 
 ### Ideas: the methods, and a light roadmap
 
-**What it is.** `/ideas` lists 32 methods STEP questions are built on (Completing the
-square … Expectation by indicators) in three stages, *Foundations*, *Core* and *Harder*:
+**What it is.** `/ideas` lists 33 methods STEP questions are built on (Completing the
+square … Symmetry) in three stages, *Foundations*, *Core* and *Harder*:
 one ruled line per idea with its question count and a one-line description.
 `/ideas/telescoping` explains one idea in about 70 words, lists cues for when to reach
 for it, works a small example, then lists real STEP questions that need it, easier

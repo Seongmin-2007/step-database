@@ -53,6 +53,7 @@ const SPOT = {
   "counting": ["inclusion exclusion", "combinatori", "counting"],
   "complex-numbers": ["complex number", "de moivre", "argand", "roots of unity"],
   "expectation-indicators": ["indicator", "linearity of expectation"],
+  "symmetry": ["symmetr"],
 };
 
 /** The first idea a search seems to be asking about, if any. */
