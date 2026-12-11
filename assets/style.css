@@ -388,6 +388,12 @@ details.examiners { border-top: 1px solid var(--rule); }
 .idea__questions a { font-variant-numeric: tabular-nums; }
 .idea__also { margin-top: var(--space-3); }
 .idea__next { margin-top: var(--space-2); }
+.ideas__filter { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--quiet); }
+.idea__paper, .idea__toc { margin-top: var(--space-2); color: var(--quiet); font-size: var(--text-sm); }
+.idea__band { font-size: var(--text-sm); font-weight: normal; font-variant: small-caps; letter-spacing: 0.04em;
+  color: var(--quiet); margin: var(--space-3) 0 0; }
+.idea__example-source { font-size: var(--text-sm); color: var(--quiet); }
+.idea__body > p + p { margin-top: var(--space-2); }
 
 .similar { margin-top: var(--space-5); }
 .similar__title { font-size: var(--text-md); font-weight: bold; margin: 0 0 var(--space-2); }

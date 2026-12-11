@@ -220,7 +220,12 @@ def ideas_main(ideas, counts):
     return "\n".join("    " + p for p in parts)
 
 
-def idea_main(idea, practice, by_slug):
+def static_paras(text):
+    return [f"<p>{e(readable(t.strip()))}</p>" for t in re.split(r"\n\s*\n", text) if t.strip()]
+
+
+def idea_main(idea, practice, by_slug, difficulty):
+    """The static /ideas/<slug>: the same parts in the same order as js/views/ideas.js."""
     parts = ['<article class="idea">',
              '<p class="crumbs"><a href="/">All questions</a> / <a href="/ideas">Ideas</a></p>',
              f'<h1 class="page__title">{e(idea["name"])}</h1>',
@@ -229,13 +234,36 @@ def idea_main(idea, practice, by_slug):
     if before:
         parts.append("<p class=\"idea__before\">You'll want first: " + " · ".join(
             f'<a href="/ideas/{b["slug"]}">{e(b["name"])}</a>' for b in before) + "</p>")
-    parts += ["<h2>The idea</h2>", f"<p>{e(readable(idea['explanation']))}</p>",
-              "<h2>When to reach for it</h2>", "<ul>"]
-    parts += [f"<li>{e(readable(c))}</li>" for c in idea["cues"]]
-    parts += ["</ul>", "<h2>A quick example</h2>", f"<p>{e(readable(idea['example']['question']))}</p>",
-              f"<p>{e(readable(idea['example']['working']))}</p>", "<h2>Practice</h2>", "<ol>"]
-    parts += [f'<li><a href="/{qid(q)}">{qid(q)}</a> {e(info.get("summary", ""))}</li>' for q, info in practice]
-    parts += ["</ol>", "</article>"]
+    parts += ["<h2>The idea</h2>", *static_paras(idea["explanation"])]
+    for s in idea.get("sections", []):
+        parts += [f"<h2>{e(s['title'])}</h2>", *static_paras(s["text"])]
+        if s.get("example"):
+            parts += static_paras(s["example"]["question"]) + static_paras(s["example"]["working"])
+    def bullets(title, items):
+        return [f"<h2>{e(title)}</h2>", "<ul>", *[f"<li>{e(readable(c))}</li>" for c in items], "</ul>"]
+    parts += bullets("When to reach for it", idea["cues"])
+    if idea.get("step"):
+        parts += bullets("How STEP uses it", idea["step"])
+    parts += ["<h2>A quick example</h2>", *static_paras(idea["example"]["question"]),
+              *static_paras(idea["example"]["working"])]
+    ex = idea.get("step_example")
+    if ex:
+        parts += ["<h2>A STEP example</h2>",
+                  f'<p>From <a href="/{ex["id"]}">{ex["id"]}</a>'
+                  + (f', part {e(ex["part"])}' if ex.get("part") else "") + ":</p>",
+                  *static_paras(ex["question"]),
+                  *static_paras(ex["working"])]
+    if idea.get("mistakes"):
+        parts += bullets("Common mistakes", idea["mistakes"])
+    parts.append("<h2>Practice</h2>")
+    bands = [("To start", lambda d: d <= 2), ("Then", lambda d: d == 3), ("Harder", lambda d: d >= 4)]
+    for label, test in bands:   # as js/views/ideas.js
+        qs = [(q, info) for q, info in practice if test(difficulty.get(qid(q), 3))]
+        if qs:
+            parts += [f'<h3 class="idea__band">{label}</h3>', "<ol>",
+                      *[f'<li><a href="/{qid(q)}">{qid(q)}</a> {e(info.get("summary", ""))}</li>' for q, info in qs],
+                      "</ol>"]
+    parts.append("</article>")
     return "\n".join("    " + p for p in parts)
 
 
@@ -314,6 +342,7 @@ def main():
         found = [by_id[x] for x in ids if x in by_id]
         return sorted(found, key=lambda qi: (solutions.get(qid(qi[0]), {}).get("difficulty", 3), -qi[0]["year"],
                                              qi[0]["paper"], qi[0]["question"]))
+    difficulty = {k: v.get("difficulty", 3) for k, v in solutions.items() if not k.startswith("_")}
     counts = {}
     for idea in ideas:
         key = easier_first([x for x, v in question_ideas.items() if idea["slug"] in v.get("key", [])])
@@ -324,7 +353,7 @@ def main():
                        f"and {len(practice)} STEP questions that need it.")
         with open(os.path.join(out_dir, "ideas", f"{idea['slug']}.html"), "w", encoding="utf-8") as f:
             f.write(page(template, f"{idea['name']} in STEP: explanation and practice questions · STEP Questions",
-                         description, f"/ideas/{idea['slug']}", idea_main(idea, practice, by_slug)))
+                         description, f"/ideas/{idea['slug']}", idea_main(idea, practice, by_slug, difficulty)))
         written += 1
     if ideas:
         with open(os.path.join(out_dir, "ideas.html"), "w", encoding="utf-8") as f:
