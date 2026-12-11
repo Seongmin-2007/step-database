@@ -504,3 +504,4 @@ body:has(.timer:not([hidden])) { padding-bottom: var(--space-7); }
   .paper__question + .paper__question { break-before: page; }
   .question__figure { border: 0; padding: 0; }
 }
+.maths-nowrap { white-space: nowrap; }

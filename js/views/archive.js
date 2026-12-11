@@ -402,11 +402,14 @@ function reasonFor(parsed) {
   const re = termPattern(parsed);
   if (!re) return () => null;
   const found = text => { re.lastIndex = 0; return re.exec(text); };
+  // A search for an idea already says "There's a page on …", which explains why
+  // these questions are here: no need for a "Method:" line under every row.
+  const idea = ideaForQuery(state.query);
   return q => {
     if (!q.summary || found(q.summary)) return null;
     const m = q.text && found(q.text);
     if (m) return snippet(q.text, m.index, m[0].length, re);
-    const keyword = q.keywords?.find(k => found(k));
+    const keyword = !idea && q.keywords?.find(k => found(k));
     if (keyword) {
       const p = el("span", "about__why");
       p.append("Method: ", el("b", "about__match", keyword));

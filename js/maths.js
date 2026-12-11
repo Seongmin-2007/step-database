@@ -39,6 +39,25 @@ function loadScript(src) {
   });
 }
 
+/** "$B'$, so" must not break between the maths and its comma: wrap inline maths and
+ *  the punctuation right after it in one unbreakable span. */
+function keepPunctuationWithMaths(container) {
+  for (const katex of container.querySelectorAll(".katex:not(.katex-display .katex)")) {
+    // auto-render puts each formula in a plain <span> of its own.
+    const maths = katex.parentNode.childNodes.length === 1 && katex.parentNode.tagName === "SPAN" &&
+                  !katex.parentNode.className ? katex.parentNode : katex;
+    const next = maths.nextSibling;
+    if (maths.parentNode.classList?.contains("maths-nowrap") || next?.nodeType !== Node.TEXT_NODE) continue;
+    const m = /^[,.;:)!?\u2019\u201d]+/.exec(next.data);
+    if (!m) continue;
+    const span = document.createElement("span");
+    span.className = "maths-nowrap";
+    maths.replaceWith(span);
+    span.append(maths, m[0]);
+    next.data = next.data.slice(m[0].length);
+  }
+}
+
 export async function renderMaths(container) {
   katexLoading ??= (async () => {
     document.head.append(Object.assign(document.createElement("link"),
@@ -52,6 +71,7 @@ export async function renderMaths(container) {
       delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }],
       throwOnError: false,
     });
+    keepPunctuationWithMaths(container);
   } catch (e) {
     console.error("Could not load KaTeX; showing the LaTeX as it is.", e);
   }
