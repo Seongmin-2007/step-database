@@ -11,7 +11,7 @@
    "cues": [
     "You are asked for the least or greatest value of a quadratic, or its range.",
     "An equation in $x$ and $y$ with $x^2+y^2$ terms: is it a circle?",
-    "An inequality such as $x^2+y^2\\geqslant 2xy$, or 'show this is always positive'."
+    "An inequality such as $x^2+y^2\\geqslant 2xy$, or ‘show this is always positive’."
    ],
    "example": {
     "question": "Find the least value of $x^2-6x+13$, and the range of $\\dfrac{1}{x^2-6x+13}$.",
@@ -28,7 +28,7 @@
    "explanation": "A quadratic $ax^2+bx+c=0$ has two real roots, one repeated root or none as $b^2-4ac$ is positive, zero or negative. Many questions that do not look like quadratics become one: where a line meets a curve, whether a function takes a value, whether an expression in two variables can be zero. A repeated root means the line touches the curve. And a quadratic that is positive for every $x$ (with $a>0$) is exactly one with $b^2-4ac<0$.",
    "cues": [
     "A line meets or touches a curve; you want the condition on a parameter.",
-    "'For all real $x$', 'never negative', or 'has real solutions'.",
+    "‘For all real $x$’, ‘never negative’, or ‘has real solutions’.",
     "An equation that becomes a quadratic in one variable once the other is fixed."
    ],
    "example": {
@@ -45,10 +45,10 @@
    "stage": 1,
    "area": "pure",
    "blurb": "Finding and using factors of polynomials.",
-   "explanation": "If $p(a)=0$ then $(x-a)$ is a factor of $p(x)$, and conversely. Trying small values (divisors of the constant term) often finds a root; dividing it out leaves a lower degree polynomial. The remainder when $p(x)$ is divided by $(x-a)$ is $p(a)$. STEP uses this in both directions: to factorise, and to turn conditions like 'is divisible by $(x-1)^2$' into equations ($p(1)=0$ and $p'(1)=0$).",
+   "explanation": "If $p(a)=0$ then $(x-a)$ is a factor of $p(x)$, and conversely. Trying small values (divisors of the constant term) often finds a root; dividing it out leaves a lower-degree polynomial. The remainder when $p(x)$ is divided by $(x-a)$ is $p(a)$. STEP uses this in both directions: to factorise, and to turn conditions like ‘is divisible by $(x-1)^2$’ into equations ($p(1)=0$ and $p'(1)=0$).",
    "cues": [
     "A cubic or quartic to solve or factorise, with integer coefficients.",
-    "'Show that $(x-a)$ is a factor', or a repeated factor: use $p(a)=p'(a)=0$.",
+    "‘Show that $(x-a)$ is a factor’, or a repeated factor: use $p(a)=p'(a)=0$.",
     "A remainder is given or asked for."
    ],
    "example": {
@@ -73,7 +73,13 @@
     "question": "Solve $\\sin2x=\\sin x$ for $0\\leqslant x\\leqslant\\pi$.",
     "working": "$2\\sin x\\cos x-\\sin x=\\sin x(2\\cos x-1)=0$, so $\\sin x=0$ or $\\cos x=\\tfrac12$: $x=0,\\ \\tfrac{\\pi}{3},\\ \\pi$. Dividing by $\\sin x$ instead would have lost $0$ and $\\pi$."
    },
-   "before": []
+   "before": [],
+   "alternatives": [
+    {
+     "question": "2015-S2-Q6",
+     "how": "for the integral in (i), multiply top and bottom by $1-\\sin x$: $\\frac{1}{1+\\sin x}=\\frac{1-\\sin x}{\\cos^2x}=\\sec^2x-\\sec x\\tan x$, which integrates to $\\tan x-\\sec x+c$. (This agrees with $-\\tan\\big(\\tfrac14\\pi-\\tfrac12x\\big)$, by the identity in 2009-S2-Q3.)"
+    }
+   ]
   },
   {
    "slug": "substitution",
@@ -81,7 +87,7 @@
    "stage": 1,
    "area": "pure",
    "blurb": "Choosing a substitution, changing the limits, and the symmetry tricks.",
-   "explanation": "A substitution $u=g(x)$ helps when the integrand contains $g'(x)$ or simplifies once $g(x)$ is renamed. Always change the limits as well, and the $\\mathrm{d}x$. STEP’s favourite substitutions are the ones that map an integral to itself: $x\\to a-x$ over $[0,a]$, or $x\\to\\tfrac1x$. Adding the original to the transformed version often gives the answer without integrating anything. When a question says 'by using the substitution...', the point is usually what the new integral looks like, not the computation.",
+   "explanation": "A substitution $u=g(x)$ helps when the integrand contains $g'(x)$ or simplifies once $g(x)$ is renamed. Always change the limits as well, and the $\\mathrm{d}x$. STEP’s favourite substitutions are the ones that map an integral to itself: $x\\to a-x$ over $[0,a]$, or $x\\to\\tfrac1x$. Adding the original to the transformed version often gives the answer without integrating anything. When a question says ‘by using the substitution...’, the point is usually what the new integral looks like, not the computation.",
    "cues": [
     "The integrand contains a function and (a multiple of) its derivative.",
     "Limits like $0$ to $\\tfrac{\\pi}{2}$ or $0$ to $a$ with an awkward integrand: try $x\\to a-x$.",
@@ -99,7 +105,7 @@
    "stage": 1,
    "area": "pure",
    "blurb": "Integrating products, and the “integrate the 1” trick.",
-   "explanation": "$\\int u\\,v'\\,\\mathrm{d}x=uv-\\int u'\\,v\\,\\mathrm{d}x$. Choose $u$ to be the factor that gets simpler when differentiated (a power of $x$, a logarithm, an inverse trigonometric function). For $\\ln x$ or $\\arctan x$ alone, write it as $1\\times\\ln x$ and integrate the $1$. If the same integral comes back after two steps, as with $\\mathrm{e}^x\\sin x$, collect it on one side. Parts is also how you move a derivative from one function to another, which is behind many 'show that' identities.",
+   "explanation": "$\\int u\\,v'\\,\\mathrm{d}x=uv-\\int u'\\,v\\,\\mathrm{d}x$. Choose $u$ to be the factor that gets simpler when differentiated (a power of $x$, a logarithm, an inverse trigonometric function). For $\\ln x$ or $\\arctan x$ alone, write it as $1\\times\\ln x$ and integrate the $1$. If the same integral comes back after two steps, as with $\\mathrm{e}^x\\sin x$, collect it on one side. Parts is also how you move a derivative from one function to another, which is behind many ‘show that’ identities.",
    "cues": [
     "A product of a polynomial with $\\mathrm{e}^x$, $\\sin x$ or $\\cos x$.",
     "A single $\\ln x$ or inverse trigonometric function to integrate.",
@@ -117,7 +123,7 @@
    "stage": 1,
    "area": "pure",
    "blurb": "Splitting rational functions to integrate, sum or expand them.",
-   "explanation": "A fraction with a factorised denominator splits into simpler fractions: $\\frac{1}{(x-a)(x-b)}=\\frac{1}{a-b}\\Big(\\frac{1}{x-a}-\\frac{1}{x-b}\\Big)$. Each piece integrates to a logarithm, expands as a geometric series, or cancels against its neighbour in a sum. Find the constants by putting $x$ equal to each root (the 'cover-up' rule); a repeated factor $(x-a)^2$ needs both $\\frac{A}{x-a}$ and $\\frac{B}{(x-a)^2}$.",
+   "explanation": "A fraction with a factorised denominator splits into simpler fractions: $\\frac{1}{(x-a)(x-b)}=\\frac{1}{a-b}\\Big(\\frac{1}{x-a}-\\frac{1}{x-b}\\Big)$. Each piece integrates to a logarithm, expands as a geometric series, or cancels against its neighbour in a sum. Find the constants by putting $x$ equal to each root (the ‘cover-up’ rule); a repeated factor $(x-a)^2$ needs both $\\frac{A}{x-a}$ and $\\frac{B}{(x-a)^2}$.",
    "cues": [
     "A rational function to integrate, whose denominator factorises.",
     "A sum $\\sum\\frac{1}{r(r+k)}$: split it, and see what cancels.",
@@ -155,10 +161,10 @@
    "stage": 1,
    "area": "mechanics",
    "blurb": "Drawing the diagram, resolving, and limiting friction.",
-   "explanation": "Draw every force: weight, normal reactions, friction, tensions. Resolve in two perpendicular directions chosen to make the equations simple (along and perpendicular to a slope, or along a string). In equilibrium each component sums to zero; otherwise it equals mass times acceleration. Friction is at most $\\mu R$, and equals $\\mu R$ only when sliding or on the point of sliding ('limiting'); it acts against the motion, or against the way the body would move.",
+   "explanation": "Draw every force: weight, normal reactions, friction, tensions. Resolve in two perpendicular directions chosen to make the equations simple (along and perpendicular to a slope, or along a string). In equilibrium each component sums to zero; otherwise it equals mass times acceleration. Friction is at most $\\mu R$, and equals $\\mu R$ only when sliding or on the point of sliding (‘limiting’); it acts against the motion, or against the way the body would move.",
    "cues": [
     "A particle or block on a rough surface or slope.",
-    "'On the point of slipping', 'least force needed', 'limiting equilibrium'.",
+    "‘On the point of slipping’, ‘least force needed’, ‘limiting equilibrium’.",
     "Strings, pulleys or connected particles."
    ],
    "example": {
@@ -176,7 +182,7 @@
    "explanation": "Treat horizontal and vertical motion separately: constant velocity across, constant acceleration $g$ downwards. With speed $u$ at angle $\\theta$, $x=ut\\cos\\theta$ and $y=ut\\sin\\theta-\\tfrac12gt^2$. Eliminating $t$ gives the trajectory, $y=x\\tan\\theta-\\frac{gx^2}{2u^2}(1+\\tan^2\\theta)$, which is a quadratic in $\\tan\\theta$: two angles reach the same point, one angle if the point is on the edge of what can be reached, none if it is beyond.",
    "cues": [
     "A particle thrown or fired and landing somewhere.",
-    "'Find the angle(s) of projection' to pass through a point: a quadratic in $\\tan\\theta$.",
+    "‘Find the angle(s) of projection’ to pass through a point: a quadratic in $\\tan\\theta$.",
     "The region that can be reached, or the greatest range."
    ],
    "example": {
@@ -199,7 +205,7 @@
    "blurb": "Binomial, Poisson, geometric and the rest: recognising which one.",
    "explanation": "Most probability questions start by naming the distribution. A fixed number of independent trials, counting successes: binomial. Waiting for the first success: geometric. Events happening at random at a constant rate: Poisson (and the waiting time between them is exponential). Write down the probabilities, then the mean and variance, which you should know without deriving. For a continuous variable, probabilities are areas under the density, and the cumulative distribution function is often the easiest route.",
    "cues": [
-    "'Independent trials', 'at random at a rate of...', 'until the first...'.",
+    "‘Independent trials’, ‘at random at a rate of...’, ‘until the first...’.",
     "A density $f(x)$ to integrate, or a maximum or minimum of random variables (use the cumulative distribution).",
     "A mean or variance you could quote rather than compute."
    ],
@@ -218,7 +224,7 @@
    "explanation": "If $\\alpha,\\beta,\\gamma$ are the roots of $x^3+px^2+qx+r=0$, then $\\alpha+\\beta+\\gamma=-p$, $\\alpha\\beta+\\beta\\gamma+\\gamma\\alpha=q$ and $\\alpha\\beta\\gamma=-r$ (Vieta’s formulas). Any symmetric expression in the roots, such as $\\alpha^2+\\beta^2+\\gamma^2$ or $\\frac1\\alpha+\\frac1\\beta+\\frac1\\gamma$, can be written in terms of these. Going the other way, if you know the sums and products, you know the polynomial. Sums of powers follow from the equation itself: each root satisfies it, so $\\alpha^3=-p\\alpha^2-q\\alpha-r$.",
    "cues": [
     "The roots are named ($\\alpha,\\beta,\\gamma$) but you are not asked to find them.",
-    "A symmetric expression in several unknowns, or a polynomial 'whose roots are $\\alpha^2,\\beta^2,\\gamma^2$'.",
+    "A symmetric expression in several unknowns, or a polynomial ‘whose roots are $\\alpha^2,\\beta^2,\\gamma^2$’.",
     "Comparing coefficients between two forms of one polynomial."
    ],
    "example": {
@@ -237,7 +243,7 @@
    "blurb": "Setting it up properly, including the less obvious kinds.",
    "explanation": "To prove a statement $P(n)$ for every $n\\geqslant n_0$: show $P(n_0)$, then show that $P(k)$ implies $P(k+1)$. Write down exactly what you are assuming and what you need, and use the assumption: the step usually rewrites the $(k+1)$ case in terms of the $k$ case. Strong induction assumes every case up to $k$, which suits recurrences involving two earlier terms (check two starting cases). Watch the starting value: an inequality may only become true from some $n$ onwards.",
    "cues": [
-    "'Prove that for all positive integers $n$...'.",
+    "‘Prove that for all positive integers $n$...’.",
     "A sequence defined by a recurrence, with a formula or property to prove.",
     "A result for $n$ that clearly builds on the result for $n-1$."
    ],
@@ -253,10 +259,10 @@
    "stage": 2,
    "area": "pure",
    "blurb": "“Suppose not”: irrationality, “infinitely many” and impossibility.",
-   "explanation": "Assume the statement is false and deduce something impossible: an integer that is both even and odd, a fraction not in lowest terms, a positive quantity that is negative. It is the natural method when the statement is a 'not' (not rational, not possible, no solutions) or an 'infinitely many'. Say clearly what you are assuming. Infinite descent is a version for whole numbers: a solution would give a smaller one, and so on forever, which cannot happen.",
+   "explanation": "Assume the statement is false and deduce something impossible: an integer that is both even and odd, a fraction not in lowest terms, a positive quantity that is negative. It is the natural method when the statement is a ‘not’ (not rational, not possible, no solutions) or an ‘infinitely many’. Say clearly what you are assuming. Infinite descent is a version for whole numbers: a solution would give a smaller one, and so on forever, which cannot happen.",
    "cues": [
-    "'Show that ... is irrational', 'there is no...', 'cannot be...'.",
-    "'Infinitely many', or 'at least one of these must be...'.",
+    "‘Show that ... is irrational’, ‘there is no...’, ‘cannot be...’.",
+    "‘Infinitely many’, or ‘at least one of these must be...’.",
     "An integer equation where a solution seems to produce a smaller solution."
    ],
    "example": {
@@ -292,7 +298,7 @@
    "explanation": "When an integral depends on a whole number $n$, integration by parts often links $I_n$ to $I_{n-1}$ or $I_{n-2}$. Find $I_0$ (or $I_0$ and $I_1$) directly, then step up. STEP questions usually go further: use the relation to show $I_n$ decreases, to find its limit, to bound it, or to prove something about a sum. If the relation is given, check which way to apply parts by looking at what you need to end up with.",
    "cues": [
     "An integral with $n$ in it: $\\int x^n\\mathrm{e}^x$, $\\int\\sin^nx$, $\\int(1-x^2)^n$.",
-    "'Show that $I_n=\\dots I_{n-1}$' followed by a limit or an inequality.",
+    "‘Show that $I_n=\\dots I_{n-1}$’ followed by a limit or an inequality.",
     "A sequence defined by an integral."
    ],
    "example": {
@@ -332,7 +338,7 @@
    "blurb": "The general binomial theorem, Maclaurin series and approximations.",
    "explanation": "$(1+x)^n=1+nx+\\frac{n(n-1)}{2!}x^2+\\dots$ for any $n$, valid for $|x|<1$ when $n$ is not a whole number. Maclaurin series do the same for $\\mathrm{e}^x$, $\\sin x$, $\\ln(1+x)$. Use them to approximate ($\\sqrt{1.02}$), to find limits, or to read off a coefficient. In proofs, the first few terms of a series with positive terms give a lower bound: $(1+x)^n\\geqslant1+nx$ and $\\mathrm{e}^x\\geqslant1+x$ for $x\\geqslant0$.",
    "cues": [
-    "'Expand in ascending powers of $x$ up to the term in $x^3$'.",
+    "‘Expand in ascending powers of $x$ up to the term in $x^3$’.",
     "A coefficient of $x^k$ in a product or power.",
     "A limit as $x\\to0$, or an approximation for small $x$."
    ],
@@ -371,7 +377,7 @@
    "explanation": "A rigid body is in equilibrium when the forces balance and the moments about any point balance. Take moments about the point where the most unknown forces act: they then drop out of the equation. Weight acts at the centre of mass. A body about to topple rests on one edge or support, so the reaction elsewhere is zero; a body about to slide has limiting friction. Comparing the two tells you which happens first.",
    "cues": [
     "A ladder, rod, plank or lamina resting against walls or supports.",
-    "'On the point of toppling' or 'tilting about'.",
+    "‘On the point of toppling’ or ‘tilting about’.",
     "Unknown reactions at two points: take moments about one of them."
    ],
    "example": {
@@ -392,7 +398,7 @@
    "cues": [
     "Particles that collide, coalesce, or bounce off a wall.",
     "A coefficient of restitution $e$.",
-    "'After the $n$th collision...', or 'how many collisions take place?'."
+    "‘After the $n$th collision...’, or ‘how many collisions take place?’."
    ],
    "example": {
     "question": "A particle of mass $2$ moving at $3$ m/s hits a particle of mass $1$ at rest, with $e=\\tfrac12$. Find the speeds afterwards.",
@@ -413,7 +419,7 @@
     "Work done against friction or resistance over a distance."
    ],
    "example": {
-    "question": "A bead is released from rest at the top of a smooth vertical circular wire of radius $a$. Find its speed at the bottom.",
+    "question": "A bead starts at the top of a smooth vertical circular wire of radius $a$. Given a slight push, find its speed at the bottom.",
     "working": "The wire does no work, and the bead falls $2a$, so $\\tfrac12mv^2=mg\\cdot2a$ and $v=2\\sqrt{ga}$."
    },
    "before": [
@@ -426,9 +432,9 @@
    "stage": 2,
    "area": "probability",
    "blurb": "Trees, “given that”, and reversing a condition.",
-   "explanation": "$\\mathrm{P}(A\\mid B)=\\frac{\\mathrm{P}(A\\cap B)}{\\mathrm{P}(B)}$. To find a probability, split by cases: $\\mathrm{P}(B)=\\sum\\mathrm{P}(B\\mid A_i)\\mathrm{P}(A_i)$ over the possible cases $A_i$ (the law of total probability; a tree diagram is the same thing). To reverse a condition, as from 'positive given ill' to 'ill given positive', use Bayes: $\\mathrm{P}(A\\mid B)=\\frac{\\mathrm{P}(B\\mid A)\\mathrm{P}(A)}{\\mathrm{P}(B)}$. Many games are solved by conditioning on what happens first.",
+   "explanation": "$\\mathrm{P}(A\\mid B)=\\frac{\\mathrm{P}(A\\cap B)}{\\mathrm{P}(B)}$. To find a probability, split by cases: $\\mathrm{P}(B)=\\sum\\mathrm{P}(B\\mid A_i)\\mathrm{P}(A_i)$ over the possible cases $A_i$ (the law of total probability; a tree diagram is the same thing). To reverse a condition, as from ‘positive given ill’ to ‘ill given positive’, use Bayes: $\\mathrm{P}(A\\mid B)=\\frac{\\mathrm{P}(B\\mid A)\\mathrm{P}(A)}{\\mathrm{P}(B)}$. Many games are solved by conditioning on what happens first.",
    "cues": [
-    "'Given that...', or information revealed part-way through.",
+    "‘Given that...’, or information revealed part-way through.",
     "A probability that depends on which of several cases holds.",
     "A game with turns: condition on the first turn."
    ],
@@ -448,7 +454,7 @@
    "blurb": "AM-GM, sums of squares, Cauchy-Schwarz and the triangle inequality.",
    "explanation": "A square is never negative, and that alone proves a great deal: $(a-b)^2\\geqslant0$ gives $a^2+b^2\\geqslant2ab$, and so $x+\\frac1x\\geqslant2$ for $x>0$. The AM-GM inequality, $\\frac{a+b}{2}\\geqslant\\sqrt{ab}$ for $a,b\\geqslant0$ (and its versions for more numbers), the Cauchy-Schwarz inequality and the triangle inequality $|a+b|\\leqslant|a|+|b|$ are the usual tools. Always say when equality holds: it tells you the bound is the best possible.",
    "cues": [
-    "'Show that ... $\\geqslant$ ...' for all positive (or real) values.",
+    "‘Show that ... $\\geqslant$ ...’ for all positive (or real) values.",
     "A sum and a product of the same quantities.",
     "The least value of an expression in several variables."
    ],
@@ -468,15 +474,21 @@
    "blurb": "Proving inequalities and bounds from where a function increases.",
    "explanation": "To prove $f(x)\\geqslant g(x)$, look at $h=f-g$: if $h(a)=0$ and $h'(x)\\geqslant0$ for $x>a$, then $h\\geqslant0$ there. The same idea compares sums with integrals: if $f$ decreases, the area under $f$ from $r$ to $r+1$ lies between $f(r+1)$ and $f(r)$, which bounds $\\sum f(r)$ above and below. For limits, squeeze: a quantity trapped between two things with the same limit has that limit.",
    "cues": [
-    "An inequality involving $\\mathrm{e}^x$, $\\ln x$ or $\\sin x$, often 'for $x>0$'.",
+    "An inequality involving $\\mathrm{e}^x$, $\\ln x$ or $\\sin x$, often ‘for $x>0$’.",
     "Bounds on a sum such as $\\sum\\frac1r$, or on an integral.",
-    "'Deduce that ... tends to ...' after some inequalities."
+    "‘Deduce that ... tends to ...’ after some inequalities."
    ],
    "example": {
     "question": "Show that $\\ln(n+1)<1+\\frac12+\\dots+\\frac1n$.",
     "working": "For $r\\leqslant x\\leqslant r+1$, $\\frac1x\\leqslant\\frac1r$, with equality only at $x=r$. So $\\int_r^{r+1}\\frac{\\mathrm{d}x}{x}<\\frac1r$, and adding these for $r=1,\\dots,n$ gives $\\ln(n+1)<\\sum_{r=1}^n\\frac1r$."
    },
-   "before": []
+   "before": [],
+   "alternatives": [
+    {
+     "question": "2017-S2-Q6",
+     "how": "for (i), compare the sum with an integral. As $\\frac{1}{\\sqrt x}$ decreases, $\\frac{1}{\\sqrt r}\\leqslant\\int_{r-1}^{r}\\frac{\\mathrm{d}x}{\\sqrt x}=2\\sqrt r-2\\sqrt{r-1}$ for $r\\geqslant2$. Adding these for $r=2,\\dots,n$ (the right-hand sides telescope), $S_n-1\\leqslant2\\sqrt n-2$, which is the result."
+    }
+   ]
   },
   {
    "slug": "telescoping",
@@ -496,6 +508,12 @@
    },
    "before": [
     "partial-fractions"
+   ],
+   "alternatives": [
+    {
+     "question": "2015-S2-Q5",
+     "how": "for (i), no induction is needed. Since $\\frac{(2m+1)-(2m-1)}{1+(2m+1)(2m-1)}=\\frac{2}{4m^2}=\\frac{1}{2m^2}$, each term is $\\arctan(2m+1)-\\arctan(2m-1)$, so the sum telescopes: $S_n=\\arctan(2n+1)-\\tfrac14\\pi$. Then $\\tan S_n=\\frac{2n+1-1}{1+(2n+1)}=\\frac{n}{n+1}$, and $0\\leqslant S_n<\\tfrac14\\pi$ gives $S_n=\\arctan\\frac{n}{n+1}$."
+    }
    ]
   },
   {
@@ -517,6 +535,12 @@
    "before": [
     "geometric-series",
     "induction"
+   ],
+   "alternatives": [
+    {
+     "question": "2010-S2-Q3",
+     "how": "for (iii), skip the formula. Part (i) shows $\\lambda$ and $\\mu$ are the roots of $x^2=x+1$, so $F_n=F_{n-1}+F_{n-2}$. Writing $S$ for the sum and using this for $n\\geqslant2$: $S-\\frac{F_1}{4}=\\frac12S+\\frac14S$, so $S=1$ (the series converges since $|\\lambda|,|\\mu|<2$)."
+    }
    ]
   },
   {
@@ -547,7 +571,7 @@
    "blurb": "Remainders, primes, highest common factors and integer solutions.",
    "explanation": "Working with remainders (modular arithmetic) answers questions about divisibility and rules out solutions: squares leave remainder $0$ or $1$ on division by $4$, so $x^2+y^2$ is never $3$ more than a multiple of $4$. Factorising helps too: if a product of integers is a prime or a power, the factors are very limited. The highest common factor of $a$ and $b$ divides every combination $ma+nb$. For equations in integers, bound the size of the solutions, then check the few cases left.",
    "cues": [
-    "'Show that ... is divisible by ...', or 'is never a perfect square'.",
+    "‘Show that ... is divisible by ...’, or ‘is never a perfect square’.",
     "An equation to be solved in integers or positive integers.",
     "Primes, highest common factors, or the last digit of a number."
    ],
@@ -567,8 +591,8 @@
    "blurb": "Inclusion-exclusion, casework, and counting without double counting.",
    "explanation": "Count by splitting into cases that do not overlap, or count everything and subtract what you do not want. When sets overlap, inclusion-exclusion corrects the double counting: $|A\\cup B|=|A|+|B|-|A\\cap B|$. Choosing $r$ from $n$ in any order is $\\binom nr$; arrangements with repeats divide by the repeats. If two collections can be matched one-to-one, they have the same size, which can turn a hard count into an easy one.",
    "cues": [
-    "'How many ways...', arrangements, selections or paths.",
-    "'At least one', or several conditions that can overlap.",
+    "‘How many ways...’, arrangements, selections or paths.",
+    "‘At least one’, or several conditions that can overlap.",
     "A probability that is a count of favourable cases over all cases."
    ],
    "example": {
@@ -611,7 +635,7 @@
    "blurb": "Expected counts without finding the whole distribution.",
    "explanation": "To find the expected number of things that happen, write the count as a sum of indicators: $X=I_1+\\dots+I_n$, where $I_k$ is $1$ if the $k$th thing happens and $0$ if not. Then $\\mathrm{E}(X)=\\sum\\mathrm{P}(\\text{the }k\\text{th thing happens})$, because expectation is linear even when the events are not independent. This avoids the distribution of $X$ entirely. Conditioning on the first step, $\\mathrm{E}(X)=\\sum\\mathrm{E}(X\\mid A_i)\\mathrm{P}(A_i)$, is the other main shortcut.",
    "cues": [
-    "'The expected number of...' (matches, empty boxes, runs, pairs).",
+    "‘The expected number of...’ (matches, empty boxes, runs, pairs).",
     "A count whose distribution looks complicated.",
     "A sum of random variables that are not independent."
    ],
@@ -626,6 +650,10 @@
     {
      "question": "2013-S1-Q13",
      "how": "for $\\mathrm{E}(X)$ alone, skip the distribution. Each of the $26$ pairs $\\{k,53-k\\}$ is wholly chosen with probability $\\binom{50}{5}\\big/\\binom{52}{7}=\\frac{7\\times6}{52\\times51}=\\frac{7}{442}$, so $\\mathrm{E}(X)=26\\times\\frac{7}{442}=\\frac{7}{17}$."
+    },
+    {
+     "question": "2023-S3-Q12",
+     "how": "for $\\mathrm{E}(X_{n,k})$, count pairs. A given pair is wholly selected with probability $\\binom{2n-2}{2k-2}\\big/\\binom{2n}{2k}=\\frac{2k(2k-1)}{2n(2n-1)}$, and there are $n$ pairs, so $\\mathrm{E}(X_{n,k})=\\frac{k(2k-1)}{2n-1}$."
     }
    ]
   }

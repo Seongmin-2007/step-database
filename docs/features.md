@@ -155,10 +155,14 @@ first, and ends with "Now try one without being told the method: Pick one for me
   - *Home:* the intro ends "New to STEP? Start with the ideas, in order." The footer
     links to Ideas.
   - *Search engines:* each idea has a static page and is in the sitemap.
-- **"Another way"** is written by hand and checked, so there are few so far (complex
-  numbers for 2015-S1-Q6, indicators for 2013-S1-Q13, a free-falling frame for
-  2009-S1-Q9). Each shows on the idea page as "It also works for" and at the end of
-  the question's solution.
+- **"Another way"** is written by hand and each one checked (with sympy where there is
+  algebra), so they are added in small batches: 8 so far, for 2015-S1-Q6, 2013-S1-Q13,
+  2009-S1-Q9, 2015-S2-Q5, 2017-S2-Q6, 2010-S2-Q3, 2023-S3-Q12 and 2015-S2-Q6. Each
+  shows on the idea page as "It also works for" and at the end of the question's
+  solution. Only routes that are genuinely different from the worked solution count.
+- **Checked by hand.** Every explanation, cue and worked example was proofread and its
+  arithmetic checked; every idea's list of key questions was read against the
+  questions' summaries, and 18 tags that did not fit were removed.
 
 ---
 

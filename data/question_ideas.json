@@ -1,5 +1,5 @@
 {
- "_about": "For each question, the ideas (methods) it needs, from the list in data/ideas.json: \"key\" are the ideas the question is built around (at most 2), \"uses\" ideas used along the way (at most 3). Tagged with Claude Haiku from the question text and the start of the worked solution; spot-checked.",
+ "_about": "For each question, the ideas (methods) it needs, from the list in data/ideas.json: \"key\" are the ideas the question is built around (at most 2), \"uses\" ideas used along the way (at most 3). Tagged with Claude Haiku from the question text and the start of the worked solution; spot-checked. Tags were checked by hand against the summaries; ones that clearly did not fit were removed.",
  "2008-S1-Q1": {
   "key": [
    "contradiction"
@@ -292,9 +292,7 @@
   ]
  },
  "2009-S1-Q12": {
-  "key": [
-   "inequalities"
-  ],
+  "key": [],
   "uses": []
  },
  "2009-S1-Q13": {
@@ -459,9 +457,7 @@
   ]
  },
  "2009-S3-Q12": {
-  "key": [
-   "expectation-indicators"
-  ],
+  "key": [],
   "uses": [
    "geometric-series",
    "distributions"
@@ -648,9 +644,7 @@
   "uses": []
  },
  "2010-S2-Q13": {
-  "key": [
-   "inequalities"
-  ],
+  "key": [],
   "uses": []
  },
  "2010-S2-Q2": {
@@ -688,7 +682,6 @@
  },
  "2010-S2-Q7": {
   "key": [
-   "substitution",
    "vieta"
   ],
   "uses": []
@@ -871,9 +864,7 @@
   "uses": []
  },
  "2011-S1-Q8": {
-  "key": [
-   "monotonic-bounding"
-  ],
+  "key": [],
   "uses": [
    "number-theory"
   ]
@@ -997,9 +988,7 @@
   ]
  },
  "2011-S3-Q12": {
-  "key": [
-   "expectation-indicators"
-  ],
+  "key": [],
   "uses": [
    "distributions"
   ]
@@ -1341,9 +1330,7 @@
   ]
  },
  "2013-S1-Q1": {
-  "key": [
-   "substitution"
-  ],
+  "key": [],
   "uses": []
  },
  "2013-S1-Q10": {
@@ -1633,9 +1620,7 @@
   "uses": []
  },
  "2014-S1-Q12": {
-  "key": [
-   "expectation-indicators"
-  ],
+  "key": [],
   "uses": []
  },
  "2014-S1-Q13": {
@@ -1655,11 +1640,10 @@
   ]
  },
  "2014-S1-Q3": {
-  "key": [
-   "factor-theorem"
-  ],
+  "key": [],
   "uses": [
-   "inequalities"
+   "inequalities",
+   "factor-theorem"
   ]
  },
  "2014-S1-Q4": {
@@ -2037,15 +2021,11 @@
   ]
  },
  "2015-S2-Q7": {
-  "key": [
-   "vectors"
-  ],
+  "key": [],
   "uses": []
  },
  "2015-S2-Q8": {
-  "key": [
-   "vectors"
-  ],
+  "key": [],
   "uses": []
  },
  "2015-S2-Q9": {
@@ -2348,9 +2328,7 @@
   "uses": []
  },
  "2016-S3-Q13": {
-  "key": [
-   "expectation-indicators"
-  ],
+  "key": [],
   "uses": [
    "distributions",
    "integration-by-parts"
@@ -2533,8 +2511,7 @@
  },
  "2017-S2-Q13": {
   "key": [
-   "distributions",
-   "binomial-series"
+   "distributions"
   ],
   "uses": [
    "partial-fractions"
@@ -2643,9 +2620,7 @@
   ]
  },
  "2017-S3-Q4": {
-  "key": [
-   "first-order-de"
-  ],
+  "key": [],
   "uses": []
  },
  "2017-S3-Q5": {
@@ -2754,9 +2729,7 @@
   ]
  },
  "2018-S1-Q7": {
-  "key": [
-   "substitution"
-  ],
+  "key": [],
   "uses": [
    "discriminant"
   ]
@@ -2776,9 +2749,7 @@
   "uses": []
  },
  "2018-S2-Q1": {
-  "key": [
-   "substitution"
-  ],
+  "key": [],
   "uses": [
    "factor-theorem",
    "discriminant"
@@ -3581,9 +3552,7 @@
   ]
  },
  "2022-S2-Q12": {
-  "key": [
-   "binomial-series"
-  ],
+  "key": [],
   "uses": [
    "monotonic-bounding"
   ]
@@ -4175,7 +4144,7 @@
  },
  "2025-S2-Q7": {
   "key": [
-   "first-order-de"
+   "second-order-de"
   ],
   "uses": []
  },
