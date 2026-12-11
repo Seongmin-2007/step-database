@@ -429,7 +429,27 @@ during this review; the rest are proposals.
 8. **Decide what happens to your scanned solutions:** delete them, or bring them
    back as a small "My handwritten solution" link on the 18 questions that have one.
 
-### To do later
+### Next up (agreed, not yet built)
+
+**How candidates did, from the examiners' reports.** One line at the top of "What
+the examiners said": how many tried the question (most candidates · many · some ·
+few) and how they did (did well · mixed · found it hard), with the report's exact
+figure where it gives one ("Tried by about three-quarters; mean about 12/20").
+Shown only there, never in the list, the paper page or the difficulty filter: a
+question few chose but did well on may only have been tried by the strongest
+candidates, so popularity and scores do not measure difficulty. Source: the report
+text already used for the examiners' points (2008–2025); a cheap Haiku pass, then
+check by script.
+
+**Answers to check.** For each part with a real result (a value, a condition, a
+count, a sketch's key features), the final answer extracted from the worked
+solution, so the two cannot disagree; "show that" parts and proofs have none.
+Opening a part shows its answer first, then "Show the working"; a part with no
+answer opens straight to the working. No extra row of buttons, and it suits
+sketch answers once diagrams exist. Check: each answer's maths appears in its own
+solution and renders; anything that does not match is dropped. Count
+"answer-shown" in GoatCounter.
+
 
 - **Hints before the solution.** A **Hint** button at the start of the solution's parts
   row, giving one short nudge per part, so a stuck student can carry on instead of
