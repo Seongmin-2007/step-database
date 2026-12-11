@@ -66,6 +66,10 @@ def squash(tex):
     """Maths with the differences that do not change it taken out."""
     tex = re.sub(r"\\(?:displaystyle|textstyle|left|right|bigl|bigr|Bigl|Bigr|big|Big)\b", "", tex)
     tex = re.sub(r"\\[dt]frac", r"\\frac", tex)
+    # LaTeX's short forms: \frac79 is \frac{7}{9}, \sqrt3 is \sqrt{3}.
+    tex = re.sub(r"\\frac\s*(\d)\s*(\d)", r"\\frac{\1}{\2}", tex)
+    tex = re.sub(r"\\frac\s*\{([^{}]*)\}\s*(\d)", r"\\frac{\1}{\2}", tex)
+    tex = re.sub(r"\\sqrt\s*(\d)", r"\\sqrt{\1}", tex)
     tex = re.sub(r"\\[,;:! ]|&|\\\\|\\quad|\\qquad|\\text\{\s*\}", "", tex)
     return re.sub(r"\s+", "", tex)
 

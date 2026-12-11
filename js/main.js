@@ -97,6 +97,7 @@ async function loadData() {
     q.difficulty = solutionIndex[questionId(q)]?.difficulty;
     q.parts = solutionIndex[questionId(q)]?.parts ?? [];
     q.hasExaminers = !!solutionIndex[questionId(q)]?.examiners;
+    q.hasGraphs = !!solutionIndex[questionId(q)]?.graphs;
     q.ideas = (solutionIndex[questionId(q)]?.ideas ?? []).filter(s => ideaName.has(s));
     q.ideasUsed = (solutionIndex[questionId(q)]?.uses ?? []).filter(s => ideaName.has(s));
     const found = textById[questionId(q)];

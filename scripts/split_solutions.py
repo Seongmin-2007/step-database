@@ -64,6 +64,7 @@ def main():
     marking = {k: v for k, v in load("marking.json").items() if not k.startswith("_")}
     answers = {k: v for k, v in load("answers.json").items() if not k.startswith("_")}
     outcomes = {k: v for k, v in load("outcomes.json").items() if not k.startswith("_")}
+    graphs = {k: v for k, v in load("graphs.json").items() if not k.startswith("_")}
     ideas = load("ideas.json").get("ideas", [])
 
     papers = {}
@@ -82,6 +83,8 @@ def main():
             papers[paper][qid]["answers"] = answers[qid]
         if outcomes.get(qid):
             papers[paper][qid]["outcome"] = outcomes[qid]
+        if graphs.get(qid):
+            papers[paper][qid]["graphs"] = graphs[qid]
         # "Another way": an idea that gives a different route through this question.
         alts = [{"idea": i["slug"], "name": i["name"], "how": alt["how"]}
                 for i in ideas for alt in i.get("alternatives", []) if alt["question"] == qid]
@@ -100,6 +103,8 @@ def main():
         index[qid] = {"difficulty": e["difficulty"], "parts": part_labels(e["solution"])}
         if examiners.get(qid):
             index[qid]["examiners"] = True
+        if graphs.get(qid):
+            index[qid]["graphs"] = True   # for the "graph" search and the Graphs browse row
         tagged = question_ideas.get(qid, {})
         if tagged.get("key"):
             index[qid]["ideas"] = tagged["key"]

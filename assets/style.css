@@ -551,3 +551,18 @@ body:has(.timer:not([hidden])) { padding-bottom: var(--space-7); }
 .papers__table th { font-weight: normal; font-variant: small-caps; color: var(--quiet); border-bottom: 1px solid var(--rule); }
 .papers__table tr:last-child td { border-bottom: 1px solid var(--rule); }
 .papers__note { font-size: var(--text-sm); color: var(--quiet); }
+
+/* Graphs: a textbook figure in the page's ink, labels typeset over it. */
+.graphs { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-3) 0; }
+.graph { margin: 0; flex: 1 1 260px; max-width: 420px; }
+.graph__frame { position: relative; }
+.graph__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.graph__axis { stroke: var(--quiet); stroke-width: 1; }
+.graph__asymptote { stroke: var(--quiet); stroke-width: 1; stroke-dasharray: 5 4; }
+.graph__curve { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.graph__point { fill: currentColor; }
+.graph__fill { fill: currentColor; opacity: 0.12; }
+.graph__label { position: absolute; font-size: var(--text-sm); line-height: 1.1; white-space: nowrap; pointer-events: none;
+  background: var(--paper); padding: 0 2px; border-radius: 2px; }
+.graph__label--axis { color: var(--quiet); font-style: italic; }
+.graph__caption { font-size: var(--text-sm); color: var(--quiet); margin-top: var(--space-1); }

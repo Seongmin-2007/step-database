@@ -237,6 +237,8 @@ function sentenceFor(parsed) {
   if (left.length) parts.push(`without ${left.join(" or ")}`);
   const terms = [...parsed.words.map(w => w.label), ...parsed.phrases].map(t => `“${t}”`);
   if (terms.length) parts.push(`mentioning ${terms.join(" and ")}`);
+  if (parsed.graphs === true) parts.push("with a graph in the solution");
+  if (parsed.graphs === false) parts.push("without a graph");
   const notTerms = parsed.notWords.map(w => `“${w.label}”`);
   if (notTerms.length) parts.push(`not mentioning ${notTerms.join(" or ")}`);
 
@@ -303,6 +305,11 @@ function browseRows(parsed, list, addWords) {
     row("Difficulty", BAND_NAMES.map(([name, levels]) => ({
       text: name, words: name.toLowerCase(), count: list.filter(q => levels.includes(q.difficulty)).length,
     })));
+  }
+
+  // The questions whose solution draws the graph they ask you to sketch.
+  if (parsed.graphs == null && list.some(q => q.hasGraphs)) {
+    row("Graphs", [{ text: "With a graph", words: "graph", count: list.filter(q => q.hasGraphs).length }]);
   }
 
   if (!parsed.papers.size) {
@@ -518,6 +525,7 @@ const EXAMPLES = [
   ["Both", ["integration paper 3", "probability since 2020"]],
   ["Words in the question", ["matrix", "\"show that\"", "cauchy"]],
   ["Difficulty", ["easy", "hard", "difficulty 4"]],
+  ["With a graph drawn", ["graph", "graph paper 1", "no graph"]],
   ["Either, or leave out", ["integration or inequalities", "pure", "no mechanics"]],
   ["One question", ["2021-S2-Q8", "q8 2019"]],
 ];

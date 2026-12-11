@@ -68,6 +68,11 @@ Then open http://localhost:8000.
   Claude Haiku and kept by `scripts/answers.py` only where its maths is in that part of
   the solution, is not already given in the question, and renders in KaTeX
   (`KATEX_DIR` pointing at a folder with `npm i katex@0.16.11`).
+- `data/graphs.json`: the graphs that sketch parts ask for, as data (window, curves as
+  expressions, points, asymptotes, shaded regions), drawn by `js/graph.js` as SVG.
+  Drafted by Claude Haiku and kept by `scripts/graphs.py` (`pip install sympy`) only if
+  every point is on its curve, every asymptote is real, the window frames the shape and
+  each label's maths is in the solution.
 - `js/analytics.js`: visitor counts with GoatCounter (no cookies, so no cookie banner).
   Off until `GOATCOUNTER` is set to the site's code; the counts are then at
   `https://<code>.goatcounter.com`.

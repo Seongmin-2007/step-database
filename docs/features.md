@@ -52,6 +52,9 @@ matching question.
   than guessing. It stays open while they try more, until they hide it.
 - **Results update as you type.** There is no search button to press.
 - **Typing a question code goes straight there.** "2021-S2-Q8" then Enter.
+- **"graph"** finds the questions whose solution draws a graph ("no graph" leaves them
+  out); "sketch" is still a word of the question, so it finds every question that asks
+  for one, drawn or not.
 
 *Why:* a filter panel with dropdowns for topic, paper, year and difficulty would
 take more screen space than the results and need several clicks. Typing is
@@ -61,7 +64,7 @@ people who don't.
 ### The browse index
 
 Rows of clickable words: **Topics** (with "Pure only"), **Difficulty** (Easy ·
-Medium · Hard), **Papers**, **Years**, in the order people reach for them. Each shows how many of the current results
+Medium · Hard), **Graphs** (With a graph), **Papers**, **Years**, in the order people reach for them. Each shows how many of the current results
 it would leave, and entries that would leave none disappear. Clicking one adds
 its words to the search box, so the box is always the single source of truth.
 
@@ -266,6 +269,41 @@ part with no answer ("show that" parts and proofs) opens straight to its working
   `data/answers.json`).
 - **Counted:** opening a part with an answer counts as **answer-shown**.
 
+### Graphs
+
+**What it is.** A part that asks for a sketch opens to the graph, drawn: "(i) The
+graph:" or, when the part also has an answer, under "(i) Answer: …". The curve, its
+key points labelled as the solution writes them, asymptotes dashed, a region shaded
+when the question asks about one. Where the question has constants, the graph picks
+typical values and says so ("With $a = 1$."), with one graph per case side by side.
+
+- **The graph is the answer, so no new button.** For a sketch, the picture is what
+  you check your own against, so it takes the answer's place: the part buttons, **S**,
+  **all** and "Show the working" work as before, with no fourth state to learn.
+- **Never a spoiler:** it shows only once its part is opened, and its labels only use
+  results from that part or an earlier one.
+- **Drawn, not pictures.** Each graph is data (`data/graphs.json`): the window, the
+  curves as expressions (y = f(x), parametric or polar), the points, the asymptotes.
+  `js/graph.js` draws it as SVG in the page's ink, so dark mode and printing just
+  work, and labels are typeset like the rest of the solution. Expressions use a short
+  list of functions, so the data can never run code.
+- **Checked before it is kept** (`scripts/graphs.py`, with sympy): every point lies on
+  its curve, every asymptote is one (the curve really runs off along it, slowly for a
+  logarithm, within its drawn range for a parametric or polar curve), the window frames
+  the shape rather than squashing it, and each label's maths is in the solution. Drafted
+  by Claude Haiku; a graph that failed went back once with the reason. 158 graphs for
+  90 of the 94 questions that ask for a sketch; the checker turned down 17 drafts, and
+  one more is left out by hand (2019-S2-Q6 (ii), whose question says not to find the
+  curve). A plot of a discrete distribution (2025-S2-Q12) is not a curve, so it has none.
+- **Labels that fit:** each label sits at the first corner around its point that is clear
+  of the others and inside the figure, measured again when the column narrows. One with
+  no clear corner is not drawn (5 of 261 at full width): the point stays, and so does its
+  description.
+- **Read aloud:** each graph has a description, "Graph of y = …, marked points …,
+  asymptotes …", built from the same data.
+- **Found:** "graph" in the search, and the Graphs row in the browse index.
+- **Counted** as **graph-shown**.
+
 ### How the marks go
 
 **What it is.** Each part of a solution ends with a quiet line, "About 6 of 20 marks.
@@ -401,7 +439,8 @@ told not to index worksheets, since every question already has its own page.
 
 GoatCounter, at steppaper.goatcounter.com. No cookies and nothing personal, so no
 cookie banner. It counts every page view (including pages reached without a
-reload), plus four actions: **solution-shown**, **answer-shown**, **report-mistake** and **rights-request**.
+reload), plus five actions: **solution-shown**, **answer-shown**, **graph-shown**,
+**report-mistake** and **rights-request**.
 
 ### The data
 
@@ -415,6 +454,7 @@ reload), plus four actions: **solution-shown**, **answer-shown**, **report-mista
 | `data/examiners.json` | 1–3 points per question from the examiners' reports | `scripts/examiners_text.py`, then summarised by AI |
 | `data/answers.json` | the final answer of each part that has one | drafted by AI, checked against the solution by `scripts/answers.py` |
 | `data/outcomes.json` | how many tried each question and how they did | drafted by AI from the reports, checked by `scripts/outcomes.py` |
+| `data/graphs.json` | the graphs sketch parts ask for, as data to draw | drafted by AI, checked by `scripts/graphs.py` (sympy) |
 | `data/paper_links.json` | report, mark scheme and solutions links, page numbers, boundaries | `scripts/build_paper_links.py` |
 
 At each deploy, `scripts/split_solutions.py` splits the solutions, answers,
@@ -475,11 +515,13 @@ during this review; the rest are proposals.
 
 ### Next up
 
-- **Graphs.** Draw the curves that questions and solutions only describe: the
-  sketches a part asks for, and the graphs a solution reasons with (turning points,
-  asymptotes, intercepts marked). A sketch's answer can then show the graph as well
-  as its key features. Drawn from the solution's own facts and checked against them,
-  in the site's ink and paper colours, light and dark.
+- **Diagrams** (left for later). Geometry figures, force diagrams and the like could be
+  drawn by the same renderer with points, segments, circles, arcs and arrows. What
+  holds them back is checking: a graph can be tested against its equation, but a
+  diagram can only be tested against the lengths and angles the solution states, which
+  catches less. Worth it once the graphs have been used for a while. Curves given only
+  implicitly (such as $y^2(y^2 - b^2) = x^2(x^2 - a^2)$) are left out of the graphs for
+  the same kind of reason.
 - **Hints before the solution.** A **Hint** button at the start of the solution's parts
   row, giving one short nudge per part, so a stuck student can carry on instead of
   opening the worked solution and ending the attempt. Aimed at the single clever step a

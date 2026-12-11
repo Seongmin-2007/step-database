@@ -14,6 +14,7 @@ import { questionId, paperId } from "../questions.js";
 import { renderMaths, tagEquations, textWithFormatting } from "../maths.js";
 import { countEvent } from "../analytics.js";
 import { reportControl } from "../report.js";
+import { graphsFor } from "../graph.js";
 
 const papers = new Map();   // "2021-S2" → promise of that paper's solutions
 
@@ -85,11 +86,14 @@ function marksFor(marking, label) {
  * A part with a real result opens to its answer, so you can check yours before
  * reading how it was done; the working (and how the marks go) is one click further.
  * The answer is taken from this same working (data/answers.json), so they agree.
+ * A part that asks for a sketch opens to the graph (data/graphs.json): for a sketch,
+ * the graph is the answer. With both, the graph comes under the answer.
  */
-function answerFirst(label, answer, working, onToggle) {
+function answerFirst(label, answer, working, onToggle, graphs) {
   const line = el("p", "solution__answer");
   if (label) line.append(el("strong", "", `(${label})`), " ");
-  line.append("Answer: ", ...textWithFormatting(answer.replace(/[.\s]*$/, ".")));
+  if (answer) line.append("Answer: ", ...textWithFormatting(answer.replace(/[.\s]*$/, ".")));
+  else line.append("The graph:");
   const box = el("div", "solution__working");
   box.hidden = true;
   box.append(...working);
@@ -103,7 +107,7 @@ function answerFirst(label, answer, working, onToggle) {
     toggle.textContent = open ? "Hide the working" : "Show the working";
     toggle.setAttribute("aria-expanded", String(open));
   };
-  return { nodes: [line, controls, box], box, set };
+  return { nodes: [line, ...(graphs ? [graphs] : []), controls, box], box, set };
 }
 
 export function solutionSection(q) {
@@ -112,9 +116,9 @@ export function solutionSection(q) {
   // The part labels come with the question list (data/solution_index.json), so the
   // row of parts is on screen before the solution itself has loaded.
   let labels = q.parts?.length >= 2 ? q.parts : [null];   // null: a question in one part
-  // Each part is closed, open at its answer, or open with its working: `shown` holds the
-  // open parts and `full` those whose working is open too. A part with no answer is
-  // never at its answer: opening it opens its working.
+  // Each part is closed, open at its answer (or graph), or open with its working: `shown`
+  // holds the open parts and `full` those whose working is open too. A part with neither
+  // an answer nor a graph is never at its answer: opening it opens its working.
   let shown = new Set();
   let full = new Set();
   let built = null;      // { parts: [{ label, node, working? }], about }, once the paper's file is in
@@ -161,7 +165,9 @@ export function solutionSection(q) {
     const before = shown;
     shown = new Set([...next].filter(l => labels.includes(l)));
     full = new Set([...nextFull].filter(l => shown.has(l)));
-    if (built.parts.some(p => p.working && shown.has(p.label) && !before.has(p.label))) countEvent("answer-shown");
+    const opened = built.parts.filter(p => shown.has(p.label) && !before.has(p.label));
+    if (opened.some(p => p.hasAnswer)) countEvent("answer-shown");
+    if (opened.some(p => p.hasGraph)) countEvent("graph-shown");
     for (const part of built.parts) {
       part.node.hidden = !shown.has(part.label);
       part.working?.set(full.has(part.label));
@@ -189,12 +195,16 @@ export function solutionSection(q) {
     body.append(...paragraphs(lead));
     built = { parts: parts.map(p => ({ label: p.label, node: el("div", "solution__part") })) };
     parts.forEach((part, i) => {
-      const working = [...paragraphs(part.paras), ...marksFor(entry.marking, part.label ?? "all")];
-      const answer = entry.answers?.[part.label ?? "all"];
-      if (answer) {
+      const key = part.label ?? "all";
+      const answer = entry.answers?.[key];
+      const graphs = entry.graphs?.[key] ? graphsFor(entry.graphs[key]) : null;
+      const working = [...paragraphs(part.paras), ...marksFor(entry.marking, key)];
+      built.parts[i].hasAnswer = Boolean(answer);
+      built.parts[i].hasGraph = Boolean(graphs);
+      if (answer || graphs) {
         const label = part.label;
         const first = answerFirst(label, answer, working,
-          () => show(shown, full.has(label) ? [...full].filter(l => l !== label) : [...full, label]));
+          () => show(shown, full.has(label) ? [...full].filter(l => l !== label) : [...full, label]), graphs);
         built.parts[i].working = first;
         built.parts[i].node.append(...first.nodes);
       } else {

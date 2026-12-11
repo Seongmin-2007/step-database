@@ -13,6 +13,7 @@
  *   pure                          leave out mechanics and probability
  *   easy, medium, hard            difficulty 1–2, 3 or 4–5 (of 5)
  *   difficulty 4, difficulty 2-3  exact difficulty
+ *   graph, graphs, no graph       questions whose solution has a graph drawn (or has none)
  *   with solution                 ignored: every question has a worked solution
  *   matrices, cauchy, "show that" words or "quoted phrases" in the question text
  *   no collisions                 leave out questions whose text mentions it
@@ -68,6 +69,9 @@ const NEGATE = new Set(["no", "not", "without", "except", "excluding", "nor"]);
 const SOLUTION = new Set([   // "with solution": every question has one now, so these do nothing
   "solution", "solutions", "solved", "answer", "answers"]);
 const ROMAN = { i: 1, ii: 2, iii: 3 };
+/** Words for "has a graph drawn in its solution". "sketch" stays a word of the question
+ *  text, so "sketch" still finds every question that asks for one. */
+const GRAPH = new Set(["graph", "graphs", "graphed"]);
 /** Plain words for difficulty bands (no question's text uses any of them). */
 const BANDS = {
   easy: [1, 2], easier: [1, 2], easiest: [1, 2],
@@ -168,6 +172,7 @@ export function createSearch(topicGroups) {
       years: new Set(), ranges: [], yearMin: null, yearMax: null,
       papers: new Set(), numbers: new Set(),
       groups: [], excluded: new Set(), pure: false,
+      graphs: null,            // true: has a graph drawn; false: has none; null: either
       difficulty: new Set(),   // 1 to 5; empty means any
       words: [],      // [{ terms, label }] the text must mention one of the terms
       notWords: [],   // [{ terms, label }] the text must mention none of them
@@ -247,6 +252,9 @@ export function createSearch(topicGroups) {
         // nothing to narrow: kept so "with solution" isn't searched for as text
       } else if (w === "pure") {
         result.pure = true;
+      } else if (GRAPH.has(w)) {
+        result.graphs = !negate;   // "no graph": questions without one
+        negate = false;
       } else if (NEGATE.has(w)) {
         negate = true;
       } else if (w === "or") {
@@ -323,6 +331,7 @@ export function createSearch(topicGroups) {
     if (!s.groups.every(group => group.some(topic => q.tags.includes(topic)))) return false;
     if (q.tags.some(topic => s.excluded.has(topic))) return false;
     if (s.difficulty?.size && !s.difficulty.has(q.difficulty)) return false;
+    if (s.graphs !== null && s.graphs !== undefined && Boolean(q.hasGraphs) !== s.graphs) return false;
     const has = term => q.searchText.includes(` ${term}`);
     if (s.words.length || s.phrases.length) {
       if (!q.searchText) return false;
@@ -337,7 +346,7 @@ export function createSearch(topicGroups) {
     return !s.code && !s.years.size && !s.ranges.length && s.yearMin === null &&
       s.yearMax === null && !s.papers.size && !s.numbers.size && !s.groups.length &&
       !s.excluded.size && !s.difficulty?.size && !s.words.length && !s.phrases.length &&
-      !s.notWords.length;
+      !s.notWords.length && (s.graphs === null || s.graphs === undefined);
   }
 
   return { parse, matches, isEmpty, APPLIED };

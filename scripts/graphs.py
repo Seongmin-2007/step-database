@@ -1,0 +1,264 @@
+"""
+The graphs that questions ask you to sketch, as data the site draws (js/graph.js):
+data/graphs.json, keyed by question and the solution's part labels ("all" for a
+solution in one part), each a list of graphs (several for "sketch for each case").
+
+Drafted by Claude Haiku from the question and its worked solution. This script keeps
+a graph only if:
+
+- every expression uses only the variable, numbers, + - * / ^, pi, e and the functions
+  js/graph.js knows, and parses;
+- each curve can be seen: enough of it lies in the window, and the window is not so
+  wide that the curves' shape is squashed into a corner;
+- every marked point is in the window and lies on one of the curves;
+- every vertical asymptote is one (the curve runs off near it), and every horizontal
+  or oblique one is approached far out;
+- each point's label has its maths in that part of the solution or an earlier one;
+  a label that does not is dropped, and the point kept unlabelled.
+
+    pip install sympy
+    python3 scripts/graphs.py drafts.json ...    # check drafts, write data/graphs.json
+"""
+
+import json
+import math
+import os
+import re
+import sys
+
+import sympy
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from answers import found, maths_in, part_texts, squash  # noqa: E402,F401
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "data", "graphs.json")
+FUNCTIONS = {"sqrt": sympy.sqrt, "abs": sympy.Abs, "exp": sympy.exp, "ln": sympy.log,
+             "sin": sympy.sin, "cos": sympy.cos, "tan": sympy.tan, "asin": sympy.asin,
+             "acos": sympy.acos, "atan": sympy.atan, "sinh": sympy.sinh, "cosh": sympy.cosh,
+             "tanh": sympy.tanh, "min": sympy.Min, "max": sympy.Max}
+TOKEN = re.compile(r"\d*\.?\d+(?:e[+-]?\d+)?|[a-z]+|[-+*/^(),]|\S", re.I)
+ABOUT = ("For each part of a question that asks for a sketch, the graphs to draw (js/graph.js): "
+         "window, curves (y = f(x), parametric or polar, as expressions with a small whitelist), "
+         "key points with the solution's own labels, asymptotes, shaded regions and, where the "
+         "question has constants, a caption giving the values chosen. Drafted by Claude Haiku "
+         "and kept only if every point lies on its curve and every asymptote is real "
+         "(scripts/graphs.py).")
+
+
+def canonical(text):
+    """Function names in lower case ("Min" → "min"), as js/graph.js expects them."""
+    return re.sub(r"[A-Za-z]+", lambda m: m[0].lower() if m[0].lower() in FUNCTIONS else m[0], text)
+
+
+def compile_expr(text, variable):
+    """The expression as a float function of `variable`; raises on anything not allowed."""
+    for token in TOKEN.findall(text):
+        if token.isalpha() and token not in FUNCTIONS and token not in (variable, "pi", "e"):
+            raise ValueError(f'"{token}" is not allowed in {text}')
+        if not re.fullmatch(r"[\d.]+(?:e[+-]?\d+)?|[a-z]+|[-+*/^(),]", token, re.I):
+            raise ValueError(f'"{token}" is not allowed in {text}')
+    v = sympy.Symbol(variable)
+    names = {**FUNCTIONS, variable: v, "pi": sympy.pi, "e": sympy.E}
+    expr = sympy.sympify(text.replace("^", "**"), locals=names)
+    if expr.free_symbols - {v}:
+        raise ValueError(f"unknown names in {text}")
+    f = sympy.lambdify(v, expr, modules="math")
+
+    def safe(x):
+        try:
+            y = complex(f(x))
+            return y.real if abs(y.imag) < 1e-9 else math.nan
+        except (ValueError, ZeroDivisionError, OverflowError, TypeError):
+            return math.nan
+    return safe
+
+
+def samples(curve, n=4000):
+    """Points (x, y) along a curve, NaN where it is undefined."""
+    if "r" in curve:
+        r = compile_expr(curve["r"], "theta")
+        a, b = curve["theta"]
+        out = []
+        for k in range(n + 1):
+            th = a + (b - a) * k / n
+            rv = r(th)
+            out.append((rv * math.cos(th), rv * math.sin(th)) if rv >= 0 else (math.nan, math.nan))
+        return out
+    if "t" in curve:
+        fx, fy = compile_expr(curve["x"], "t"), compile_expr(curve["y"], "t")
+        a, b = curve["t"]
+        return [(fx(a + (b - a) * k / n), fy(a + (b - a) * k / n)) for k in range(n + 1)]
+    f = compile_expr(curve["y"], "x")
+    a, b = curve.get("domain", curve["_window"])
+    return [(a + (b - a) * k / n, f(a + (b - a) * k / n)) for k in range(n + 1)]
+
+
+def problems(graph, part_text):
+    """(reasons to drop the graph, notes about labels dropped)."""
+    found_problems, notes = [], []
+    try:
+        (x0, x1), (y0, y1) = graph["x"], graph["y"]
+        assert x0 < x1 and y0 < y1
+    except (KeyError, ValueError, AssertionError, TypeError):
+        return ["bad window"], notes
+    w, h = x1 - x0, y1 - y0
+    inside = lambda x, y: x0 - 1e-9 <= x <= x1 + 1e-9 and y0 - 1e-9 <= y <= y1 + 1e-9  # noqa: E731
+    traces = []
+    for curve in graph.get("curves") or []:
+        try:
+            pts = samples({**curve, "_window": (x0, x1)})
+        except Exception as err:  # noqa: BLE001  anything wrong in an expression drops the graph
+            return [f"bad curve: {err}"], notes
+        seen = sum(1 for x, y in pts if math.isfinite(y) and inside(x, y))
+        if seen < len(pts) * 0.05:
+            found_problems.append(f"curve hardly in the window: {curve}")
+        traces.append((curve, pts))
+    # The window should frame what matters: the points and the parts of the curves that
+    # are not flat against an axis should spread over a good share of it.
+    xs = [p["at"][0] for p in graph.get("points") or [] if abs(p["at"][1]) > 0.03 * h or abs(p["at"][0]) < 0.03 * w]
+    for _, pts in traces:
+        xs += [x for x, y in pts if math.isfinite(y) and inside(x, y) and abs(y) > 0.03 * h]
+    if xs and (max(xs) - min(xs)) < 0.4 * w:
+        found_problems.append("window too wide: the interesting part fills under 40% of it")
+    if not traces:
+        return ["no curves"], notes
+
+    for p in graph.get("points") or []:
+        x, y = p["at"]
+        if not inside(x, y):
+            found_problems.append(f"point outside the window: {p['at']}")
+            continue
+        on = False
+        for curve, pts in traces:
+            if "y" in curve and "t" not in curve:
+                fy = compile_expr(curve["y"], "x")(x)
+                on = on or (math.isfinite(fy) and abs(fy - y) <= 0.01 * h)
+            else:
+                on = on or min((math.hypot((px - x) / w, (py - y) / h) for px, py in pts
+                                if math.isfinite(px) and math.isfinite(py)), default=9) <= 0.01
+        if not on:
+            found_problems.append(f"point not on a curve: {p['at']}")
+        if p.get("label") and not all(found(m, [squash(s) for s in maths_in(part_text)]) for m in maths_in(p["label"])):
+            notes.append(f"label not in the solution, dropped: {p['label']}")
+            del p["label"]
+
+    functions = [compile_expr(c["y"], "x") for c, _ in traces if "y" in c and "t" not in c]
+    paths = [(compile_expr(c["x"], "t"), compile_expr(c["y"], "t")) for c, _ in traces if "t" in c]
+    sampled = [[(x, y) for x, y in pts if math.isfinite(x) and math.isfinite(y)]
+               for c, pts in traces if "t" in c or "r" in c]
+
+    def closes_in(gap, size, reach):
+        """A parametric or polar curve heads for the line within its drawn range: its
+        three farthest-out points (by `size`) leave the window, and the farther out
+        they are, the nearer the line (`gap`), ending within 15% of the window."""
+        for pts in sampled:
+            far = sorted(pts, key=size)[-3:]
+            if len(far) == 3 and size(far[-1]) > reach and gap(far[-1]) < 0.15 * reach * 2 \
+                    and gap(far[2]) <= gap(far[1]) <= gap(far[0]) + 1e-9:
+                return True
+        return False
+    for s in graph.get("asymptotes") or []:
+        if isinstance(s.get("x"), (int, float)):
+            # The curve runs off towards infinity as x nears the line: it keeps growing as
+            # the gap shrinks, by more than the window's height. This holds for slow
+            # blow-ups like ln|x - 2| as well as 1/(x - 2); a smooth curve barely moves.
+            c = s["x"]
+            def blows_up(f, side):
+                v = [abs(f(c + side * d)) for d in (1e-3, 1e-6, 1e-9, 1e-12)]
+                if not math.isfinite(v[-1]):
+                    return True
+                return all(math.isfinite(a) for a in v) and v == sorted(v) and v[-1] - v[0] > 0.5 * h
+            if not any(blows_up(f, side) for f in functions for side in (1, -1)) and \
+                    not closes_in(lambda p: abs(p[0] - c), lambda p: abs(p[1]), max(map(abs, graph["y"]))):
+                found_problems.append(f"not an asymptote: x = {c}")
+        elif "y" in s:
+            target = (lambda X: s["y"]) if isinstance(s["y"], (int, float)) else compile_expr(s["y"], "x")
+            # Far out, the curve is within 2% of the window's height of the line. Overflow
+            # (e^x at x = 1000) only leaves fewer far points to test, as long as two remain.
+            def approaches(pairs):
+                good = [(X, Y) for X, Y in pairs if math.isfinite(X) and math.isfinite(Y)][-2:]
+                return len(good) == 2 and all(abs(Y - target(X)) < 0.02 * h for X, Y in good)
+            far = (30, 100, 300, 1e3, 1e4)
+            ok = any(approaches([(sign * X, f(sign * X)) for X in far])
+                     for f in functions for sign in (1, -1))
+            ok = ok or any(approaches([(fx(sign * T), fy(sign * T)) for T in far])
+                           for fx, fy in paths for sign in (1, -1))
+            ok = ok or closes_in(lambda p: abs(p[1] - target(p[0])), lambda p: abs(p[0]),
+                                 max(map(abs, graph["x"])))
+            if not ok:
+                found_problems.append(f"not an asymptote: y = {s['y']}")
+    for region in graph.get("fill") or []:
+        try:
+            compile_expr(region["between"][0], "x"), compile_expr(region["between"][1], "x")
+        except Exception as err:  # noqa: BLE001
+            found_problems.append(f"bad fill: {err}")
+    return found_problems, notes
+
+
+# Graphs that pass every check but should not be shown, with why: the checks can't
+# see these.
+LEFT_OUT = {
+    ("2019-S2-Q6", "ii"): "the question says not to find this solution; the curve was "
+                          "worked out by the drafter, not taken from the worked solution",
+}
+
+
+def tidy(graph):
+    """Function names in lower case, and a single shaded region as a list of one."""
+    for curve in graph.get("curves") or []:
+        for key in ("x", "y", "r"):
+            if isinstance(curve.get(key), str):
+                curve[key] = canonical(curve[key])
+    for line in graph.get("asymptotes") or []:
+        if isinstance(line.get("y"), str):
+            line["y"] = canonical(line["y"])
+    if isinstance(graph.get("fill"), dict):
+        graph["fill"] = [graph["fill"]]
+    for region in graph.get("fill") or []:
+        if isinstance(region, dict) and isinstance(region.get("between"), list):
+            region["between"] = [canonical(e) if isinstance(e, str) else e for e in region["between"]]
+    return graph
+
+
+def main(paths):
+    with open(os.path.join(ROOT, "data", "solutions_generated.json"), encoding="utf-8") as f:
+        solutions = {k: v["solution"] for k, v in json.load(f).items() if not k.startswith("_")}
+    drafts = {}
+    for path in paths:
+        with open(path, encoding="utf-8") as f:
+            # Later files replace earlier ones part by part, so a retry of one part
+            # leaves the question's other parts as they were.
+            for k, v in json.load(f).items():
+                if not k.startswith("_"):
+                    drafts.setdefault(k, {}).update(v or {})
+    kept, report = {}, []
+    for qid, parts in sorted(drafts.items()):
+        texts = part_texts(solutions[qid])
+        order = list(texts)
+        for label, graphs in (parts or {}).items():
+            if label not in texts:
+                report.append(f"dropped {qid} ({label}): no such part")
+                continue
+            # Labels may come from this part or an earlier one ("use your graph from (i)"),
+            # never a later one, which would give its results away.
+            so_far = "\n\n".join(texts[k] for k in order[:order.index(label) + 1])
+            if (qid, label) in LEFT_OUT:
+                report.append(f"left out {qid} ({label}): {LEFT_OUT[qid, label]}")
+                continue
+            for i, graph in enumerate(graphs):
+                why, notes = problems(tidy(graph), so_far)
+                report += [f"note {qid} ({label}) #{i + 1}: {n}" for n in notes]
+                if why:
+                    report.append(f"dropped {qid} ({label}) #{i + 1}: {'; '.join(why)}")
+                else:
+                    kept.setdefault(qid, {}).setdefault(label, []).append(graph)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump({"_about": ABOUT, **kept}, f, ensure_ascii=False, indent=1)
+    total = sum(len(g) for parts in kept.values() for g in parts.values())
+    print(f"kept {total} graphs for {len(kept)} questions")
+    print("\n".join(report))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
