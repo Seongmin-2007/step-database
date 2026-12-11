@@ -5905,10 +5905,10 @@
   }
  },
  "2015-S1-Q1": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 11,
+    "marks": 15,
     "needs": [
      "Differentiates $y=e^x(2x^2-5x+2)$ to get $e^x(2x-3)(x+1)$",
      "Finds the maximum $(-1,\\frac9e)$ and minimum $(\\frac32,-e^{3/2})$",
@@ -5917,7 +5917,7 @@
     ]
    },
    "ii": {
-    "marks": 9,
+    "marks": 5,
     "needs": [
      "Writes $Y=g(x^2)$ with $g$ from part (i), so $Y$ is even",
      "Shows $\\frac{dY}{dx}=2xe^{x^2}(2x^2-3)(x^2+1)$",
@@ -5993,7 +5993,7 @@
   }
  },
  "2015-S1-Q13": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 2,
@@ -6003,28 +6003,28 @@
     ]
    },
    "ii": {
-    "marks": 4,
+    "marks": 2,
     "needs": [
      "Shows $P(B')=\\sum\\frac16\\left(\\frac23\\right)^{n-1}$, using no $5$ before the first $6$",
      "Obtains $P(B')=\\frac12$ and so $P(B)=\\frac12$"
     ]
    },
    "iii": {
-    "marks": 4,
+    "marks": 2,
     "needs": [
      "Obtains $P(B'\\cap C')=\\frac13$ from the sum with ratio $\\frac12$",
      "Uses $P(B\\cap C)=1-P(B'\\cup C')$ to get $\\frac13$"
     ]
    },
    "iv": {
-    "marks": 4,
+    "marks": 6,
     "needs": [
      "Writes $P(D)$ as a sum of terms $(n-1)\\frac15\\left(\\frac45\\right)^{n-2}$ weighted by $P(A)$",
      "Uses $(1-x)^{-2}$ to get $P(D)=\\frac14$"
     ]
    },
    "v": {
-    "marks": 6,
+    "marks": 8,
     "needs": [
      "Uses symmetry to get $P(E)=\\frac14$",
      "Counts $(n-1)(n-2)\\left(\\frac15\\right)^2\\left(\\frac35\\right)^{n-3}$ for exactly one $4$ and one $5$ before the first $6$",
@@ -6035,7 +6035,7 @@
   }
  },
  "2015-S1-Q2": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 4,
@@ -6092,10 +6092,10 @@
   }
  },
  "2015-S1-Q5": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 10,
     "needs": [
      "Evaluates $f(x)=\\int_1^3(t-1)^{x-1}dt=\\frac{2^x}{x}$ using an antiderivative",
      "Differentiates to get $f'(x)=\\frac{2^x(x\\ln2-1)}{x^2}$",
@@ -6104,7 +6104,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 10,
     "needs": [
      "Shows $1-2xt+x^2\\geqslant0$ for $|t|\\leqslant1$, so the integrand is defined",
      "Finds an antiderivative $-\\frac1x\\sqrt{1-2xt+x^2}$ and evaluates it at the limits",
@@ -6178,10 +6178,10 @@
   }
  },
  "2015-S2-Q1": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 8,
     "needs": [
      "Sets $f(x)=x-\\ln(1+x)$ with $f'(x)=\\frac{x}{1+x}>0$ for $x>0$, so $\\ln(1+x)<x$",
      "Puts $x=\\frac1k$ into the inequality and writes it as a telescoping difference",
@@ -6189,7 +6189,7 @@
     ]
    },
    "ii": {
-    "marks": 14,
+    "marks": 12,
     "needs": [
      "Sets $g(x)=x+\\ln(1-x)$ with $g'<0$, so $x<-\\ln(1-x)$ on $(0,1)$",
      "Puts $x=\\frac{1}{k^2}$ and writes the bound as a telescoping difference",
@@ -6214,17 +6214,17 @@
   }
  },
  "2015-S2-Q11": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 3,
+    "marks": 4,
     "needs": [
      "Writes $A=(x-a\\cos\\theta,a\\sin\\theta)$ and differentiates to get $\\dot A$",
      "Notes $\\dot A=(v+a\\dot\\theta\\sin\\theta,\\ a\\dot\\theta\\cos\\theta)$"
     ]
    },
    "ii": {
-    "marks": 6,
+    "marks": 9,
     "needs": [
      "Uses symmetry about the $x$-axis to get the position and velocity of $C$",
      "Uses conservation of horizontal momentum to get $3v+2a\\dot\\theta\\sin\\theta=u$",
@@ -6233,7 +6233,7 @@
     ]
    },
    "iii": {
-    "marks": 6,
+    "marks": 2,
     "needs": [
      "Shows $\\dot\\theta$ never vanishes, so $\\theta$ decreases to the first collision at $\\theta=0$",
      "Finds the velocities at $\\theta=0$ and that the elastic collision exchanges components",
@@ -6251,10 +6251,10 @@
   }
  },
  "2015-S2-Q12": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 3,
     "needs": [
      "Shows that $HH$ followed by $T$ makes $A$ win, and otherwise $B$ wins",
      "Deduces $A$ wins exactly when the first two tosses are $HH$",
@@ -6262,7 +6262,7 @@
     ]
    },
    "ii": {
-    "marks": 8,
+    "marks": 5,
     "needs": [
      "Notes $A$ wins from $HH$ and $C$ wins from $TT$ with probability $1$",
      "Sets up $d_1=\\frac12+\\frac12d_2$ and $d_2=\\frac12d_1$ for the states $HT$ and $TH$",
@@ -6271,7 +6271,7 @@
     ]
    },
    "iii": {
-    "marks": 6,
+    "marks": 12,
     "needs": [
      "Shows that from $TT$, $C$ wins with probability $1$",
      "Sets up $p=\\frac12+\\frac12q$, $q=\\frac12p$ and $r=p$ for the states",
@@ -6281,7 +6281,7 @@
   }
  },
  "2015-S2-Q13": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 10,
@@ -6363,10 +6363,10 @@
   }
  },
  "2015-S2-Q5": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 10,
+    "marks": 11,
     "needs": [
      "Uses the addition formula for $\\tan S_{n+1}$ with $S_{n+1}=S_n+\\arctan\\frac{1}{2(n+1)^2}$",
      "Factorises $2(n+1)^3-n=(n+2)(2n^2+2n+1)$ to get $\\tan S_{n+1}=\\frac{n+1}{n+2}$",
@@ -6374,7 +6374,7 @@
     ]
    },
    "ii": {
-    "marks": 10,
+    "marks": 9,
     "needs": [
      "Uses $\\tan2\\alpha_n=\\frac{4n^2}{4n^4-1}$ from the right angle at $B$",
      "Checks that $\\tan\\alpha_n=\\frac{1}{2n^2}$ satisfies this with $\\alpha_n\\in(0,\\frac\\pi4)$",
@@ -6385,17 +6385,17 @@
   }
  },
  "2015-S2-Q6": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 5,
+    "marks": 7,
     "needs": [
      "Uses $\\cos^2\\theta=\\frac12(1+\\cos2\\theta)$ to get $\\sec^2\\left(\\frac\\pi4-\\frac x2\\right)=\\frac{2}{1+\\sin x}$",
      "Differentiates $\\tan\\left(\\frac\\pi4-\\frac x2\\right)$ to get the antiderivative $-\\tan\\left(\\frac\\pi4-\\frac x2\\right)$"
     ]
    },
    "ii": {
-    "marks": 7,
+    "marks": 6,
     "needs": [
      "Substitutes $y=\\pi-x$ to show $I=\\pi\\int_0^\\pi f(\\sin x)\\,dx-I$",
      "Deduces $2I=\\pi\\int_0^\\pi f(\\sin x)\\,dx$",
@@ -6403,7 +6403,7 @@
     ]
    },
    "iii": {
-    "marks": 8,
+    "marks": 7,
     "needs": [
      "Substitutes $y=\\pi-x$ to show $K=-\\pi^3J-K$",
      "Writes $\\frac{1}{(1+\\sin x)^2}=\\frac14\\sec^4\\left(\\frac\\pi4-\\frac x2\\right)$ and sets $u=\\tan\\left(\\frac\\pi4-\\frac x2\\right)$",
@@ -6414,10 +6414,10 @@
   }
  },
  "2015-S2-Q7": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 5,
     "needs": [
      "Derives the criterion $|\\mathbf c-\\mathbf o|^2=r^2-a^2$ from the two diametrically opposite points",
      "Shows the circle $x^2+\\left(y-\\sqrt{r^2-a^2}\\right)^2=r^2$ meets $C$ only at $(\\pm a,0)$",
@@ -6425,7 +6425,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 15,
     "needs": [
      "Applies the criterion to $C_1$ and $C_2$ to get two equations for the centre $(X,Y)$",
      "Subtracts them to get $X=\\frac{a_2^2-a_1^2}{4d}$",
@@ -6436,7 +6436,7 @@
   }
  },
  "2015-S2-Q8": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 6,
@@ -6447,7 +6447,7 @@
     ]
    },
    "ii": {
-    "marks": 7,
+    "marks": 10,
     "needs": [
      "Writes the three formulas and multiplies them by $r_3$, $-r_2$, $r_1$ before adding",
      "Shows the $\\mathbf x$ terms cancel, giving $\\lambda\\mathbf p+\\mu\\mathbf q+\\nu\\mathbf r=\\mathbf 0$",
@@ -6455,7 +6455,7 @@
     ]
    },
    "iii": {
-    "marks": 7,
+    "marks": 4,
     "needs": [
      "Shows $Q$ is the midpoint of $PR$ exactly when $\\lambda=\\nu$",
      "Gives $r_3(r_1-r_2)=r_1(r_2-r_3)$ and simplifies to $2r_1r_3=r_2(r_1+r_3)$",
@@ -6465,10 +6465,10 @@
   }
  },
  "2015-S2-Q9": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 10,
     "needs": [
      "Notes the system is rigid, with centre of mass $G$ vertically below $A$",
      "Finds $BG=\\frac58a$ and $AG=\\frac78a$ using the midpoint $M$ of $BC$",
@@ -6476,7 +6476,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 10,
     "needs": [
      "Uses equal speeds of $B$ and $C$ to get kinetic energy $4mv^2$",
      "Finds the height gain $14mga$ needed to pass over the top",
@@ -6487,10 +6487,10 @@
   }
  },
  "2015-S3-Q1": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 9,
     "needs": [
      "Writes $I_n-I_{n+1}=\\int_0^\\infty\\frac{u^2}{(1+u^2)^{n+1}}\\,du$",
      "Integrates by parts to get $I_{n+1}=\\frac{2n-1}{2n}I_n$",
@@ -6498,7 +6498,7 @@
     ]
    },
    "ii": {
-    "marks": 7,
+    "marks": 6,
     "needs": [
      "Substitutes $x=\\frac1y$ and notes $(x-x^{-1})^2$ is unchanged",
      "Averages the two expressions to get $J=\\frac12\\int_0^\\infty(1+x^{-2})f((x-x^{-1})^2)\\,dx$",
@@ -6506,7 +6506,7 @@
     ]
    },
    "iii": {
-    "marks": 7,
+    "marks": 5,
     "needs": [
      "Writes $x^4-x^2+1=x^2\\left(1+(x-x^{-1})^2\\right)$",
      "Applies (ii) with $f(t)=(1+t)^{-n}$ to get the integral equal to $I_n$",
@@ -6530,10 +6530,10 @@
   }
  },
  "2015-S3-Q11": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 10,
     "needs": [
      "Resolves forces on $P$ vertically and horizontally towards the axis",
      "Shows the force from $P$ has zero moment about $H$, so acts along the rod",
@@ -6542,7 +6542,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 10,
     "needs": [
      "Takes moments about $H$ for the two particles and the light rod",
      "Uses horizontal and vertical equations for each particle with $\\rho_i=r-d_i\\sin\\beta$",
@@ -6553,10 +6553,10 @@
   }
  },
  "2015-S3-Q12": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 6,
     "needs": [
      "Uses the remainder rule $R_n=(R_{n-1}+X_n)\\bmod 6$ or the generating function reduction",
      "Finds $\\mathrm{G}(x)=\\frac16(1+x+\\cdots+x^5)$ from the remainders of the outcomes",
@@ -6564,7 +6564,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 14,
     "needs": [
      "Finds $\\mathrm{G}_1(x)=\\frac16(x+y)$ with $y=1+x+x^2+x^3+x^4$",
      "Uses $x^5=1$ to show $y^2\\equiv5y$ and $\\mathrm{G}_2(x)=\\frac1{36}(x^2+7y)$",
@@ -6575,10 +6575,10 @@
   }
  },
  "2015-S3-Q13": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 9,
+    "marks": 11,
     "needs": [
      "Finds $\\mathrm{F}_Z(z)$ piecewise from areas of triangles in the unit square",
      "Shows $\\mathrm{P}(T\\le t)=1-\\mathrm{F}_Z(1/t)$ and differentiates piecewise",
@@ -6587,7 +6587,7 @@
     ]
    },
    "ii": {
-    "marks": 11,
+    "marks": 9,
     "needs": [
      "Finds $\\mathrm{F}_W(w)$ for $W=Y/X$ from areas of triangles below $y=wx$",
      "Finds $\\mathrm{P}(V\\le v)$ piecewise using $V=\\frac{1}{1+W}$",
@@ -6656,10 +6656,10 @@
   }
  },
  "2015-S3-Q4": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 3,
     "needs": [
      "Bounds $|az^2+bz+c|<|z|^3$ for $|z|\\ge M=1+|a|+|b|+|c|$",
      "Uses opposite signs at $\\pm M$ and the intermediate value theorem for a real root"
@@ -6674,7 +6674,7 @@
     ]
    },
    "iii": {
-    "marks": 10,
+    "marks": 11,
     "needs": [
      "Shows $S_1$, $S_2$, $S_3$ are real since their imaginary parts vanish",
      "Deduces $a,b,c$ are real, so some $z_k$ is real and $\\theta_k=0$",
@@ -6685,7 +6685,7 @@
   }
  },
  "2015-S3-Q5": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 8,
@@ -6707,17 +6707,17 @@
   }
  },
  "2015-S3-Q6": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 5,
     "needs": [
      "Shows $2v-u^2=(w-z)^2\\ge0$ for real $w$ and $z$",
      "Shows the converse: $w,z$ are roots of $t^2-ut+\\frac12(u^2-v)$ with discriminant $2v-u^2\\ge0$"
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 15,
     "needs": [
      "Finds $wz=\\frac13$ and $w^3+z^3=u^3-u$ from the first two equations",
      "Obtains $(u-1)(u^2+u-\\lambda)=0$ from the third equation",
@@ -6756,10 +6756,10 @@
   }
  },
  "2015-S3-Q8": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 11,
     "needs": [
      "Finds $\\frac{dy}{dx}$ in polar form and substitutes $x$, $y$ in terms of $r$",
      "Reduces the equation to $\\frac{dr}{d\\theta}+r=0$",
@@ -6767,7 +6767,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 9,
     "needs": [
      "Writes the equation in polar form, with terms in $r^2$",
      "Shows the $r^2$ terms contribute $-r^3$, giving $\\frac{dr}{d\\theta}=r^3-r$",
@@ -6792,10 +6792,10 @@
   }
  },
  "2016-S1-Q1": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 12,
     "needs": [
      "Shows $p_1=q_1=x^2-x+1$ using $x^3+1=(x+1)(x^2-x+1)$",
      "Computes $p_2$ and $p_3$ and checks they equal $q_2$ and $q_3$",
@@ -6803,7 +6803,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 8,
     "needs": [
      "Uses $x=300$, $n=1$ to get $\\frac{300^3+1}{301}=271\\times331$",
      "Sets $x=7^7$ and writes the quotient as $q_3(x)=p_3(x)$",
@@ -6814,10 +6814,10 @@
   }
  },
  "2016-S1-Q10": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 9,
+    "marks": 14,
     "needs": [
      "Finds $v_B$ and $v_A$ from momentum and restitution for $A$ hitting $B$",
      "Finds $v_C$ and $v_D$ from the equal-mass collision of $D$ with $C$",
@@ -6826,7 +6826,7 @@
     ]
    },
    "ii": {
-    "marks": 11,
+    "marks": 6,
     "needs": [
      "Finds $w=\\frac{e(1+e)u}{1-e}$ after the $B$ and $C$ collision",
      "Equates speeds $\\frac{e(1+e)}{1-e}=\\frac{1-e}{2}$ to get $e^2+4e-1=0$",
@@ -6851,24 +6851,24 @@
   }
  },
  "2016-S1-Q12": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 6,
     "needs": [
      "Finds the distributions $A\\sim\\mathrm{B}(2,\\tfrac12)$ and $B\\sim\\mathrm{B}(3,\\tfrac12)$",
      "Conditions on $A$ to get $\\mathrm{P}(B>A)=\\frac12$"
     ]
    },
    "ii": {
-    "marks": 5,
+    "marks": 6,
     "needs": [
      "Lists the tail probabilities $\\mathrm{P}(B\\ge k)$ for $B\\sim\\mathrm{B}(4,\\tfrac12)$",
      "Obtains $\\mathrm{P}(B>A)=\\frac{64}{128}=\\frac12$"
     ]
    },
    "iii": {
-    "marks": 11,
+    "marks": 8,
     "needs": [
      "Uses symmetry to show $p_1+2p_2=1$ for equal numbers of tosses",
      "Splits Bob's extra toss into the cases $B'>A$, $B'=A$ and $B'<A$",
@@ -6879,10 +6879,10 @@
   }
  },
  "2016-S1-Q13": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 16,
     "needs": [
      "Shows $\\mathrm{P}(T>t)=e^{-n\\lambda t}$ from independence of the $n$ e-mails",
      "Differentiates to get the density $n\\lambda e^{-n\\lambda t}$",
@@ -6890,7 +6890,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 4,
     "needs": [
      "Writes $\\mathrm{P}(T_2>t)$ as no arrivals or exactly one arrival by time $t$",
      "Differentiates to obtain $\\mathrm{g}(t)=n(n-1)\\lambda\\left(e^{-(n-1)\\lambda t}-e^{-n\\lambda t}\\right)$",
@@ -6927,10 +6927,10 @@
   }
  },
  "2016-S1-Q3": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 5,
     "needs": [
      "Gives $\\lfloor x\\rfloor$ as steps of height $k$ on $[k,k+1)$ for $-3\\le k\\le2$",
      "Notes the end values $-4$ on $[-\\pi,-3)$ and $3$ on $[3,\\pi]$"
@@ -6951,7 +6951,7 @@
     ]
    },
    "iv": {
-    "marks": 6,
+    "marks": 5,
     "needs": [
      "Finds the breakpoints where $2\\sin x$ is an integer",
      "Gives the piecewise values $-1,-2,-1,0,1,2,1,0$ on successive intervals",
@@ -6961,17 +6961,17 @@
   }
  },
  "2016-S1-Q4": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 5,
+    "marks": 3,
     "needs": [
      "Differentiates by the quotient rule with numerator $(1+z^2)-z^2$",
      "Shows the derivative equals $(1+z^2)^{-3/2}$"
     ]
    },
    "ii": {
-    "marks": 15,
+    "marks": 17,
     "needs": [
      "Writes $\\kappa=\\frac{d}{dx}\\left(\\frac{z}{\\sqrt{1+z^2}}\\right)$ with $z=\\mathrm{f}'(x)$",
      "Integrates to $\\frac{z}{\\sqrt{1+z^2}}=\\kappa(x-p)$ and solves for $\\mathrm{f}'(x)$",
@@ -6982,10 +6982,10 @@
   }
  },
  "2016-S1-Q5": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 10,
+    "marks": 11,
     "needs": [
      "Shows $t^2=4rs$ for two circles touching each other and a common line",
      "Uses $PR=PQ+QR$ to derive $\\frac{1}{\\sqrt b}=\\frac{1}{\\sqrt c}+\\frac{1}{\\sqrt a}$",
@@ -6994,7 +6994,7 @@
     ]
    },
    "ii": {
-    "marks": 10,
+    "marks": 9,
     "needs": [
      "Notes $\\beta>\\gamma>\\alpha>0$ from $b<c<a$",
      "Shows the other three factors of the product are positive",
@@ -7018,17 +7018,17 @@
   }
  },
  "2016-S1-Q7": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 2,
     "needs": [
      "Shows $S\\cup T$ is the set of all odd positive integers, using remainders mod 4",
      "Notes $S\\cap T$ is empty since no integer has two remainders"
     ]
    },
    "ii": {
-    "marks": 4,
+    "marks": 5,
     "needs": [
      "Shows $(4a+1)(4b+1)=4(4ab+a+b)+1$, so $S$ is closed under products",
      "Shows $(4a+3)(4b+3)$ lies in $S$, so products of two $T$ integers are not in $T$"
@@ -7043,7 +7043,7 @@
     ]
    },
    "iv": {
-    "marks": 7,
+    "marks": 8,
     "needs": [
      "Proves by strong induction that every $n\\in T$ is a product of $T$-primes",
      "Shows a product of $N$ $T$-primes satisfies $n\\equiv(-1)^N\\pmod4$",
@@ -7054,7 +7054,7 @@
   }
  },
  "2016-S1-Q8": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 8,
@@ -7117,10 +7117,10 @@
   }
  },
  "2016-S2-Q11": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 12,
     "needs": [
      "Equates coordinates at collision to get $t(v\\cos\\beta-u\\cos\\alpha)=a$ and $t(u\\sin\\alpha-v\\sin\\beta)=b$",
      "Eliminates $t$ and uses $\\frac ba=\\tan\\theta$ to get a sine relation",
@@ -7128,7 +7128,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 8,
     "needs": [
      "Finds collision time $t=\\frac{b}{u\\sin\\alpha-v\\sin\\beta}$ and requires it to occur before the ground",
      "Obtains $2u\\sin\\alpha(u\\sin\\alpha-v\\sin\\beta)>bg$ as the condition",
@@ -7167,17 +7167,17 @@
   }
  },
  "2016-S2-Q13": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 5,
+    "marks": 6,
     "needs": [
      "Finds $\\mu=8$ and $\\sigma=2$ for $\\mathrm{B}(16,\\tfrac12)$",
      "Uses the normal strip approximation with continuity correction to get $\\frac{1}{2\\sqrt{2\\pi}}$"
     ]
    },
    "ii": {
-    "marks": 7,
+    "marks": 8,
     "needs": [
      "Finds $\\mu=n$ and $\\sigma^2=\\frac n2$ for $\\mathrm{B}(2n,\\tfrac12)$",
      "Gives $\\mathrm{P}(X=n)=\\binom{2n}{n}2^{-2n}\\approx\\frac{1}{\\sqrt{n\\pi}}$",
@@ -7185,7 +7185,7 @@
     ]
    },
    "iii": {
-    "marks": 8,
+    "marks": 6,
     "needs": [
      "Finds the Poisson mean and variance are $n$, and $\\mathrm{P}(X=n)=\\frac{e^{-n}n^n}{n!}$",
      "Equates with $\\frac{1}{\\sqrt{2\\pi n}}$ to get $n!\\approx\\sqrt{2\\pi n}\\,e^{-n}n^n$",
@@ -7195,10 +7195,10 @@
   }
  },
  "2016-S2-Q2": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 11,
     "needs": [
      "Factorises $\\mathrm{F}$ using the factor $a+b-c$ and symmetry to get $3(a+b-c)(a-b+c)(a-b-c)$",
      "Chooses $a=x$, $b=\\tfrac32$, $c=-\\tfrac12$ to match the power sums",
@@ -7206,7 +7206,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 9,
     "needs": [
      "Shows $\\mathrm{G}=\\mathrm{F}(a,b,c)+12de(a+b-c)$ with $c=d+e$",
      "Factorises $\\mathrm{G}=3(a+b-d-e)(a-b-d+e)(a-b+d-e)$",
@@ -7217,24 +7217,24 @@
   }
  },
  "2016-S2-Q3": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 3,
+    "marks": 1,
     "needs": [
      "Differentiates term by term using $\\frac{kx^{k-1}}{k!}=\\frac{x^{k-1}}{(k-1)!}$",
      "Concludes $\\mathrm{f}_n'=\\mathrm{f}_{n-1}$"
     ]
    },
    "ii": {
-    "marks": 5,
+    "marks": 3,
     "needs": [
      "Shows $\\mathrm{f}_n(x)\\ge1$ for $x\\ge0$",
      "Concludes any real root must be negative"
     ]
    },
    "iii": {
-    "marks": 12,
+    "marks": 16,
     "needs": [
      "Shows $\\mathrm{f}_n'(a)=-\\frac{a^n}{n!}$ at a root, so roots are simple",
      "Uses the signs of the derivative at two roots to find a root between them",
@@ -7245,10 +7245,10 @@
   }
  },
  "2016-S2-Q4": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 12,
     "needs": [
      "Shows $(y\\cos\\theta-\\sin\\theta)^2\\ge4(y-1)^2$ from the discriminant condition",
      "Uses $(y\\cos\\theta-\\sin\\theta)^2\\le y^2+1$ to get $3y^2-8y+3\\le0$",
@@ -7256,7 +7256,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 8,
     "needs": [
      "Shows both inequalities are equalities at $y=\\frac{4+\\sqrt7}{3}$",
      "Finds $\\tan\\theta=\\frac{\\sqrt7-4}{3}$ from the equality condition",
@@ -7267,7 +7267,7 @@
   }
  },
  "2016-S2-Q5": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 7,
@@ -7278,14 +7278,14 @@
     ]
    },
    "ii": {
-    "marks": 5,
+    "marks": 6,
     "needs": [
      "Compares coefficients of $x^r$ in $(1+x)^{m+n}=(1+x)^m(1+x)^n$",
      "Concludes $\\binom{m+n}{r}=\\sum_{j=0}^r\\binom mj\\binom n{r-j}$"
     ]
    },
    "iii": {
-    "marks": 8,
+    "marks": 7,
     "needs": [
      "Writes $(1+x)^N=(1+x)^{N+m}(1+x)^{-m}$ and expands $(1+x)^{-m}$ using part (i)",
      "Compares coefficients of $x^n$ in the product",
@@ -7295,24 +7295,24 @@
   }
  },
  "2016-S2-Q6": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 3,
+    "marks": 2,
     "needs": [
      "Shows $y=x$ satisfies the $k=1$ equation with $y(1)=1$",
      "Uses uniqueness to conclude $y_1(x)=x$"
     ]
    },
    "ii": {
-    "marks": 4,
+    "marks": 3,
     "needs": [
      "Shows $y=2x^2-1$ satisfies the $k=2$ equation",
      "Checks $y(1)=1$, so $y_2(x)=2x^2-1$"
     ]
    },
    "iii": {
-    "marks": 7,
+    "marks": 8,
     "needs": [
      "Sets $z=2y^2-1$ and shows $z$ satisfies the equation with $k=2n$",
      "Computes $(1-x^2)z'^2+4n^2z^2=4n^2$ using $z'=4yy'$",
@@ -7320,7 +7320,7 @@
     ]
    },
    "iv": {
-    "marks": 6,
+    "marks": 7,
     "needs": [
      "Applies the chain rule to $v=y_n(u)$ with $u=y_m(x)$",
      "Shows $(1-x^2)v'^2=m^2n^2(1-v^2)$ using both equations",
@@ -7364,10 +7364,10 @@
   }
  },
  "2016-S2-Q8": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 12,
     "needs": [
      "Shows $\\int_{m-\\frac12}^\\infty x^{-2}\\,dx=\\frac{2}{2m-1}$",
      "Uses the rectangle sketch to get $\\sum_{r\\ge m}\\frac1{r^2}\\approx\\frac{2}{2m-1}$",
@@ -7375,7 +7375,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 8,
     "needs": [
      "Shows the rectangle error is $\\frac{1}{r^2-\\frac14}-\\frac1{r^2}\\approx\\frac{1}{4r^4}$",
      "Telescopes $\\sum_{r\\ge3}\\frac{1}{r^2-\\frac14}=\\frac25$ to get $E\\approx\\frac{33}{20}-\\frac14\\sum_{r\\ge3}r^{-4}$",
@@ -7385,17 +7385,17 @@
   }
  },
  "2016-S2-Q9": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 4,
     "needs": [
      "Finds the bullet's uniform deceleration $\\frac Rm$ in the fixed block",
      "Uses $v^2=u^2-\\frac{2Rs}{m}$ with final speed zero to get $a=\\frac{mu^2}{2R}$"
     ]
    },
    "ii": {
-    "marks": 14,
+    "marks": 16,
     "needs": [
      "Gives block acceleration $\\frac RM$ and bullet deceleration $\\frac Rm$",
      "Uses momentum conservation to find the common velocity $V=\\frac{mu}{M+m}$",
@@ -7406,10 +7406,10 @@
   }
  },
  "2016-S3-Q1": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 6,
     "needs": [
      "Substitutes $t=x+a$ to get $I_n=\\int_{-\\infty}^\\infty(t^2+c)^{-n}\\,dt$",
      "Uses $t=\\sqrt c\\tan u$ to get $I_1=\\frac{\\pi}{\\sqrt{b-a^2}}$"
@@ -7424,7 +7424,7 @@
     ]
    },
    "iii": {
-    "marks": 9,
+    "marks": 7,
     "needs": [
      "States the claimed form of $I_n$ with the binomial coefficient $\\binom{2n-2}{n-1}$",
      "Uses the recurrence and rewrites $\\frac{(2n)!}{(n!)^2}$ to get $I_{n+1}$",
@@ -7448,10 +7448,10 @@
   }
  },
  "2016-S3-Q11": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 9,
     "needs": [
      "Writes $mv\\frac{dv}{dx}=\\frac Pv-F(v)$ and uses $F(4U)=\\frac{P}{4U}$",
      "Gets $\\frac{dx}{dv}=\\frac{16mU^2}{P}\\cdot\\frac{v^2}{16U^2-v^2}$ for $F=kv$",
@@ -7459,7 +7459,7 @@
     ]
    },
    "ii": {
-    "marks": 7,
+    "marks": 6,
     "needs": [
      "Finds $k=\\frac{P}{64U^3}$ and the expression for $\\frac{dx}{dv}$ with resistance $kv^2$",
      "Integrates between $U$ and $2U$ to get $X_2$",
@@ -7467,7 +7467,7 @@
     ]
    },
    "iii": {
-    "marks": 7,
+    "marks": 5,
     "needs": [
      "Writes $\\lambda(X_1-X_2)=\\frac43\\ln24-2\\ln5-1$",
      "Bounds $\\ln24$ and $\\ln5$ to show the difference is positive",
@@ -7477,10 +7477,10 @@
   }
  },
  "2016-S3-Q12": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 9,
     "needs": [
      "Finds $\\mu=20n$ and $\\sigma=4\\sqrt n$ for the number of heads",
      "Rewrites the event as $|N-\\mu|\\le4n$, so $\\alpha=1-\\mathrm{P}(|N-\\mu|>4n)$",
@@ -7488,7 +7488,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 11,
     "needs": [
      "Identifies a Poisson distribution with mean $n$ from the exponential partial sum",
      "Shows $\\mathrm{P}(|X-n|\\le n)=e^{-n}\\sum_{j=0}^{2n}\\frac{n^j}{j!}$",
@@ -7527,7 +7527,7 @@
   }
  },
  "2016-S3-Q2": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 5,
@@ -7555,10 +7555,10 @@
   }
  },
  "2016-S3-Q3": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 13,
     "needs": [
      "Shows $\\frac{d}{dx}\\left(\\frac{\\mathrm P}{\\mathrm Q}e^x\\right)$ gives equation $(*)$ for the integrand",
      "Shows $(x+1)$ divides $\\mathrm{Q}$ by evaluating $(*)$ at $x=-1$",
@@ -7567,7 +7567,7 @@
     ]
    },
    "ii": {
-    "marks": 14,
+    "marks": 7,
     "needs": [
      "Assumes no common factor and derives $(x+1)(\\mathrm P\\mathrm Q+\\mathrm P'\\mathrm Q-\\mathrm P\\mathrm Q')=\\mathrm Q^2$",
      "Writes $\\mathrm{Q}=(x+1)^k\\mathrm{S}$ with $\\mathrm S(-1)\\ne0$ and divides by $(x+1)^k$",
@@ -7578,17 +7578,17 @@
   }
  },
  "2016-S3-Q4": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 6,
     "needs": [
      "Shows $\\frac{1}{1+x^r}-\\frac{1}{1+x^{r+1}}=\\frac{(x-1)x^r}{(1+x^r)(1+x^{r+1})}$",
      "Telescopes the sum and lets $N\\to\\infty$ for $|x|<1$ to get $\\frac{x}{1-x^2}$"
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 14,
     "needs": [
      "Puts $x=e^{-2y}$ and writes the sech product in terms of $x^r$",
      "Obtains $\\sum_{r\\ge1}\\operatorname{sech}(ry)\\operatorname{sech}((r+1)y)=2e^{-y}\\operatorname{cosech}2y$",
@@ -7599,7 +7599,7 @@
   }
  },
  "2016-S3-Q5": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 4,
@@ -7609,7 +7609,7 @@
     ]
    },
    "ii": {
-    "marks": 6,
+    "marks": 7,
     "needs": [
      "Uses $\\binom{2m+1}{m}\\,m!\\,(m+1)!=(2m+1)!$",
      "Shows each prime $m+1<p\\le2m+1$ divides $\\binom{2m+1}{m}$",
@@ -7624,7 +7624,7 @@
     ]
    },
    "iv": {
-    "marks": 6,
+    "marks": 5,
     "needs": [
      "Uses strong induction with base case $P_{1,2}=2<4^2$",
      "Handles even $n$, since $P_{1,n}=P_{1,n-1}<4^n$",
@@ -7634,17 +7634,17 @@
   }
  },
  "2016-S3-Q6": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 10,
     "needs": [
      "Writes $A\\sinh x+B\\cosh x=R\\cosh(x+\\gamma)$ with $\\tanh\\gamma=\\frac AB$ for $B>A>0$",
      "Lists the other cases $B=A$, $-A<B<A$ and $B<-A$"
     ]
    },
    "ii": {
-    "marks": 5,
+    "marks": 2,
     "needs": [
      "Writes the meeting equation as $\\sqrt{a^2-b^2}\\sinh\\left(x+\\operatorname{artanh}\\frac ba\\right)=1$ for $a>b>0$",
      "Notes $\\sinh$ is a bijection, so there is exactly one intersection",
@@ -7652,7 +7652,7 @@
     ]
    },
    "iii": {
-    "marks": 5,
+    "marks": 3,
     "needs": [
      "Checks the cases $b>a$, $b=a$, $-a<b<a$ and $b\\le-a$",
      "Finds two intersections need $b^2-a^2<1$",
@@ -7660,7 +7660,7 @@
     ]
    },
    "iv": {
-    "marks": 6,
+    "marks": 5,
     "needs": [
      "Equates gradients to get $-\\sinh x=a$ at a point of contact",
      "Combines with the meeting equation to get $b\\cosh x=1+a^2$",
@@ -7693,7 +7693,7 @@
   }
  },
  "2016-S3-Q8": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 5,
@@ -7735,10 +7735,10 @@
   }
  },
  "2017-S1-Q1": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 10,
     "needs": [
      "Rewrites the integrand as $\\frac{x\\cos x}{x\\sin x+\\cos x}$, whose denominator has derivative $x\\cos x$",
      "Obtains $\\ln\\left|x\\sin x+\\cos x\\right|+c$",
@@ -7746,7 +7746,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 10,
     "needs": [
      "Takes $u=x\\sec^2x-\\tan x$ with $\\frac{du}{dx}=2x\\sec^2x\\tan x$ for the first integral",
      "Gets $\\frac12\\ln\\left|x\\sec^2x-\\tan x\\right|+c$",
@@ -7757,10 +7757,10 @@
   }
  },
  "2017-S1-Q10": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 10,
     "needs": [
      "Solves momentum and restitution to get $u_1=\\frac{1+e}{1+\\lambda}u$",
      "Gets $w=\\frac{1-\\lambda e}{1+\\lambda}u$ for $P$ after the first collision",
@@ -7768,7 +7768,7 @@
     ]
    },
    "ii": {
-    "marks": 6,
+    "marks": 3,
     "needs": [
      "Shows the velocities $V_n$ are positive when $e>\\lambda$, since $\\lambda e<1$",
      "Shows $\\frac{V_{n+1}}{V_n}=\\frac{1+e}{1+\\lambda}>1$, so $0<V_0<V_1<\\cdots$",
@@ -7776,14 +7776,14 @@
     ]
    },
    "iii": {
-    "marks": 4,
+    "marks": 5,
     "needs": [
      "Shows $e=\\lambda$ gives $u_n=u$ and striker velocity $(1-e)u$",
      "Concludes the fraction of energy lost after $N$ collisions is $e-e^{N+1}$, tending to $e$"
     ]
    },
    "iv": {
-    "marks": 4,
+    "marks": 2,
     "needs": [
      "Shows $\\lambda e=1$ makes each striker stop, giving $u_n=e^nu$",
      "Finds after $n$ collisions only $P_n$ moves, with energy fraction $e^n$",
@@ -7807,7 +7807,7 @@
   }
  },
  "2017-S1-Q12": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 6,
@@ -7885,10 +7885,10 @@
   }
  },
  "2017-S1-Q4": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 10,
     "needs": [
      "Completes the square to show $\\frac34\\le p<3$ for $-1<r<1$",
      "Solves $r^2+r+1-p=0$ and finds the admissible roots for each range of $p$",
@@ -7896,7 +7896,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 10,
     "needs": [
      "Shows $\\frac23\\le q<6$ for $-1<r<1$ by completing the square",
      "Finds roots $r=\\frac{-1\\pm\\sqrt{3q-2}}{3}$ and the ranges giving two values of $T$",
@@ -7951,10 +7951,10 @@
   }
  },
  "2017-S1-Q7": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 3,
+    "marks": 4,
     "needs": [
      "Identifies $M$ as the centroid of equilateral triangle $CYA$",
      "Shows $|CM|=\\dfrac{b}{\\sqrt3}$ using two thirds of the median",
@@ -7962,7 +7962,7 @@
     ]
    },
    "ii": {
-    "marks": 8,
+    "marks": 10,
     "needs": [
      "Uses $\\angle MCA=\\angle LCB=30^\\circ$ to get angle $LCM$ as $C+60^\\circ$",
      "Applies the cosine rule in triangle $LCM$ to find $|LM|^2$",
@@ -7971,7 +7971,7 @@
     ]
    },
    "iii": {
-    "marks": 9,
+    "marks": 6,
     "needs": [
      "Equates the area of $LMN$ to $\\Delta$, giving $a^2+b^2+c^2=4\\sqrt3\\,\\Delta$",
      "Shows the condition is equivalent to $(a-b)^2=-2ab(1-\\cos(C-60^\\circ))$",
@@ -7982,10 +7982,10 @@
   }
  },
  "2017-S1-Q8": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 13,
     "needs": [
      "Shows $b_n\\geqslant 2\\cdot5^{n-1}$ using $b_{n+1}\\geqslant5b_n$, so $b_n\\to\\infty$",
      "Divides (*) by $b_n^2$ to get $(c_n+1)^2=2+\\dfrac{1}{b_n^2}$",
@@ -7994,7 +7994,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 7,
     "needs": [
      "Shows $c_n+1>\\sqrt2$, so $\\dfrac{2}{c_n+1}<\\sqrt2<c_n+1$",
      "Computes $(a_2,b_2)=(5,12)$ and $(a_3,b_3)=(29,70)$",
@@ -8004,10 +8004,10 @@
   }
  },
  "2017-S1-Q9": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 13,
+    "marks": 14,
     "needs": [
      "Finds the trajectory $y=x\\tan\\alpha-\\dfrac{gx^2}{2u^2\\cos^2\\alpha}$",
      "Substitutes $(d,d\\tan\\beta)$ to get $u^2$ in terms of $\\alpha$ and $\\beta$",
@@ -8016,7 +8016,7 @@
     ]
    },
    "ii": {
-    "marks": 7,
+    "marks": 6,
     "needs": [
      "Finds the time $t=\\dfrac{d}{u\\cos\\alpha}$ to reach $P$",
      "Shows $\\tan\\theta=-\\cot\\alpha$ for the velocity at $P$ using $u^2=gd\\tan\\alpha$",
@@ -8026,10 +8026,10 @@
   }
  },
  "2017-S2-Q1": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 6,
     "needs": [
      "Integrates $I_n$ by parts, with $x^n$ integrated and $\\arctan x$ differentiated",
      "Shows $(n+1)I_n=\\dfrac{\\pi}{4}-\\int_0^1\\dfrac{x^{n+1}}{1+x^2}\\,\\mathrm{d}x$",
@@ -8037,7 +8037,7 @@
     ]
    },
    "ii": {
-    "marks": 7,
+    "marks": 6,
     "needs": [
      "Adds the results of (i) for $n$ and for $n+2$",
      "Shows $(n+3)I_{n+2}+(n+1)I_n=\\dfrac{\\pi}{2}-\\dfrac{1}{n+2}$",
@@ -8045,7 +8045,7 @@
     ]
    },
    "iii": {
-    "marks": 9,
+    "marks": 8,
     "needs": [
      "Checks the base case $n=1$, giving $A=\\dfrac{\\pi}{4}-\\dfrac12\\ln2$",
      "Subtracts the two relations to eliminate $I_{4n+2}$",
@@ -8077,7 +8077,7 @@
   }
  },
  "2017-S2-Q11": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 9,
@@ -8099,24 +8099,24 @@
   }
  },
  "2017-S2-Q12": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 3,
+    "marks": 7,
     "needs": [
      "Uses independence to write $\\mathrm{P}(X+Y=r)$ as a convolution sum",
      "Shows $X+Y$ is Poisson with parameter $\\lambda+\\mu$ by the binomial theorem"
     ]
    },
    "ii": {
-    "marks": 4,
+    "marks": 5,
     "needs": [
      "Shows $\\mathrm{P}(X=j\\mid X+Y=k)$ using independence and part (i)",
      "Identifies the distribution as $\\mathrm{B}\\left(k,\\dfrac{\\lambda}{\\lambda+\\mu}\\right)$"
     ]
    },
    "iii": {
-    "marks": 5,
+    "marks": 3,
     "needs": [
      "Uses Poisson catches in an interval of length $t$ with means $\\lambda t/T$ and $\\mu t/T$",
      "Finds the densities of the first catch times for Adam and Eve",
@@ -8124,7 +8124,7 @@
     ]
    },
    "iv": {
-    "marks": 8,
+    "marks": 5,
     "needs": [
      "Finds the expected first catch time $\\dfrac{1}{\\lambda+\\mu}$ in units of $T$",
      "Conditions on whose fish comes first, with probabilities $\\dfrac{\\lambda}{\\lambda+\\mu}$ and $\\dfrac{\\mu}{\\lambda+\\mu}$",
@@ -8135,10 +8135,10 @@
   }
  },
  "2017-S2-Q13": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 5,
     "needs": [
      "Writes the success probability of attempt $k$ as $q^{k-1}p$ with $p=\\tfrac1n$",
      "Shows the expected number of attempts is $n$ by summing the series"
@@ -8152,7 +8152,7 @@
     ]
    },
    "iii": {
-    "marks": 12,
+    "marks": 11,
     "needs": [
      "Finds $\\mathrm{P}(\\text{success at }k)=\\dfrac{n-1}{(n+k-1)(n+k-2)}$ by telescoping",
      "Uses partial fractions on $k\\,\\mathrm{P}(\\text{success at }k)$",
@@ -8185,10 +8185,10 @@
   }
  },
  "2017-S2-Q3": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 6,
     "needs": [
      "Gives the diagonal $y=x$ and the segments $x+y=\\pm\\pi$ inside the square",
      "Identifies the isolated corner points $(\\pi,-\\pi)$ and $(-\\pi,\\pi)$",
@@ -8196,7 +8196,7 @@
     ]
    },
    "ii": {
-    "marks": 8,
+    "marks": 12,
     "needs": [
      "Differentiates implicitly to get $\\cos y\\,y'=\\tfrac12\\cos x$",
      "Shows $y'=\\dfrac{\\cos x}{\\sqrt{4-\\sin^2x}}$ and $y''=-\\dfrac{3\\sin x}{(4-\\sin^2x)^{3/2}}$",
@@ -8205,7 +8205,7 @@
     ]
    },
    "iii": {
-    "marks": 8,
+    "marks": 2,
     "needs": [
      "Uses $\\cos y=\\sin\\left(y+\\tfrac{\\pi}{2}\\right)$ to shift the set from (ii) down by $\\tfrac{\\pi}{2}$",
      "Notes the set is symmetric in the $x$-axis since $\\cos y$ is even",
@@ -8216,7 +8216,7 @@
   }
  },
  "2017-S2-Q4": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 5,
@@ -8246,10 +8246,10 @@
   }
  },
  "2017-S2-Q5": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 5,
+    "marks": 6,
     "needs": [
      "Finds the normal at $P$ from $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac1t$",
      "Substitutes the normal line to find the parameter of the second point",
@@ -8265,7 +8265,7 @@
     ]
    },
    "iii": {
-    "marks": 8,
+    "marks": 7,
     "needs": [
      "Finds the chord gradient $\\dfrac{2}{t_1+t_2}$ and uses the right angle at $Q$",
      "Shows $(q+p)(q+n)=-4$, leading to $2=p^2-q^2+\\dfrac{2q}{p}$",
@@ -8276,10 +8276,10 @@
   }
  },
  "2017-S2-Q6": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 8,
     "needs": [
      "Checks $n=1$ with $S_1=1=2\\sqrt1-1$",
      "Shows $\\dfrac{1}{\\sqrt{k+1}}\\leqslant2\\left(\\sqrt{k+1}-\\sqrt k\\right)$ by rationalising",
@@ -8287,7 +8287,7 @@
     ]
    },
    "ii": {
-    "marks": 14,
+    "marks": 12,
     "needs": [
      "Shows $(4k+1)\\sqrt{k+1}>(4k+3)\\sqrt k$ by comparing squares",
      "Defines $T_n=S_n-2\\sqrt n-\\dfrac{1}{2\\sqrt n}$ and shows $T_{k+1}-T_k$ is positive",
@@ -8298,7 +8298,7 @@
   }
  },
  "2017-S2-Q7": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 4,
@@ -8310,21 +8310,21 @@
     ]
    },
    "ii": {
-    "marks": 4,
+    "marks": 3,
     "needs": [
      "Differentiates $\\mathrm{f}(x)=\\mathrm{e}^{x\\ln x}$ to get $\\mathrm{f}'(x)=x^x(\\ln x+1)$",
      "Finds the minimum at $x=\\mathrm{e}^{-1}$ with value $\\mathrm{e}^{-1/\\mathrm{e}}$"
     ]
    },
    "iii": {
-    "marks": 4,
+    "marks": 2,
     "needs": [
      "Uses continuity of the exponential to get $\\mathrm{f}(x)\\to1$ as $x\\to0$",
      "Shows $\\ln\\mathrm{g}(x)=\\mathrm{f}(x)\\ln x\\to-\\infty$, so $\\mathrm{g}(x)\\to0$"
     ]
    },
    "iv": {
-    "marks": 8,
+    "marks": 11,
     "needs": [
      "Differentiates $\\ln\\mathrm{g}$ to get $\\dfrac{\\mathrm{g}'}{\\mathrm{g}}=x^x\\left[(\\ln x)^2+\\ln x+\\dfrac1x\\right]$",
      "Uses $x^{-1}+\\ln x\\geqslant1$ to show $\\mathrm{g}'(x)>0$ for all $x>0$",
@@ -8349,10 +8349,10 @@
   }
  },
  "2017-S2-Q9": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 5,
+    "marks": 4,
     "needs": [
      "Takes moments about the centre of the cylinder to get $G=F$",
      "Resolves horizontally to get $R\\sin\\theta=F(1+\\cos\\theta)$",
@@ -8360,7 +8360,7 @@
     ]
    },
    "ii": {
-    "marks": 7,
+    "marks": 10,
     "needs": [
      "Resolves vertically for the plank to get $\\dfrac{kW}{2}=\\dfrac{F(1+\\cos\\theta)}{\\sin\\theta}$",
      "Finds $N=\\left(1+\\dfrac2k\\right)\\dfrac{1+\\cos\\theta}{\\sin\\theta}F$ for the cylinder",
@@ -8368,7 +8368,7 @@
     ]
    },
    "iii": {
-    "marks": 8,
+    "marks": 6,
     "needs": [
      "Converts the condition to $t=\\tan\\tfrac{\\theta}{2}\\leqslant\\tfrac12$",
      "Finds $\\sin\\theta\\leqslant\\tfrac45$ using the increasing function $\\dfrac{2t}{1+t^2}$",
@@ -8379,10 +8379,10 @@
   }
  },
  "2017-S3-Q1": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 9,
     "needs": [
      "Shows the reciprocal identity by writing $\\dfrac{1}{\\binom{N}{k}}=\\dfrac{k!\\,(N-k)!}{N!}$",
      "Telescopes the sum to $\\dfrac{r+1}{r}$ as $N\\to\\infty$",
@@ -8390,7 +8390,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 11,
     "needs": [
      "Shows $\\dfrac{1}{\\binom{n+1}{3}}>\\dfrac{3!}{n^3}$ for $n\\geqslant3$",
      "Shows $\\dfrac{20}{\\binom{n+1}{3}}-\\dfrac{1}{\\binom{n+2}{5}}<\\dfrac{5!}{n^3}$ for $n\\geqslant3$",
@@ -8416,7 +8416,7 @@
   }
  },
  "2017-S3-Q11": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 5,
@@ -8446,10 +8446,10 @@
   }
  },
  "2017-S3-Q12": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 12,
     "needs": [
      "Normalising constant $k=\\dfrac{1}{n^2(n+1)}$ from total probability one",
      "Marginal $\\mathrm{P}(X=x)=\\dfrac{n+1+2x}{2n(n+1)}$, with symmetry giving $Y$",
@@ -8457,7 +8457,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 8,
     "needs": [
      "Mean $\\mathrm{E}(X)=\\dfrac{7n+5}{12}$ from the marginal distribution",
      "Evaluates $\\mathrm{E}(XY)=\\dfrac{(n+1)(2n+1)}{6}$ using power sums",
@@ -8482,17 +8482,17 @@
   }
  },
  "2017-S3-Q2": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 2,
     "needs": [
      "Shows $R(z)=\\mathrm{e}^{\\mathrm{i}\\theta}z+a(1-\\mathrm{e}^{\\mathrm{i}\\theta})$ by rotating $z-a$",
      "Writes $S(z)=\\mathrm{e}^{\\mathrm{i}\\phi}z+b(1-\\mathrm{e}^{\\mathrm{i}\\phi})$ by the same argument"
     ]
    },
    "ii": {
-    "marks": 10,
+    "marks": 9,
     "needs": [
      "Shows $SR(z)=\\mathrm{e}^{\\mathrm{i}(\\theta+\\phi)}z+k$ by composing the maps",
      "Identifies $SR$ as a rotation by $\\theta+\\phi$ about a point $c$",
@@ -8501,7 +8501,7 @@
     ]
    },
    "iii": {
-    "marks": 6,
+    "marks": 9,
     "needs": [
      "Finds $RS(z)$ by swapping $a$ with $b$ and $\\theta$ with $\\phi$",
      "Shows $SR(z)-RS(z)=(b-a)(1-\\mathrm{e}^{\\mathrm{i}\\theta})(1-\\mathrm{e}^{\\mathrm{i}\\phi})$",
@@ -8511,10 +8511,10 @@
   }
  },
  "2017-S3-Q3": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 7,
+    "marks": 8,
     "needs": [
      "Shows $A=-q$ using $y_1+y_2+y_3=q$ for the roots of the cubic",
      "Forms the cubic $y^3-3y^2-40y+84=0$ from $p=0$, $q=3$, $r=-6$, $s=10$",
@@ -8523,14 +8523,14 @@
     ]
    },
    "ii": {
-    "marks": 5,
+    "marks": 8,
     "needs": [
      "Uses $(\\alpha+\\beta)(\\gamma+\\delta)=q-7=-4$",
      "Solves $t^2-7t+10=0$ to get $\\alpha\\beta=5$ and $\\gamma\\delta=2$"
     ]
    },
    "iii": {
-    "marks": 8,
+    "marks": 4,
     "needs": [
      "Writes $\\alpha+\\beta=u$ and $\\gamma+\\delta=-u$, so $u=\\pm2$",
      "Uses $-r=-3u$ to fix $u=-2$, so $\\alpha+\\beta=-2$",
@@ -8541,31 +8541,31 @@
   }
  },
  "2017-S3-Q4": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 3,
+    "marks": 5,
     "needs": [
      "Shows $a^{\\frac1y\\int_0^y\\log_a\\mathrm{f}}=\\mathrm{F}(y)$ by taking logarithms",
      "Cancels $\\ln a$ to get $\\mathrm{e}^{\\frac1y\\int_0^y\\ln\\mathrm{f}}$"
     ]
    },
    "ii": {
-    "marks": 3,
+    "marks": 4,
     "needs": [
      "Uses $\\ln\\mathrm{h}=\\ln\\mathrm{f}+\\ln\\mathrm{g}$ to split the integral",
      "Shows $\\mathrm{H}(y)=\\mathrm{F}(y)\\mathrm{G}(y)$"
     ]
    },
    "iii": {
-    "marks": 4,
+    "marks": 5,
     "needs": [
      "Finds $\\dfrac1y\\int_0^y x\\ln b\\,\\mathrm{d}x=\\tfrac{y}{2}\\ln b$",
      "Shows the geometric mean is $b^{y/2}=\\sqrt{b^y}$"
     ]
    },
    "iv": {
-    "marks": 10,
+    "marks": 6,
     "needs": [
      "Differentiates $2\\int_0^yL(x)\\,\\mathrm{d}x=yL(y)$ to get $2L=L+yL'$",
      "Shows $\\dfrac{\\mathrm{d}}{\\mathrm{d}y}\\left(\\dfrac{L}{y}\\right)=0$, so $L(y)=ky$",
@@ -8643,10 +8643,10 @@
   }
  },
  "2017-S3-Q8": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 7,
+    "marks": 9,
     "needs": [
      "Shows the summation identity by telescoping",
      "Takes $b_m=\\sin mx$ and $a_m=1$ to get $b_{m+1}-b_m=2\\cos\\left(m+\\tfrac12\\right)x\\sin\\tfrac12x$",
@@ -8654,7 +8654,7 @@
     ]
    },
    "ii": {
-    "marks": 13,
+    "marks": 11,
     "needs": [
      "Takes $a_m=m$ and $b_m=-\\cos\\left(m-\\tfrac12\\right)x$, so $b_{m+1}-b_m=2\\sin mx\\sin\\tfrac12x$",
      "Uses part (i) to evaluate the cosine sum that appears",
@@ -8693,10 +8693,10 @@
   }
  },
  "2018-S1-Q10": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 5,
     "needs": [
      "Finds the common acceleration $f=\\dfrac{2D-nR}{nm+2M}$ for the whole train",
      "Uses the front engine's equation to get $T=\\dfrac{n(mD+MR)}{nm+2M}$"
@@ -8712,7 +8712,7 @@
     ]
    },
    "iii": {
-    "marks": 5,
+    "marks": 4,
     "needs": [
      "Uses $T_k=T\\left(1-\\dfrac{2k}{n}\\right)$ with $k>\\tfrac12n$",
      "Concludes the coupling between carriage $k$ and $E_2$ is in compression"
@@ -8721,10 +8721,10 @@
   }
  },
  "2018-S1-Q11": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 3,
     "needs": [
      "Identifies $B$ as the mirror image of $A$, so triangle $OAB$ is isosceles",
      "Shows $\\theta=\\alpha+\\angle PBA$, so $\\alpha\\leqslant\\theta\\leqslant2\\alpha$",
@@ -8732,7 +8732,7 @@
     ]
    },
    "ii": {
-    "marks": 6,
+    "marks": 7,
     "needs": [
      "Requires $N\\geqslant0$, i.e. $\\lambda\\sin\\theta\\leqslant\\cos\\alpha$ at every position",
      "Takes $\\theta=2\\alpha$ at $P=O$ to get $\\lambda\\sin2\\alpha\\leqslant\\cos\\alpha$",
@@ -8740,7 +8740,7 @@
     ]
    },
    "iii": {
-    "marks": 8,
+    "marks": 10,
     "needs": [
      "Writes $F\\leqslant\\mu N$ and rearranges to $\\lambda\\cos(\\beta-\\theta)\\leqslant\\sin(\\beta-\\alpha)$",
      "Considers $\\beta\\geqslant2\\alpha$ to get $\\lambda\\leqslant\\dfrac{\\sin(\\beta-\\alpha)}{\\cos(\\beta-2\\alpha)}$",
@@ -8751,24 +8751,24 @@
   }
  },
  "2018-S1-Q12": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 2,
+    "marks": 1,
     "needs": [
      "Uses equal choice probabilities $\\tfrac13$ to write $\\mathrm{P}(\\text{head})=\\tfrac13(p_1+p_2+p_3)$",
      "Concludes $\\mathrm{P}(\\text{head})=p$"
     ]
    },
    "ii": {
-    "marks": 4,
+    "marks": 6,
     "needs": [
      "Shows $X_1$ and $X_2$ are independent Bernoulli($p$) since the coin is replaced",
      "Finds $\\mathrm{E}(N_1)=2p$ and $\\mathrm{Var}(N_1)=2p(1-p)$"
     ]
    },
    "iii": {
-    "marks": 6,
+    "marks": 8,
     "needs": [
      "Finds $\\mathrm{E}(N_2)=\\tfrac23(p_1+p_2+p_3)=2p$ using each coin is tossed with probability $\\tfrac23$",
      "Writes $N_2^2=N_2+2(Y_1Y_2+Y_1Y_3+Y_2Y_3)$ using $Y_i^2=Y_i$",
@@ -8776,7 +8776,7 @@
     ]
    },
    "iv": {
-    "marks": 8,
+    "marks": 5,
     "needs": [
      "Finds $\\mathrm{Var}(N_1)-\\mathrm{Var}(N_2)=2p^2-\\tfrac23q$",
      "Uses $9p^2=(p_1+p_2+p_3)^2$ to rewrite the difference",
@@ -8787,7 +8787,7 @@
   }
  },
  "2018-S1-Q13": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 6,
@@ -8844,10 +8844,10 @@
   }
  },
  "2018-S1-Q3": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 9,
     "needs": [
      "Writes $\\tan\\beta=\\dfrac{y}{2a-x}$ and $\\tan\\alpha=\\dfrac{y}{x+a}$",
      "Uses $\\tan2\\alpha=\\dfrac{2t}{1-t^2}$ with $t=\\tan\\alpha$",
@@ -8855,7 +8855,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 11,
     "needs": [
      "Shows the steps of (i) reverse, so $y^2=3(x^2-a^2)$ gives $\\tan\\beta=\\tan2\\alpha$",
      "Deduces $2\\alpha=\\beta+m\\pi$ and restricts $m$ using the range of $\\alpha$",
@@ -8866,10 +8866,10 @@
   }
  },
  "2018-S1-Q4": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 12,
     "needs": [
      "Substitutes $u=\\ln t$ to get $\\mathrm{F}(x)=\\ln|\\ln x|-(\\ln x)^2+\\tfrac14(\\ln x)^4+\\tfrac34$",
      "Uses the limits $u=\\pm1$ with $G(\\pm1)=-\\tfrac34$ for $x>1$ and $0<x<1$",
@@ -8877,7 +8877,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 8,
     "needs": [
      "Shows $\\mathrm{F}'(x)=\\mathrm{f}(x)$ and $H'(u)=\\dfrac{(1-u^2)^2}{u}\\geqslant0$ for $u>0$",
      "Finds the behaviour as $x\\to1^\\pm$, $x\\to0^+$ and $x\\to\\infty$",
@@ -8946,10 +8946,10 @@
   }
  },
  "2018-S1-Q7": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 5,
     "needs": [
      "Substitutes $x=\\dfrac{pz+q}{z+1}$ and multiplies the equation by $(z+1)^3$",
      "Collects coefficients to get $p(p-q)^2z^3+q(p-q)^2=0$",
@@ -8957,14 +8957,14 @@
     ]
    },
    "ii": {
-    "marks": 4,
+    "marks": 5,
     "needs": [
      "Sets $pq=c$ and $p+q=\\dfrac{d}{c}$, so $p,q$ roots of a quadratic",
      "Shows real distinct roots exist if and only if $d^2>4c^3$"
     ]
    },
    "iii": {
-    "marks": 5,
+    "marks": 6,
     "needs": [
      "Takes $c=d=-2$, giving $p=2$, $q=-1$ and the equation $2z^3=1$",
      "Simplifies $x=\\dfrac{2z-1}{z+1}$ to $x=2^{2/3}-2^{1/3}$",
@@ -8972,7 +8972,7 @@
     ]
    },
    "iv": {
-    "marks": 5,
+    "marks": 4,
     "needs": [
      "Shows $x^3-3p^2x+2p^3=(x-p)^2(x+2p)$",
      "Takes $p=\\dfrac{d}{2c}$ using $d^2=4c^3$",
@@ -8982,17 +8982,17 @@
   }
  },
  "2018-S1-Q8": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 2,
+    "marks": 3,
     "needs": [
      "Differentiates $\\mathrm{s}^3+\\mathrm{c}^3$ to get zero",
      "Uses $\\mathrm{s}(0)=0$ and $\\mathrm{c}(0)=1$ to get $\\mathrm{s}^3+\\mathrm{c}^3=1$"
     ]
    },
    "ii": {
-    "marks": 3,
+    "marks": 4,
     "needs": [
      "Shows $(\\mathrm{sc})'=2\\mathrm{c}^3-1$ using part (i)",
      "Shows $\\left(\\dfrac{\\mathrm{s}}{\\mathrm{c}}\\right)'=\\dfrac{1}{\\mathrm{c}^2}$ by the quotient rule"
@@ -9006,7 +9006,7 @@
     ]
    },
    "iv": {
-    "marks": 5,
+    "marks": 3,
     "needs": [
      "Substitutes $u=\\mathrm{s}$, using $(1-u^3)^{2/3}=\\mathrm{c}^2$ from part (i)",
      "Shows the integral equals $x+\\text{constant}=\\mathrm{s}^{-1}(u)+\\text{constant}$"
@@ -9038,7 +9038,7 @@
   }
  },
  "2018-S2-Q1": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 4,
@@ -9096,10 +9096,10 @@
   }
  },
  "2018-S2-Q12": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 7,
     "needs": [
      "Writes $\\mathrm{E}(h)=hp^h$ for the strategy of stopping after $h$ Heads",
      "Compares consecutive values to show the maximum is at $h=N$",
@@ -9107,7 +9107,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 13,
     "needs": [
      "Shows the probability of reaching each new Head safely is $p(1+q)$",
      "Writes $\\mathrm{E}_2(h)=h\\left(\\dfrac{N(N+2)}{(N+1)^2}\\right)^h$",
@@ -9118,10 +9118,10 @@
   }
  },
  "2018-S2-Q13": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 9,
     "needs": [
      "Writes the recurrences for $A_{n+1}$, $B_{n+1}$, $C_{n+1}$, $D_{n+1}$",
      "Finds $A_1=\\tfrac12$, $B_1=\\tfrac14$, $C_1=0$, $D_1=\\tfrac14$",
@@ -9129,7 +9129,7 @@
     ]
    },
    "ii": {
-    "marks": 14,
+    "marks": 11,
     "needs": [
      "Adds the equations for $B$ and $D$ to get $B_n+D_n=\\tfrac12$",
      "Subtracts them to show $B_n=D_n$ by symmetry, so $B_n=D_n=\\tfrac14$",
@@ -9140,10 +9140,10 @@
   }
  },
  "2018-S2-Q2": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 9,
+    "marks": 11,
     "needs": [
      "Sketches an arch with the chord $P_1P_2$ lying below the curve",
      "Applies the mean value theorem on $[x_1,x]$ and on $[x,x_2]$",
@@ -9152,7 +9152,7 @@
     ]
    },
    "ii": {
-    "marks": 5,
+    "marks": 4,
     "needs": [
      "Takes $\\mathrm{f}(x)=\\sin x$, which is concave on $(0,\\pi)$",
      "Applies (i) to the angles $A$, $B$, $C$ with sum $\\pi$",
@@ -9160,7 +9160,7 @@
     ]
    },
    "iii": {
-    "marks": 6,
+    "marks": 5,
     "needs": [
      "Takes $\\mathrm{f}(x)=\\ln(\\sin x)$ and shows it is concave",
      "Applies (i) to get $\\ln(\\sin A\\sin B\\sin C)\\leqslant3\\ln\\tfrac{\\sqrt3}{2}$",
@@ -9170,10 +9170,10 @@
   }
  },
  "2018-S2-Q3": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 9,
     "needs": [
      "Uses the chain rule and $\\cos^2x\\sec^2x=1$ to get $\\mathrm{f}'(x)=-\\dfrac{1}{1+\\sin2x}$",
      "Finds the range $-1\\leqslant\\mathrm{f}'(x)\\leqslant-\\tfrac12$ using $0\\leqslant\\sin2x\\leqslant1$",
@@ -9181,7 +9181,7 @@
     ]
    },
    "ii": {
-    "marks": 6,
+    "marks": 5,
     "needs": [
      "Shows $\\mathrm{g}(x)+\\mathrm{g}(2a-x)=2b$ is the condition for half-turn symmetry",
      "Concludes $\\mathrm{g}$ is odd when $a=b=0$",
@@ -9189,7 +9189,7 @@
     ]
    },
    "iii": {
-    "marks": 8,
+    "marks": 6,
     "needs": [
      "Shows $\\mathrm{h}(x)+\\mathrm{h}\\left(\\tfrac{\\pi}{2}-x\\right)=1$ using $\\tan\\left(\\tfrac{\\pi}{2}-x\\right)=\\dfrac{1}{\\tan x}$",
      "Concludes the curve has half-turn symmetry about $\\left(\\tfrac{\\pi}{4},\\tfrac12\\right)$",
@@ -9200,10 +9200,10 @@
   }
  },
  "2018-S2-Q4": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 9,
+    "marks": 7,
     "needs": [
      "Pairs terms with the sum-to-product identity in both pairs",
      "Factorises the equation to $8\\cos\\tfrac52x\\cos^3\\tfrac12x=0$",
@@ -9212,14 +9212,14 @@
     ]
    },
    "ii": {
-    "marks": 4,
+    "marks": 5,
     "needs": [
      "Uses $\\cos(x+y)+\\cos(x-y)=2\\cos x\\cos y$ and $\\cos2x=2\\cos^2x-1$",
      "Shows $2\\cos x(\\cos y-\\cos x)=0$, so $x=y$ or $x=\\tfrac{\\pi}{2}$"
     ]
    },
    "iii": {
-    "marks": 7,
+    "marks": 8,
     "needs": [
      "Writes $c=\\cos\\tfrac12(x+y)$ and $d=\\cos\\tfrac12(x-y)$ to get $(2c-d)^2+(1-d^2)=0$",
      "Uses $d\\geqslant0$ and $d^2=1$ to get $x=y$",
@@ -9229,7 +9229,7 @@
   }
  },
  "2018-S2-Q5": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 4,
@@ -9239,7 +9239,7 @@
     ]
    },
    "ii": {
-    "marks": 8,
+    "marks": 9,
     "needs": [
      "Writes the series for $\\dfrac{1-\\mathrm{e}^{-ax}}{x}$",
      "Shows $\\int_0^\\infty x^m\\mathrm{e}^{-x}\\,\\mathrm{d}x=m!$ by parts and induction",
@@ -9247,7 +9247,7 @@
     ]
    },
    "iii": {
-    "marks": 8,
+    "marks": 7,
     "needs": [
      "Substitutes $x=\\mathrm{e}^{-u}$ to get an integral over $(0,\\infty)$",
      "Writes $\\mathrm{e}^{-qu}-\\mathrm{e}^{-pu}$ as $(1-\\mathrm{e}^{-pu})-(1-\\mathrm{e}^{-qu})$",
@@ -9258,17 +9258,17 @@
   }
  },
  "2018-S2-Q6": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 5,
     "needs": [
      "Checks small $n$, giving $(n,p)=(2,7),(3,11),(4,29)$",
      "Shows $5\\mid n!+5$ for $n\\geqslant5$, so $n!+5$ is not prime"
     ]
    },
    "ii": {
-    "marks": 16,
+    "marks": 15,
     "needs": [
      "Notes every prime factor of $P_n$ is at most $2n-1$",
      "For $n\\geqslant7$, uses a prime between $2n$ and $4n$ to rule out $P_n=m!$",
@@ -9293,10 +9293,10 @@
   }
  },
  "2018-S2-Q8": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 5,
+    "marks": 8,
     "needs": [
      "Substitutes $y=v^2$ to get $2v\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}=\\alpha v-\\beta v^2$",
      "Solves the linear equation $\\dfrac{\\mathrm{d}v}{\\mathrm{d}t}+\\tfrac{\\beta}{2}v=\\tfrac{\\alpha}{2}$",
@@ -9304,14 +9304,14 @@
     ]
    },
    "ii": {
-    "marks": 5,
+    "marks": 4,
     "needs": [
      "Substitutes $y=v^3$ to get a linear equation for $v$",
      "Shows $y_2(t)=\\dfrac{\\alpha^3}{\\beta^3}\\left(1-\\mathrm{e}^{-\\beta t/3}\\right)^3$"
     ]
    },
    "iii": {
-    "marks": 10,
+    "marks": 8,
     "needs": [
      "Shows both curves start at $0$, tend to $1$ and are S-shaped",
      "Writes $s=\\mathrm{e}^{-t/6}$ to express $y_1$ and $y_2$ in terms of $s$",
@@ -9336,10 +9336,10 @@
   }
  },
  "2018-S3-Q1": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 9,
     "needs": [
      "Differentiates $\\mathrm{f}$ to get $\\mathrm{f}'(\\beta)=\\dfrac{(\\beta+1)(\\beta^2-\\beta+2)}{\\beta^3}$",
      "Identifies the local maximum $(-1,-1)$ and the asymptote $\\beta=0$ of $\\mathrm{f}$",
@@ -9348,14 +9348,14 @@
     ]
    },
    "ii": {
-    "marks": 3,
+    "marks": 1,
     "needs": [
      "Shows $u+v+\\dfrac{1}{uv}=-\\alpha+\\dfrac1\\beta$",
      "Shows $\\dfrac1u+\\dfrac1v+uv=\\beta-\\dfrac{\\alpha}{\\beta}$"
     ]
    },
    "iii": {
-    "marks": 4,
+    "marks": 6,
     "needs": [
      "Uses $\\alpha=1+\\tfrac1\\beta$ to show the sum equals $\\mathrm{f}(\\beta)$",
      "Finds the reality condition $(\\beta+1)^2\\geqslant4\\beta^3$ for $\\beta>0$",
@@ -9363,7 +9363,7 @@
     ]
    },
    "iv": {
-    "marks": 5,
+    "marks": 4,
     "needs": [
      "Uses $\\alpha=\\tfrac1\\beta-3$ to get the sum equal to $\\mathrm{g}(\\beta)$",
      "Shows reality for $\\beta>0$ needs $(1-3\\beta)^2\\geqslant4\\beta^3$",
@@ -9402,17 +9402,17 @@
   }
  },
  "2018-S3-Q12": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 3,
     "needs": [
      "Shows $\\mathrm{P}(Y_k\\leqslant y)=\\mathrm{P}(N\\geqslant k)$ with $N\\sim\\mathrm{B}(n,y)$",
      "Writes the binomial sum $\\sum_{m=k}^n\\binom{n}{m}y^m(1-y)^{n-m}$"
     ]
    },
    "ii": {
-    "marks": 10,
+    "marks": 13,
     "needs": [
      "Uses the identities for $m\\binom{n}{m}$ and $(n-m)\\binom{n}{m}$",
      "Differentiates the sum and reindexes so that most terms cancel",
@@ -9421,7 +9421,7 @@
     ]
    },
    "iii": {
-    "marks": 6,
+    "marks": 4,
     "needs": [
      "Writes $\\mathrm{E}(Y_k)$ as $n\\binom{n-1}{k-1}\\int_0^1y^k(1-y)^{n-k}\\,\\mathrm{d}y$",
      "Uses the result of (ii) with $n+1$ and $k+1$",
@@ -9454,17 +9454,17 @@
   }
  },
  "2018-S3-Q2": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 5,
+    "marks": 3,
     "needs": [
      "Differentiates $zy_n=(-1)^n\\dfrac{\\mathrm{d}^nz}{\\mathrm{d}x^n}$ using $\\dfrac{\\mathrm{d}z}{\\mathrm{d}x}=-2xz$",
      "Shows $\\dfrac{\\mathrm{d}y_n}{\\mathrm{d}x}=2xy_n-y_{n+1}$ by dividing by $z$"
     ]
    },
    "ii": {
-    "marks": 7,
+    "marks": 13,
     "needs": [
      "Checks the base case $y_2=2x\\cdot y_1-2y_0$ directly",
      "Inducts on $y_{k+1}=2xy_k-2ky_{k-1}$ by differentiating and using (i)",
@@ -9472,7 +9472,7 @@
     ]
    },
    "iii": {
-    "marks": 8,
+    "marks": 4,
     "needs": [
      "Computes $D_1=y_1^2-y_0y_2=2>0$",
      "Shows $D_{n+1}=2nD_n+2y_n^2$ from the identity in (ii)",
@@ -9504,10 +9504,10 @@
   }
  },
  "2018-S3-Q4": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 11,
     "needs": [
      "Derives the tangent $bx-ay\\sin\\theta=ab\\cos\\theta$ at $P$",
      "Finds $S$ and $T$ by meeting the tangent with the asymptotes $ay=\\pm bx$",
@@ -9515,7 +9515,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 9,
     "needs": [
      "Uses perpendicular normals to get $b^2=-a^2\\sin\\theta\\sin\\phi$",
      "Solves the two tangent equations for $x$ and $y$ in terms of $\\theta$ and $\\phi$",
@@ -9526,17 +9526,17 @@
   }
  },
  "2018-S3-Q5": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 5,
+    "marks": 6,
     "needs": [
      "Shows $G_{k+1}=G_k\\lambda_k$ using the definition of $\\lambda_k$",
      "Shows $(k+1)(A_{k+1}-G_{k+1})-k(A_k-G_k)=G_k\\big(\\lambda_k^{k+1}-(k+1)\\lambda_k+k\\big)$"
     ]
    },
    "ii": {
-    "marks": 5,
+    "marks": 4,
     "needs": [
      "Finds $\\mathrm{f}'(x)=(k+1)(x^k-1)$ and its sign on each side of $1$",
      "Shows $\\mathrm{f}(x)\\geqslant0$ for $x>0$ with equality only at $x=1$"
@@ -9554,17 +9554,17 @@
   }
  },
  "2018-S3-Q6": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 5,
+    "marks": 8,
     "needs": [
      "Shows $\\dfrac{q-a}{c-a}$ is real, so it equals its own conjugate",
      "Uses $aa^*=cc^*=1$ to get $q+acq^*=a+c$"
     ]
    },
    "ii": {
-    "marks": 6,
+    "marks": 5,
     "needs": [
      "Applies (i) to lines $AC$ and $BD$, giving two equations in $q$ and $q^*$",
      "Notes $Q$ is distinct from $A$, $B$, $C$, $D$ since a line meets the circle twice",
@@ -9572,7 +9572,7 @@
     ]
    },
    "iii": {
-    "marks": 9,
+    "marks": 7,
     "needs": [
      "Shows $P$ on $AB$ and $CD$ gives $p(1+ab)=a+b$ and $p(1+cd)=c+d$",
      "Multiplies the identity from (ii) by $p$ and substitutes both results",
@@ -9582,10 +9582,10 @@
   }
  },
  "2018-S3-Q7": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 8,
     "needs": [
      "Writes $\\cot\\theta\\pm\\mathrm{i}$ over $\\sin\\theta$ and applies De Moivre's theorem",
      "Expands binomially to get $\\mathrm{P}(\\cot^2\\theta)=\\dfrac{\\sin(2n+1)\\theta}{\\sin^{2n+1}\\theta}$",
@@ -9593,14 +9593,14 @@
     ]
    },
    "ii": {
-    "marks": 4,
+    "marks": 3,
     "needs": [
      "Uses the sum of the roots from the coefficients of $\\mathrm{P}$",
      "Shows $\\sum_{m=1}^n\\cot^2\\dfrac{m\\pi}{2n+1}=\\dfrac{n(2n-1)}{3}$"
     ]
    },
    "iii": {
-    "marks": 10,
+    "marks": 9,
     "needs": [
      "Shows $\\cot^2\\theta<\\dfrac1{\\theta^2}<\\mathrm{cosec}^2\\theta$ for $0<\\theta<\\tfrac12\\pi$",
      "Applies this with $\\theta=\\dfrac{m\\pi}{2n+1}$ and sums over $m$ using (ii)",
@@ -9611,10 +9611,10 @@
   }
  },
  "2018-S3-Q8": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 9,
     "needs": [
      "Substitutes $x=1/y$ to get $I=\\int_1^\\infty\\dfrac{\\mathrm{f}(y)}{y(1+y)}\\,\\mathrm{d}y$",
      "Splits the integral into unit intervals and shifts each one using periodicity",
@@ -9622,7 +9622,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 11,
     "needs": [
      "Takes $\\mathrm{f}(x)=\\{x\\}$ to show the first integral equals $1-\\ln2$",
      "Takes $\\mathrm{f}(x)=\\{2x\\}$ and splits the second integral at $x=\\tfrac12$",
@@ -9632,10 +9632,10 @@
   }
  },
  "2018-S3-Q9": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 10,
     "needs": [
      "Writes the momentum and restitution equations for the $n$th collision",
      "Derives the linear system (1) for $u_n$ and $v_n$",
@@ -9643,7 +9643,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 10,
     "needs": [
      "Shows the auxiliary equation $70r^2-99r+35=(10r-7)(7r-5)$",
      "Finds $u_1=\\dfrac{67u_0-3v_0}{70}$ from the first collision",
@@ -9654,10 +9654,10 @@
   }
  },
  "2019-S1-Q1": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 8,
     "needs": [
      "Finds $X=(1+k\\cot\\theta,0)$ and $Y=(0,k+\\tan\\theta)$",
      "Shows $A=\\tfrac12\\big(2k+\\tan\\theta+k^2\\cot\\theta\\big)$ using both intercepts being positive",
@@ -9665,7 +9665,7 @@
     ]
    },
    "ii": {
-    "marks": 14,
+    "marks": 12,
     "needs": [
      "Identifies $M=(1,k)$ with $MY=\\sec\\theta$ and $XM=k\\,\\mathrm{cosec}\\,\\theta$",
      "Writes $L=1+\\tan\\theta+\\sec\\theta+k(1+\\cot\\theta+\\mathrm{cosec}\\,\\theta)$",
@@ -9677,10 +9677,10 @@
   }
  },
  "2019-S1-Q10": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 14,
+    "marks": 15,
     "needs": [
      "Derives $x=ut\\sin\\alpha$ and $y=ut\\cos\\alpha-\\tfrac12gt^2$, with $0<\\alpha<\\tfrac12\\pi$",
      "Obtains $c^2-ck\\cot\\beta+1+k\\cot^2\\beta=0$ with $c=\\cot\\alpha$",
@@ -9689,7 +9689,7 @@
     ]
    },
    "ii": {
-    "marks": 6,
+    "marks": 5,
     "needs": [
      "Uses the greatest height $\\dfrac{u^2\\cos^2\\alpha}{2g}$ to reach height $h$",
      "Shows $k\\geqslant4\\sec^2\\alpha$"
@@ -9698,10 +9698,10 @@
   }
  },
  "2019-S1-Q11": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 10,
     "needs": [
      "Finds $\\mathrm{P}(\\text{decision on round }n)=(p^2+q^2)(2pq)^{n-1}$",
      "Shows the probability of a decision by round $n$ is $1-(2pq)^n$",
@@ -9709,7 +9709,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 10,
     "needs": [
      "Finds the first-round decision probability $p^3+q^3$",
      "Accounts for the two-heads and two-tails cases in round two, giving $3p^4q$ and $3pq^4$",
@@ -9769,17 +9769,17 @@
   }
  },
  "2019-S1-Q5": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 5,
+    "marks": 2,
     "needs": [
      "Shows $\\overrightarrow{PQ}=\\overrightarrow{SR}$ makes $PQRS$ a parallelogram",
      "Notes equal adjacent sides make the parallelogram a rhombus"
     ]
    },
    "ii": {
-    "marks": 15,
+    "marks": 18,
     "needs": [
      "Shows coplanarity gives $rq=(1-s)(1-p)$ from a zero scalar triple product",
      "Shows $\\overrightarrow{PQ}=\\overrightarrow{SR}$ exactly when the centroid is the centre of the cube",
@@ -9867,7 +9867,7 @@
   }
  },
  "2019-S1-Q9": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 4,
@@ -9877,7 +9877,7 @@
     ]
    },
    "ii": {
-    "marks": 9,
+    "marks": 8,
     "needs": [
      "Takes moments about $D$ for the box, giving $R(h\\sin\\alpha-b\\cos\\alpha)=\\tfrac12Wb$",
      "Uses $h=b\\tan\\alpha$ to simplify to $2k\\lambda\\cos2\\alpha+1=0$",
@@ -9885,7 +9885,7 @@
     ]
    },
    "iii": {
-    "marks": 7,
+    "marks": 8,
     "needs": [
      "Resolves forces on the box to get friction $R\\sin\\alpha$ and normal reaction $W+R\\cos\\alpha$",
      "Substitutes the toppling value of $R$ into the friction ratio",
@@ -9895,17 +9895,17 @@
   }
  },
  "2019-S2-Q1": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 10,
     "needs": [
      "Shows the tangent at $x=a$ passes through $(p,0)$ if and only if $\\mathrm{g}'(a)=0$",
      "Shows $2a=q+r$ and that the gradient is $-\\dfrac{A(r-q)^2}4$"
     ]
    },
    "ii": {
-    "marks": 14,
+    "marks": 10,
     "needs": [
      "Shows the tangent at $x=c$ passes through $(r,0)$ iff $2c=p+q$, with gradient $-\\dfrac{A(q-p)^2}4$",
      "Shows the two tangents are parallel iff $(r-q)^2=(q-p)^2$, i.e. $2q=p+r$",
@@ -9916,7 +9916,7 @@
   }
  },
  "2019-S2-Q10": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 6,
@@ -9943,17 +9943,17 @@
   }
  },
  "2019-S2-Q11": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 5,
+    "marks": 7,
     "needs": [
      "Counts the choices of $n_1$ as $2n_2-n_3-1$ for each $n_2$",
      "Shows there are $n(n-1)$ and $(n-1)^2$ ways for $n_3=2n+1$ and $n_3=2n$"
     ]
    },
    "ii": {
-    "marks": 6,
+    "marks": 4,
     "needs": [
      "Notes the triangle condition can fail only through $n_1+n_2\\leqslant N$",
      "Shows the probability is $\\dfrac{n-1}{2n-1}$ for both $N=2n+1$ and $N=2n$"
@@ -9970,7 +9970,7 @@
   }
  },
  "2019-S2-Q12": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 5,
@@ -9980,14 +9980,14 @@
     ]
    },
    "ii": {
-    "marks": 6,
+    "marks": 7,
     "needs": [
      "Finds the quartiles $\\tfrac12$ and $\\tfrac{\\sqrt3}2$ for $n=2$",
      "Shows $\\dfrac{\\sqrt3-1}2<\\dfrac{\\sqrt2}3$ by squaring twice"
     ]
    },
    "iii": {
-    "marks": 9,
+    "marks": 8,
     "needs": [
      "Shows $q<\\mu<m$ if and only if $2<\\left(1+\\tfrac1n\\right)^n<4$",
      "Shows $\\left(1+\\tfrac1n\\right)^n>2$ using the first three terms of the expansion",
@@ -10018,10 +10018,10 @@
   }
  },
  "2019-S2-Q3": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 14,
     "needs": [
      "Shows $|x_1+x_2|\\leqslant|x_1|+|x_2|$ by squaring and using $x_1x_2\\leqslant|x_1x_2|$",
      "Extends the triangle inequality to $n$ numbers by induction",
@@ -10030,7 +10030,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 6,
     "needs": [
      "Multiplies out and divides by $135$ to get the form with every $|a_i|\\leqslant1$",
      "Uses the root bound from (i) to restrict integer roots to $\\pm1$ and $\\pm2$",
@@ -10040,7 +10040,7 @@
   }
  },
  "2019-S2-Q4": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 4,
@@ -10050,7 +10050,7 @@
     ]
    },
    "ii": {
-    "marks": 8,
+    "marks": 7,
     "needs": [
      "Telescopes $\\sin\\left(\\tfrac{x}{2^n}\\right)\\displaystyle\\prod_{k=0}^n\\cos\\left(\\tfrac{x}{2^k}\\right)=\\dfrac{\\sin2x}{2^{n+1}}$",
      "Takes logarithms and differentiates to get the sum of $\\dfrac1{2^k}\\tan\\dfrac{x}{2^k}$",
@@ -10058,7 +10058,7 @@
     ]
    },
    "iii": {
-    "marks": 8,
+    "marks": 9,
     "needs": [
      "Shows $\\displaystyle\\prod_{k=1}^\\infty\\cos\\dfrac x{2^k}=\\dfrac{\\sin x}x$ by letting $n\\to\\infty$",
      "Reindexes the series to match (ii) with $x=\\tfrac\\pi4$",
@@ -10068,10 +10068,10 @@
   }
  },
  "2019-S2-Q5": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 10,
+    "marks": 12,
     "needs": [
      "Shows the sequence is constant iff $\\mathrm{f}(a)=a$, giving $a=1$ or $a=p$",
      "Shows period $2$ iff $\\mathrm{f}(\\mathrm{f}(a))=a$ with $\\mathrm{f}(a)\\neq a$",
@@ -10080,7 +10080,7 @@
     ]
    },
    "ii": {
-    "marks": 10,
+    "marks": 8,
     "needs": [
      "Shows a constant sequence exists iff $x^2-(p+1)x+q$ has a real zero",
      "Uses the intermediate value theorem to show no zero is equivalent to $\\mathrm{f}(x)>x$ for all $x$",
@@ -10091,10 +10091,10 @@
   }
  },
  "2019-S2-Q6": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 12,
     "needs": [
      "Finds $y=-x-2$ as the straight-line solution, with $m=-1$ and $c=-2$",
      "Shows stationary points lie on $y=-x-1$, and there are none for $k<-2$",
@@ -10103,7 +10103,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 8,
     "needs": [
      "Writes the right side in terms of $y-x$ as $(y-x+1)(y-x+3)$",
      "Finds the straight-line solutions $y=x-2\\pm\\sqrt2$",
@@ -10114,17 +10114,17 @@
   }
  },
  "2019-S2-Q7": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 8,
     "needs": [
      "Shows $\\mathbf a\\cdot\\mathbf b=\\mathbf b\\cdot\\mathbf c=\\mathbf c\\cdot\\mathbf a=-\\tfrac12$ from $|\\mathbf c|=1$",
      "Shows $AB^2=3$, so triangle $ABC$ is equilateral with side $\\sqrt3$"
     ]
    },
    "ii": {
-    "marks": 14,
+    "marks": 12,
     "needs": [
      "Shows $\\mathbf a_1\\cdot\\mathbf a_2=\\mathbf a_3\\cdot\\mathbf a_4$ by squaring the sum relation",
      "Shows the centroid of the four points is $O$, so the plane passes through $O$",
@@ -10135,7 +10135,7 @@
   }
  },
  "2019-S2-Q8": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 2,
@@ -10145,7 +10145,7 @@
     ]
    },
    "ii": {
-    "marks": 4,
+    "marks": 7,
     "needs": [
      "Shows $\\mathbf J^2=\\mathbf I$, so $\\mathrm{f}(\\mathbf J)=-1$",
      "Uses $\\mathbf{JA}$ and $\\mathbf{JAJ}$ to swap rows and columns of $\\mathbf A$",
@@ -10153,7 +10153,7 @@
     ]
    },
    "iii": {
-    "marks": 6,
+    "marks": 4,
     "needs": [
      "Shows $\\mathrm{f}(\\mathbf B)=0$ for matrices with equal rows, using $\\mathbf{JB}=\\mathbf B$",
      "Writes a matrix whose second row is $k$ times the first as $\\mathbf K\\mathbf B$",
@@ -10161,7 +10161,7 @@
     ]
    },
    "iv": {
-    "marks": 8,
+    "marks": 7,
     "needs": [
      "Shows $\\mathbf K^{-1}\\mathbf P\\mathbf K=\\mathbf P^2$ with $k=2$",
      "Shows $\\mathrm{f}(\\mathbf P)^2=\\mathrm{f}(\\mathbf P)$, so $\\mathrm{f}(\\mathbf P)$ is $0$ or $1$",
@@ -10171,10 +10171,10 @@
   }
  },
  "2019-S2-Q9": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 10,
+    "marks": 11,
     "needs": [
      "Writes $OP^2=u^2t^2-gu\\sin\\alpha\\,t^3+\\tfrac14g^2t^4$ and its derivative",
      "Shows $OP$ increases throughout the flight if $\\sin\\alpha<\\tfrac{2\\sqrt2}3$",
@@ -10182,7 +10182,7 @@
     ]
    },
    "ii": {
-    "marks": 10,
+    "marks": 9,
     "needs": [
      "Writes $QP^2$ with horizontal speed $w=u\\cos\\alpha+v$",
      "Shows the discriminant is $g^2\\big(u^2\\sin^2\\alpha-8w^2\\big)$",
@@ -10192,10 +10192,10 @@
   }
  },
  "2019-S3-Q1": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 8,
+    "marks": 12,
     "needs": [
      "Shows $z=\\mathrm{e}^{(-1+\\mathrm{i})t}$, giving $x=\\mathrm{e}^{-t}\\cos t$ and $y=\\mathrm{e}^{-t}\\sin t$",
      "Finds stationary points of $y$ at $t=\\tfrac\\pi4+n\\pi$ and sketches the damped oscillation",
@@ -10204,7 +10204,7 @@
     ]
    },
    "ii": {
-    "marks": 12,
+    "marks": 8,
     "needs": [
      "Shows $x=\\mathrm{e}^{-t}$ and $y=t\\mathrm{e}^{-t}$ using an integrating factor",
      "Eliminates $t$ to get $y=-x\\ln x$ for $0<x\\leqslant1$",
@@ -10215,17 +10215,17 @@
   }
  },
  "2019-S3-Q10": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 6,
+    "marks": 7,
     "needs": [
      "Shows $v\\sin(\\alpha+\\theta)=u\\sin\\alpha$ from the unchanged tangential component",
      "Finds $w=\\dfrac{v\\sin\\theta}{\\sin\\alpha}$ from momentum along the line of centres"
     ]
    },
    "ii": {
-    "marks": 14,
+    "marks": 13,
     "needs": [
      "Uses restitution with (i) to get $\\sin\\theta=\\cos(\\theta+\\alpha)\\sin\\alpha+e\\sin(\\theta+\\alpha)\\cos\\alpha$",
      "Shows $\\tan\\theta=\\dfrac{(1+e)\\tan\\alpha}{1-e+2\\tan^2\\alpha}$ and that $\\theta$ is acute",
@@ -10236,17 +10236,17 @@
   }
  },
  "2019-S3-Q11": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 5,
     "needs": [
      "Shows $\\mathrm{P}(X=r)=\\dfrac{\\mathrm{e}^{-p\\lambda}(p\\lambda)^r}{r!}$ by summing over $n$",
      "Concludes $X\\sim\\mathrm{Po}(p\\lambda)$"
     ]
    },
    "ii": {
-    "marks": 7,
+    "marks": 6,
     "needs": [
      "Uses $\\mathrm{E}(z^X)=\\mathrm{e}^{-\\mu(1-z)}$ with $z=1-k$",
      "Shows the expected mass taken is $\\big(1-\\mathrm{e}^{-kp\\lambda}\\big)S$"
@@ -10263,7 +10263,7 @@
   }
  },
  "2019-S3-Q12": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 2,
@@ -10273,14 +10273,14 @@
     ]
    },
    "ii": {
-    "marks": 8,
+    "marks": 7,
     "needs": [
      "Shows $\\mathrm{P}(A_1\\cap A_2=\\varnothing)=\\left(\\tfrac34\\right)^n$ by treating each integer separately",
      "Shows $\\mathrm{P}(A_1\\cap\\cdots\\cap A_m=\\varnothing)=\\left(1-\\tfrac1{2^m}\\right)^n$"
     ]
    },
    "iii": {
-    "marks": 10,
+    "marks": 11,
     "needs": [
      "Shows $\\mathrm{P}(A_1\\subseteq A_2)=\\left(\\tfrac34\\right)^n$",
      "Counts $m+1$ allowed membership patterns for each integer in a chain",
@@ -10290,7 +10290,7 @@
   }
  },
  "2019-S3-Q2": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 9,
@@ -10311,10 +10311,10 @@
   }
  },
  "2019-S3-Q3": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 5,
+    "marks": 9,
     "needs": [
      "Writes the invariance equations $(a-1)x+by=0$ and $cx+(d-1)y=0$",
      "Shows $(a-1)(d-1)=bc$ when the line of invariant points passes through $O$",
@@ -10322,14 +10322,14 @@
     ]
    },
    "ii": {
-    "marks": 7,
+    "marks": 5,
     "needs": [
      "Shows the line $(a-1)x+by=0$ consists of invariant points when $b\\neq0$",
      "Splits $b=0$ into cases on $a$, $c$ and $d$ to find a line of invariant points"
     ]
    },
    "iii": {
-    "marks": 8,
+    "marks": 6,
     "needs": [
      "Writes the image of $(x,mx+k)$ and requires it to lie on $L_2$",
      "Compares constant terms to get $d-1=mb$",
@@ -10339,17 +10339,17 @@
   }
  },
  "2019-S3-Q4": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 11,
     "needs": [
      "Shows $n=1$ gives every $x-a_1$, and $n=2$ gives $x^2-a_1x$",
      "Shows the reflexive cubics are $x^3-ax^2$ and $x^3+x^2-x-1$"
     ]
    },
    "ii": {
-    "marks": 7,
+    "marks": 5,
     "needs": [
      "Writes $\\sum a_i^2=a_1^2-2a_2$ using the elementary symmetric functions",
      "Shows $(a_2+1)^2+a_3^2+\\cdots+a_n^2=1$",
@@ -10357,7 +10357,7 @@
     ]
    },
    "iii": {
-    "marks": 9,
+    "marks": 4,
     "needs": [
      "Shows $a_n\\neq0$ gives $x-a$ or $x^3+x^2-x-1$ for integer coefficients",
      "Shows $a_n=0$ reduces $\\mathrm{P}$ to $x\\mathrm{Q}(x)$ with $\\mathrm{Q}$ reflexive",
@@ -10367,17 +10367,17 @@
   }
  },
  "2019-S3-Q5": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 4,
+    "marks": 3,
     "needs": [
      "Shows $\\mathrm{f}'(x)=\\dfrac{p}{(x^2+p)^{3/2}}>0$ and $\\mathrm{f}''(x)<0$ for $x>0$",
      "Notes the horizontal asymptote $y=1$"
     ]
    },
    "ii": {
-    "marks": 6,
+    "marks": 12,
     "needs": [
      "Substitutes $y=\\dfrac{cx}{\\sqrt{x^2+p}}$ to reduce the integrand to $\\dfrac{\\sqrt p}{b^2p+(b^2-c^2)x^2}$",
      "Evaluates the integral with $b^2=3$, $c^2=2$, $p=1$ to get $\\dfrac{\\pi}{3\\sqrt3}$",
@@ -10385,7 +10385,7 @@
     ]
    },
    "iii": {
-    "marks": 10,
+    "marks": 5,
     "needs": [
      "Substitutes $w=\\dfrac{\\sqrt{2y^2-1}}{y}$, so that $\\mathrm{d}y=wy^3\\,\\mathrm{d}w$",
      "Shows the integrand becomes $\\dfrac{\\mathrm{d}w}{1+w^2}$",
@@ -10417,7 +10417,7 @@
   }
  },
  "2019-S3-Q7": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
     "marks": 3,
@@ -10427,7 +10427,7 @@
     ]
    },
    "ii": {
-    "marks": 11,
+    "marks": 16,
     "needs": [
      "Solves the quadratic in $X=x^2$ to get $x^2=2\\pm\\sqrt{(y^2-1)(y^2-4)}$",
      "Shows the discriminant condition gives $0\\leqslant y\\leqslant1$ or $y\\geqslant2$",
@@ -10436,7 +10436,7 @@
     ]
    },
    "iii": {
-    "marks": 6,
+    "marks": 1,
     "needs": [
      "Uses symmetry in both axes to reflect the first-quadrant sketch",
      "Describes two loops crossing at $O$ and a W-shaped branch above them"
@@ -10445,10 +10445,10 @@
   }
  },
  "2019-S3-Q8": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 12,
+    "marks": 5,
     "needs": [
      "Sets coordinates for $A$, $B$, $C$, $D$, $V$ and finds $\\tan\\alpha=\\dfrac hq$",
      "Finds outward unit normals $\\mathbf n_1=-\\sin\\alpha\\,\\mathbf j+\\cos\\alpha\\,\\mathbf k$ and $\\mathbf n_2=\\sin\\beta\\,\\mathbf i+\\cos\\beta\\,\\mathbf k$",
@@ -10456,7 +10456,7 @@
     ]
    },
    "ii": {
-    "marks": 8,
+    "marks": 15,
     "needs": [
      "Shows $\\cot^2\\phi=\\cot^2\\alpha+\\cot^2\\beta$ from the distance of $B$ from $O$",
      "Shows $\\cos^2\\phi=\\dfrac{\\cos^2\\alpha+\\cos^2\\beta-2\\cos^2\\theta}{1-\\cos^2\\theta}$",
@@ -10467,17 +10467,17 @@
   }
  },
  "2019-S3-Q9": {
-  "source": "estimate",
+  "source": "scheme",
   "parts": {
    "i": {
-    "marks": 5,
+    "marks": 6,
     "needs": [
      "Shows $\\mathbf r=(a\\sin\\theta-s)\\mathbf i+a\\cos\\theta\\,\\mathbf j$ and differentiates",
      "Uses conservation of horizontal momentum to get $\\dot s=(1-k)a\\dot\\theta\\cos\\theta$"
     ]
    },
    "ii": {
-    "marks": 6,
+    "marks": 5,
     "needs": [
      "Uses conservation of energy with $P$ at height $a\\cos\\theta$",
      "Shows $a\\dot\\theta^2(k\\cos^2\\theta+\\sin^2\\theta)=2g(1-\\cos\\theta)$ using $mk^2+M(1-k)^2=mk$"
@@ -15036,5 +15036,5 @@
    }
   }
  },
- "_about": "How each question's 20 marks split between its parts, and what a full answer to each part shows, keyed by the solution's part labels (\"all\" for a question in one part). \"source\": \"scheme\" for 2023-2025, read from OCR's official mark schemes; \"estimate\" otherwise, estimated from the worked solution. Drafted by Claude Haiku and checked by script (totals 20, labels match); scheme splits checked against the schemes' part totals."
+ "_about": "How each question's 20 marks split between its parts, and what a full answer to each part shows, keyed by the solution's part labels (\"all\" for a question in one part). \"source\": \"scheme\" where the split was read from the official mark scheme (2023-2025 from OCR's, 2015-2019 from the schemes linked on Physics & Maths Tutor, where only the split is taken); \"estimate\" otherwise, estimated from the worked solution. Drafted by Claude Haiku and checked by script (totals 20, labels match); scheme splits checked against the schemes' part totals."
 }

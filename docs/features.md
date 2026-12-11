@@ -244,8 +244,11 @@ have tried. The summary is still the page's title in Google and the row in the l
 
 **What it is.** Each part of a solution ends with a quiet line, "About 6 of 20 marks.
 A full answer shows:", and 2–4 short points: the steps and results a marker looks
-for. For 2023–2025 it says "6 of 20 marks in the mark scheme", read from OCR's
-official mark schemes; for earlier years the split is an estimate from the worked
+for. For 197 questions (2015–2019 and 2023–2025) it says "6 of 20 marks in the
+mark scheme": the split is read from the official mark schemes (OCR's for 2023–2025,
+the ones linked from Physics & Maths Tutor for 2015–2019; their points stay the
+worked solution's, as the older schemes' maths did not survive PDF extraction). For
+other years, which have no published scheme, the split is an estimate from the worked
 solution, and the line under the solution says so. A question in one part just
 says "A full answer shows:".
 
