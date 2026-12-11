@@ -69,8 +69,9 @@ function marksFor(marking, label) {
   if (!part) return [];
   const official = marking.source === "scheme";
   const line = el("p", "solution__marks",
-    official ? `${part.marks} of 20 marks in the mark scheme. A full answer shows:`
-             : `About ${part.marks} of 20 marks. A full answer shows:`);
+    label === "all" ? "A full answer shows:"   // one part: all 20 marks, nothing to split
+    : official ? `${part.marks} of 20 marks in the mark scheme. A full answer shows:`
+               : `About ${part.marks} of 20 marks. A full answer shows:`);
   const list = el("ul", "solution__marks-list");
   for (const need of part.needs) {
     const li = el("li");

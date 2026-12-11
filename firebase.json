@@ -15,7 +15,7 @@
       "serviceAccountKey.json",
       "pages/**",
       "data/solutions_generated.json",
-      "data/question_ideas.json"
+      "data/question_ideas.json", "data/marking.json"
     ],
     "redirects": [
       { "source": "/ideas/convexity-jensen", "destination": "/ideas/inequalities", "type": 301 }

@@ -313,6 +313,10 @@ kbd { font: inherit; padding: 0 var(--space-1); border: 1px solid var(--rule); b
 .solution__body p { margin-top: var(--space-3); }
 .solution__body .katex { font-size: 1.05em; }
 .solution__note, .solution__about { font-size: var(--text-sm); color: var(--quiet); }
+/* A long inline formula that cannot break scrolls inside its paragraph on a phone,
+   rather than widening the page. */
+.solution__part > p { overflow-x: auto; overflow-y: hidden; padding-bottom: 2px; position: relative; }
+.solution .katex-display { overflow-x: auto; overflow-y: hidden; padding: var(--space-1) 0; position: relative; }
 .solution__marks { font-size: var(--text-sm); color: var(--quiet); margin-top: var(--space-2); }
 .solution__marks-list { font-size: var(--text-sm); color: var(--quiet); margin: 0 0 var(--space-3); padding-left: var(--space-4); }
 

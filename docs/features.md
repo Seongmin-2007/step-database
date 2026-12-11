@@ -240,6 +240,24 @@ have tried. The summary is still the page's title in Google and the row in the l
   widening the page.
 - **Keyboard:** S shows the next part, and hides everything once all are shown.
 
+### How the marks go
+
+**What it is.** Each part of a solution ends with a quiet line, "About 6 of 20 marks.
+A full answer shows:", and 2–4 short points: the steps and results a marker looks
+for. For 2023–2025 it says "6 of 20 marks in the mark scheme", read from OCR's
+official mark schemes; for earlier years the split is an estimate from the worked
+solution, and the line under the solution says so. A question in one part just
+says "A full answer shows:".
+
+- **Why:** students mark their own attempts ("probably 15/20?"); this turns the
+  solution into something to mark against, part by part.
+- **No clutter, no spoilers:** it sits inside the part, so it only shows once that
+  part is open, and never names a later part's method.
+- **How it was made:** drafted by Claude Haiku (`data/marking.json`, built into the
+  paper files and not served whole); every question's split adds to 20 and uses
+  the solution's own part labels; the official ones were checked against the
+  schemes' part totals, and two miscounts corrected by hand.
+
 ### Reporting a mistake
 
 **What it is.** "Report a mistake" under a solution opens a small box: an optional
