@@ -59,7 +59,9 @@ async function loadData() {
     fetchJson("/data/question_tags.json"),
     fetchJson("/data/topics.json"),
     fetchJson("/data/paper_links.json"),
-    fetchJson("/data/question_text.json"),
+    // Summaries and keywords only (about 23 KB): the full question text (about 180 KB)
+    // is only needed to search the questions' wording, so it loads after the page shows.
+    fetchJson("/data/question_summaries.json").catch(() => fetchJson("/data/question_text.json")),
     fetchJson("/data/related.json"),
     fetchJson("/data/solution_index.json"),
     fetchJson("/data/ideas_index.json"),
@@ -98,7 +100,6 @@ async function loadData() {
     q.ideasUsed = (solutionIndex[questionId(q)]?.uses ?? []).filter(s => ideaName.has(s));
     const found = textById[questionId(q)];
     if (found) {
-      q.text = found.text;
       q.keywords = found.keywords ?? [];
       q.summary = found.summary?.trim().replace(/\.$/, "");  // some end in a full stop, most don't
       // The keywords name the methods, which the summary leaves out so as not to give
@@ -106,11 +107,21 @@ async function loadData() {
       // The ideas' names likewise, so "telescoping" finds every question tagged with it.
       const ideaWords = [...q.ideas, ...q.ideasUsed].map(s => ideaName.get(s));
       q.keywords = [...q.keywords, ...ideaWords.filter(w => !q.keywords.includes(w))];
-      q.searchText = searchableText(`${found.text} ${found.summary} ${q.keywords.join(" ")}`);
+      if (found.text) q.text = found.text;   // when the summaries file was missing
     }
   }
   questions.sort((a, b) => b.year - a.year || a.paper - b.paper || a.question - b.question);
   state.questions = questions;
+  indexText();
+  return true;
+}
+
+/** What search looks through: each question's text (once loaded), summary and keywords. */
+function indexText() {
+  const questions = state.questions;
+  for (const q of questions) {
+    if (q.summary || q.text) q.searchText = searchableText(`${q.text ?? ""} ${q.summary ?? ""} ${(q.keywords ?? []).join(" ")}`);
+  }
   state.hasText = questions.some(q => q.text);
   state.corpus = questions.map(q => q.searchText ?? "").join("\n");
   // Words used in at least two questions, for "did you mean" on a misspelt word.
@@ -121,7 +132,20 @@ async function loadData() {
     }
   }
   state.textWords = [...seen].filter(([, n]) => n >= 2).map(([w]) => w);
-  return true;
+}
+
+/** The questions' full text, for searching their wording and showing snippets. */
+let fullText = null;
+function loadFullText() {
+  fullText ??= fetchJson("/data/question_text.json").then(textById => {
+    for (const q of state.questions) {
+      const found = textById[questionId(q)];
+      if (found?.text) q.text = found.text;
+    }
+    indexText();
+    state.onFullText?.();   // a search on screen redraws with the new matches
+  }).catch(err => console.error(err));
+  return fullText;
 }
 
 async function init() {
@@ -148,7 +172,11 @@ async function init() {
     introEl.append(" New to STEP? ", link("/ideas", "Start with the ideas, in order."));
   }
 
+  // A search in the address (a shared link, or coming back to one) waits for the full
+  // text, so it never says "No question uses ..." for a word only in a question's wording.
+  if (new URLSearchParams(location.search).get("q")) await loadFullText();
   route();
+  loadFullText();
 }
 
 init();

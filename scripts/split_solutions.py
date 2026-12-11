@@ -99,11 +99,18 @@ def main():
             index[qid]["uses"] = tagged["uses"]
     with open(os.path.join(ROOT, "data", "solution_index.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, separators=(",", ":"))
+    # Each question's summary and keywords without its full text: what the list and most
+    # searches need, loaded first; the full text (data/question_text.json) loads after.
+    texts = {k: v for k, v in load("question_text.json").items() if not k.startswith("_")}
+    with open(os.path.join(ROOT, "data", "question_summaries.json"), "w", encoding="utf-8") as f:
+        json.dump({k: {x: v[x] for x in ("summary", "keywords") if x in v} for k, v in texts.items()},
+                  f, ensure_ascii=False, separators=(",", ":"))
     # The ideas without their explanations, which only an idea's own page needs.
     with open(os.path.join(ROOT, "data", "ideas_index.json"), "w", encoding="utf-8") as f:
         json.dump([{k: i[k] for k in ("slug", "name", "stage", "area", "blurb", "before")} for i in ideas],
                   f, ensure_ascii=False, separators=(",", ":"))
-    print(f"wrote {len(entries)} solutions in {len(papers)} paper files, solution_index.json and ideas_index.json")
+    print(f"wrote {len(entries)} solutions in {len(papers)} paper files, solution_index.json, "
+          "ideas_index.json and question_summaries.json")
 
 
 if __name__ == "__main__":

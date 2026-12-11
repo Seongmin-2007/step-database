@@ -62,6 +62,10 @@ export function showArchive({ topic } = {}) {
     setQuery(`${state.query.trim()} ${words}`.trim());
   }
 
+  // When the questions' full text arrives (just after the page shows), redraw a search
+  // already typed, so words found only in a question's wording match too.
+  state.onFullText = () => { if (tableHolder.isConnected && state.query.trim()) refresh(); };
+
   function refresh() {
     const { parsed, list } = results();
     readback.replaceChildren(...describe(parsed, list));
