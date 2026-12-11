@@ -1,0 +1,1389 @@
+{
+ "_about": "For each part of each worked solution (data/solutions_generated.json) with a real result (a value, a condition, a count, a sketch's key features), its final answer, drafted by Claude Haiku and kept only if every piece of its maths appears in that part of the solution, is not already given in the question, and renders in KaTeX (scripts/answers.py). Keyed by the solution's part labels, \"all\" for a solution in one part; parts with no answer (\"show that\" parts and proofs) are left out.",
+ "2008-S1-Q4": {
+  "i": "$0 < x \\leqslant \\tfrac{\\pi}{6}$ and $\\tfrac{5\\pi}{6} \\leqslant x < 2\\pi$"
+ },
+ "2008-S1-Q8": {
+  "i": "$y = mx - m^2$; $4y = x^2$",
+  "ii": "$y = mx \\pm \\sqrt{1 + m^2}$; $x^2 + y^2 = 1$"
+ },
+ "2008-S1-Q12": {
+  "ii": "$\\frac{(N+1)(4N-1)}{6N}$; for $N = 100$, $67.165$",
+  "iii": "$m = \\left\\lfloor \\frac{N}{\\sqrt2} \\right\\rfloor + 1$; for $N = 100$, $m = 71$"
+ },
+ "2008-S1-Q13": {
+  "ii": "$\\frac{1}{5}$",
+  "iii": "$\\frac{4}{15}$"
+ },
+ "2008-S2-Q1": {
+  "i": "$(x_1, y_1) = (0, 1)$ or $(x_1, y_1) = (1, -1)$",
+  "ii": "$a = 0$, $b = -1$"
+ },
+ "2008-S2-Q2": {
+  "all": "$a_n = n + 1$ for $n \\equiv 0 \\text{ or } 3 \\pmod 4$; $a_n = n + 2$ for $n \\equiv 1 \\text{ or } 2 \\pmod 4$"
+ },
+ "2008-S2-Q3": {
+  "i": "turning points $(0, 4)$ (maximum) and $(\\tfrac23, 0)$ (minimum)"
+ },
+ "2008-S2-Q6": {
+  "i": "period $4\\pi$",
+  "ii": "$x = -\\frac{31\\pi}{42},\\quad -\\frac{\\pi}{6},\\quad \\frac{17\\pi}{42},\\quad \\frac{41\\pi}{42}$",
+  "iii": "$x = \\frac{11\\pi}{6}$"
+ },
+ "2008-S2-Q7": {
+  "i": "$y = \\frac{3(1 + x^2)^{\\frac12}}{4 - (1 + x^2)^{\\frac32}}$",
+  "ii": "$y = \\frac{4(1 + x^3)^{\\frac13}}{5 - (1 + x^3)^{\\frac43}}$",
+  "iii": "$y = \\frac{(n + 1)(1 + x^n)^{\\frac1n}}{n + 2 - (1 + x^n)^{\\frac{n+1}{n}}}$"
+ },
+ "2008-S2-Q8": {
+  "all": "$\\lambda = \\frac{b}{a + b}$; $OQ^2 - OP^2 = (a - b)^2 = (b - a)^2$"
+ },
+ "2008-S2-Q9": {
+  "i": "$\\tan\\alpha = 8 - \\sqrt{63 + \\tfrac45 h}$",
+  "ii": "$h > \\tfrac54$",
+  "iii": "$\\tan\\alpha \\approx -\\tfrac{1}{16}$; $\\alpha \\approx -3.6^\\circ$"
+ },
+ "2008-S2-Q10": {
+  "iii": "$1 - e^2$"
+ },
+ "2008-S2-Q11": {
+  "i": "$\\tan\\theta = \\frac{k}{k + 1}$; $a = \\frac{5(3 - 4\\mu)g}{21 - 3\\mu}$"
+ },
+ "2008-S2-Q12": {
+  "all": "$\\frac{100}{243}$; $t = \\frac12$"
+ },
+ "2008-S2-Q13": {
+  "i": "$\\frac{n}{n + k}$; maximised at $k = 0$",
+  "ii": "$k = n - 1$ or $k = n$; maximum $\\frac{n - 1}{2n - 1}$"
+ },
+ "2008-S3-Q2": {
+  "i": "$S_3(n) = \\tfrac{1}{4}n^2(n+1)^2$; $S_4(n) = \\tfrac{1}{30}n(n+1)(2n+1)(3n^2 + 3n - 1)$"
+ },
+ "2008-S3-Q6": {
+  "i": "$y = -\\tfrac{3}{4}x^2$",
+  "ii": "$y = -\\tfrac{1}{2}\\mathrm{e}^{-2x - \\frac{1}{2}}$"
+ },
+ "2008-S3-Q8": {
+  "i": "$p = -\\tfrac{1}{2}$; $S = \\frac{2x}{3(2 - x)}$",
+  "ii": "$p = -\\tfrac{5}{2}$ and $q = 1$; $a_r = \\tfrac{14}{3}\\cdot 2^r - \\tfrac{8}{3}\\cdot 2^{-r}$"
+ },
+ "2008-S3-Q10": {
+  "all": "$L = L_0\\left(1 + \\frac{Mg}{2\\lambda}\\right)$; $E = \\frac{M^2g^2L_0}{6\\lambda}$; $E = \\frac{2\\lambda(L - L_0)^2}{3L_0}$"
+ },
+ "2008-S3-Q12": {
+  "all": "$\\operatorname{Var}(X) = 2$; least $n = 82$"
+ },
+ "2008-S3-Q13": {
+  "all": "$\\mathrm{E}(R) = \\sum_{k=1}^{n}\\frac{1}{2k - 1}$"
+ },
+ "2009-S1-Q1": {
+  "i": "$5$ such: $5^{11}$, $3\\times 5^5$, $3^3\\times 5^2$, $3^5 \\times 5$ and $3^{11}$",
+  "ii": "$N = 2^{106} \\times 3 \\times 5$"
+ },
+ "2009-S1-Q2": {
+  "all": "$p = 20$, $q = 17$, $r = 14$, $s = 7$"
+ },
+ "2009-S1-Q3": {
+  "i": "$a < -\\tfrac14$: 1; $a = -\\tfrac14$: 2; $-\\tfrac14 < a < 2$ or $a > 2$: 3; $a = 2$: 2",
+  "ii": "none for $b < -\\tfrac14$, one for $b = -\\tfrac14$, two for $-\\tfrac14 < b \\leqslant 0$, one for $b > 0$"
+ },
+ "2009-S1-Q4": {
+  "all": "$4 : 5 : 6$"
+ },
+ "2009-S1-Q5": {
+  "ii": "$h = \\sqrt{2}\\,r$"
+ },
+ "2009-S1-Q6": {
+  "iii": "(a) $\\frac32 + 4\\ln 2$; (b) $\\frac38 + \\ln 3$"
+ },
+ "2009-S1-Q7": {
+  "ii": "$\\frac{44}{325}\\left(\\mathrm{e}^{2\\pi} - 1\\right)$"
+ },
+ "2009-S1-Q8": {
+  "ii": "$(x - 2)^2 + (y - 1)^2 = 1$"
+ },
+ "2009-S1-Q13": {
+  "i": "$\\frac{6}{(n+2)(n+3)}$",
+  "iii": "$\\frac{n+9}{n+3}$"
+ },
+ "2009-S2-Q1": {
+  "all": "area $= 2\\sqrt{u - 2v^2}$; $14$"
+ },
+ "2009-S2-Q2": {
+  "i": "$\\left(\\ln\\left(n + \\tfrac12\\right),\\; a^{(-1)^n}\\right)$, $n = 0, 1, 2, \\ldots$",
+  "iii": "$y = 1$ is an asymptote as $x \\to -\\infty$; crosses $y = 1$ at $x = \\ln m$"
+ },
+ "2009-S2-Q3": {
+  "i": "$\\tan\\tfrac18\\pi = \\sqrt2 - 1$",
+  "iii": "$\\tan\\tfrac1{48}\\pi = \\sqrt{16 + 10\\sqrt2 + 8\\sqrt3 + 6\\sqrt6} - 2 - \\sqrt2 - \\sqrt3 - \\sqrt6$"
+ },
+ "2009-S2-Q4": {
+  "iii": "$\\mathrm{p}(x) = \\frac{1}{128}\\left(35x^9 - 180x^7 + 378x^5 - 420x^3 + 315x\\right)$"
+ },
+ "2009-S2-Q5": {
+  "ii": "$\\frac{17}{4}$",
+  "iii": "$2\\sqrt{11} + 2$"
+ },
+ "2009-S2-Q9": {
+  "i": "$\\frac{3780}{540} = 7\\ \\text{cm}$",
+  "ii": "$\\bar x = \\dfrac{3(140 + 11d)}{5(12 + d)}$ cm; filled tank: $\\frac{27 + 105k}{4 + 15k}\\ \\text{cm}$"
+ },
+ "2009-S2-Q12": {
+  "i": "maximum $k$ at $x = 0$; point of inflection at $x = \\frac12$; $x$-axis asymptote",
+  "ii": "$k = \\dfrac{4}{\\sqrt{2\\pi}} = 2\\sqrt{\\dfrac{2}{\\pi}}$",
+  "iii": "$\\mathrm{E}(X) = \\frac{1}{\\sqrt{2\\pi}}$; $\\mathrm{Var}(X) = \\frac{\\pi - 2}{4\\pi}$",
+  "iv": "$m \\approx 0.337$"
+ },
+ "2009-S2-Q13": {
+  "all": "$p = \\frac12$; also $p = 0$ and $p = 1$"
+ },
+ "2009-S3-Q2": {
+  "ii": "solutions $\\cos(x^2)$ and $\\sin(x^2)$"
+ },
+ "2009-S3-Q3": {
+  "iii": "no intercepts with the $t$-axis; $t$-axis asymptote as $t \\to \\infty$; $y = -t$ asymptote as $t \\to -\\infty$; no turning points; open circle at $(0, 1)$"
+ },
+ "2009-S3-Q4": {
+  "iv": "$\\mathrm{F}(s) = \\dfrac{1}{s^2 + 1}$; $\\mathcal{L}\\left[\\mathrm{e}^{-pt}\\cos qt\\right] = \\frac{s + p}{(s + p)^2 + q^2}$"
+ },
+ "2009-S3-Q5": {
+  "all": "$a = 1$; $b = \\tfrac{1}{2}$; $c = \\tfrac{1}{6}$"
+ },
+ "2009-S3-Q7": {
+  "ii": "$\\mathrm{P}_0(x) = 1$; $\\mathrm{P}_1(x) = -2x$; $\\mathrm{P}_2(x) = 6x^2 - 2$"
+ },
+ "2009-S3-Q10": {
+  "all": "$T = \\sqrt{\\frac{d}{g}}\\left(2\\pi - 2\\arctan\\sqrt{\\frac{2h}{d}}\\right)$"
+ },
+ "2009-S3-Q11": {
+  "i": "$x = \\frac{\\sqrt{1 + 2bVt} - 1}{b}$",
+  "ii": "$x = \\frac{\\sqrt{1 + 2bVt + bft^2} - 1}{b}$; $f = bV^2$ for constant speed; speed tends to $\\sqrt{f/b}$"
+ },
+ "2009-S3-Q12": {
+  "ii": "$\\mathrm{E}(Y) = \\mathrm{G}'(1) = k$; variance $2k$; $\\mathrm{P}(Y = r) = \\binom{k + r - 1}{r}\\frac{1}{2^{k+r}}$"
+ },
+ "2009-S3-Q13": {
+  "i": "$\\mathrm{f}_X(x) = \\frac{1}{\\pi\\sqrt{1 - x^2}}$ for $-1 < x < 1$",
+  "ii": "$0.9545 \\approx 0.95$"
+ },
+ "2010-S1-Q1": {
+  "all": "$a=1,\\quad b=1,\\quad c=-2,\\quad d=-4$; $(x,y)=(-3,-4),\\ (1,0),\\ (3,8),\\ (7,12)$"
+ },
+ "2010-S1-Q2": {
+  "i": "Asymptote $x=\\tfrac12$; maximum at $(-\\tfrac12,\\tfrac12\\mathrm{e}^{-1/2})$; minimum at $(1,2\\mathrm{e})$",
+  "ii": "Asymptote $x=0$; maximum at $(\\tfrac32,-2\\mathrm{e}^{3/2})$; minimum at $(3,-\\tfrac12\\mathrm{e}^3)$"
+ },
+ "2010-S1-Q4": {
+  "all": "Volume $\\pi\\ln\\frac{25}{16}=2\\pi\\ln\\frac54$"
+ },
+ "2010-S1-Q10": {
+  "all": "equiangular spiral $r=\\mathrm{e}^\\theta$; ends at $(-\\mathrm{e}^\\pi,0)\\approx(-23.1,0)$"
+ },
+ "2010-S1-Q11": {
+  "all": "$v=\\frac{\\big(M-m+2Me^{2n+1}\\big)u}{M+m}$; $V=\\frac{\\big(2me^{2n+1}-(M-m)\\big)u}{M+m}$"
+ },
+ "2010-S2-Q1": {
+  "all": "centre $\\left(\\tfrac14\\pi - \\tfrac12,\\ \\tfrac52 - \\tfrac14\\pi\\right)$; radius $\\dfrac{1}{\\sqrt2} = \\dfrac{\\sqrt2}{2}$"
+ },
+ "2010-S2-Q2": {
+  "ii": "$\\alpha = 2k\\pi$; $\\alpha = 2k\\pi \\pm \\tfrac{2\\pi}{3}$; $\\alpha = 2k\\pi \\pm \\arccos\\left(-\\tfrac16\\right)$"
+ },
+ "2010-S2-Q3": {
+  "i": "$\\lambda = \\frac{1+\\sqrt5}{2}$; $\\mu = \\frac{1-\\sqrt5}{2}$; $a = \\frac{1}{\\lambda - \\mu} = \\frac{1}{\\sqrt5}$; $b = -\\frac{1}{\\sqrt5}$"
+ },
+ "2010-S2-Q4": {
+  "i": "$\\frac12$; $\\frac{\\pi\\sqrt2}{4}$"
+ },
+ "2010-S2-Q5": {
+  "i": "$m = 4, \\quad n = 1, \\quad p = 1$"
+ },
+ "2010-S2-Q6": {
+  "ii": "$\\cos\\theta = PM/DM = \\tfrac13$",
+  "iii": "$r = \\tfrac14 PD = \\frac{\\sqrt6}{12}$"
+ },
+ "2010-S2-Q7": {
+  "ii": "$x = q^{1/3} + q^{2/3}$",
+  "iii": "$p = q^{1/3} + q^{2/3}$"
+ },
+ "2010-S2-Q8": {
+  "all": "$\\frac12\\mathrm{e}^{-\\pi/2}$"
+ },
+ "2010-S2-Q10": {
+  "i": "$v_A = \\frac{2b}{b+1}\\,u, \\qquad v_B = \\frac{b-1}{b+1}\\,u$",
+  "ii": "$n = 7$"
+ },
+ "2010-S2-Q12": {
+  "ii": "$M = \\dfrac{1}{2a}$ when $a + b \\geqslant 2ab$; $M = 1 - \\frac{1}{2b} = \\frac{2b-1}{2b}$ when $a + b \\leqslant 2ab$"
+ },
+ "2010-S2-Q13": {
+  "i": "Play Pardeep twice, since $pq(2-p) - pq(2-q) = pq(q - p) > 0$",
+  "ii": "Strategy 1 when $q - p > \\tfrac12$"
+ },
+ "2010-S3-Q2": {
+  "ii": "$\\frac{a + \\ln\\left(\\coth\\frac{1}{2}a\\right)}{2\\cosh a}$; $\\frac{\\pi}{4\\cosh\\frac{1}{2}a}$"
+ },
+ "2010-S3-Q3": {
+  "i": "$C_1(x) = x - 1$; $C_2(x) = x + 1$; $C_3(x) = x^2 + x + 1$; $C_5(x) = x^4 + x^3 + x^2 + x + 1$; $C_6(x) = x^2 - x + 1$",
+  "ii": "$n = 8$",
+  "iii": "$C_p(x) = \\frac{x^p - 1}{x - 1} = x^{p-1} + x^{p-2} + \\cdots + x + 1$"
+ },
+ "2010-S3-Q4": {
+  "ii": "$b = 1$; $b = \\frac{1 \\pm \\sqrt{5}}{4}$"
+ },
+ "2010-S3-Q6": {
+  "i": "$P_1 = (\\cos\\phi, \\sin\\phi, 0)$; $Q_1 = (-\\sin\\phi, \\cos\\phi, 0)$; $R_1 = (0, 0, 1)$",
+  "iii": "$\\cos\\theta$ equals $\\cos\\phi\\cos\\lambda$; axis along $(0, \\sin\\lambda, -\\cos\\lambda\\sin\\phi)$"
+ },
+ "2010-S3-Q8": {
+  "i": "$\\mathrm{R}(x) = -3x - 2x^2$; integral equals $-\\frac{3x + 2x^2}{1 + 2x + 3x^2} + K$",
+  "ii": "$y = 4 + 5\\sin x + C(1 + \\cos x + 2\\sin x)$"
+ },
+ "2010-S3-Q10": {
+  "all": "period $2\\pi\\sqrt{\\frac{mac(b - a)}{\\lambda b(b - a - c)}}$"
+ },
+ "2010-S3-Q11": {
+  "ii": "$v = \\frac{R - (M + m)\\mu g}{M}\\cdot\\frac{u}{a}$",
+  "iii": "$s_1 = \\frac{uv}{2a}$"
+ },
+ "2010-S3-Q12": {
+  "all": "$\\alpha = \\sum_{k=0}^{\\infty} s^k a = \\frac{a}{1 - a'b'}$; $\\beta = \\frac{a'b}{1 - a'b'}$"
+ },
+ "2011-S1-Q1": {
+  "ii": "$a^2-b^2=\\tfrac12$"
+ },
+ "2011-S1-Q5": {
+  "all": "$I_{\\min}=-2\\cos\\frac{\\pi}{\\sqrt2}$"
+ },
+ "2011-S1-Q7": {
+  "i": "$kT=\\ln\\left(1+\\frac1\\alpha\\right)$; for large $\\alpha$, $kT\\approx\\alpha^{-1}$",
+  "ii": "for large $\\alpha$, $cT'\\approx\\sqrt H$"
+ },
+ "2011-S1-Q8": {
+  "ii": "$(p,q)=(-1,0),\\quad(0,-1),\\quad(-1,-2)$"
+ },
+ "2011-S1-Q9": {
+  "all": "$\\tan\\theta=\\frac{d_1^2+d_1d_2+d_2^2}{d_1d_2}$; $R=\\frac{d_1^2+d_1d_2+d_2^2}{d_1+d_2}$"
+ },
+ "2011-S1-Q11": {
+  "all": "$PA+PB=\\tfrac{49}{5}d$; inclination $\\arctan\\tfrac17$ to the horizontal"
+ },
+ "2011-S1-Q12": {
+  "i": "Probability $\\frac{m}{m+1}$"
+ },
+ "2011-S1-Q13": {
+  "i": "$\\mathrm{E}(X)=\\frac{8-3a^2}{3(2a+\\pi)}$",
+  "ii": "$d=\\frac{9\\pi-2a}{20}$ for $2a>9\\pi$",
+  "iii": "$a=2\\pi-5$"
+ },
+ "2011-S2-Q1": {
+  "ii": "$x=-\\frac{2+2\\sqrt{11}}{5}$"
+ },
+ "2011-S2-Q2": {
+  "i": "$x=1,\\quad y=19,\\quad z=7$",
+  "ii": "$(x,y,z)=(1,8,3)\\quad\\text{and}\\quad(x,y,z)=(6,10,4)$"
+ },
+ "2011-S2-Q4": {
+  "i": "$\\theta\\in\\{18^\\circ,30^\\circ,90^\\circ,150^\\circ,162^\\circ\\}$",
+  "ii": "$\\sin x=\\tfrac14+\\tfrac14\\sqrt5,\\quad -\\tfrac14-\\tfrac14\\sqrt5,\\quad -\\tfrac14+\\tfrac14\\sqrt5,\\quad \\tfrac14-\\tfrac14\\sqrt5$",
+  "iii": "$\\alpha=6^\\circ\\quad\\text{and}\\quad\\alpha=42^\\circ$"
+ },
+ "2011-S2-Q5": {
+  "all": "$\\cos\\angle AOB=-\\sqrt{\\tfrac38}=-\\frac{\\sqrt6}{4}$; $OA=\\sqrt6\\,OB$"
+ },
+ "2011-S2-Q6": {
+  "i": "$\\int\\frac{\\sin^4x}{\\cos^8x}\\,\\mathrm{d}x=\\frac{\\tan^5x}{5}+\\frac{\\tan^7x}{7}+C$",
+  "ii": "$\\frac{(\\sec x+\\tan x)^6(6\\sec x-\\tan x)}{35}+C$"
+ },
+ "2011-S2-Q8": {
+  "all": "$(x,y)=(\\tfrac12\\pi,1)$; area $\\frac{\\pi^3}{6}$"
+ },
+ "2011-S2-Q10": {
+  "all": "$\\tan\\theta=2$"
+ },
+ "2011-S2-Q11": {
+  "i": "$-\\tfrac13\\mathbf{i}-\\tfrac{\\sqrt2}{3}\\mathbf{j}+\\tfrac{\\sqrt2}{\\sqrt3}\\mathbf{k}$",
+  "ii": "AP: $\\tfrac12\\mathbf{j}+\\tfrac{\\sqrt3}{2}\\mathbf{k}$; CP: $\\tfrac{\\sqrt6}{3}\\mathbf{i}-\\tfrac{\\sqrt3}{6}\\mathbf{j}+\\tfrac12\\mathbf{k}$",
+  "iii": "$V=\\tfrac15W,\\qquad U=\\tfrac{\\sqrt6}{5}W,\\qquad T=\\tfrac{\\sqrt3}{3}W=\\tfrac{1}{\\sqrt3}W$"
+ },
+ "2011-S2-Q13": {
+  "i": "$\\gamma=-\\frac{54\\sqrt2}{135}=-\\frac{2\\sqrt2}{5}$",
+  "ii": "$2-\\sqrt5$; $6\\sqrt2-9$"
+ },
+ "2011-S3-Q1": {
+  "i": "$u=C(x+1)\\mathrm{e}^{x}$",
+  "iii": "$y=x^2+1+Ax+B\\mathrm{e}^{-x}$"
+ },
+ "2011-S3-Q3": {
+  "all": "$x=\\dfrac{2\\left(2-2^{1/3}\\omega^{k}\\right)}{1-2^{1/3}\\omega^{k}}$ for $k=0,1,2$; $x=-2r$"
+ },
+ "2011-S3-Q4": {
+  "i": "$b=\\mathrm{f}(a)$"
+ },
+ "2011-S3-Q8": {
+  "ii": "lower half of circle $u^2+v^2=1$ with $v<0$",
+  "iii": "$u=0$, $v<0$",
+  "iv": "circle $u^2+v^2=v$ with $w=\\mathrm{i}$ omitted"
+ },
+ "2011-S3-Q10": {
+  "all": "$\\frac{\\pi}{\\omega}+\\frac{a}{u}$"
+ },
+ "2011-S3-Q11": {
+  "all": "$G=\\frac{mga^2\\sin\\theta}{\\sqrt{b^2-4a^2\\sin^2\\frac12\\theta}}$"
+ },
+ "2011-S3-Q12": {
+  "all": "$\\mathrm{E}(Y)=2\\cdot\\tfrac12=1$; $\\mathrm{P}(Y=0)=\\frac13$, $\\mathrm{P}(Y=r)=\\frac{4}{3^{r+1}}$ ($r\\geqslant1$)"
+ },
+ "2011-S3-Q13": {
+  "ii": "$\\left\\lfloor\\frac{(b+1)(k+1)}{n+2}\\right\\rfloor$"
+ },
+ "2012-S1-Q1": {
+  "all": "$\\left(a^{\\frac12} + b^{\\frac12}\\right)^2$; $\\left(a^{\\frac23} + b^{\\frac23}\\right)^{\\frac32}$"
+ },
+ "2012-S1-Q2": {
+  "i": "$n = 0$ when $b > 9$; $n = 2$ when $b = 9$ or $b < 0$; $n = 3$ when $b = 0$; $n = 4$ when $0 < b < 9$",
+  "ii": "$a = 8$ or $a = -8$; $b > 24$ gives 0 roots, $b = 24$ gives 1, $b < 24$ gives 2"
+ },
+ "2012-S1-Q4": {
+  "all": "$\\left(\\dfrac{2pq}{p+q}, \\dfrac{1}{p+q}\\right)$; $(p + q,\\ p + q)$ with $pq = \\tfrac12$"
+ },
+ "2012-S1-Q5": {
+  "all": "$\\tfrac18\\pi - \\tfrac12\\ln 2$"
+ },
+ "2012-S1-Q7": {
+  "ii": "$x = \\pm y$ unless $p = 0$ and $q = 1$"
+ },
+ "2012-S1-Q8": {
+  "ii": "$(y + 3x)^3 = A(y + 2x)^2$"
+ },
+ "2012-S1-Q9": {
+  "all": "$5\\sqrt6$ when $c = \\tfrac15$; extra distance $5\\left(\\sqrt6 - \\sqrt2 - 1\\right)$"
+ },
+ "2012-S1-Q10": {
+  "all": "$\\frac{26645}{144} \\approx 185.0$"
+ },
+ "2012-S1-Q11": {
+  "i": "$\\mu = \\tfrac13$; $M = 6m$",
+  "ii": "$T = \\tfrac{81}{22}mg$; $a_A = \\tfrac{3}{22}g$; $a_B = \\tfrac{5}{22}g$; $\\tfrac{2}{11}g$ downwards"
+ },
+ "2012-S1-Q12": {
+  "all": "$\\frac{p(5p^2 - 13p + 9)}{10}$; $\\frac{5(1 - p)(18 - 13p)}{13(5p^2 - 13p + 9)}$"
+ },
+ "2012-S1-Q13": {
+  "all": "$\\frac{2101}{625} = 3.3616$"
+ },
+ "2012-S2-Q1": {
+  "i": "$\\dfrac{(n+6)(n+12)}{72}$ ($n = 6k$); $\\dfrac{(n+3)(n+9)}{72}$ ($n = 6k+3$); $0$ otherwise",
+  "ii": "$55$, $55$ and $650$"
+ },
+ "2012-S2-Q2": {
+  "i": "$\\mathrm{p}(x) = x + b$ and $\\mathrm{p}(x) = -2x + b$",
+  "ii": "$\\mathrm{p}(x) = 2 - x^2$ and $\\mathrm{p}(x) = \\tfrac12(x^2 + 1)$"
+ },
+ "2012-S2-Q3": {
+  "all": "$\\frac23$; $\\frac{7}{15}$"
+ },
+ "2012-S2-Q5": {
+  "i": "asymptotes $x = a - 1$, $x = a + 1$, $y = 0$; $y$-intercept $\\dfrac{1}{a^2 - 1}$",
+  "ii": "$x = \\tfrac12(a+b)$ (local minimum $\\dfrac{16}{\\left((b-a)^2 - 4\\right)^2}$); local maxima $-\\dfrac{1}{(b-a)^2}$"
+ },
+ "2012-S2-Q11": {
+  "all": "$N$ collisions; $\\tfrac12mu^2\\left(\\sum_{n=2}^{N+1}\\frac1n\\right)$"
+ },
+ "2012-S2-Q12": {
+  "i": "$\\mathrm{P}(\\text{light on}) = \\frac{1 + 2p}{8}$; $\\frac{1-p}{1+2p}$",
+  "ii": "$\\frac14 < p < \\frac{5}{14}$"
+ },
+ "2012-S2-Q13": {
+  "all": "$\\frac{1}{2\\sqrt k}$; $\\frac{4 - \\pi}{4\\pi k}$"
+ },
+ "2012-S3-Q1": {
+  "i": "$y=\\left(\\tfrac38x^2+1\\right)^{\\frac23}$",
+  "ii": "$y=\\mathrm{e}^{\\frac12x^2}$"
+ },
+ "2012-S3-Q3": {
+  "ii": "$k=21$; $k=\\frac{13\\sqrt{13}-5}{2}$; $k=-\\frac{13\\sqrt{13}+5}{2}$"
+ },
+ "2012-S3-Q4": {
+  "i": "$21\\mathrm{e}+1$",
+  "ii": "$12-16\\ln2$"
+ },
+ "2012-S3-Q5": {
+  "i": "$\\left(\\tfrac35,\\tfrac45\\right)$; $\\left(\\tfrac75,\\ \\tfrac15\\right)$",
+  "ii": "$\\left(\\tfrac35+\\tfrac45\\sqrt2,\\ \\tfrac45-\\tfrac35\\sqrt2\\right)$"
+ },
+ "2012-S3-Q6": {
+  "all": "$|z|=1$; $(x+1)^2+y^2=1$; $x(x^2+y^2)=-1$"
+ },
+ "2012-S3-Q7": {
+  "i": "$y=4\\mathrm{e}^{-t}+\\mathrm{e}^{-6t}$",
+  "ii": "$z_2(t)=\\frac{c\\left((\\mathrm{e}^6-1)\\mathrm{e}^{-t}-\\mathrm{e}^5(\\mathrm{e}-1)\\mathrm{e}^{-6t}\\right)}{\\mathrm{e}^5-1}$",
+  "iii": "$c=\\frac{2\\mathrm{e}(\\mathrm{e}^5-1)}{(\\mathrm{e}-1)(\\mathrm{e}^6-1)}$"
+ },
+ "2012-S3-Q9": {
+  "i": "$I=\\frac{\\left((m_1+m_2)P-4m_1m_2g\\right)r^2}{(m_1+m_2)g-P}$"
+ },
+ "2012-S3-Q10": {
+  "all": "$\\lambda=3mg$; $R=(12\\cos^2\\phi-15\\cos\\phi+5)mg$"
+ },
+ "2012-S3-Q12": {
+  "i": "$F(x)=1-(1-3x)^2$; $f(x)=6(1-3x)$; $\\tfrac19$",
+  "ii": "$\\tfrac1{16}$; density $12(1-4y)^2$"
+ },
+ "2012-S3-Q13": {
+  "i": "$\\frac{\\exp\\left(-\\frac12a^2\\right)-\\exp\\left(-\\frac12b^2\\right)}{\\sqrt{2\\pi}\\left(\\Phi(b)-\\Phi(a)\\right)}$",
+  "ii": "$\\mu\\left(1-2\\Phi(-\\mu/\\sigma)\\right)+\\sigma\\sqrt{2/\\pi}\\,\\exp\\left(-\\tfrac12\\mu^2/\\sigma^2\\right)$"
+ },
+ "2013-S1-Q1": {
+  "i": "x is $\\frac{10-3\\sqrt{11}}{2}$",
+  "ii": "(a) $x=2$; (b) $x=2\\pm\\sqrt{10}$"
+ },
+ "2013-S1-Q2": {
+  "i": "$\\mathrm{f}(x)=0$ only on $0<x<1$; $\\mathrm{f}(x)\\geqslant 0$",
+  "ii": "$x=\\dfrac{12}{7}$; $x=\\tfrac{24}{17}$ and $x=\\tfrac{48}{17}$; $x=-\\tfrac34$, $x=-\\tfrac32$, $x=-\\tfrac94$",
+  "iii": "$x=\\dfrac{80}{9}$; $n$ roots iff $\\frac{n}{n+1}<c\\leqslant\\frac{n+1}{n+2}$ (for $0<c<1$)"
+ },
+ "2013-S1-Q3": {
+  "ii": "$\\lambda(\\lambda-1)(\\mathbf{x}-\\mathbf{z})$; distinct iff $\\lambda\\neq 0$, $\\lambda\\neq 1$ and $X\\neq Z$",
+  "iv": "$XP_n:P_nY=(1-\\lambda^n):\\lambda^n$"
+ },
+ "2013-S1-Q4": {
+  "i": "$\\frac{1}{n+1}$; $\\frac{(\\sqrt2)^n-1}{n}$",
+  "ii": "$\\frac{\\pi}{4}-\\frac13$; $\\frac{\\pi^2}{16}-\\frac{\\pi}{4}+\\frac12\\ln 2$"
+ },
+ "2013-S1-Q5": {
+  "i": "centre $\\left(-\\tfrac32,-\\tfrac12\\right)$; radius $\\sqrt{5/2}=\\tfrac12\\sqrt{10}$",
+  "ii": "$y=-3x$ and $x+3y+3=0$; meeting at $\\left(\\tfrac38,-\\tfrac98\\right)$",
+  "iii": "parabola with vertex $(0,-1)$ and axis $x+y=-1$"
+ },
+ "2013-S1-Q7": {
+  "ii": "$y=x\\sqrt{5x^2-1}$",
+  "iii": "$y=\\sqrt{6x^4-2x^3}$"
+ },
+ "2013-S1-Q8": {
+  "ii": "fg: range $y\\geqslant 0$; gf: domain $|x|\\geqslant 1$, range $y\\geqslant 1$",
+  "iii": "asymptotes $y=2x$ and $y=0$; range of kh $0<y\\leqslant 1$"
+ },
+ "2013-S1-Q9": {
+  "all": "$b=\\frac{Md}{m+M}$; $\\tfrac12 b\\tan\\alpha$"
+ },
+ "2013-S1-Q10": {
+  "all": "$n=\\frac{\\ln\\left(1+k\\left(r^{-2}-1\\right)\\right)}{-2\\ln r}$; for $r=1$, $n=k=\\frac{v^2}{2\\mu gd}$"
+ },
+ "2013-S1-Q11": {
+  "ii": "$\\theta=\\phi$, up and towards $B$"
+ },
+ "2013-S1-Q12": {
+  "ii": "$\\frac{2n^2}{(3n-1)(3n-2)}$",
+  "iii": "$p_n=\\frac{2^n(n!)^2}{(2n)!}$; approximately $2^{-n}\\sqrt{n\\pi}$"
+ },
+ "2013-S1-Q13": {
+  "all": "$\\mathrm{P}(X=1)=\\frac{1848}{5593}$; E(X) = $\\frac{7}{17}$"
+ },
+ "2013-S2-Q1": {
+  "i": "$m = \\frac{1}{\\mathrm{e}}$"
+ },
+ "2013-S2-Q2": {
+  "iii": "$\\frac{3\\pi}{128}$"
+ },
+ "2013-S2-Q3": {
+  "iv": "$\\mathrm{f}(x) = x^3 - 6x^2 + 3x - 1$"
+ },
+ "2013-S2-Q4": {
+  "i": "$\\frac{2b}{(1+b^2)^{\\frac12}}$",
+  "ii": "(a) $\\left(x - \\tfrac{a}{2}\\right)^2 + y^2 = \\tfrac{a^2}{4}$; (b) $x^2 + \\left(y + \\tfrac12\\right)^2 = \\tfrac14$"
+ },
+ "2013-S2-Q5": {
+  "iii": "$\\mathrm{f}(x) = \\frac{27}{4}$ at $x = -1, \\frac12, 2$; $\\frac{343}{36}$ at $3,\\ \\tfrac13,\\ -2,\\ \\tfrac23,\\ -\\tfrac12,\\ \\tfrac32$"
+ },
+ "2013-S2-Q6": {
+  "iii": "$\\frac{1 + \\sqrt5}{2}$"
+ },
+ "2013-S2-Q7": {
+  "i": "$x = 1$, $y = 0$; $(17, 12)$"
+ },
+ "2013-S2-Q9": {
+  "i": "$\\frac32 W$",
+  "ii": "$N = \\tfrac12W$; $\\frac{W\\sin\\theta}{2(1 + \\cos\\theta)}$"
+ },
+ "2013-S2-Q11": {
+  "ii": "$e < 3 - 2\\sqrt2$"
+ },
+ "2013-S2-Q12": {
+  "i": "$\\frac{\\lambda\\alpha}{\\alpha + \\beta}$; $\\frac{\\lambda\\beta}{\\alpha + \\beta}$"
+ },
+ "2013-S3-Q1": {
+  "all": "$\\frac{9\\pi}{4}-2-\\frac{8\\sqrt3\\,\\pi}{9}$"
+ },
+ "2013-S3-Q2": {
+  "all": "$\\frac{2\\sqrt3\\,\\pi}{9}$"
+ },
+ "2013-S3-Q3": {
+  "ii": "$P_3=\\left(-\\tfrac{\\sqrt2}{3},\\ \\tfrac{\\sqrt6}{3},\\ -\\tfrac13\\right)$; $P_4=\\left(-\\tfrac{\\sqrt2}{3},\\ -\\tfrac{\\sqrt6}{3},\\ -\\tfrac13\\right)$",
+  "iii": "$\\frac{64}{3}$"
+ },
+ "2013-S3-Q9": {
+  "all": "$\\rho_{\\mathrm s}=\\frac{5}{32}\\rho$; $\\frac{\\pi}{3}\\sqrt{\\frac{10R}{g}}$"
+ },
+ "2013-S3-Q10": {
+  "all": "$x=-\\tfrac13a$; greatest $\\omega$ is $\\frac{u(1+e)}{a}$"
+ },
+ "2013-S3-Q11": {
+  "all": "$4\\sqrt3+6$; $V^2=\\frac{4ag}{3}\\left(6+\\sqrt3\\right)$"
+ },
+ "2014-S1-Q1": {
+  "i": "$3=2^2-1^2$; $5=3^2-2^2$; $8=3^2-1^2$; $12=4^2-2^2$; $16=5^2-3^2$"
+ },
+ "2014-S1-Q2": {
+  "ii": "asymptotes $x=\\pm2$; maximum at $(0,\\ln 4)$; crosses axis at $x=\\pm\\sqrt3$",
+  "iii": "$4\\ln(2+\\sqrt3)-2\\sqrt3$",
+  "iv": "$16\\ln\\!\\left(\\frac{2+\\sqrt3}{2}\\right)+8-8\\sqrt3$"
+ },
+ "2014-S1-Q3": {
+  "i": "$b=\\dfrac43$"
+ },
+ "2014-S1-Q4": {
+  "all": "$\\cos\\theta=\\dfrac ab$; $x=(b^2-a^2)^{1/2}$; $\\frac{120}{11}$ minutes after noon"
+ },
+ "2014-S1-Q5": {
+  "ii": "greatest value $1$, at $x=y=1$"
+ },
+ "2014-S1-Q6": {
+  "ii": "$v_n=4\\sin^2\\!\\left(2^{n-2}\\pi\\right)-1$; $1,\\ 3,\\ -1,\\ -1,\\ -1,\\ \\ldots$"
+ },
+ "2014-S1-Q7": {
+  "ii": "$t=\\dfrac{1}{rs}$"
+ },
+ "2014-S1-Q8": {
+  "i": "$\\big(ab,\\ (1-a)(1-b)\\big)$"
+ },
+ "2014-S1-Q9": {
+  "all": "$T_H=\\frac{U\\sin\\theta}{g}$; $T_L=\\frac{2U\\sin\\theta}{g}$"
+ },
+ "2014-S1-Q10": {
+  "ii": "$\\frac Mm=9$"
+ },
+ "2014-S1-Q11": {
+  "i": "$a_1=\\frac{M-m}{M+m}\\,g$; $\\frac{4Mm}{M+m}\\,g$"
+ },
+ "2014-S1-Q12": {
+  "all": "$k=7$; $\\frac7{48}$; $w=6$"
+ },
+ "2014-S1-Q13": {
+  "i": "$\\frac13(a+b+c)$",
+  "ii": "$m=a+\\sqrt{\\tfrac12(b-a)(c-a)}$; $m=b-\\sqrt{\\tfrac12(b-a)(b-c)}$"
+ },
+ "2014-S2-Q1": {
+  "ii": "$\\alpha+\\beta=\\tfrac{2\\pi}{3}$",
+  "iii": "(a) $x=\\sqrt2\\pm1$; (b) $x=\\frac{1}{\\sqrt3}$"
+ },
+ "2014-S2-Q2": {
+  "ii": "$\\pi^2\\leqslant10$; $\\pi\\leqslant\\frac{22}{7}$"
+ },
+ "2014-S2-Q5": {
+  "i": "$x^2+4xy-y^2=4$",
+  "ii": "$x^2-4xy-y^2-8x+6y+6=0$"
+ },
+ "2014-S2-Q6": {
+  "i": "$\\Bigl(\\tfrac\\pi3,\\ \\tfrac{3\\sqrt3}{4}\\Bigr)$ (a maximum); $(\\pi,\\ 0)$"
+ },
+ "2014-S2-Q7": {
+  "ii": "$0$ solutions if $a<c<b$; $1$ solution if $c=a$ or $c=b$; $2$ solutions if $c<a$ or $c>b$",
+  "iii": "infinitely many solutions if $a+b=c+d$; exactly one solution if $a+b\\neq c+d$"
+ },
+ "2014-S2-Q8": {
+  "i": "$\\mathrm{G}(9,1,3)=\\lfloor\\tfrac{30}{4}\\rfloor=\\lfloor7.5\\rfloor=7$; $\\mathrm{G}(9,2,3)=6$",
+  "ii": "$\\mathrm{G}(2k,a,a)=k$; $\\mathrm{G}(2k-1,a,a)=k$"
+ },
+ "2014-S2-Q9": {
+  "ii": "$d\\sin(\\theta+\\phi)=(\\cos\\theta-\\mu\\sin\\theta)(a\\cos\\phi+b\\sin\\phi)$",
+  "iii": "$d>\\frac{a+b\\tan\\phi}{\\tan\\theta+\\tan\\phi}$"
+ },
+ "2014-S2-Q10": {
+  "all": "$\\frac{u^2}{g}$, achieved by projecting at $45^\\circ$"
+ },
+ "2014-S2-Q11": {
+  "iii": "$\\ddot x=-g\\tan\\alpha$"
+ },
+ "2014-S2-Q12": {
+  "ii": "$\\frac{1}{a-t}$ for $0<t<a$",
+  "iii": "$\\mathrm{f}(t)=\\frac{a}{t^2}$ for $t>a$; $\\mathrm{f}(t)=0$ otherwise",
+  "v": "$\\mathrm{f}(t)=\\frac{\\lambda}{\\theta^\\lambda}\\,t^{\\lambda-1}\\exp\\Bigl(-\\Bigl(\\frac t\\theta\\Bigr)^{\\lambda}\\Bigr)$ for $t>0$"
+ },
+ "2014-S2-Q13": {
+  "ii": "$\\mathrm{E}(X)=\\sum_{r=2}^{n+1}r\\,\\frac{r-1}{n}\\prod_{j=1}^{r-2}\\Bigl(1-\\frac jn\\Bigr)$",
+  "iii": "$\\prod_{j=1}^{k-2}\\Bigl(1-\\frac jn\\Bigr)$ for $k\\geqslant2$"
+ },
+ "2014-S3-Q1": {
+  "iv": "false; $S_9 - S_2S_7 = \\tfrac13 r^3 = \\tfrac13(abc)^3$"
+ },
+ "2014-S3-Q2": {
+  "i": "$\\frac{1}{2\\sqrt2}\\ln\\left|\\frac{\\sqrt2\\cosh x - 1}{\\sqrt2\\cosh x + 1}\\right| + C$",
+  "ii": "$\\frac{1}{\\sqrt2}\\arctan(\\sqrt2\\sinh x) + C$"
+ },
+ "2014-S3-Q3": {
+  "ii": "$p - b$ if $p \\leqslant 2a$ and $b<p$; $2\\sqrt{a(p-a)} - b$ if $p>2a$ and $b<2\\sqrt{a(p-a)}$; $0$ otherwise"
+ },
+ "2014-S3-Q10": {
+  "all": "$y=-\\tfrac14 a\\left(\\cos\\omega t + \\cos\\sqrt3\\,\\omega t\\right)$"
+ },
+ "2014-S3-Q13": {
+  "iv": "$\\mu = \\frac{ac}{(1-b-c)^2} = \\frac{ac}{a^2} = \\frac ca$"
+ },
+ "2015-S1-Q1": {
+  "ii": "$(0,2)$ is a local maximum and $(\\pm\\sqrt{3/2},-\\mathrm{e}^{3/2})$ are minima"
+ },
+ "2015-S1-Q2": {
+  "iii": "$\\frac{\\sqrt6+\\sqrt2}{2}$, $\\frac{\\sqrt2-\\sqrt6}{2}$, $-\\sqrt2$"
+ },
+ "2015-S1-Q4": {
+  "all": "$\\tfrac23\\tan^3\\alpha$"
+ },
+ "2015-S1-Q5": {
+  "i": "$\\mathrm{f}(x)=\\frac{2^x}{x}$; minimum at $x=1/\\ln2$ with $\\mathrm{f}=\\mathrm{e}\\ln2$",
+  "ii": "$2$ for $|x|\\leqslant1$; $\\dfrac{2}{|x|}$ for $|x|\\geqslant1$"
+ },
+ "2015-S1-Q6": {
+  "all": "$\\tfrac14(p+q)^2$, when $\\angle BOA'=90^\\circ$"
+ },
+ "2015-S1-Q7": {
+  "all": "$\\tfrac13a+\\tfrac29$ for $0\\leqslant a\\leqslant2$; $\\tfrac19a^3$ for $2\\leqslant a\\leqslant3$; $3a-6$ for $a\\geqslant3$"
+ },
+ "2015-S1-Q9": {
+  "all": "$\\frac{2ku^2\\sqrt{1-k^2}}{g}$ for $\\tfrac12\\leqslant k\\leqslant\\tfrac12\\sqrt3$; $\\frac{\\sqrt3\\,u^2}{2g}$ for $k<\\tfrac12$"
+ },
+ "2015-S1-Q10": {
+  "all": "$u=w$, unless $w>v\\cos\\theta$ and $a\\sin\\theta<h\\cos\\theta$, when $u=v\\cos\\theta$; on the return journey $u=w$"
+ },
+ "2015-S1-Q12": {
+  "i": "$\\binom nr\\left(\\tfrac14\\right)^r\\left(\\tfrac34\\right)^{n-r}$",
+  "iii": "$\\frac{495}{4096}$"
+ },
+ "2015-S1-Q13": {
+  "i": "$\\left(\\tfrac56\\right)^{n-1}\\tfrac16$",
+  "ii": "P(B) = $\\tfrac12$",
+  "iii": "P(B and C) = $\\tfrac13$",
+  "iv": "P(D) = $\\tfrac14$",
+  "v": "P(D or E) = $\\tfrac{23}{54}$"
+ },
+ "2015-S2-Q3": {
+  "all": "$T_{2m}=\\tfrac16 m(m-1)(4m+1)$; $T_{2m+1}=\\tfrac16m(m+1)(4m-1)$"
+ },
+ "2015-S2-Q4": {
+  "i": "$\\mathrm{f}(x)=\\pi+\\arctan x$",
+  "ii": "$\\mathrm{g}(x)=\\pi+\\arctan\\frac{x}{1+x^2}$",
+  "iii": "$h(x)=\\pi+\\arctan w(x)$ for $-1<x<1$; $2\\pi+\\arctan w(x)$ for $x>1$; $\\arctan w(x)$ for $x<-1$"
+ },
+ "2015-S2-Q6": {
+  "iii": "$-\\frac{2\\pi^3}{3}$"
+ },
+ "2015-S2-Q8": {
+  "iii": "$r_2=\\dfrac{2r_1r_3}{r_1+r_3}$"
+ },
+ "2015-S2-Q9": {
+  "ii": "$v_0=\\sqrt{\\tfrac72ga}=\\sqrt{\\frac{7ga}{2}}$"
+ },
+ "2015-S2-Q11": {
+  "iv": "$\\theta=\\tfrac14\\pi$ or $\\theta=\\tfrac34\\pi$"
+ },
+ "2015-S2-Q12": {
+  "i": "$\\mathrm{P}(A\\text{ wins})=\\tfrac12\\cdot\\tfrac12=\\tfrac14$",
+  "iii": "P(C wins) = $\\tfrac23$"
+ },
+ "2015-S2-Q13": {
+  "i": "$y=\\frac1\\lambda\\ln\\frac ak$ if $a/k>1$; no preparation ($y=0$) if $a/k\\leqslant1$"
+ },
+ "2015-S3-Q2": {
+  "i": "True, with $m = 1000$",
+  "ii": "False",
+  "iii": "True",
+  "iv": "True, with $m = 4$"
+ },
+ "2015-S3-Q3": {
+  "ii": "$\\frac{4\\pi}{3} - 4\\ln\\left(2 + \\sqrt{3}\\right) + \\sqrt{3}$"
+ },
+ "2015-S3-Q6": {
+  "ii": "$u = 1$; $u = \\frac{-1 \\pm \\sqrt{1 + 4\\lambda}}{2}$"
+ },
+ "2015-S3-Q9": {
+  "all": "$x_0 = \\frac{\\sqrt{v(2ak + v)}}{k}$; $\\ddot{x} = -\\frac{kv\\sqrt{v(2ak + v)}}{ak + v}$"
+ },
+ "2015-S3-Q11": {
+  "i": "hinge force $mg\\sec\\alpha$, along the rod"
+ },
+ "2015-S3-Q12": {
+  "ii": "$\\frac{1}{5}\\left(1 - \\frac{1}{6^n}\\right)$ if 5 does not divide $n$; $\\frac{1}{5}\\left(1 + \\frac{4}{6^n}\\right)$ if 5 divides $n$"
+ },
+ "2015-S3-Q13": {
+  "i": "$2\\ln 2$"
+ },
+ "2016-S1-Q1": {
+  "ii": "$271\\times 331$"
+ },
+ "2016-S1-Q2": {
+  "i": "$x\\ln\\left(x+\\sqrt{1+x^2}\\right)-\\sqrt{1+x^2}+C$",
+  "ii": "$\\tfrac12 x\\sqrt{1+x^2}+\\tfrac12\\ln\\left(x+\\sqrt{1+x^2}\\right)+C$",
+  "iii": "$\\left(\\tfrac12x^2+\\tfrac14\\right)\\ln\\left(x+\\sqrt{1+x^2}\\right)-\\tfrac14 x\\sqrt{1+x^2}+C$"
+ },
+ "2016-S1-Q3": {
+  "iii": "discontinuities at $x=-\\pi$, $x=0$ and $x=\\tfrac12\\pi$"
+ },
+ "2016-S1-Q4": {
+  "ii": "$(x-p)^2+(y-q)^2=\\frac{1}{\\kappa^2}$"
+ },
+ "2016-S1-Q7": {
+  "iv": "$441=21\\times 21=9\\times 49$"
+ },
+ "2016-S1-Q8": {
+  "i": "$x(1-x)^{-2}$; $x(1-x)^{-3}$; $\\frac{x(1+x)}{(1-x)^3}$",
+  "ii": "$\\mathrm{f}(x)=\\frac{a}{1-kx}$; $\\mathrm{f}(x)=\\frac{x}{1-x-x^2}$"
+ },
+ "2016-S1-Q10": {
+  "ii": "$\\lambda = 2+\\sqrt5$; $e=\\sqrt5-2$"
+ },
+ "2016-S1-Q11": {
+  "all": "$OL=\\frac{u^2}{g}+h$"
+ },
+ "2016-S1-Q13": {
+  "i": "$\\frac{1}{n\\lambda}$",
+  "ii": "$\\frac1\\lambda\\left(\\frac1{n-1}+\\frac1n\\right)$"
+ },
+ "2016-S2-Q2": {
+  "i": "$x=-2,\\ 1,\\ 2$",
+  "ii": "$x=0,\\ 2,\\ 4$"
+ },
+ "2016-S2-Q4": {
+  "ii": "$y=\\dfrac{4+\\sqrt7}{3}$; $\\tan\\theta=\\dfrac{\\sqrt7-4}{3}$; $x=\\pm1$"
+ },
+ "2016-S2-Q8": {
+  "i": "m=1: $2$; m=2: $\\dfrac53$; m=3: $\\dfrac{33}{20}$"
+ },
+ "2016-S2-Q9": {
+  "i": "$a=\\frac{mu^2}{2R}$",
+  "ii": "$b=\\dfrac{Ma}{M+m}$; $c=\\dfrac{mMa}{(M+m)^2}$"
+ },
+ "2016-S2-Q12": {
+  "i": "$\\dfrac1n$",
+  "ii": "$\\frac{1}{n(n-1)}$",
+  "iii": "$\\frac{1}{n(n-1)(n-2)}$"
+ },
+ "2016-S3-Q3": {
+  "i": "$\\frac{x^2 - 2x}{x+1}\\mathrm{e}^x$"
+ },
+ "2016-S3-Q6": {
+  "i": "$x = \\pm\\operatorname{arcosh}\\left(\\frac{1}{\\sqrt{b^2 - a^2}}\\right) - \\operatorname{artanh}\\frac{a}{b}$",
+  "ii": "$x = \\operatorname{arsinh}\\left(\\frac{1}{\\sqrt{a^2 - b^2}}\\right) - \\operatorname{artanh}\\frac{b}{a}$",
+  "iii": "$a < b < \\sqrt{1 + a^2}$",
+  "iv": "$b = \\sqrt{1 + a^2}$; $y=\\operatorname{sech}x=\\frac{1}{\\sqrt{1 + a^2}}$"
+ },
+ "2016-S3-Q8": {
+  "iii": "$\\mathrm{h}(x) = \\tfrac12 - x$"
+ },
+ "2016-S3-Q11": {
+  "i": "$2\\ln\\frac95 - 1$",
+  "ii": "$\\lambda X_2 = \\dfrac43\\ln\\dfrac98$"
+ },
+ "2017-S1-Q1": {
+  "i": "$\\ln\\left|x\\sin x+\\cos x\\right|+c$; $-\\ln\\left|x\\cos x-\\sin x\\right|+c$",
+  "ii": "$\\frac12\\ln\\left|x\\sec^2x-\\tan x\\right|+c$; $-\\frac{\\cos^2x}{2(x-\\sin x\\cos x)}+c$"
+ },
+ "2017-S1-Q5": {
+  "all": "$\\tfrac12a^2\\tan\\tfrac12\\beta$; $\\angle ROS=\\tfrac12\\beta$"
+ },
+ "2017-S1-Q9": {
+  "ii": "$\\theta=\\alpha-90^\\circ$"
+ },
+ "2017-S1-Q10": {
+  "i": "$u_n=\\left(\\frac{1+e}{1+\\lambda}\\right)^{n}u$; $v_n=\\frac{|1-\\lambda e|\\,(1+e)^n}{(1+\\lambda)^{n+1}}\\,u$",
+  "iii": "$e-e^{N+1}$"
+ },
+ "2017-S1-Q12": {
+  "ii": "$b=\\tfrac12$; $a=\\tfrac92$"
+ },
+ "2017-S2-Q1": {
+  "i": "$I_0=\\frac{\\pi}{4}-\\frac12\\ln 2$",
+  "ii": "$3I_2=\\frac{\\pi}{4}-\\frac12+\\frac12\\ln2$; $I_4=\\frac{\\pi+1-2\\ln 2}{20}$"
+ },
+ "2017-S2-Q2": {
+  "ii": "$a^2+b^2=2$ and $a+b\\neq0$"
+ },
+ "2017-S2-Q3": {
+  "i": "diagonal $y=x$; segments $x+y=\\pi$ and $x+y=-\\pi$; isolated points $(\\pi,-\\pi)$ and $(-\\pi,\\pi)$",
+  "ii": "$y'=\\frac{\\cos x}{\\sqrt{4-\\sin^2 x}}$; $y''=-\\frac{3\\sin x}{(4-\\sin^2x)^{\\frac32}}$"
+ },
+ "2017-S2-Q5": {
+  "ii": "$p^2=2$; $|PN|^2=108a^2$",
+  "iii": "$q=\\dfrac{2-p^2}{p}$"
+ },
+ "2017-S2-Q6": {
+  "ii": "$C=\\frac32$"
+ },
+ "2017-S2-Q7": {
+  "ii": "$\\mathrm{f}'(x)=x^x(\\ln x+1)$; minimum at $x=\\mathrm{e}^{-1}$",
+  "iii": "$\\lim_{x\\to0}\\mathrm{f}(x)=1$; $\\lim_{x\\to0}\\mathrm{g}(x)=0$"
+ },
+ "2017-S2-Q11": {
+  "i": "$v=\\sqrt{ag}$; $\\beta=45^\\circ$"
+ },
+ "2017-S2-Q12": {
+  "ii": "$\\mathrm{B}\\left(k,\\dfrac{\\lambda}{\\lambda+\\mu}\\right)$",
+  "iii": "$\\dfrac{\\lambda}{\\lambda+\\mu}$",
+  "iv": "$T\\left(\\dfrac1\\lambda+\\dfrac1\\mu-\\dfrac1{\\lambda+\\mu}\\right)$"
+ },
+ "2017-S2-Q13": {
+  "ii": "$\\frac{n+1}{2}$"
+ },
+ "2017-S3-Q1": {
+  "i": "$\\sum_{n=2}^{\\infty}\\frac{1}{\\binom{n+2}{3}}=\\frac12$"
+ },
+ "2017-S3-Q2": {
+  "ii": "rotation by $\\theta+\\phi$; if $\\theta+\\phi=2\\pi$, translation by $(b-a)(1-\\mathrm{e}^{-\\mathrm{i}\\theta})$",
+  "iii": "$a=b$, or $\\mathrm{e}^{\\mathrm{i}\\theta}=1$, or $\\mathrm{e}^{\\mathrm{i}\\phi}=1$"
+ },
+ "2017-S3-Q3": {
+  "i": "$\\alpha\\beta+\\gamma\\delta=7$",
+  "ii": "$(\\alpha+\\beta)(\\gamma+\\delta)=-4$; $\\alpha\\beta=5$; $\\gamma\\delta=2$",
+  "iii": "$x=-1+2\\mathrm{i}$; $x=-1-2\\mathrm{i}$; $x=1+\\mathrm{i}$; $x=1-\\mathrm{i}$"
+ },
+ "2017-S3-Q4": {
+  "iii": "$b^{y/2}=\\sqrt{b^y}$",
+  "iv": "$\\mathrm{f}(x)=b^x$ where $b>0$"
+ },
+ "2017-S3-Q5": {
+  "all": "$\\mathrm{f}(\\theta)=2(1-\\sin\\theta)$"
+ },
+ "2017-S3-Q6": {
+  "iii": "$\\mathrm{T}(\\sqrt3)=\\tfrac23\\mathrm{T}_\\infty$; $\\mathrm{T}(1)=\\tfrac12\\mathrm{T}_\\infty$; $\\mathrm{T}(\\sqrt2-1)=\\tfrac14\\mathrm{T}_\\infty$"
+ },
+ "2017-S3-Q8": {
+  "ii": "$p=-\\frac n4$, $q=\\frac{n+1}{4}$"
+ },
+ "2017-S3-Q9": {
+  "all": "$\\sqrt{\\frac{2ag}{3}}$"
+ },
+ "2017-S3-Q11": {
+  "i": "$u=\\frac{nmv}{M}$; $K=\\tfrac12nmv^2\\left(1+\\frac{nm}{M}\\right)$"
+ },
+ "2017-S3-Q12": {
+  "i": "$k=\\frac{1}{n^2(n+1)}$; $\\mathrm{P}(X=x)=\\frac{n+1+2x}{2n(n+1)}$; X and Y not independent",
+  "ii": "$\\mathrm{E}(X)=\\frac{7n+5}{12}$; $\\operatorname{Cov}(X,Y)=-\\frac{(n-1)^2}{144}$"
+ },
+ "2017-S3-Q13": {
+  "all": "$\\mathrm{f}_Y(y)=\\dfrac{1}{\\sqrt{y-\\frac1{12}}}$ for $\\tfrac1{12}<y\\leqslant\\tfrac13$, otherwise $0$"
+ },
+ "2018-S1-Q1": {
+  "all": "$P = \\big(b-a,\\ a^2(b-a)\\big)$; $Q = \\big(b+a,\\ a^2(b+a)\\big)$"
+ },
+ "2018-S1-Q3": {
+  "ii": "$\\beta = 2\\alpha$; $\\beta = 2\\alpha - \\pi$"
+ },
+ "2018-S1-Q4": {
+  "ii": "vertical asymptote $x=1$; $(\\mathrm{e}^{-1},0)$ and $(\\mathrm{e},0)$ are stationary points of inflection"
+ },
+ "2018-S1-Q5": {
+  "iii": "$5$"
+ },
+ "2018-S1-Q7": {
+  "iii": "$x=2^{2/3}-2^{1/3}$"
+ },
+ "2018-S1-Q8": {
+  "iii": "$\\int \\mathrm{s}(x)^2\\,\\mathrm{d}x=-\\mathrm{c}(x)+C$; $\\int \\mathrm{s}(x)^5\\,\\mathrm{d}x=\\tfrac14\\mathrm{c}(x)^4-\\mathrm{c}(x)+C$",
+  "iv": "$x+\\text{constant}=\\mathrm{s}^{-1}(u)+\\text{constant}$",
+  "v": "$\\frac{u}{(1 - u^3)^{\\frac13}} + C$; $\\tfrac12\\left(\\mathrm{s}^{-1}(u) + u(1 - u^3)^{\\frac13}\\right) + C$"
+ },
+ "2018-S1-Q9": {
+  "all": "$x = \\frac{(1+k)^2d}{k(1+2k)}$"
+ },
+ "2018-S1-Q12": {
+  "ii": "$\\mathrm{E}(N_1)=2p$; $\\mathrm{Var}(N_1)=2p(1-p)$",
+  "iii": "$\\mathrm{E}(N_2)=2p$; $\\mathrm{Var}(N_2)=2p - 4p^2 + \\tfrac23\\left(p_1p_2 + p_2p_3 + p_3p_1\\right)$"
+ },
+ "2018-S1-Q13": {
+  "ii": "$\\frac{n(4n-3)}{5n^2 + 2n - 4}$",
+  "iii": "$\\frac{25n-9}{(n+1)^5}$"
+ },
+ "2018-S2-Q1": {
+  "i": "$a=-4$, $b=6$; or $a=4$, $b=6$",
+  "iii": "$b=2a-2$ with $a\\neq0,4$, or $b=-2a-2$ with $a\\neq0,-4$"
+ },
+ "2018-S2-Q3": {
+  "i": "$-1\\leqslant\\mathrm{f}'(x)\\leqslant-\\tfrac12$"
+ },
+ "2018-S2-Q4": {
+  "i": "$x=\\frac{\\pi}{5},\\ \\frac{3\\pi}{5},\\ \\pi,\\ \\frac{7\\pi}{5},\\ \\frac{9\\pi}{5}$",
+  "iii": "$x=y=\\frac{\\pi}{3}$"
+ },
+ "2018-S2-Q6": {
+  "i": "$(n,p)=(2,7),\\ (3,11),\\ (4,29)$",
+  "ii": "$(n,m)=(1,1),\\ (2,3),\\ (3,6),\\ (4,10)$"
+ },
+ "2018-S2-Q7": {
+  "all": "$\\lambda=\\mu\\nu$; $\\mu\\nu<1$"
+ },
+ "2018-S2-Q8": {
+  "i": "$y_1(t)=\\frac{\\alpha^2}{\\beta^2}\\left(1-\\mathrm{e}^{-\\beta t/2}\\right)^2$",
+  "ii": "$y_2(t)=\\frac{\\alpha^3}{\\beta^3}\\left(1-\\mathrm{e}^{-\\beta t/3}\\right)^3$"
+ },
+ "2018-S2-Q9": {
+  "all": "$e=\\tfrac13$"
+ },
+ "2018-S2-Q11": {
+  "all": "$f_{\\max}=\\frac{\\mu dg}{b-\\mu h}$ if $\\mu<\\frac{b-d}{h}$; $f_{\\max}=\\frac{(b-d)g}{h}$ otherwise"
+ },
+ "2018-S2-Q12": {
+  "i": "$h=N$ (or $N+1$); $N\\left(\\dfrac{N}{N+1}\\right)^N$",
+  "ii": "$h=8$; $\\frac{2^{27}}{3^{16}}$"
+ },
+ "2018-S2-Q13": {
+  "i": "$A_1=\\tfrac12$, $B_1=\\tfrac14$, $C_1=0$, $D_1=\\tfrac14$; $A_2=\\tfrac38$, $B_2=\\tfrac14$, $C_2=\\tfrac18$, $D_2=\\tfrac14$",
+  "ii": "$A_n=\\frac14+\\frac{1}{2^{n+1}}$; $C_n=\\frac14-\\frac{1}{2^{n+1}}$"
+ },
+ "2018-S3-Q1": {
+  "i": "$(-1,-1)$ is a local maximum; $(-2,-\\tfrac{15}{4})$ is a local maximum; $(1,3)$ is a stationary point of inflection"
+ },
+ "2018-S3-Q3": {
+  "i": "$y=Ax^{p-q}+Bx^{p+q}$ if $q\\neq0$; $y=x^p\\,(A\\ln x+B)$ if $q=0$",
+  "ii": "$y=\\frac{x^n}{(n-p)^2}+x^p\\,(A\\ln x+B)$ if $n\\neq p$; $y=x^p\\Big(\\tfrac12(\\ln x)^2+A\\ln x+B\\Big)$ if $n=p$"
+ },
+ "2018-S3-Q8": {
+  "ii": "$1-\\ln2$; $2-\\ln\\tfrac{16}{3}$"
+ },
+ "2018-S3-Q9": {
+  "ii": "$u_n=\\left(\\tfrac57\\right)^n\\left[B+A\\left(\\tfrac{49}{50}\\right)^n\\right]$ with $A=3v_0-17u_0$ and $B=18u_0-3v_0$"
+ },
+ "2018-S3-Q13": {
+  "i": "$\\mathrm{H}(t)=\\frac{\\cosh\\lambda t}{\\cosh\\lambda}$; mean $\\lambda\\tanh\\lambda$",
+  "ii": "no; e.g. $\\lambda=\\dfrac{5\\pi}{4}$"
+ },
+ "2019-S1-Q1": {
+  "i": "minimum of $A$ is $2k$",
+  "ii": "$\\frac{2}{1 - \\sin\\alpha}$, where $\\frac{1 - \\cos\\alpha}{1 - \\sin\\alpha} = k$"
+ },
+ "2019-S1-Q2": {
+  "all": "$\\left(\\tfrac32,\\ \\tfrac{1}{\\sqrt2}\\right)$ and $\\left(\\tfrac32,\\ -\\tfrac{1}{\\sqrt2}\\right)$"
+ },
+ "2019-S1-Q3": {
+  "all": "$2 - \\sqrt2$; $\\frac{\\pi}{12} + \\sqrt2 - 1 - \\frac{\\sqrt3}{3}$; $3\\sqrt3 - \\frac{14}{3}$"
+ },
+ "2019-S1-Q4": {
+  "i": "$m = 1$, $n = 1$"
+ },
+ "2019-S1-Q6": {
+  "i": "$\\theta = \\tfrac16\\pi,\\ x = \\tfrac{1}{\\sqrt3}$; $\\theta = \\tfrac56\\pi,\\ x = -\\tfrac{1}{\\sqrt3}$",
+  "ii": "$x = \\pi$, $\\theta = \\tfrac12\\pi$"
+ },
+ "2019-S2-Q2": {
+  "i": "the integral is $\\frac54$",
+  "ii": "the integral is $\\frac{51}{4}$"
+ },
+ "2019-S2-Q5": {
+  "i": "$a=1\\text{ or }a=p$ (constant); period 2 iff $p>3$ or $p<-1$",
+  "ii": "no; e.g. $p=q=0$"
+ },
+ "2019-S2-Q6": {
+  "i": "$y=-x-2$; $y=(k+2)\\mathrm{e}^x-x-2$",
+  "ii": "$y=x-2+\\sqrt2$ and $y=x-2-\\sqrt2$"
+ },
+ "2019-S2-Q7": {
+  "i": "equilateral with side $\\sqrt3$",
+  "ii": "$\\frac{2\\sqrt6}{3}$"
+ },
+ "2019-S2-Q12": {
+  "i": "mean $\\frac{n}{n+1}$; variance $\\frac{n}{(n+1)^2(n+2)}$"
+ },
+ "2019-S3-Q1": {
+  "i": "$x=\\mathrm{e}^{-t}\\cos t$, $y=\\mathrm{e}^{-t}\\sin t$",
+  "ii": "$x=\\mathrm{e}^{-t}$, $y=t\\mathrm{e}^{-t}$"
+ },
+ "2019-S3-Q2": {
+  "i": "$\\mathrm{f}(x)=\\mathrm{e}^{kx}$",
+  "ii": "$\\mathrm{g}(x)=\\tanh kx$"
+ },
+ "2019-S3-Q4": {
+  "i": "$x-a$, $x^2-ax$, $x^3-ax^2$ ($a\\in\\mathbb{R}$), $x^3+x^2-x-1$",
+  "iii": "$x^r(x-a)$ with $a\\in\\mathbb{Z}$, $r\\geqslant0$; $x^r(x^3+x^2-x-1)$ with $r\\geqslant0$"
+ },
+ "2019-S3-Q5": {
+  "ii": "$\\frac{\\pi}{3\\sqrt3}$",
+  "iii": "$\\frac{\\pi}{4}$"
+ },
+ "2019-S3-Q6": {
+  "ii": "no; e.g. $a=1+\\mathrm{i}$, $r=1$"
+ },
+ "2019-S3-Q7": {
+  "i": "$y=x$, $y=-x$ and $x^2+y^2=a^2$"
+ },
+ "2019-S3-Q10": {
+  "ii": "$\\tan\\theta_{\\max}=\\frac{1+e}{2\\sqrt{2(1-e)}}$, when $\\tan\\alpha=\\sqrt{\\tfrac{1-e}{2}}$"
+ },
+ "2019-S3-Q11": {
+  "iii": "$k=\\frac{1}{p\\lambda}$ when $p\\lambda>1$, giving $\\dfrac{1}{\\mathrm{e}\\,p\\lambda}$"
+ },
+ "2019-S3-Q12": {
+  "i": "$\\tfrac12$",
+  "ii": "$\\left(\\tfrac34\\right)^n$ for two sets; $\\left(1-\\frac{1}{2^m}\\right)^n$ in general",
+  "iii": "$\\left(\\tfrac34\\right)^n$ for $A_1\\subseteq A_2$; $\\left(\\frac{m+1}{2^m}\\right)^n$ for the chain"
+ },
+ "2020-S2-Q1": {
+  "i": "$2\\sqrt{\\frac{x-1}{x}} + C$",
+  "ii": "$-\\frac23\\sqrt{\\frac{x+1}{x-2}} + C$",
+  "iii": "$\\frac13\\pi$"
+ },
+ "2020-S2-Q2": {
+  "i": "$(x-y)^2 = (x+y)^2 - 2^{x+y}$ for $C_1$; $(x-y)^2 = (x+y)^2 - 2^{x+y+4}$ for $C_2$"
+ },
+ "2020-S2-Q5": {
+  "ii": "$x = 792$",
+  "iii": "$x = 963$"
+ },
+ "2020-S2-Q6": {
+  "iv": "$\\mathbf{M} = \\begin{pmatrix} 1 & -2 \\\\ 1 & -1\\end{pmatrix}$"
+ },
+ "2020-S2-Q11": {
+  "i": "$\\frac{p^2(1+q)}{1 - pq}$",
+  "iii": "$\\frac{p^{a-1}(1 - q^b)}{1 - (1 - p^{a-1})(1 - q^{b-1})}$"
+ },
+ "2020-S3-Q2": {
+  "iii": "axes at $(\\operatorname{arsinh}2k, 0)$ and $(0, \\operatorname{arsinh}2k)$; asymptote $x + y = 0$"
+ },
+ "2020-S3-Q4": {
+  "ii": "$3x - 4y - 5z = 0$"
+ },
+ "2020-S3-Q5": {
+  "ii": "$\\frac{17}{8} - 3\\ln 2$"
+ },
+ "2020-S3-Q6": {
+  "i": "maximum at $(0, 2)$; ends at $\\big(\\pm\\frac14\\pi, \\frac{1}{\\sqrt2}\\big)$",
+  "ii": "arc ends at $\\big(\\frac12, \\pm\\frac12\\big)$, through $(2, 0)$",
+  "iii": "$\\frac{\\pi}{2\\sqrt2}$"
+ },
+ "2020-S3-Q7": {
+  "ii": "$\\mathrm{f}(x) = 1 + \\frac2x$; $\\mathrm{g}(x) = \\frac2x$; $y = x^2 + \\frac{7 - 3\\mathrm{e}^{1-x}}{x^2}$"
+ },
+ "2020-S3-Q12": {
+  "i": "$(s - 1)p^2q^{s-2}$ for $s \\geqslant 2$; $pq^{t-1}(2 - q^{t-1} - q^t)$ for $t \\geqslant 1$",
+  "ii": "$\\frac{p}{1 + q}$; $\\frac{2pq^u}{1 + q}$; $q^{2w-2}(1 - q^2)$",
+  "iii": "not independent; $\\mathrm{P}(S = 2 \\text{ and } T = 3) = 0$"
+ },
+ "2021-S2-Q1": {
+  "i": "$x = \\tfrac{\\pi}{8}, \\tfrac{\\pi}{3}, \\tfrac{3\\pi}{8}, \\tfrac{5\\pi}{8}, \\tfrac{2\\pi}{3}, \\tfrac{7\\pi}{8}$",
+  "ii": "$x = 0,\\ \\tfrac{\\pi}{18},\\ \\tfrac{5\\pi}{18},\\ \\tfrac{7\\pi}{18},\\ \\tfrac{11\\pi}{18},\\ \\tfrac{13\\pi}{18},\\ \\tfrac{17\\pi}{18},\\ \\pi$"
+ },
+ "2021-S2-Q2": {
+  "iv": "$a = 1$, $b = 1 + \\mathrm{i}$, $c = 1 - \\mathrm{i}$"
+ },
+ "2021-S2-Q3": {
+  "i": "$x = 4.6$, $y = -2 + 0.9 = -1.1$",
+  "ii": "$x = 1.1$, $y = 2.2$, $z = 3.8$",
+  "iii": "$(x, y, z) = (1.1, 1.1, 3.8)$ and $(1.1, 1.6, 2.8)$"
+ },
+ "2021-S2-Q4": {
+  "i": "passes through origin (only intercept), gradient $1$ there; minimum at $(-1, -\\mathrm{e}^{-1})$",
+  "ii": "$a = -1$",
+  "iii": "(a) $x = \\mathrm{g}\\left(\\tfrac15\\right)$; (b) none; (c) $x = \\mathrm{e}^{\\mathrm{g}(-1/3)}$; (d) $x = -3\\,\\mathrm{g}\\left(-\\tfrac13\\right)$",
+  "iv": "$x = \\mathrm{e}^{\\mathrm{g}(\\ln 10)} = \\frac{\\ln 10}{\\mathrm{g}(\\ln 10)}$ ($\\approx 2.506$)"
+ },
+ "2021-S2-Q5": {
+  "ii": "(a) $\\mathrm{f}(x) = x + (1-x)\\ln(1-x)$; (b) $\\mathrm{f}(x) = x - (x-1)\\ln(x-1)$"
+ },
+ "2021-S2-Q7": {
+  "i": "$\\cos\\phi = -\\tfrac12$, so $\\phi = 120^\\circ$ or $240^\\circ$",
+  "ii": "$ad - bc = 1$; $a + d = -1$",
+  "iii": "$\\mathbf{S} = \\begin{pmatrix} -\\tfrac12 & \\mp\\tfrac{\\sqrt3}{2} \\\\ \\pm\\tfrac{\\sqrt3}{2} & -\\tfrac12\\end{pmatrix}$"
+ },
+ "2021-S2-Q8": {
+  "iii": "$T_0 = \\mathrm{e} - 1$; $T_1 = 3 - \\mathrm{e}$"
+ },
+ "2021-S2-Q9": {
+  "ii": "$\\theta_1 + \\theta_2 = 90^\\circ$; $QR : SP = (m_1^2 + m_2^2) : m_1m_2$"
+ },
+ "2021-S2-Q10": {
+  "iii": "$b = \\frac{a^2k}{g^2}$",
+  "iv": "$v_{\\max} = a\\sqrt{\\frac{k}{2g}}$"
+ },
+ "2021-S2-Q11": {
+  "i": "$P_2 = \\tfrac12$; $P_3 = \\tfrac12$",
+  "iii": "$P_n = \\tfrac12$ for all $n \\geqslant 2$",
+  "iv": "$Q_2 = \\tfrac12$; $Q_n = \\tfrac23$ for $n \\geqslant 3$"
+ },
+ "2021-S2-Q12": {
+  "i": "$x = \\frac{p_\\mathrm{A}}{p_\\mathrm{A} + p_\\mathrm{B}}$",
+  "iii": "cautious $\\frac{p^3}{p^2 + q^2}$, bold $p^2$; cautious better if $\\tfrac12 < p < 1$, bold if $0 < p < \\tfrac12$"
+ },
+ "2021-S3-Q5": {
+  "i": "$a = \\tfrac12$; $a = 1$; $a = 5$",
+  "ii": "single closed loop; touches $C_2$ at $\\big(\\tfrac34,\\pm\\tfrac{3\\sqrt3}4\\big)$",
+  "iii": "touch at $(3,0)$; cross at $(0,\\pm1)$"
+ },
+ "2021-S3-Q6": {
+  "ii": "vertical asymptotes $x=\\tfrac12\\pi$ and $x=\\tfrac32\\pi$; inflection at $(\\pi,0)$"
+ },
+ "2021-S3-Q8": {
+  "iii": "$a=\\sqrt{A^2+4}$; limit $1$"
+ },
+ "2021-S3-Q10": {
+  "iii": "$T = \\frac{mu^2}{\\sqrt{b^2-2aut}}$"
+ },
+ "2021-S3-Q11": {
+  "iii": "$\\mathrm{E}(Z)=\\frac1\\lambda-\\frac{1}{\\mathrm{e}^{\\lambda}-1}$"
+ },
+ "2021-S3-Q12": {
+  "i": "$\\mathrm{E}(S)=\\frac{n(n-1)}{12}$; $\\mathrm{Var}(S)=\\frac{5n(n-1)}{72}$",
+  "iii": "$\\mathrm{Var}(W)=\\frac1{36}n(n^2-1)$; $Z_{12}$ and $Z_{23}$ not independent"
+ },
+ "2022-S2-Q1": {
+  "i": "$2x\\sqrt{1+x^3} + C$",
+  "ii": "$-\\frac{\\sin x}{x^2} - \\frac{\\cos x}{x} + C$",
+  "iii": "(a) minimum at $(1, \\mathrm{e})$; (b) $a = \\ln 2$; (c) none"
+ },
+ "2022-S2-Q2": {
+  "ii": "$v_n = p(n^2 - 3n + 2) = p(n-1)(n-2)$",
+  "iii": "$w_n = \\frac{(n-1)(n-2)(an + 3b)}{3}$"
+ },
+ "2022-S2-Q3": {
+  "iv": "$\\dfrac{r}{s} = \\dfrac{1}{9899}$; $r = 1$, $s = 9899$"
+ },
+ "2022-S2-Q4": {
+  "ii": "$\\mathrm{g}(x) = 2|x| - |x - 5| + 5$",
+  "iii": "$2x(x-1)$ for $x \\leqslant 0$; $0$ for $0 \\leqslant x \\leqslant 5$; $2x(x-5)$ for $x \\geqslant 5$",
+  "iv": "$\\mathrm{k}(x) = x^2 + 25 - 5|x - 5| - |x(x-5)|$"
+ },
+ "2022-S2-Q5": {
+  "ii": "$\\dfrac{2\\Delta}{a}$",
+  "iii": "$\\frac{4\\Delta^2}{a^2 + b^2 + c^2}$",
+  "iv": "$\\frac{4\\Delta^2}{c^2}$ at $x = y = 0$, $z = \\dfrac{2\\Delta}{c}$"
+ },
+ "2022-S2-Q6": {
+  "ii": "$2y^2 + 2x^2\\ln x - x^2 = K$"
+ },
+ "2022-S2-Q7": {
+  "ii": "exactly $4$ of the six roots have negative real part"
+ },
+ "2022-S2-Q8": {
+  "iv": "$\\mathbf{M} = \\begin{pmatrix} 2\\sqrt2 & 1\\\\ -1 & 0\\end{pmatrix}$"
+ },
+ "2022-S2-Q9": {
+  "ii": "$\\mu \\geqslant \\frac{x - d\\sec^3\\theta}{x\\tan\\theta}$ if $x > d\\sec^3\\theta$; $\\mu \\geqslant \\frac{d\\sec^3\\theta - x}{x\\tan\\theta}$ if $x < d\\sec^3\\theta$"
+ },
+ "2022-S2-Q10": {
+  "iii": "up the plane $\\frac{u^2}{g(1+\\sin\\theta)}$; down the plane $\\frac{u^2}{g(1-\\sin\\theta)}$",
+  "iv": "$\\dfrac{2u^2}{g}$ on the road; maximum $\\dfrac{2u^2}{g\\cos\\theta}$"
+ },
+ "2022-S2-Q11": {
+  "ii": "$\\pounds\\,\\frac{D(N-T)\\alpha^k}{N}$"
+ },
+ "2022-S2-Q12": {
+  "i": "$k = (n+1)(n+2)$; $\\frac{n+1}{n+3}$",
+  "iii": "$M = \\dfrac{n}{n+1}$"
+ },
+ "2022-S3-Q6": {
+  "i": "$-\\cot\\theta$ when $\\sin\\theta\\neq0$",
+  "ii": "$x(\\theta)=na\\cos\\theta+a\\cos n\\theta$; $y(\\theta)=a(n\\sin\\theta+\\sin n\\theta)$"
+ },
+ "2022-S3-Q7": {
+  "iii": "reflection in the plane $\\mathbf{n}.\\mathbf{r}=0$"
+ },
+ "2022-S3-Q9": {
+  "ii": "$e=\\frac12$; $k=\\frac54$"
+ },
+ "2022-S3-Q10": {
+  "i": "$s_1=\\frac{\\sin\\theta}{2\\cos\\theta-1}$; $s_2=\\frac{\\cos\\theta}{2\\sin\\theta-1}$"
+ },
+ "2022-S3-Q11": {
+  "ii": "$\\delta=\\frac{2n+1}{2^{2n+1}}\\binom{2n}{n}$"
+ },
+ "2022-S3-Q12": {
+  "i": "$\\frac{4a}{\\pi}$",
+  "ii": "$\\mathrm{f}(r)=\\frac{2r}{a^2}$",
+  "iii": "$\\frac{16a}{3\\pi}$"
+ },
+ "2023-S2-Q1": {
+  "ii": "$\\frac{1}{\\sqrt5}$; $\\frac{4\\sqrt5}{5}$",
+  "iii": "$\\tfrac12\\arctan\\tfrac34 \\approx 0.3218$; $0$"
+ },
+ "2023-S2-Q2": {
+  "i": "$x = \\tan\\frac{k\\pi}{7}$, $y = \\tan\\frac{2k\\pi}{7}$, $z = \\tan\\frac{4k\\pi}{7}$; $7$ solutions",
+  "ii": "$\\mathbf{25}$ real solutions"
+ },
+ "2023-S2-Q4": {
+  "ii": "$\\mathrm{g}(x) = x^8 - 40x^6 + 352x^4 - 960x^2 + 576$",
+  "iii": "$\\mathrm{h}(x) = x^6 - 12x^4 + 2x^3 + 21x^2 + 6x - 1$",
+  "iv": "$\\mathrm{k}(x) = x^9 - 15x^6 - 87x^3 - 125$"
+ },
+ "2023-S2-Q7": {
+  "ii": "$h = 9$, $k = 32$",
+  "iii": "$m = 77$, $n = 46$",
+  "iv": "$p = 612$, $q = 1206$",
+  "v": "$(r, s) = (45, 5005),\\quad (2967, 4031),\\quad (3039, 3977)$",
+  "vi": "$t = 92$, $u = 27$"
+ },
+ "2023-S2-Q10": {
+  "i": "$A = \\frac{u^2}{2g}$; $B = \\frac{g}{2u^2}$",
+  "v": "$t = \\dfrac{u}{g\\sin\\alpha}$; $\\tau = \\frac{u(1 - \\cos\\alpha)}{g\\sin\\alpha}$"
+ },
+ "2023-S2-Q12": {
+  "i": "$\\mathrm{g}(t) = \\frac{n}{2^n}(1 - \\cos t)^{n-1}\\sin t$",
+  "ii": "$m(n) = \\arccos\\left(1 - 2^{1 - \\frac1n}\\right)$"
+ },
+ "2023-S3-Q3": {
+  "iii": "local maximum $(-1,-1)$; stationary inflection $(\\tfrac13,0)$; asymptotes $x=-\\tfrac19$ and $y=\\frac x3-\\frac{11}{27}$"
+ },
+ "2023-S3-Q4": {
+  "iv": "$c_n=2^n$; $c_{n-1}=-2^{n-1}$; $c_{n-2}=2^{n-2}(1-n)$"
+ },
+ "2023-S3-Q5": {
+  "i": "$(4,56)$, $(7,14)$, $(28,8)$",
+  "ii": "$(p,q)=(3,5)$ or $(5,3)$"
+ },
+ "2023-S3-Q7": {
+  "iii": "$\\mathrm{h}(x)=\\tfrac12x^2$",
+  "iv": "$a=2$; $\\mathrm{k}(x)=\\mathrm{e}^{-2x}$"
+ },
+ "2023-S3-Q8": {
+  "ii": "$\\mathrm{g}_1(x)=x\\mathrm{e}^{-x}$; $\\mathrm{g}_2(x)=(2-x)\\mathrm{e}^{x-2}$",
+  "v": "$\\mathrm{e}^{x-\\pi/2}\\cos x$; $\\mathrm{e}^{2\\pi}\\,\\mathrm{h}(x)$"
+ },
+ "2023-S3-Q10": {
+  "ii": "$\\mu=\\frac{1}{\\sqrt3}$"
+ },
+ "2023-S3-Q11": {
+  "i": "$\\mathrm{e}^{-n}$; $\\tfrac12\\big(n+1-\\mathrm{e}^{-n}\\big)$",
+  "ii": "$\\frac{1-\\mathrm{e}^{-n}}{n(\\mathrm{e}-1)}$; mean $\\frac{n+1}{2}$"
+ },
+ "2024-S2-Q1": {
+  "ii": "$c = n^2$; $c = \\dfrac{n^2-1}{2}$ with $n$ odd and $n \\geqslant 3$",
+  "iv": "$k = 1, n = 1$; $k = 8, n = 6$; $k = 49,\\ n = 35$; $k = 288,\\ n = 204$"
+ },
+ "2024-S2-Q2": {
+  "iii": "$a = 3$ and $b = 3$"
+ },
+ "2024-S2-Q3": {
+  "ii": "anticlockwise rotation through $\\frac12\\pi$ about $O$",
+  "iii": "reflection in $y = x$ (for $\\mathrm{f}_3$); reflection in $y = -(2 - \\sqrt3)x$ (for $\\mathrm{f}_4$)"
+ },
+ "2024-S2-Q5": {
+  "iv": "$10$ and $-11$"
+ },
+ "2024-S2-Q7": {
+  "i": "two circles of radius $1$, centres $(1, 0)$ and $(-1, 0)$"
+ },
+ "2024-S2-Q10": {
+  "ii": "$a = \\frac{P}{M + m}$; $F = |F_s| = \\frac{m}{M+m}\\left|(M+m)g\\sin\\alpha - P\\cos\\alpha\\right|$"
+ },
+ "2024-S2-Q11": {
+  "i": "maximum $3^{1/3}$ at $n = 3$",
+  "iii": "$p = 1 - 3^{-1/3}$",
+  "iv": "$0.2N$, about $20\\%$ of $N$"
+ },
+ "2024-S2-Q12": {
+  "ii": "$n > 6$; minimum $n = 7$"
+ },
+ "2024-S3-Q1": {
+  "ii": "$\\frac{1}{12}\\pi^2-\\frac58$"
+ },
+ "2024-S3-Q2": {
+  "i": "$0\\leqslant x\\leqslant 8$; $x\\leqslant 0$ or $x\\geqslant 8$",
+  "ii": "minimum $(1,2\\sqrt{15})$; crosses $y$-axis at $(0,8)$; asymptote $y=2(x-1)$",
+  "iii": "$m=2$, $c=-1$; equivalently $m=-2$, $c=1$",
+  "iv": "$p=-4,\\quad q=-15,\\quad m=-2,\\quad c=20$"
+ },
+ "2024-S3-Q3": {
+  "i": "$c\\geqslant\\frac12$: $\\mathrm{g}'(x)>0$ for all $x>0$; $0\\leqslant c<\\frac12$: $\\mathrm{g}'(x)<0$ exactly when $x>\\dfrac{c}{1-2c}$",
+  "iii": "$c\\geqslant\\frac12$: $\\mathrm{f}$ decreasing; $0<c<\\frac12$: $\\mathrm{f}$ has a minimum; $c=0$: $\\mathrm{f}$ increasing"
+ },
+ "2024-S3-Q4": {
+  "iii": "acute angle constant: $\\tan\\phi=\\frac{1}{\\sqrt3}$, i.e. $30^\\circ$"
+ },
+ "2024-S3-Q5": {
+  "iv": "No; for example $\\mathbf{M}=\\begin{pmatrix}2+\\sin t&0\\\\0&2-\\sin t\\end{pmatrix}$"
+ },
+ "2024-S3-Q6": {
+  "i": "$x_0=y_0$; $u=-\\frac{2x_0}{1-\\mathrm{e}^{-2T}}$",
+  "ii": "$x_0=y_0=z_0$; $u=-\\frac{x_0}{\\mathrm{e}^{T}-1}$"
+ },
+ "2024-S3-Q9": {
+  "i": "$\\begin{pmatrix}-\\frac13u(1+2\\sin^2\\alpha)\\\\ \\frac23u\\sin\\alpha\\cos\\alpha\\end{pmatrix}$",
+  "ii": "$Y=2r\\sin\\alpha+2r\\cos\\alpha\\tan\\beta=2r(\\cos\\alpha\\tan\\beta+\\sin\\alpha)$"
+ },
+ "2024-S3-Q10": {
+  "i": "$F=P,\\qquad R=(1+a^3)\\rho g$",
+  "ii": "upper cube slips first, at $P=\\mu\\rho a^3g$",
+  "iii": "$P=\\dfrac{\\rho g}{1+h}$ if $\\mu(1+h)>1$; upper cube slips at $P=\\mu\\rho g$ if $\\mu(1+h)<1$",
+  "v": "$h=\\frac25$ and $\\mu=\\frac45$"
+ },
+ "2024-S3-Q11": {
+  "iv": "$n=1$; £$1.50$ per pound paid"
+ },
+ "2024-S3-Q12": {
+  "iii": "$\\frac13\\left(\\sqrt2+\\ln(\\sqrt2+1)\\right)\\approx0.765$"
+ },
+ "2025-S2-Q1": {
+  "i": "only intercept the origin; corners at $(0,0)$ and $(2,4)$",
+  "ii": "$x = 1$, $x = \\tfrac32$ and $x = 3$",
+  "iii": "$m = 2$: $x = 0$ and $x = 1$; $m = 6$: $-2 \\leqslant x \\leqslant 0 \\quad \\text{or} \\quad x \\geqslant 2$"
+ },
+ "2025-S2-Q2": {
+  "ii": "$z = 0$; $z = 1 \\pm \\sqrt3\\,\\mathrm{i}$; $z = -\\tfrac12 \\pm \\tfrac{\\sqrt3}{2}\\,\\mathrm{i}$"
+ },
+ "2025-S2-Q3": {
+  "i": "maximum at $\\left(\\mathrm{e}, \\tfrac{1}{\\mathrm{e}}\\right)$; crosses $x$-axis only at $(1, 0)$; inflection at $x = \\mathrm{e}^{3/2}$",
+  "iii": "$(x+2)^x > x^{x+2}$",
+  "iv": "$\\sqrt2^{\\,9} > 9^{\\sqrt2}$",
+  "v": "$8^{\\sqrt[3]{3}} > \\sqrt[3]{3}^{\\,8}$"
+ },
+ "2025-S2-Q5": {
+  "iii": "$r = s + \\tfrac12 p - 2$",
+  "iv": "$p = 2 + \\frac{2}{k}, \\qquad q = kp = 2k + 2$"
+ },
+ "2025-S2-Q7": {
+  "i": "$x = \\frac{a}{1 - at}, \\qquad 0 \\leqslant t < \\frac1a$",
+  "ii": "$x = p\\tan\\!\\left(pt + \\arctan\\frac{a}{p}\\right)$",
+  "iii": "$a = q$: rest at $x = a$; $a > q$: $x \\to \\infty$ in finite time; $a < q$: $x \\to -q$ as $t \\to \\infty$"
+ },
+ "2025-S2-Q8": {
+  "i": "$A = \\{1, 4, 6, 7\\}, \\qquad B = \\{2, 3, 5, 8\\}$",
+  "iii": "$A = \\{1, 4, 6, 7, 10, 11, 13, 16\\}$; $B = \\{2, 3, 5, 8, 9, 12, 14, 15\\}$",
+  "iv": "$J = \\{1, 3, 4, 5, 9, 11\\}, \\qquad K = \\{0, 2, 6, 7, 8, 10\\}$"
+ },
+ "2025-S2-Q9": {
+  "iv": "$e = \\tfrac13$; $v^2 = \\frac{9rg}{\\sqrt2} = \\frac92\\sqrt2\\,rg$",
+  "v": "$U^2 = \\frac{(4 + 3\\sqrt2)\\,gr}{2}$"
+ },
+ "2025-S2-Q11": {
+  "ii": "$\\frac{1}{k+1}$; $\\frac{2k}{(k+1)^2}$ pounds",
+  "iv": "$\\frac1k\\left(1 + \\frac{1}{2k}\\right)^{2k-2}$ pounds",
+  "v": "$\\frac{\\mathrm{e}}{2} \\approx 1.359$"
+ },
+ "2025-S2-Q12": {
+  "iii": "$1 < \\lambda < 2 + \\sqrt2$",
+  "iv": "$m = 3$; $k = 5$; largest increase from $r = 0$ to $r = 1$"
+ },
+ "2025-S3-Q1": {
+  "v": "$\\frac{3\\pi}{256}$"
+ },
+ "2025-S3-Q2": {
+  "i": "$x = -7, -\\tfrac75, \\tfrac73, \\tfrac{21}5$; period 2 exactly when $a = \\tfrac{21}5$ or $a = -\\tfrac75$",
+  "ii": "$x = -7,\\ -\\tfrac{35}9,\\ -3,\\ -\\tfrac79,\\ 1,\\ \\tfrac73,\\ 5,\\ \\tfrac{49}9$; $a = \\tfrac52$"
+ },
+ "2025-S3-Q4": {
+  "ii": "mirror line $y = 2x$; reflection of $y = 2^x$ in $y = 2x$, meeting it at $(1,2)$ and $(2,4)$",
+  "iii": "five points: $(0,0)$, $(\\pi,0)$, $(2\\pi,0)$ and two more, with $x$ about 2.31 and 3.97"
+ },
+ "2025-S3-Q6": {
+  "iv": "$a = -1 + \\sqrt3$; $b = -1 - \\sqrt3$"
+ },
+ "2025-S3-Q7": {
+  "i": "$\\mathrm{f}(0) = 1$; $y = -2x$ is an asymptote as $x \\to -\\infty$"
+ },
+ "2025-S3-Q9": {
+  "i": "volume $\\frac{\\pi n r^3}{n+2}$; $\\bar y = \\frac{nr}{2(n+1)}$",
+  "ii": "greatest value of $Y$ is $\\frac14r$"
+ },
+ "2025-S3-Q10": {
+  "ii": "$\\ddot x = -sL\\omega^2\\cos\\omega t$; $\\ddot y = -(1-s)L\\omega^2\\sin\\omega t$"
+ },
+ "2025-S3-Q11": {
+  "ii": "$\\mathrm{L}(\\alpha) = -\\frac1\\lambda\\ln\\left(1 - \\alpha^{\\frac1n}\\right)$; $\\mathrm{U}(\\alpha) = -\\frac1\\lambda\\ln\\left(1 - (1-\\alpha)^{\\frac1n}\\right)$",
+  "iv": "width tends to $\\frac1\\lambda\\ln\\left(\\frac{\\ln(1/\\alpha)}{\\ln\\bigl(1/(1-\\alpha)\\bigr)}\\right)$",
+  "v": "$\\alpha = 0.05 = \\frac1{20}$; width approximately $\\frac{4}{\\lambda}$"
+ }
+}

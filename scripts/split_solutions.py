@@ -8,8 +8,10 @@ every question) into what the site loads:
                                   can offer its parts before the solution has loaded
     data/ideas_index.json         the ideas (data/ideas.json) without their explanations,
                                   loaded with the question list
-    data/solutions/2021-S2.json   that paper's solutions, and what the examiners said
-                                  about each question (data/examiners.json), loaded
+    data/solutions/2021-S2.json   that paper's solutions, with each part's answer
+                                  (data/answers.json), and what the examiners said
+                                  about each question and how candidates did
+                                  (data/examiners.json, data/outcomes.json), loaded
                                   when one of them is opened
 
 so a question page never downloads the whole 2 MB file. Build output, made in the
@@ -60,6 +62,8 @@ def main():
             return json.load(f)
     question_ideas = {k: v for k, v in load("question_ideas.json").items() if not k.startswith("_")}
     marking = {k: v for k, v in load("marking.json").items() if not k.startswith("_")}
+    answers = {k: v for k, v in load("answers.json").items() if not k.startswith("_")}
+    outcomes = {k: v for k, v in load("outcomes.json").items() if not k.startswith("_")}
     ideas = load("ideas.json").get("ideas", [])
 
     papers = {}
@@ -74,6 +78,10 @@ def main():
             papers[paper][qid]["examiners"] = examiners[qid]
         if marking.get(qid):
             papers[paper][qid]["marking"] = marking[qid]
+        if answers.get(qid):
+            papers[paper][qid]["answers"] = answers[qid]
+        if outcomes.get(qid):
+            papers[paper][qid]["outcome"] = outcomes[qid]
         # "Another way": an idea that gives a different route through this question.
         alts = [{"idea": i["slug"], "name": i["name"], "how": alt["how"]}
                 for i in ideas for alt in i.get("alternatives", []) if alt["question"] == qid]

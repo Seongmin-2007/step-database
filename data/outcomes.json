@@ -1,0 +1,2361 @@
+{
+ "_about": "For each question, how many candidates tried it (\"tried\": most, many, some, few) and how they did (\"result\": well, mixed, hard), with the report's own numbers where it gives them (\"figure\"). Drafted by Claude Haiku from the examiners' reports and kept only where its quoted evidence and every number appear in the report (scripts/outcomes.py). Shown only at the top of \"What the examiners said\": popularity and scores do not measure difficulty.",
+ "2008-S1-Q1": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Only 30% gained more than 6 marks"
+ },
+ "2008-S1-Q2": {
+  "tried": "most",
+  "figure": "Tried by about six out of every seven candidates"
+ },
+ "2008-S1-Q3": {
+  "tried": "many",
+  "result": "hard"
+ },
+ "2008-S1-Q5": {
+  "tried": "few"
+ },
+ "2008-S1-Q6": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2008-S1-Q7": {
+  "tried": "many",
+  "figure": "Tried by about half of candidates"
+ },
+ "2008-S1-Q8": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2008-S1-Q9": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Half of attempts gained over one mark out of twenty"
+ },
+ "2008-S1-Q10": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Over a quarter gained close to full marks"
+ },
+ "2008-S1-Q11": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2008-S1-Q12": {
+  "tried": "few"
+ },
+ "2008-S1-Q13": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by close to half of all candidates"
+ },
+ "2008-S2-Q1": {
+  "tried": "many",
+  "result": "well",
+  "figure": "Tried by almost 700 candidates; mean about 14 marks"
+ },
+ "2008-S2-Q2": {
+  "result": "mixed",
+  "figure": "Around 500 attempts; mean about 8 marks"
+ },
+ "2008-S2-Q3": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2008-S2-Q4": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "600 attempts; mean below 7"
+ },
+ "2008-S2-Q5": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Mean 12 marks"
+ },
+ "2008-S2-Q6": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "300 starts; mean 4 marks"
+ },
+ "2008-S2-Q7": {
+  "result": "mixed",
+  "figure": "Almost 600 attempts; mean 10 marks"
+ },
+ "2008-S2-Q8": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Mean below 7 marks"
+ },
+ "2008-S2-Q9": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Over 400 attempts; mean about 8 marks"
+ },
+ "2008-S2-Q10": {
+  "result": "hard"
+ },
+ "2008-S2-Q11": {
+  "result": "hard",
+  "figure": "Under 100 attempts; mean under 3 marks"
+ },
+ "2008-S2-Q12": {
+  "result": "well",
+  "figure": "Almost 200 attempts; mean 14 marks"
+ },
+ "2008-S2-Q13": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Mean 8 marks"
+ },
+ "2008-S3-Q1": {
+  "tried": "most",
+  "result": "mixed"
+ },
+ "2008-S3-Q2": {
+  "tried": "most",
+  "figure": "Tried by about three fifths of candidates"
+ },
+ "2008-S3-Q3": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by just under half of candidates"
+ },
+ "2008-S3-Q4": {
+  "result": "hard"
+ },
+ "2008-S3-Q6": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by more than 80% of candidates"
+ },
+ "2008-S3-Q7": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by less than a fifth of candidates"
+ },
+ "2008-S3-Q8": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by three fifths; most scoring about two thirds of the marks"
+ },
+ "2008-S3-Q9": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by just under a quarter of candidates"
+ },
+ "2008-S3-Q10": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by just under a fifth of candidates"
+ },
+ "2008-S3-Q11": {
+  "tried": "few",
+  "result": "well",
+  "figure": "Tried by under a twelfth of candidates"
+ },
+ "2008-S3-Q12": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Three strong attempts (near full marks)"
+ },
+ "2008-S3-Q13": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by about a ninth of candidates"
+ },
+ "2009-S1-Q1": {
+  "result": "mixed"
+ },
+ "2009-S1-Q2": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by about 90% of candidates"
+ },
+ "2009-S1-Q3": {
+  "result": "hard",
+  "figure": "Mean 3.9 marks; median 2"
+ },
+ "2009-S1-Q4": {
+  "result": "mixed"
+ },
+ "2009-S1-Q5": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by barely one-third of candidates"
+ },
+ "2009-S1-Q6": {
+  "result": "hard",
+  "figure": "About one third of attempts scored zero"
+ },
+ "2009-S1-Q7": {
+  "result": "well"
+ },
+ "2009-S1-Q9": {
+  "result": "hard",
+  "figure": "About one-fifth of attempts reached the final part"
+ },
+ "2009-S1-Q10": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Attempted by close to one third of candidates"
+ },
+ "2009-S1-Q11": {
+  "result": "hard",
+  "figure": "Almost half gained 2 or less"
+ },
+ "2009-S1-Q12": {
+  "tried": "some",
+  "result": "well",
+  "figure": "Attempted by almost a quarter; median mark 14"
+ },
+ "2009-S1-Q13": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2009-S2-Q1": {
+  "tried": "many",
+  "result": "well",
+  "figure": "Half the candidates deterred from attempting it"
+ },
+ "2009-S2-Q2": {
+  "result": "mixed"
+ },
+ "2009-S2-Q3": {
+  "result": "well"
+ },
+ "2009-S2-Q4": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Almost 600 attempts"
+ },
+ "2009-S2-Q5": {
+  "tried": "most",
+  "result": "well"
+ },
+ "2009-S2-Q6": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Mean about 7 marks"
+ },
+ "2009-S2-Q8": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2009-S2-Q9": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Around 300 attempts; mean 12 marks"
+ },
+ "2009-S2-Q10": {
+  "result": "hard"
+ },
+ "2009-S2-Q11": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Mean 6 marks"
+ },
+ "2009-S2-Q12": {
+  "result": "hard",
+  "figure": "Only around 200 attempts; mean just 5 marks"
+ },
+ "2009-S2-Q13": {
+  "result": "well",
+  "figure": "Mean almost 11 marks"
+ },
+ "2009-S3-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Attempted by more than four fifths of candidates"
+ },
+ "2009-S3-Q2": {
+  "result": "well"
+ },
+ "2009-S3-Q3": {
+  "result": "mixed"
+ },
+ "2009-S3-Q4": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "About half of candidates attempted"
+ },
+ "2009-S3-Q5": {
+  "tried": "most",
+  "result": "well"
+ },
+ "2009-S3-Q6": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "About a third of candidates attempted"
+ },
+ "2009-S3-Q7": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Approximately two thirds attempted; roughly half marks earned"
+ },
+ "2009-S3-Q8": {
+  "result": "mixed"
+ },
+ "2009-S3-Q9": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by a sixth of candidates; scored only a quarter of marks"
+ },
+ "2009-S3-Q10": {
+  "tried": "few",
+  "result": "mixed",
+  "figure": "Tried by a twelfth of candidates"
+ },
+ "2009-S3-Q11": {
+  "result": "mixed"
+ },
+ "2009-S3-Q12": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "About a tenth attempted; usually quarter marks"
+ },
+ "2009-S3-Q13": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2010-S1-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by almost all candidates; mean in excess of 14/20"
+ },
+ "2010-S1-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Attempted by around two-thirds of candidates"
+ },
+ "2010-S1-Q3": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2010-S1-Q4": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2010-S1-Q5": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Attempted by about 40%; median mark 3/20"
+ },
+ "2010-S1-Q6": {
+  "tried": "many",
+  "result": "well",
+  "figure": "Median 13 marks; around one-fifth gained full marks"
+ },
+ "2010-S1-Q7": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Attempted by only 20%; median 1/20"
+ },
+ "2010-S1-Q8": {
+  "tried": "some",
+  "result": "mixed"
+ },
+ "2010-S1-Q9": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Attempted by about one-third; mean about 6/20"
+ },
+ "2010-S1-Q10": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Attempted by about 20%"
+ },
+ "2010-S1-Q11": {
+  "tried": "few",
+  "result": "well"
+ },
+ "2010-S1-Q12": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Each attempted by about 10%"
+ },
+ "2010-S1-Q13": {
+  "result": "hard",
+  "figure": "Over half of attempts scored no marks"
+ },
+ "2010-S2-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by almost two-thirds"
+ },
+ "2010-S2-Q2": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by almost every candidate; mean almost 15"
+ },
+ "2010-S2-Q3": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Mean just over 8"
+ },
+ "2010-S2-Q5": {
+  "tried": "few",
+  "result": "mixed",
+  "figure": "Mean about 7"
+ },
+ "2010-S2-Q6": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by under half; mean under 10"
+ },
+ "2010-S2-Q7": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2010-S2-Q8": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Mean just under 11"
+ },
+ "2010-S2-Q9": {
+  "tried": "few",
+  "result": "mixed",
+  "figure": "153 attempts; mean under 7"
+ },
+ "2010-S2-Q10": {
+  "result": "mixed"
+ },
+ "2010-S2-Q11": {
+  "tried": "some",
+  "result": "mixed"
+ },
+ "2010-S2-Q12": {
+  "result": "mixed",
+  "figure": "Mean 10.6"
+ },
+ "2010-S3-Q1": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2010-S3-Q2": {
+  "tried": "most",
+  "result": "mixed"
+ },
+ "2010-S3-Q3": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by just over half; most scores a quarter, half or three quarters"
+ },
+ "2010-S3-Q4": {
+  "tried": "many",
+  "result": "hard"
+ },
+ "2010-S3-Q5": {
+  "result": "mixed"
+ },
+ "2010-S3-Q6": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by about a tenth"
+ },
+ "2010-S3-Q7": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by just over 60%"
+ },
+ "2010-S3-Q8": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by three quarters"
+ },
+ "2010-S3-Q9": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by less than a fifth"
+ },
+ "2010-S3-Q10": {
+  "tried": "few",
+  "result": "mixed",
+  "figure": "Tried by 5%"
+ },
+ "2010-S3-Q11": {
+  "result": "hard"
+ },
+ "2010-S3-Q12": {
+  "result": "mixed"
+ },
+ "2010-S3-Q13": {
+  "tried": "few",
+  "figure": "Little more than a couple of handfuls of attempts"
+ },
+ "2011-S1-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by almost all candidates; median 14"
+ },
+ "2011-S1-Q2": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Almost half scored 0; median 8 for the rest"
+ },
+ "2011-S1-Q3": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Median 5; upper quartile 7"
+ },
+ "2011-S1-Q4": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by two-thirds; median 11"
+ },
+ "2011-S1-Q5": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by half; half gained more than 7"
+ },
+ "2011-S1-Q6": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Median 5"
+ },
+ "2011-S1-Q7": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by one-third; median 3"
+ },
+ "2011-S1-Q8": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by about half; median 6"
+ },
+ "2011-S1-Q9": {
+  "tried": "many",
+  "result": "well",
+  "figure": "Tried by about 40%; median 7"
+ },
+ "2011-S1-Q10": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by about one-quarter; almost half scored 5 or fewer"
+ },
+ "2011-S1-Q11": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by about one-third; median 4"
+ },
+ "2011-S1-Q12": {
+  "tried": "some",
+  "result": "well",
+  "figure": "Tried by fewer than one-quarter; median 11, upper quartile 16"
+ },
+ "2011-S1-Q13": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by around 20%; median 4, upper quartile 8"
+ },
+ "2011-S2-Q1": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2011-S2-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Mean almost exactly 10"
+ },
+ "2011-S2-Q3": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2011-S2-Q4": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2011-S2-Q5": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2011-S2-Q6": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2011-S2-Q7": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by almost exactly half; mean just over 5"
+ },
+ "2011-S2-Q8": {
+  "tried": "few",
+  "result": "mixed"
+ },
+ "2011-S2-Q9": {
+  "tried": "many",
+  "result": "well",
+  "figure": "Tried by almost half; mean over 12"
+ },
+ "2011-S2-Q10": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2011-S2-Q11": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Under 40 attempts"
+ },
+ "2011-S2-Q12": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by around a quarter"
+ },
+ "2011-S2-Q13": {
+  "tried": "few",
+  "result": "mixed",
+  "figure": "Under 70 attempts"
+ },
+ "2011-S3-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by very nearly all candidates"
+ },
+ "2011-S3-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by 70%; mean below half marks"
+ },
+ "2011-S3-Q3": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by 80%"
+ },
+ "2011-S3-Q4": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by about two thirds"
+ },
+ "2011-S3-Q5": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by less than a third; mean a quarter of the marks"
+ },
+ "2011-S3-Q6": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by three quarters"
+ },
+ "2011-S3-Q8": {
+  "result": "mixed",
+  "figure": "Most scored half to three quarters of the marks"
+ },
+ "2011-S3-Q9": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by about a sixth; about a third close to fully correct"
+ },
+ "2011-S3-Q10": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by just under a quarter"
+ },
+ "2011-S3-Q11": {
+  "tried": "few",
+  "figure": "Tried by about 4%"
+ },
+ "2011-S3-Q12": {
+  "tried": "few",
+  "result": "mixed"
+ },
+ "2011-S3-Q13": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by about 10%; mean about a third of the marks"
+ },
+ "2012-S1-Q1": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2012-S1-Q2": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2012-S1-Q4": {
+  "result": "well"
+ },
+ "2012-S1-Q5": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2012-S1-Q6": {
+  "tried": "few"
+ },
+ "2012-S1-Q7": {
+  "result": "mixed"
+ },
+ "2012-S1-Q8": {
+  "tried": "most",
+  "result": "mixed"
+ },
+ "2012-S1-Q9": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2012-S1-Q10": {
+  "result": "mixed"
+ },
+ "2012-S1-Q11": {
+  "result": "mixed"
+ },
+ "2012-S1-Q12": {
+  "tried": "few",
+  "result": "mixed"
+ },
+ "2012-S1-Q13": {
+  "tried": "few",
+  "result": "mixed"
+ },
+ "2012-S2-Q1": {
+  "tried": "most",
+  "result": "mixed"
+ },
+ "2012-S2-Q2": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2012-S2-Q3": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Average just over half of the marks"
+ },
+ "2012-S2-Q4": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2012-S2-Q5": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Good efforts usually around 14"
+ },
+ "2012-S2-Q6": {
+  "tried": "few",
+  "result": "mixed"
+ },
+ "2012-S2-Q7": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2012-S2-Q8": {
+  "tried": "most",
+  "result": "hard",
+  "figure": "Well over half of candidates attempted"
+ },
+ "2012-S2-Q9": {
+  "tried": "many",
+  "result": "well",
+  "figure": "More than 400 candidates; mean over 12"
+ },
+ "2012-S2-Q10": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Mean under 4"
+ },
+ "2012-S2-Q11": {
+  "tried": "some",
+  "result": "well",
+  "figure": "Around a quarter of candidates"
+ },
+ "2012-S2-Q12": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2012-S2-Q13": {
+  "tried": "few"
+ },
+ "2012-S3-Q2": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by three quarters"
+ },
+ "2012-S3-Q3": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by two thirds; mean just less than half marks"
+ },
+ "2012-S3-Q4": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by just over 70%"
+ },
+ "2012-S3-Q5": {
+  "result": "hard"
+ },
+ "2012-S3-Q6": {
+  "tried": "most",
+  "result": "hard",
+  "figure": "Tried by two thirds"
+ },
+ "2012-S3-Q7": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by two thirds"
+ },
+ "2012-S3-Q8": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by over 83%; mean half marks"
+ },
+ "2012-S3-Q9": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Attempted by a couple of dozen candidates"
+ },
+ "2012-S3-Q10": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by about a sixth"
+ },
+ "2012-S3-Q11": {
+  "result": "mixed"
+ },
+ "2012-S3-Q12": {
+  "tried": "few",
+  "figure": "Under 9%"
+ },
+ "2012-S3-Q13": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2013-S1-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by essentially every candidate; mean 14/20"
+ },
+ "2013-S1-Q2": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "More than 1000 candidates; mean 9/20"
+ },
+ "2013-S1-Q3": {
+  "tried": "few",
+  "result": "mixed",
+  "figure": "Around 350 candidates; mean around 9½/20"
+ },
+ "2013-S1-Q4": {
+  "tried": "many",
+  "result": "well",
+  "figure": "Over 1200 attempts; mean more than 10/20"
+ },
+ "2013-S1-Q5": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Almost a thousand attempts; mean under 7½/20"
+ },
+ "2013-S1-Q6": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Average 6.7 marks"
+ },
+ "2013-S1-Q7": {
+  "tried": "many",
+  "result": "well",
+  "figure": "Around 1300 candidates"
+ },
+ "2013-S1-Q8": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Almost 1200 candidates; mean 9.3/20"
+ },
+ "2013-S1-Q9": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Well over 500 responses; average 8.8/20"
+ },
+ "2013-S1-Q10": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "150 responses; mean 7.7"
+ },
+ "2013-S1-Q11": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Only 300 candidates; average 5/20"
+ },
+ "2013-S1-Q12": {
+  "result": "mixed",
+  "figure": "More than 350 responses; mean just over half marks"
+ },
+ "2013-S1-Q13": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Average only 2½/20"
+ },
+ "2013-S2-Q1": {
+  "tried": "most",
+  "result": "mixed"
+ },
+ "2013-S2-Q2": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Average half of the marks"
+ },
+ "2013-S2-Q3": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Average about half of the marks"
+ },
+ "2013-S2-Q4": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Average a quarter of the marks"
+ },
+ "2013-S2-Q5": {
+  "result": "well"
+ },
+ "2013-S2-Q6": {
+  "result": "well"
+ },
+ "2013-S2-Q7": {
+  "tried": "many",
+  "result": "well",
+  "figure": "Average above half of the marks"
+ },
+ "2013-S2-Q8": {
+  "result": "mixed"
+ },
+ "2013-S2-Q9": {
+  "result": "hard",
+  "figure": "Average below a quarter of the marks"
+ },
+ "2013-S2-Q10": {
+  "tried": "few",
+  "result": "mixed"
+ },
+ "2013-S2-Q11": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Average three quarters of the marks"
+ },
+ "2013-S2-Q12": {
+  "tried": "few",
+  "result": "mixed"
+ },
+ "2013-S2-Q13": {
+  "result": "mixed"
+ },
+ "2013-S3-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by most candidates; mean about two thirds marks"
+ },
+ "2013-S3-Q2": {
+  "tried": "most",
+  "figure": "Tried by six out of every seven candidates"
+ },
+ "2013-S3-Q3": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by a seventh; mean half marks"
+ },
+ "2013-S3-Q4": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by just over two thirds; mean approximately one third marks"
+ },
+ "2013-S3-Q5": {
+  "result": "hard",
+  "figure": "Mean a quarter of the marks"
+ },
+ "2013-S3-Q6": {
+  "tried": "many",
+  "figure": "Tried by about half"
+ },
+ "2013-S3-Q7": {
+  "tried": "most",
+  "figure": "Tried by three quarters"
+ },
+ "2013-S3-Q8": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by a seventh; mean a third of the marks"
+ },
+ "2013-S3-Q9": {
+  "tried": "some",
+  "figure": "Tried by about a fifth"
+ },
+ "2013-S3-Q11": {
+  "tried": "some",
+  "figure": "Tried by a fifth"
+ },
+ "2013-S3-Q12": {
+  "tried": "few",
+  "figure": "Tried by a ninth"
+ },
+ "2014-S1-Q1": {
+  "tried": "most",
+  "result": "hard",
+  "figure": "Tried by over 80%; mean under 5/20"
+ },
+ "2014-S1-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by around 80%; mean almost exactly 10/20"
+ },
+ "2014-S1-Q3": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by around 90%; mean just under 9/20"
+ },
+ "2014-S1-Q4": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by less than half; mean 4/20"
+ },
+ "2014-S1-Q5": {
+  "result": "hard",
+  "figure": "Mean under 5/20"
+ },
+ "2014-S1-Q6": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by around half"
+ },
+ "2014-S1-Q7": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by around a quarter; mean under 3/20"
+ },
+ "2014-S1-Q8": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by around two-thirds; mean just under 10/20"
+ },
+ "2014-S2-Q5": {
+  "tried": "most",
+  "result": "well"
+ },
+ "2014-S2-Q6": {
+  "result": "well"
+ },
+ "2014-S2-Q8": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2014-S2-Q9": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2014-S2-Q10": {
+  "tried": "most",
+  "result": "mixed"
+ },
+ "2014-S2-Q11": {
+  "result": "hard"
+ },
+ "2014-S2-Q12": {
+  "tried": "few"
+ },
+ "2014-S2-Q13": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2014-S3-Q1": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by approximately 14 out of every 15; mean half marks"
+ },
+ "2014-S3-Q2": {
+  "result": "well",
+  "figure": "Mean two thirds marks"
+ },
+ "2014-S3-Q3": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by about half; mean just below a quarter marks"
+ },
+ "2014-S3-Q4": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by two thirds; mean a third of the marks"
+ },
+ "2014-S3-Q5": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by half; mean a little below half marks"
+ },
+ "2014-S3-Q6": {
+  "tried": "most",
+  "figure": "Tried by about 70%"
+ },
+ "2014-S3-Q7": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by roughly two fifths; mean just over three marks"
+ },
+ "2014-S3-Q8": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by just fewer than half; mean just over a third of the marks"
+ },
+ "2014-S3-Q9": {
+  "tried": "some",
+  "figure": "Tried by a fifth"
+ },
+ "2014-S3-Q10": {
+  "tried": "many",
+  "figure": "Tried by a quarter"
+ },
+ "2014-S3-Q12": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Tried by less than 8%; mean just over a quarter of the marks"
+ },
+ "2014-S3-Q13": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Mean one quarter marks"
+ },
+ "2015-S1-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by three-quarters; mean over 13½ out of 20"
+ },
+ "2015-S1-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by around 85%; mean just over 10 out of 20"
+ },
+ "2015-S1-Q3": {
+  "tried": "most",
+  "result": "hard",
+  "figure": "Tried by just over half; mean only 4 marks"
+ },
+ "2015-S1-Q4": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by less than a third; mean 4½ marks"
+ },
+ "2015-S1-Q5": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by more than 60%; mean almost 7½"
+ },
+ "2015-S1-Q6": {
+  "result": "hard",
+  "figure": "Mean 2.3 out of 20"
+ },
+ "2015-S1-Q7": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Mean 7.7 out of 20"
+ },
+ "2015-S1-Q8": {
+  "tried": "most",
+  "result": "hard",
+  "figure": "Tried by three-quarters; mean 5.4"
+ },
+ "2015-S2-Q1": {
+  "tried": "many",
+  "result": "hard"
+ },
+ "2015-S2-Q2": {
+  "result": "well"
+ },
+ "2015-S2-Q3": {
+  "result": "well"
+ },
+ "2015-S2-Q4": {
+  "result": "well"
+ },
+ "2015-S2-Q5": {
+  "result": "mixed"
+ },
+ "2015-S2-Q6": {
+  "tried": "most",
+  "figure": "Over 1000 attempts"
+ },
+ "2015-S2-Q8": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2015-S2-Q9": {
+  "tried": "most",
+  "result": "hard"
+ },
+ "2015-S2-Q10": {
+  "result": "hard"
+ },
+ "2015-S2-Q11": {
+  "tried": "few"
+ },
+ "2015-S2-Q13": {
+  "result": "hard"
+ },
+ "2015-S3-Q1": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by 85%"
+ },
+ "2015-S3-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by nearly three quarters"
+ },
+ "2015-S3-Q3": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by under 20%"
+ },
+ "2015-S3-Q4": {
+  "tried": "most",
+  "figure": "Tried by just over three quarters"
+ },
+ "2015-S3-Q5": {
+  "result": "mixed",
+  "figure": "Mean about half of the marks"
+ },
+ "2015-S3-Q6": {
+  "tried": "most",
+  "result": "hard",
+  "figure": "Tried by about three fifths"
+ },
+ "2015-S3-Q7": {
+  "result": "well"
+ },
+ "2015-S3-Q8": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by more than 80%"
+ },
+ "2015-S3-Q9": {
+  "tried": "some",
+  "figure": "Tried by just over 20%"
+ },
+ "2015-S3-Q10": {
+  "tried": "few",
+  "figure": "Tried by just over 8%"
+ },
+ "2015-S3-Q11": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by just over 10%"
+ },
+ "2015-S3-Q12": {
+  "tried": "some",
+  "figure": "Tried by about 10%"
+ },
+ "2015-S3-Q13": {
+  "result": "hard"
+ },
+ "2016-S1-Q1": {
+  "tried": "most",
+  "result": "well"
+ },
+ "2016-S1-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by over 80%; mean just under half marks"
+ },
+ "2016-S1-Q3": {
+  "result": "well",
+  "figure": "Mean just over 12½ out of 20"
+ },
+ "2016-S1-Q4": {
+  "tried": "most",
+  "result": "hard",
+  "figure": "Tried by around 60%; mean under 3½ out of 20"
+ },
+ "2016-S1-Q5": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by around a third; mean just 3 out of 20"
+ },
+ "2016-S1-Q6": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by 30%; mean 5 out of 20"
+ },
+ "2016-S1-Q7": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by almost half; mean over 7 out of 20"
+ },
+ "2016-S1-Q8": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by more than a quarter; mean almost 9 out of 20"
+ },
+ "2016-S1-Q10": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by almost half; mean over 10 out of 20"
+ },
+ "2016-S1-Q11": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by 40%; mean almost 8 out of 20"
+ },
+ "2016-S1-Q12": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by almost 45%; mean over 9 out of 20"
+ },
+ "2016-S1-Q13": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "83 attempts; mean 5 out of 20"
+ },
+ "2016-S2-Q1": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2016-S2-Q2": {
+  "result": "hard"
+ },
+ "2016-S2-Q3": {
+  "tried": "most",
+  "result": "well"
+ },
+ "2016-S2-Q4": {
+  "result": "mixed"
+ },
+ "2016-S2-Q5": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2016-S2-Q6": {
+  "result": "hard"
+ },
+ "2016-S2-Q7": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2016-S2-Q9": {
+  "tried": "most",
+  "result": "mixed"
+ },
+ "2016-S2-Q10": {
+  "result": "mixed"
+ },
+ "2016-S2-Q11": {
+  "result": "well"
+ },
+ "2016-S2-Q12": {
+  "result": "mixed"
+ },
+ "2016-S2-Q13": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2016-S3-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by more than 93%; mean two thirds marks"
+ },
+ "2016-S3-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by just over three-quarters"
+ },
+ "2016-S3-Q4": {
+  "tried": "most",
+  "figure": "Tried by four fifths"
+ },
+ "2016-S3-Q5": {
+  "tried": "many",
+  "figure": "Tried by half"
+ },
+ "2016-S3-Q6": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by just under 40%; mean about one third marks"
+ },
+ "2016-S3-Q7": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by less than 30%"
+ },
+ "2016-S3-Q8": {
+  "result": "well"
+ },
+ "2016-S3-Q9": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by less than a fifth"
+ },
+ "2016-S3-Q10": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by about a seventh; just under quarter marks"
+ },
+ "2016-S3-Q11": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by a third; about a quarter of the marks"
+ },
+ "2016-S3-Q12": {
+  "result": "mixed",
+  "figure": "Mean half marks"
+ },
+ "2016-S3-Q13": {
+  "tried": "few"
+ },
+ "2017-S1-Q1": {
+  "tried": "most",
+  "figure": "Tried by 94% of candidates"
+ },
+ "2017-S1-Q2": {
+  "tried": "many"
+ },
+ "2017-S1-Q3": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by 94% of candidates"
+ },
+ "2017-S1-Q4": {
+  "tried": "most",
+  "figure": "Tried by just over half of candidates"
+ },
+ "2017-S1-Q5": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2017-S1-Q6": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2017-S1-Q7": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2017-S1-Q8": {
+  "tried": "many",
+  "result": "hard"
+ },
+ "2017-S1-Q9": {
+  "tried": "most",
+  "result": "hard"
+ },
+ "2017-S1-Q10": {
+  "tried": "some",
+  "figure": "Tried by approximately one quarter of candidates"
+ },
+ "2017-S1-Q11": {
+  "tried": "few",
+  "result": "well"
+ },
+ "2017-S1-Q12": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2017-S1-Q13": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2017-S2-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by almost all candidates; mean 15"
+ },
+ "2017-S2-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by over 80%; mean under 10"
+ },
+ "2017-S2-Q3": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by around 50%; mean about 10/20"
+ },
+ "2017-S2-Q4": {
+  "figure": "Tried by just over 800 candidates"
+ },
+ "2017-S2-Q5": {
+  "tried": "many",
+  "result": "well",
+  "figure": "Tried by over a thousand candidates"
+ },
+ "2017-S2-Q6": {
+  "tried": "many",
+  "result": "hard"
+ },
+ "2017-S2-Q7": {
+  "result": "mixed",
+  "figure": "Tried by just over one thousand candidates; mean well under 8"
+ },
+ "2017-S2-Q8": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Tried by under half of the entry; two-thirds not substantial"
+ },
+ "2017-S2-Q9": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "About a quarter made any meaningful attempt"
+ },
+ "2017-S2-Q10": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2017-S2-Q11": {
+  "tried": "most",
+  "result": "well"
+ },
+ "2017-S2-Q12": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Fewer than 200 attempts; about a third made meaningful progress"
+ },
+ "2017-S2-Q13": {
+  "tried": "few"
+ },
+ "2017-S3-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by about 84%; mean about 12/20"
+ },
+ "2017-S3-Q2": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by just over a quarter; scored 5/20"
+ },
+ "2017-S3-Q3": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by just over 70%"
+ },
+ "2017-S3-Q4": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by three fifths of candidates"
+ },
+ "2017-S3-Q6": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by four fifths of candidates"
+ },
+ "2017-S3-Q7": {
+  "result": "mixed",
+  "figure": "Mean about 8/20"
+ },
+ "2017-S3-Q9": {
+  "tried": "most",
+  "result": "hard",
+  "figure": "About one third of marks scored"
+ },
+ "2017-S3-Q10": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by about one eighth"
+ },
+ "2017-S3-Q11": {
+  "tried": "some",
+  "figure": "Tried by a fifth of candidates"
+ },
+ "2017-S3-Q12": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by just over 10% of the entry"
+ },
+ "2017-S3-Q13": {
+  "tried": "some",
+  "figure": "Tried by a sixth of candidates"
+ },
+ "2018-S1-Q1": {
+  "tried": "most",
+  "result": "well"
+ },
+ "2018-S1-Q2": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Mean just over half marks"
+ },
+ "2018-S1-Q4": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Mean under 6 out of 20"
+ },
+ "2018-S1-Q5": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Around a third tried; mean around 4 out of 20"
+ },
+ "2018-S1-Q6": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by half of candidates; mean around 6.7 out of 20"
+ },
+ "2018-S1-Q7": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Mean around 6 out of 20"
+ },
+ "2018-S1-Q8": {
+  "result": "mixed",
+  "figure": "Drew attempts from under 1000 candidates; mean 7.3 out of 20"
+ },
+ "2018-S1-Q9": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Drew more than 700 attempts; mean more than 10 out of 20"
+ },
+ "2018-S1-Q10": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Mean just over 4 out of 20"
+ },
+ "2018-S1-Q11": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2018-S1-Q12": {
+  "tried": "many",
+  "figure": "Tried by almost a third"
+ },
+ "2018-S2-Q1": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by 93% of candidates"
+ },
+ "2018-S2-Q2": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by only 35%"
+ },
+ "2018-S2-Q4": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2018-S2-Q5": {
+  "result": "hard"
+ },
+ "2018-S2-Q6": {
+  "result": "mixed"
+ },
+ "2018-S2-Q7": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by slightly less than two fifths"
+ },
+ "2018-S2-Q8": {
+  "tried": "many"
+ },
+ "2018-S2-Q9": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by almost half of candidates"
+ },
+ "2018-S2-Q10": {
+  "result": "mixed"
+ },
+ "2018-S2-Q12": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by approximately one fifth"
+ },
+ "2018-S2-Q13": {
+  "result": "well"
+ },
+ "2018-S3-Q1": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by more than 93%; mean below 9/20"
+ },
+ "2018-S3-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by about 89%; mean nearly 11/20"
+ },
+ "2018-S3-Q3": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by 65%; mean about 7/20"
+ },
+ "2018-S3-Q4": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by just short of three quarters; mean not quite 12/20"
+ },
+ "2018-S3-Q5": {
+  "tried": "many",
+  "figure": "Tried by a little under half"
+ },
+ "2018-S3-Q6": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by under 40%; mean just better than 5/20"
+ },
+ "2018-S3-Q7": {
+  "result": "mixed",
+  "figure": "Mean 8/20"
+ },
+ "2018-S3-Q8": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by five eighths; mean a little over 9/20"
+ },
+ "2018-S3-Q9": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by just over a quarter; mean 5.5/20"
+ },
+ "2018-S3-Q10": {
+  "tried": "few",
+  "result": "mixed",
+  "figure": "Tried by 9%; mean just over 8/20"
+ },
+ "2018-S3-Q11": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by 20%; mean under 5/20"
+ },
+ "2018-S3-Q12": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by 14%; mean over 9/20"
+ },
+ "2018-S3-Q13": {
+  "tried": "few"
+ },
+ "2019-S1-Q1": {
+  "tried": "most",
+  "result": "well"
+ },
+ "2019-S1-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Attracted 60% of the candidature; mean just over half-marks"
+ },
+ "2019-S1-Q3": {
+  "result": "mixed",
+  "figure": "Drew almost 2000 attempts; a fifth scored 0, 1 or 2 marks"
+ },
+ "2019-S1-Q4": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Scores exceeded 10/20 on average"
+ },
+ "2019-S1-Q5": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Almost a quarter tried; mean 3/20"
+ },
+ "2019-S1-Q6": {
+  "tried": "many",
+  "figure": "Tried by almost half; around a quarter fell by the wayside"
+ },
+ "2019-S1-Q7": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "A third of attempts were of negligible success"
+ },
+ "2019-S1-Q8": {
+  "result": "mixed",
+  "figure": "Almost 850 attempted; 350 scored no more than 2/20"
+ },
+ "2019-S1-Q9": {
+  "result": "hard",
+  "figure": "Fewer than 500 starts; almost two-thirds scored no more than 2/20"
+ },
+ "2019-S1-Q10": {
+  "result": "hard"
+ },
+ "2019-S1-Q11": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2019-S2-Q1": {
+  "tried": "most",
+  "result": "mixed"
+ },
+ "2019-S2-Q2": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2019-S2-Q3": {
+  "tried": "many",
+  "result": "hard"
+ },
+ "2019-S2-Q4": {
+  "result": "mixed"
+ },
+ "2019-S2-Q5": {
+  "result": "mixed"
+ },
+ "2019-S2-Q6": {
+  "tried": "many",
+  "result": "hard"
+ },
+ "2019-S2-Q7": {
+  "tried": "few"
+ },
+ "2019-S2-Q8": {
+  "result": "mixed"
+ },
+ "2019-S2-Q9": {
+  "tried": "most",
+  "result": "mixed"
+ },
+ "2019-S2-Q10": {
+  "result": "hard"
+ },
+ "2019-S3-Q1": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Attracting 83%; average mark just under 8/20"
+ },
+ "2019-S3-Q2": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Mean over 11/20"
+ },
+ "2019-S3-Q3": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Scoring just under a quarter of the marks"
+ },
+ "2019-S3-Q4": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by two thirds; average about half marks"
+ },
+ "2019-S3-Q6": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by half the candidates"
+ },
+ "2019-S3-Q7": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Attempted by two thirds; mean about one third of marks"
+ },
+ "2019-S3-Q8": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Attempted by about a quarter"
+ },
+ "2019-S3-Q9": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by just over 10%; scoring marginally under one third of marks"
+ },
+ "2019-S3-Q10": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by two fifths; average just shy of half marks"
+ },
+ "2019-S3-Q11": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Attempted by a fifth; mean just under one quarter of marks"
+ },
+ "2019-S3-Q12": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by a quarter; average about half marks"
+ },
+ "2020-S2-Q1": {
+  "tried": "most",
+  "result": "well"
+ },
+ "2020-S2-Q2": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2020-S2-Q3": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Only 4 achieved full marks"
+ },
+ "2020-S2-Q5": {
+  "tried": "many"
+ },
+ "2020-S2-Q6": {
+  "tried": "many"
+ },
+ "2020-S2-Q7": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2020-S2-Q9": {
+  "result": "hard"
+ },
+ "2020-S2-Q10": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2020-S2-Q11": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2020-S2-Q12": {
+  "tried": "few",
+  "result": "mixed"
+ },
+ "2020-S3-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by about 90%; mean about 63%"
+ },
+ "2020-S3-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by 84%; mean about 55%"
+ },
+ "2020-S3-Q3": {
+  "tried": "few",
+  "result": "mixed",
+  "figure": "Mean just shy of half marks"
+ },
+ "2020-S3-Q4": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by about one sixth; mean a little under half marks"
+ },
+ "2020-S3-Q5": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2020-S3-Q6": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by about three fifths; mean a bit better than one third"
+ },
+ "2020-S3-Q7": {
+  "tried": "many",
+  "result": "well",
+  "figure": "Mean nearly two thirds marks"
+ },
+ "2020-S3-Q8": {
+  "tried": "most",
+  "result": "hard",
+  "figure": "Tried by about 60%; mean about one third marks"
+ },
+ "2020-S3-Q9": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by just over 10%; mean just short of half marks"
+ },
+ "2020-S3-Q10": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Tried by slightly less than 8%; mean just short of one quarter marks"
+ },
+ "2020-S3-Q11": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by 20%; mean just slightly better than 40%"
+ },
+ "2021-S2-Q2": {
+  "result": "well"
+ },
+ "2021-S2-Q3": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2021-S2-Q5": {
+  "tried": "many"
+ },
+ "2021-S2-Q6": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2021-S2-Q10": {
+  "result": "hard"
+ },
+ "2021-S3-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by 93%; mean slightly over 15/20"
+ },
+ "2021-S3-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by very nearly four fifths; mean just over 9/20"
+ },
+ "2021-S3-Q3": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by 84%; mean a little below 8/20"
+ },
+ "2021-S3-Q4": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by just very slightly more than a third; mean less than 7/20"
+ },
+ "2021-S3-Q6": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by almost 70%; mean just short of 8/20"
+ },
+ "2021-S3-Q7": {
+  "result": "hard",
+  "figure": "Mean under 6/20"
+ },
+ "2021-S3-Q8": {
+  "tried": "most",
+  "result": "hard",
+  "figure": "Tried by 77%; mean six and a half"
+ },
+ "2021-S3-Q9": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by just over a fifth; mean a little over 4/20"
+ },
+ "2021-S3-Q10": {
+  "tried": "few",
+  "result": "mixed",
+  "figure": "Tried by a tenth; mean over 7/20"
+ },
+ "2021-S3-Q11": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by slightly more than a third; mean of 11/20"
+ },
+ "2021-S3-Q12": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by a sixth; mean just shy of six and a half"
+ },
+ "2022-S2-Q1": {
+  "tried": "most"
+ },
+ "2022-S2-Q2": {
+  "result": "mixed"
+ },
+ "2022-S2-Q4": {
+  "tried": "most",
+  "result": "well"
+ },
+ "2022-S2-Q5": {
+  "tried": "many",
+  "result": "hard"
+ },
+ "2022-S2-Q6": {
+  "tried": "most",
+  "result": "well"
+ },
+ "2022-S2-Q7": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2022-S2-Q8": {
+  "tried": "many",
+  "result": "hard"
+ },
+ "2022-S2-Q9": {
+  "result": "hard"
+ },
+ "2022-S2-Q10": {
+  "result": "hard"
+ },
+ "2022-S2-Q11": {
+  "result": "mixed"
+ },
+ "2022-S3-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by 94%; mean nearly 14/20"
+ },
+ "2022-S3-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by just a little over half; mean 9/20"
+ },
+ "2022-S3-Q3": {
+  "tried": "most",
+  "result": "hard",
+  "figure": "Tried by over 90%; mean about 5.5/20"
+ },
+ "2022-S3-Q4": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by more than four fifths; mean 9/20"
+ },
+ "2022-S3-Q5": {
+  "result": "mixed",
+  "figure": "Mean just under half marks"
+ },
+ "2022-S3-Q6": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by about half; mean one quarter marks"
+ },
+ "2022-S3-Q7": {
+  "tried": "many",
+  "figure": "Tried by more than a third"
+ },
+ "2022-S3-Q8": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Mean 6/20"
+ },
+ "2022-S3-Q9": {
+  "tried": "many",
+  "result": "well",
+  "figure": "Tried by a third; mean just above half marks"
+ },
+ "2022-S3-Q10": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by a sixth; mean one third marks"
+ },
+ "2022-S3-Q11": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by a quarter; mean one third marks"
+ },
+ "2022-S3-Q12": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Mean just under one quarter marks"
+ },
+ "2023-S2-Q2": {
+  "result": "mixed"
+ },
+ "2023-S2-Q11": {
+  "tried": "few"
+ },
+ "2023-S2-Q12": {
+  "tried": "many"
+ },
+ "2023-S3-Q1": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by nearly 93%; mean approximately 9.5/20"
+ },
+ "2023-S3-Q2": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by about two thirds; mean over 12/20"
+ },
+ "2023-S3-Q3": {
+  "tried": "many",
+  "result": "hard",
+  "figure": "Tried by just under 45%; mean 6/20"
+ },
+ "2023-S3-Q4": {
+  "result": "hard",
+  "figure": "Mean 5/20"
+ },
+ "2023-S3-Q5": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Mean a little under 9/20"
+ },
+ "2023-S3-Q6": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by just over three quarters; mean just over half marks"
+ },
+ "2023-S3-Q7": {
+  "tried": "many",
+  "result": "well",
+  "figure": "Mean over 9.4/20"
+ },
+ "2023-S3-Q8": {
+  "result": "mixed",
+  "figure": "Mean 7.3/20"
+ },
+ "2023-S3-Q9": {
+  "tried": "few",
+  "result": "mixed",
+  "figure": "Mean 6.9/20"
+ },
+ "2023-S3-Q10": {
+  "result": "hard"
+ },
+ "2023-S3-Q11": {
+  "tried": "few"
+ },
+ "2023-S3-Q12": {
+  "result": "mixed",
+  "figure": "Mean 7.4/20"
+ },
+ "2024-S2-Q1": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2024-S2-Q2": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by approximately three-quarters"
+ },
+ "2024-S2-Q3": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by approximately three-quarters"
+ },
+ "2024-S2-Q5": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2024-S2-Q6": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2024-S2-Q7": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2024-S2-Q8": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by approximately half"
+ },
+ "2024-S2-Q9": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Tried by about one-third"
+ },
+ "2024-S2-Q10": {
+  "tried": "few",
+  "result": "mixed"
+ },
+ "2024-S2-Q11": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2024-S2-Q12": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2024-S3-Q1": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Mean about 15/20"
+ },
+ "2024-S3-Q2": {
+  "tried": "most",
+  "result": "mixed",
+  "figure": "Tried by three quarters; mean just under half marks"
+ },
+ "2024-S3-Q3": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Mean a little under 9/20"
+ },
+ "2024-S3-Q4": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Mean 10 marks"
+ },
+ "2024-S3-Q5": {
+  "result": "mixed",
+  "figure": "Mean under 8/20"
+ },
+ "2024-S3-Q6": {
+  "result": "hard"
+ },
+ "2024-S3-Q7": {
+  "tried": "many",
+  "result": "mixed",
+  "figure": "Mean just over 9/20"
+ },
+ "2024-S3-Q8": {
+  "result": "mixed"
+ },
+ "2024-S3-Q9": {
+  "tried": "some",
+  "result": "hard",
+  "figure": "Tried by about a seventh; mean only 4/20"
+ },
+ "2024-S3-Q10": {
+  "tried": "few",
+  "result": "hard",
+  "figure": "Tried by fewer than 6%; mean about 5.5/20"
+ },
+ "2024-S3-Q11": {
+  "tried": "many",
+  "result": "well",
+  "figure": "Tried by very nearly 30%; mean nearly 11/20"
+ },
+ "2024-S3-Q12": {
+  "tried": "some",
+  "result": "mixed",
+  "figure": "Tried by a little over one ﬁfth; mean 10 marks"
+ },
+ "2025-S2-Q1": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2025-S2-Q2": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2025-S2-Q3": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2025-S2-Q4": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2025-S2-Q5": {
+  "tried": "most",
+  "result": "well",
+  "figure": "Tried by the vast majority"
+ },
+ "2025-S2-Q6": {
+  "tried": "many",
+  "result": "hard"
+ },
+ "2025-S2-Q7": {
+  "result": "mixed"
+ },
+ "2025-S2-Q8": {
+  "tried": "some",
+  "result": "mixed"
+ },
+ "2025-S2-Q9": {
+  "tried": "few",
+  "result": "mixed"
+ },
+ "2025-S2-Q10": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2025-S2-Q11": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2025-S2-Q12": {
+  "tried": "few",
+  "result": "mixed"
+ },
+ "2025-S3-Q1": {
+  "tried": "most",
+  "result": "well"
+ },
+ "2025-S3-Q2": {
+  "tried": "many",
+  "result": "well"
+ },
+ "2025-S3-Q3": {
+  "result": "mixed"
+ },
+ "2025-S3-Q4": {
+  "tried": "some",
+  "result": "mixed"
+ },
+ "2025-S3-Q5": {
+  "result": "mixed",
+  "figure": "Less than half of attempts were substantial"
+ },
+ "2025-S3-Q6": {
+  "result": "hard"
+ },
+ "2025-S3-Q7": {
+  "result": "mixed"
+ },
+ "2025-S3-Q8": {
+  "tried": "many",
+  "result": "mixed"
+ },
+ "2025-S3-Q9": {
+  "tried": "few",
+  "result": "hard"
+ },
+ "2025-S3-Q10": {
+  "tried": "few",
+  "result": "mixed"
+ },
+ "2025-S3-Q11": {
+  "result": "well"
+ },
+ "2025-S3-Q12": {
+  "tried": "most",
+  "result": "well"
+ }
+}

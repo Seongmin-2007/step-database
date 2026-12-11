@@ -59,6 +59,15 @@ Then open http://localhost:8000.
   year's papers (`ocr_zip` in `data/paper_links.json`), so there is no page to link to;
   their points were written the same way from the reports in those ZIPs.
   `scripts/split_solutions.py` puts them in each paper's file.
+- `data/outcomes.json`: how many candidates tried each question and how they did, from
+  the same report text, drafted by Claude Haiku with quotes as evidence and kept by
+  `scripts/outcomes.py` only where every quote and number is in the report (the quotes
+  are not kept). `scripts/.examiners_raw.json` must hold the 2023–2025 report text too
+  for that check.
+- `data/answers.json`: the final answer of each solution part that has one, drafted by
+  Claude Haiku and kept by `scripts/answers.py` only where its maths is in that part of
+  the solution, is not already given in the question, and renders in KaTeX
+  (`KATEX_DIR` pointing at a folder with `npm i katex@0.16.11`).
 - `js/analytics.js`: visitor counts with GoatCounter (no cookies, so no cookie banner).
   Off until `GOATCOUNTER` is set to the site's code; the counts are then at
   `https://<code>.goatcounter.com`.

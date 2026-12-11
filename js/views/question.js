@@ -122,9 +122,11 @@ function examinersLine(q) {
     details.addEventListener("toggle", async () => {
       if (!details.open || body.dataset.loaded) return;
       body.dataset.loaded = "yes";
-      let points = [];
+      let points = [], outcome = null;
       try {
-        points = (await paperSolutions(paperId(q)))[questionId(q)]?.examiners ?? [];
+        const entry = (await paperSolutions(paperId(q)))[questionId(q)];
+        points = entry?.examiners ?? [];
+        outcome = entry?.outcome ?? null;
       } catch (err) {
         console.error(err);
         delete body.dataset.loaded;   // try again next time it is opened
@@ -135,7 +137,8 @@ function examinersLine(q) {
         li.append(...textWithFormatting(point));
         list.append(li);
       }
-      body.replaceChildren(points.length ? list : el("p", "", "The report says nothing specific about this question."),
+      body.replaceChildren(...(outcome ? [el("p", "examiners__outcome", outcomeLine(outcome))] : []),
+                           points.length ? list : el("p", "", "The report says nothing specific about this question."),
                            source);
       renderMaths(body);
     });
@@ -150,6 +153,21 @@ function examinersLine(q) {
   line.append(`. PDFs on ${official.source}.`);
   out.append(line);
   return out;
+}
+
+/**
+ * How candidates did, from the report: "Many candidates tried it, with mixed results.
+ * Tried by about 40%; mean 9/20." Only here, never in the list or the difficulty filter:
+ * a question few chose but did well on may only have been tried by the strongest
+ * candidates, so popularity and scores do not measure difficulty.
+ */
+function outcomeLine({ tried, result, figure }) {
+  const how = { well: " and did well", mixed: ", with mixed results", hard: " and found it hard" }[result] ?? "";
+  let line = tried ? `${tried[0].toUpperCase()}${tried.slice(1)} candidates tried it${how}.`
+    : result === "mixed" ? "Results were mixed."
+    : result ? `Candidates who tried it${how.replace(" and ", " ")}.` : "";
+  if (figure) line += `${line ? " " : ""}${figure.replace(/\.?$/, ".")}`;
+  return line;
 }
 
 /** Questions on similar mathematics from other papers (data/related.json), each

@@ -81,6 +81,30 @@ function marksFor(marking, label) {
   return [line, list];
 }
 
+/**
+ * A part with a real result opens to its answer, so you can check yours before
+ * reading how it was done; the working (and how the marks go) is one click further.
+ * The answer is taken from this same working (data/answers.json), so they agree.
+ */
+function answerFirst(label, answer, working, onToggle) {
+  const line = el("p", "solution__answer");
+  if (label) line.append(el("strong", "", `(${label})`), " ");
+  line.append("Answer: ", ...textWithFormatting(answer.replace(/[.\s]*$/, ".")));
+  const box = el("div", "solution__working");
+  box.hidden = true;
+  box.append(...working);
+  const toggle = textButton("Show the working", () => {
+    box.hidden = !box.hidden;
+    toggle.textContent = box.hidden ? "Show the working" : "Hide the working";
+    toggle.setAttribute("aria-expanded", String(!box.hidden));
+    onToggle();
+  });
+  toggle.setAttribute("aria-expanded", "false");
+  const controls = el("p", "solution__working-toggle");
+  controls.append(toggle);
+  return [line, controls, box];
+}
+
 export function solutionSection(q) {
   if (q.difficulty == null) return "";
   const id = questionId(q);
@@ -128,15 +152,24 @@ export function solutionSection(q) {
       }
       status = "";
     }
+    const before = shown;
     shown = new Set([...next].filter(l => labels.includes(l)));
+    if (built.parts.some(p => p.hasAnswer && shown.has(p.label) && !before.has(p.label))) countEvent("answer-shown");
     for (const part of built.parts) part.node.hidden = !shown.has(part.label);
-    built.about.hidden = shown.size < built.parts.length;
+    showAbout();
     body.hidden = !shown.size;
     if (shown.size && !body.dataset.rendered) {
       body.dataset.rendered = "yes";
       renderMaths(body);   // every part at once: a few kilobytes, so quick
     }
     renderControls();
+  }
+
+  /** Why it got its rating and the ideas it uses name the method, so they wait until
+   *  every part is open and every answer's working is shown. */
+  function showAbout() {
+    built.about.hidden = shown.size < built.parts.length ||
+      [...body.querySelectorAll(".solution__working")].some(w => w.hidden);
   }
 
   function build(entry) {
@@ -146,7 +179,10 @@ export function solutionSection(q) {
     body.append(...paragraphs(lead));
     built = { parts: parts.map(p => ({ label: p.label, node: el("div", "solution__part") })) };
     parts.forEach((part, i) => {
-      built.parts[i].node.append(...paragraphs(part.paras), ...marksFor(entry.marking, part.label ?? "all"));
+      const working = [...paragraphs(part.paras), ...marksFor(entry.marking, part.label ?? "all")];
+      const answer = entry.answers?.[part.label ?? "all"];
+      built.parts[i].hasAnswer = Boolean(answer);
+      built.parts[i].node.append(...(answer ? answerFirst(part.label, answer, working, showAbout) : working));
       body.append(built.parts[i].node);
     });
     // Why it got its rating, the ideas it is built on and another way to do it: only
