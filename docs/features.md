@@ -122,7 +122,7 @@ with a heading, a one-line introduction and a title of its own.
 
 ### Ideas: the methods, and a light roadmap
 
-**What it is.** `/ideas` lists 45 methods STEP questions are built on (Completing the
+**What it is.** `/ideas` lists 44 methods STEP questions are built on (Completing the
 square … Polar coordinates) in three stages, *Foundations*, *Core* and *Harder*:
 one ruled line per idea with its question count and a one-line description, and a quiet
 "All · Pure · Mechanics · Probability" filter row.
@@ -134,9 +134,15 @@ reports, then lists real STEP questions that need it in three bands (*To start*,
 "Next idea". A line such as "Mostly Paper III questions." appears when one paper has 60%
 or more of the idea's questions.
 
-- **Longer ideas get sections.** Inequalities has sections (squares, AM-GM, Cauchy–Schwarz,
-  the triangle inequality, rearrangement), each with its own worked example, and an "On
-  this page" line at the top. Ideas without sections look as before.
+- **Every idea is split into sections.** After a short "The idea", each page has 2–6
+  sections, one per sub-technique (for Completing the square: the basic move with a
+  coefficient in front of $x^2$, least values and ranges, two variables, circles), each
+  with its own worked example, and an "On this page" line at the top to jump to one.
+  The outlines were written by hand, the text drafted by Claude Haiku from them, and
+  every worked example checked by hand or with sympy.
+- **Jensen lives under Inequalities.** Convexity and Jensen's inequality is a section of
+  Inequalities rather than its own idea, since it is one more way of proving an
+  inequality. The old address `/ideas/convexity-jensen` redirects there.
 - **Where the extra content comes from.** "How STEP uses it", "Common mistakes" and the
   STEP example were drafted by Claude Haiku from the tagged questions, their examiners'
   points and their worked solutions, then read and checked by hand: mistakes that were

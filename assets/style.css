@@ -380,7 +380,7 @@ details.examiners { border-top: 1px solid var(--rule); }
 .idea__before { margin-top: var(--space-2); }
 .idea__cues, .idea__alternatives { margin: 0; padding-left: 1.2em; }
 .idea__cues li + li, .idea__alternatives li + li { margin-top: var(--space-1); }
-.idea__example { border-left: 2px solid var(--rule); padding-left: var(--space-3); overflow-x: auto; }
+.idea__example { border-left: 2px solid var(--rule); padding-left: var(--space-3); overflow-x: auto; margin-top: var(--space-3); }
 .idea__example p + p { margin-top: var(--space-2); }
 .idea__example-question { font-style: italic; }
 .idea__questions { margin: var(--space-2) 0 0; padding-left: 2em; }

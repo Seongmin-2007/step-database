@@ -236,7 +236,7 @@ def idea_main(idea, practice, by_slug, difficulty):
             f'<a href="/ideas/{b["slug"]}">{e(b["name"])}</a>' for b in before) + "</p>")
     parts += ["<h2>The idea</h2>", *static_paras(idea["explanation"])]
     for s in idea.get("sections", []):
-        parts += [f"<h2>{e(s['title'])}</h2>", *static_paras(s["text"])]
+        parts += [f"<h2>{e(readable(s['title']))}</h2>", *static_paras(s["text"])]
         if s.get("example"):
             parts += static_paras(s["example"]["question"]) + static_paras(s["example"]["working"])
     def bullets(title, items):
