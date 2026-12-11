@@ -68,6 +68,9 @@ Then open http://localhost:8000.
   Claude Haiku and kept by `scripts/answers.py` only where its maths is in that part of
   the solution, is not already given in the question, and renders in KaTeX
   (`KATEX_DIR` pointing at a folder with `npm i katex@0.16.11`).
+- `data/idea_graphs.json`: graphs for the worked examples on the ideas pages, in the
+  same form, checked with `scripts/graphs.py --ideas <drafts.json>` against each
+  example's own text.
 - `data/graphs.json`: the graphs that sketch parts ask for, as data (window, curves as
   expressions, points, asymptotes, shaded regions), drawn by `js/graph.js` as SVG.
   Drafted by Claude Haiku and kept by `scripts/graphs.py` (`pip install sympy`) only if

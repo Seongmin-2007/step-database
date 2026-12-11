@@ -158,6 +158,28 @@ def problems(graph, part_text):
             del p["label"]
 
     functions = [compile_expr(c["y"], "x") for c, _ in traces if "y" in c and "t" not in c]
+    # A curve that heads for a vertical asymptote must reach it: a domain that ends
+    # short of it, with the curve still inside the window, leaves it hanging in mid-air.
+    walls = [s["x"] for s in graph.get("asymptotes") or [] if isinstance(s.get("x"), (int, float))]
+    for curve, _ in traces:
+        if "y" not in curve or "t" in curve or not curve.get("domain"):
+            continue
+        f = compile_expr(curve["y"], "x")
+        others = [o for o, _ in traces if o is not curve and o.get("domain") and "t" not in o]
+        for side, e in enumerate(curve["domain"]):
+            # another piece starting where this one ends (or ending where it starts) takes
+            # over there: a function defined piece by piece
+            if any(abs(o["domain"][1 - side] - e) < 0.002 * w for o in others):
+                continue
+            for c in walls:
+                gap = abs(c - e)
+                if 0.002 * w < gap < 0.15 * w and x0 < e < x1 and math.isfinite(f(e)) and y0 < f(e) < y1:
+                    found_problems.append(f"curve stops short of its asymptote x = {c}: {curve['y']} ends at x = {e}")
+    for curve, _ in traces:
+        # a curve's name, like a point's, must be the solution's own
+        if curve.get("label") and not all(found(m, [squash(t) for t in maths_in(part_text)]) for m in maths_in(curve["label"])):
+            notes.append(f"curve label not in the solution, dropped: {curve['label']}")
+            del curve["label"]
     paths = [(compile_expr(c["x"], "t"), compile_expr(c["y"], "t")) for c, _ in traces if "t" in c]
     sampled = [[(x, y) for x, y in pts if math.isfinite(x) and math.isfinite(y)]
                for c, pts in traces if "t" in c or "r" in c]
@@ -286,5 +308,64 @@ def main(paths):
     print("\n".join(report))
 
 
+IDEAS_OUT = os.path.join(ROOT, "data", "idea_graphs.json")
+IDEAS_ABOUT = ("Graphs for the worked examples on the /ideas pages, keyed by idea slug, then "
+               "by example: example, section-1, section-2, ... (the example in that section), "
+               "step_example. Each is checked by scripts/graphs.py --ideas against the text of "
+               "its own example, as question graphs are against their solution; a STEP "
+               "example reuses its question's graph from graphs.json when it is the same part.")
+
+
+def example_text(example, intro=""):
+    return "\n\n".join(t for t in (intro, example.get("question", ""), example.get("working", "")) if t)
+
+
+def main_ideas(paths):
+    """Check graphs drafted for the ideas' examples; write data/idea_graphs.json."""
+    with open(os.path.join(ROOT, "data", "ideas.json"), encoding="utf-8") as f:
+        ideas = {i["slug"]: i for i in json.load(f)["ideas"]}
+    with open(OUT, encoding="utf-8") as f:
+        question_graphs = json.load(f)
+    drafts = {}
+    for path in paths:
+        with open(path, encoding="utf-8") as f:
+            for k, v in json.load(f).items():
+                if not k.startswith("_"):
+                    drafts.setdefault(k, {}).update(v or {})
+    kept, report = {}, []
+    for slug, idea in ideas.items():
+        texts = {}
+        if idea.get("example"):
+            texts["example"] = example_text(idea["example"])
+        for n, section in enumerate(idea.get("sections") or [], 1):
+            if section.get("example"):
+                texts[f"section-{n}"] = example_text(section["example"], section.get("text", ""))
+        for key, graphs in drafts.get(slug, {}).items():
+            if key not in texts:
+                report.append(f"dropped {slug} ({key}): no such example")
+                continue
+            for i, graph in enumerate(graphs):
+                why, notes = problems(tidy(graph), texts[key])
+                report += [f"note {slug} ({key}) #{i + 1}: {n}" for n in notes]
+                if why:
+                    report.append(f"dropped {slug} ({key}) #{i + 1}: {'; '.join(why)}")
+                else:
+                    kept.setdefault(slug, {}).setdefault(key, []).append(graph)
+        # The STEP example: its question's own graph, already checked, when the example
+        # is that part (a different part's graph could give away what the example leaves out).
+        ex = idea.get("step_example") or {}
+        part = re.sub(r"[()]", "", ex.get("part") or "") or "all"
+        if question_graphs.get(ex.get("id"), {}).get(part):
+            kept.setdefault(slug, {})["step_example"] = question_graphs[ex["id"]][part]
+    with open(IDEAS_OUT, "w", encoding="utf-8") as f:
+        json.dump({"_about": IDEAS_ABOUT, **kept}, f, ensure_ascii=False, indent=1)
+    total = sum(len(g) for parts in kept.values() for g in parts.values())
+    print(f"kept {total} graphs for {len(kept)} ideas")
+    print("\n".join(report))
+
+
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    if sys.argv[1:2] == ["--ideas"]:
+        main_ideas(sys.argv[2:])
+    else:
+        main(sys.argv[1:])

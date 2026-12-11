@@ -10,6 +10,7 @@ import { el, link, textButton, setPage, mainEl, introEl, plural } from "../dom.j
 import { questionId, findById } from "../questions.js";
 import { navigate } from "../router.js";
 import { renderMaths, textWithFormatting } from "../maths.js";
+import { graphsFor } from "../graph.js";
 
 const STAGES = {
   1: ["Foundations", "The tools nearly every STEP question leans on. Start here."],
@@ -212,6 +213,13 @@ export function showIdeas() {
 }
 
 let full = null;
+/** Graphs for the examples (data/idea_graphs.json); none if the file is missing. */
+let ideaGraphs = null;
+function loadIdeaGraphs() {
+  ideaGraphs ??= fetch("/data/idea_graphs.json").then(r => (r.ok ? r.json() : {})).catch(() => ({}));
+  return ideaGraphs;
+}
+
 function loadIdeas() {
   full ??= fetch("/data/ideas.json").then(r => {
     if (!r.ok) throw new Error(`ideas.json: ${r.status}`);
@@ -344,10 +352,10 @@ export async function showIdea(slug) {
   window.scrollTo(0, 0);
 
   try {
-    const data = await loadIdeas();
+    const [data, graphs] = await Promise.all([loadIdeas(), loadIdeaGraphs()]);
     const content = data.ideas.find(i => i.slug === slug);
     if (!document.body.contains(body)) return;   // the visitor has moved on
-    body.replaceChildren(...ideaBody(content));
+    body.replaceChildren(...ideaBody(content, graphs[slug] ?? {}));
     renderMaths(article);
   } catch (err) {
     console.error(err);
@@ -360,7 +368,7 @@ export async function showIdea(slug) {
  * are some), when to reach for it, how STEP uses it, a quick example, a STEP example,
  * common mistakes, other questions it works for. Every part after "the idea" is optional.
  */
-function ideaBody(content) {
+function ideaBody(content, graphs = {}) {
   const out = [];
   const sections = content.sections ?? [];
   const heading = (text, id) => {
@@ -384,16 +392,16 @@ function ideaBody(content) {
   out.push(heading("The idea"), ...paras(content.explanation));
   sections.forEach((s, i) => {
     out.push(heading(s.title, `part-${i + 1}`), ...paras(s.text));
-    if (s.example) out.push(exampleBlock(s.example));
+    if (s.example) out.push(exampleBlock(s.example, graphs[`section-${i + 1}`]));
   });
   out.push(heading("When to reach for it"), bullets(content.cues, "idea__cues"));
   if (content.step?.length) out.push(heading("How STEP uses it"), bullets(content.step, "idea__cues"));
-  out.push(heading("A quick example"), exampleBlock(content.example));
+  out.push(heading("A quick example"), exampleBlock(content.example, graphs.example));
   if (content.step_example && findById(content.step_example.id)) {
     const ex = content.step_example;
     const intro = el("p", "idea__example-source");
     intro.append("From ", link(`/${ex.id}`, ex.id), ex.part ? `, part ${ex.part}` : "", ":");
-    const block = exampleBlock(ex);
+    const block = exampleBlock(ex, graphs.step_example);
     block.prepend(intro);
     out.push(heading("A STEP example"), block);
   }
@@ -406,9 +414,12 @@ function ideaBody(content) {
   return out;
 }
 
-function exampleBlock(example) {
+/** A worked example, with its graph after the working: the picture the working describes. */
+function exampleBlock(example, graphs) {
   const block = el("div", "idea__example");
   block.append(para(example.question, "idea__example-question"), ...paras(example.working));
+  const figures = graphs?.length ? graphsFor(graphs) : null;
+  if (figures) block.append(figures);
   return block;
 }
 

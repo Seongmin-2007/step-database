@@ -1,0 +1,496 @@
+{
+ "_about": "Graphs for the worked examples on the /ideas pages, keyed by idea slug, then by example: example, section-1, section-2, ... (the example in that section), step_example. Each is checked by scripts/graphs.py --ideas against the text of its own example, as question graphs are against their solution; a STEP example reuses its question's graph from graphs.json when it is the same part.",
+ "completing-square": {
+  "step_example": [
+   {
+    "x": [
+     -1.6,
+     1.6
+    ],
+    "y": [
+     -0.6,
+     0.8
+    ],
+    "curves": [
+     {
+      "y": "0.5-0.5*x^2"
+     }
+    ],
+    "points": [
+     {
+      "at": [
+       0,
+       0.5
+      ]
+     },
+     {
+      "at": [
+       1,
+       0
+      ]
+     },
+     {
+      "at": [
+       -1,
+       0
+      ]
+     }
+    ],
+    "asymptotes": [],
+    "fill": [
+     {
+      "between": [
+       "0.5-0.5*x^2",
+       "0"
+      ],
+      "x": [
+       -1,
+       1
+      ]
+     }
+    ],
+    "caption": "With $u = 1$ and $g = 1$."
+   }
+  ]
+ },
+ "curve-sketching": {
+  "example": [
+   {
+    "x": [
+     -4,
+     6
+    ],
+    "y": [
+     -8,
+     12
+    ],
+    "curves": [
+     {
+      "y": "x^2/(x-1)",
+      "domain": [
+       -4,
+       0.9999
+      ]
+     },
+     {
+      "y": "x^2/(x-1)",
+      "domain": [
+       1.0001,
+       6
+      ]
+     }
+    ],
+    "points": [
+     {
+      "at": [
+       0,
+       0
+      ],
+      "label": "$(0,0)$"
+     },
+     {
+      "at": [
+       2,
+       4
+      ],
+      "label": "$(2,4)$"
+     }
+    ],
+    "asymptotes": [
+     {
+      "x": 1
+     },
+     {
+      "y": "x+1"
+     }
+    ]
+   }
+  ],
+  "section-1": [
+   {
+    "x": [
+     -3.4,
+     3.4
+    ],
+    "y": [
+     -20,
+     14
+    ],
+    "curves": [
+     {
+      "y": "x^4-8*x^2",
+      "domain": [
+       -3.4,
+       3.4
+      ]
+     }
+    ],
+    "points": [
+     {
+      "at": [
+       0,
+       0
+      ],
+      "label": "$(0,0)$"
+     },
+     {
+      "at": [
+       -2.828427,
+       0
+      ],
+      "label": "$(\\pm2\\sqrt2,0)$"
+     },
+     {
+      "at": [
+       2.828427,
+       0
+      ],
+      "label": "$(\\pm2\\sqrt2,0)$"
+     },
+     {
+      "at": [
+       -2,
+       -16
+      ],
+      "label": "$(\\pm2,-16)$"
+     },
+     {
+      "at": [
+       2,
+       -16
+      ],
+      "label": "$(\\pm2,-16)$"
+     }
+    ],
+    "asymptotes": []
+   }
+  ],
+  "section-2": [
+   {
+    "x": [
+     -4,
+     6
+    ],
+    "y": [
+     -10,
+     8
+    ],
+    "curves": [
+     {
+      "y": "(x^2-4*x+5)/(x-1)",
+      "domain": [
+       -4,
+       0.9999
+      ]
+     },
+     {
+      "y": "(x^2-4*x+5)/(x-1)",
+      "domain": [
+       1.0001,
+       6
+      ]
+     }
+    ],
+    "points": [],
+    "asymptotes": [
+     {
+      "x": 1
+     },
+     {
+      "y": "x-3"
+     }
+    ]
+   }
+  ],
+  "section-3": [
+   {
+    "x": [
+     -1,
+     5
+    ],
+    "y": [
+     -4,
+     4
+    ],
+    "curves": [
+     {
+      "y": "x^2-4*x+3",
+      "domain": [
+       -1,
+       5
+      ]
+     },
+     {
+      "y": "1/(x^2-4*x+3)",
+      "domain": [
+       -1,
+       0.9999
+      ]
+     },
+     {
+      "y": "1/(x^2-4*x+3)",
+      "domain": [
+       1.0001,
+       2.9999
+      ]
+     },
+     {
+      "y": "1/(x^2-4*x+3)",
+      "domain": [
+       3.0001,
+       5
+      ]
+     }
+    ],
+    "points": [
+     {
+      "at": [
+       2,
+       -1
+      ],
+      "label": "$(2,-1)$"
+     }
+    ],
+    "asymptotes": [
+     {
+      "x": 1
+     },
+     {
+      "x": 3
+     },
+     {
+      "y": 0
+     }
+    ]
+   }
+  ],
+  "section-4": [
+   {
+    "x": [
+     -2.6,
+     2.6
+    ],
+    "y": [
+     -4,
+     4
+    ],
+    "curves": [
+     {
+      "y": "x^3-3*x",
+      "domain": [
+       -2.6,
+       2.6
+      ]
+     },
+     {
+      "y": "1",
+      "domain": [
+       -2.6,
+       2.6
+      ],
+      "label": "$k=1$"
+     },
+     {
+      "y": "2",
+      "domain": [
+       -2.6,
+       2.6
+      ],
+      "label": "$k=2$"
+     },
+     {
+      "y": "3",
+      "domain": [
+       -2.6,
+       2.6
+      ],
+      "label": "$k=3$"
+     }
+    ],
+    "points": [
+     {
+      "at": [
+       -1,
+       2
+      ]
+     },
+     {
+      "at": [
+       1,
+       -2
+      ]
+     }
+    ],
+    "asymptotes": []
+   }
+  ],
+  "step_example": [
+   {
+    "x": [
+     -2.5,
+     2
+    ],
+    "y": [
+     -3,
+     10
+    ],
+    "curves": [
+     {
+      "y": "x/(x-0.5)*exp(x)",
+      "domain": [
+       -2.5,
+       0.499
+      ]
+     },
+     {
+      "y": "x/(x-0.5)*exp(x)",
+      "domain": [
+       0.501,
+       2
+      ]
+     }
+    ],
+    "points": [
+     {
+      "at": [
+       0,
+       0
+      ]
+     },
+     {
+      "at": [
+       -0.5,
+       0.303265
+      ],
+      "label": "$(-\\tfrac12,\\tfrac12\\mathrm{e}^{-1/2})$"
+     },
+     {
+      "at": [
+       1,
+       5.43656
+      ],
+      "label": "$(1,2\\mathrm{e})$"
+     }
+    ],
+    "asymptotes": [
+     {
+      "x": 0.5
+     },
+     {
+      "y": 0
+     }
+    ]
+   }
+  ]
+ },
+ "vectors": {
+  "step_example": [
+   {
+    "x": [
+     -0.8,
+     6.8
+    ],
+    "y": [
+     -3.8,
+     5.8
+    ],
+    "curves": [
+     {
+      "x": "1+(5-1)*t",
+      "y": "1+(1-1)*t",
+      "t": [
+       0,
+       1
+      ]
+     },
+     {
+      "x": "5+(2-5)*t",
+      "y": "1+(5-1)*t",
+      "t": [
+       0,
+       1
+      ]
+     },
+     {
+      "x": "2+(0-2)*t",
+      "y": "5+(-3-5)*t",
+      "t": [
+       0,
+       1
+      ]
+     },
+     {
+      "x": "0+(6-0)*t",
+      "y": "-3+(5+3)*t",
+      "t": [
+       0,
+       1
+      ]
+     },
+     {
+      "x": "2+(6-2)*t",
+      "y": "5+(5-5)*t",
+      "t": [
+       0,
+       1
+      ]
+     },
+     {
+      "x": "5+(6-5)*t",
+      "y": "1+(5-1)*t",
+      "t": [
+       0,
+       1
+      ]
+     }
+    ],
+    "points": [
+     {
+      "at": [
+       1,
+       1
+      ],
+      "label": "$A$"
+     },
+     {
+      "at": [
+       5,
+       1
+      ],
+      "label": "$B$"
+     },
+     {
+      "at": [
+       2,
+       5
+      ],
+      "label": "$C$"
+     },
+     {
+      "at": [
+       3,
+       1
+      ],
+      "label": "$P$"
+     },
+     {
+      "at": [
+       0,
+       -3
+      ],
+      "label": "$Q$"
+     },
+     {
+      "at": [
+       6,
+       5
+      ],
+      "label": "$D$"
+     }
+    ],
+    "asymptotes": [],
+    "caption": "With $\\lambda = \\tfrac12$ (so $\\mu = 2$) and $\\mathbf{a} = (1,1)$, $\\mathbf{b} = (5,1)$, $\\mathbf{c} = (2,5)$."
+   }
+  ]
+ }
+}

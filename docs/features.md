@@ -318,10 +318,12 @@ with one graph per case, one under another.
   list of functions, so the data can never run code.
 - **Checked before it is kept** (`scripts/graphs.py`, with sympy): every point lies on
   its curve, every asymptote is one (the curve really runs off along it, slowly for a
-  logarithm, within its drawn range for a parametric or polar curve), the window frames
+  logarithm, within its drawn range for a parametric or polar curve), a curve heading
+  for an asymptote reaches it instead of stopping short in mid-air, the window frames
   the shape rather than squashing it, and each label's maths is in the solution. Drafted
   by Claude Haiku; a graph that failed went back once with the reason, and two whose
-  window was still too wide were framed by hand (2010-S2-Q8, 2023-S3-Q3). 164 graphs,
+  window was still too wide were framed by hand (2010-S2-Q8, 2023-S3-Q3), as were three
+  that stopped short of an asymptote (2012-S3-Q6, 2013-S1-Q2, 2014-S2-Q12). 164 graphs,
   covering all 94 questions that ask for a sketch, graph or drawing; one part is left
   out by hand (2019-S2-Q6 (ii), whose question says not to find the curve).
 - **Not only curves.** A plot of values (a distribution, $p_r$ against $r$) is drawn as
@@ -331,6 +333,16 @@ with one graph per case, one under another.
   diagram reads as a diagram. Axes can carry other names ($\mathrm{Re}$, $\mathrm{Im}$;
   $r$, $p_r$). A sketch the whole question rests on is drawn with the solution's
   opening, before part (i) (2019-S2-Q2). Shaded regions each have their own colour.
+- **The halves of one curve** ($y=\pm\sqrt{\dots}$) share a colour and one key entry
+  with $\pm$; a curve on an axis (a locus along the real axis) is never drawn in ink,
+  where it would vanish into the axis; points with the same label, such as $(\pm2,-16)$,
+  share a letter.
+- **On the ideas pages too.** The worked examples on an idea's page are drawn when a
+  picture is what the working describes: all six on Curve sketching (the quick
+  example, one for each section, and the STEP example). They are kept in
+  `data/idea_graphs.json` and checked the same way, against the example's own text
+  (`scripts/graphs.py --ideas`). A STEP example reuses its question's graph when it is
+  the same part, so Completing the square and Vectors have one as well.
 - **Letters that fit:** each letter sits at the first corner around its point that is
   clear of the others and inside the figure, measured again when the column narrows.
 - **Read aloud:** each graph has a description, "Graph of y = …, marked points …,
@@ -489,6 +501,7 @@ reload), plus five actions: **solution-shown**, **answer-shown**, **graph-shown*
 | `data/answers.json` | the final answer of each part that has one | drafted by AI, checked against the solution by `scripts/answers.py` |
 | `data/outcomes.json` | how many tried each question and how they did | drafted by AI from the reports, checked by `scripts/outcomes.py` |
 | `data/graphs.json` | the graphs sketch parts ask for, as data to draw | drafted by AI, checked by `scripts/graphs.py` (sympy) |
+| `data/idea_graphs.json` | graphs for the ideas pages' worked examples | drafted by hand or AI, checked by `scripts/graphs.py --ideas` |
 | `data/paper_links.json` | report, mark scheme and solutions links, page numbers, boundaries | `scripts/build_paper_links.py` |
 
 At each deploy, `scripts/split_solutions.py` splits the solutions, answers,

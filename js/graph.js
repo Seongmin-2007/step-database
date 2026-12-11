@@ -355,7 +355,8 @@ function untangle(frame) {
  */
 function groups(curves) {
   const out = [], made = [];   // made: [{ label, keys: Set, spans: [[a, b]] }]
-  const keyOf = c => JSON.stringify("r" in c ? ["r", c.r] : "t" in c ? ["t", c.x, c.y] : ["y", c.y]);
+  // y = f and y = -f are the two halves of one curve (y^2 = …): the same thing
+  const keyOf = c => JSON.stringify("r" in c ? ["r", c.r] : "t" in c ? ["t", c.x, c.y] : ["y", unsigned(c.y)]);
   const spanOf = c => ("y" in c && !("t" in c) ? c.domain ?? [-Infinity, Infinity] : null);
   for (const curve of curves) {
     const key = keyOf(curve), span = spanOf(curve);
@@ -387,6 +388,16 @@ function isSegment(curve) {
   const lerp = (f, k) => Math.abs(f(a + (b - a) * k) - (f(a) + (f(b) - f(a)) * k)) < 1e-9 * (1 + Math.abs(f(a)) + Math.abs(f(b)));
   return [0.25, 0.5, 0.75].every(k => lerp(fx, k) && lerp(fy, k));
 }
+
+/** "-sqrt(1-x^2)" → "sqrt(1-x^2)": an expression without its leading minus sign. */
+const unsigned = e => e.trim().replace(/^-\s*/, "").replace(/^\((.*)\)$/, "$1");
+
+/** Whether two curves are the halves y = f and y = -f of one curve. */
+const halves = (a, b) => "y" in a && "y" in b && !("t" in a) && !("t" in b) &&
+  a.y.trim() !== b.y.trim() && unsigned(a.y) === unsigned(b.y);
+
+/** A curve lying on the x-axis (y = 0): part of a locus on the real axis, say. */
+const onAxis = c => "y" in c && !("t" in c) && c.y.trim() === "0";
 
 const COLOURS = 4;   // --curve-1 … --curve-4 in style.css; more groups than that reuse them
 const colour = g => `var(--curve-${(g % COLOURS) + 1})`;
@@ -465,7 +476,10 @@ export function graphFigure(spec) {
   const segment = spec.curves.map((c, i) => !dot[i] && isSegment(c));
   // groups: -1 a point drawn as a curve, -2 a straight side; the rest are curves
   const group = groups(spec.curves).map((g, i) => (dot[i] ? -1 : segment[i] ? -2 : g));
-  const curveGroups = [...new Set(group.filter(g => g >= 0))];
+  // in order of first appearance, but a curve lying on an axis never takes the ink,
+  // which would hide it against the axis
+  const curveGroups = [...new Set(group.filter(g => g >= 0))]
+    .sort((a, b) => spec.curves.some((c, i) => group[i] === a && onAxis(c)) - spec.curves.some((c, i) => group[i] === b && onAxis(c)));
   const coloured = curveGroups.length > 1;
   const rank = new Map(curveGroups.map((g, k) => [g, k]));   // colours in order, none skipped
   const paint = g => (coloured && g >= 0 ? colour(rank.get(g)) : "var(--curve-1)");
@@ -595,10 +609,13 @@ export function graphFigure(spec) {
   for (const p of points.filter(p => p.label && isName(p.label))) {
     place(p.at[0], p.at[1], textWithFormatting(p.label), "graph__label--point").style.color = p.paint;
   }
-  named.forEach((p, k) => {
-    p.letter = String.fromCharCode(65 + k);   // A, B, C, …
+  // A, B, C, …; points with the same label, such as (±2, −16), share a letter
+  const letters = new Map();
+  for (const p of named) {
+    if (!letters.has(p.label)) letters.set(p.label, String.fromCharCode(65 + letters.size));
+    p.letter = letters.get(p.label);
     place(p.at[0], p.at[1], p.letter, "graph__label--point").style.color = p.paint;
-  });
+  }
   let queued = false;
   const observer = new ResizeObserver(() => {
     if (queued) return;
@@ -619,15 +636,19 @@ export function graphFigure(spec) {
       dt.style.borderColor = paint(group[i]);
       const dd = el("dd");
       const pieces = spec.curves.filter((_, j) => group[j] === group[i]);
+      const both = pieces.length === 2 && halves(pieces[0], pieces[1]);   // y = ±f
       const name = curve.label?.replace(/^\$|\$$/g, "");   // "$C_1$" → "C_1"
-      const shown = name ? `$${name}${pieces.length === 1 ? `: ${equation(curve)}` : ""}$`
-        : pieces.length === 1 ? `$${equation(curve)}$` : "";
+      const plusMinus = () => equation(pieces.find(c => !c.y.trim().startsWith("-")) ?? curve).replace(/^y = /, "y = \\pm ");
+      // one equation when every piece has it (a curve broken only by its asymptotes)
+      const same = pieces.every(c => equation(c) === equation(curve));
+      const eq = same ? equation(curve) : both ? plusMinus() : "";
+      const shown = name ? `$${name}${eq ? `: ${eq}` : ""}$` : eq ? `$${eq}$` : "";
       if (!shown) return;   // a piecewise curve with no name: its colour says enough
       dd.append(...textWithFormatting(shown));
       key.append(dt, dd);
     });
   }
-  for (const p of named) {
+  for (const p of named.filter((p, k) => named.findIndex(q => q.letter === p.letter) === k)) {
     const dt = el("dt", "graph__key-point", p.letter);
     dt.style.color = p.paint;
     const dd = el("dd");
