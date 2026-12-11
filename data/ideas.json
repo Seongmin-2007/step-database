@@ -194,6 +194,10 @@
     {
      "question": "2009-S1-Q9",
      "how": "watch from a frame falling freely with both particles. Gravity disappears, so each moves in a straight line at constant velocity, and they meet only if their horizontal velocities agree ($\\cos\\alpha=k\\cos\\beta$) and the vertical gap $d$ closes at speed $V\\sin\\alpha+kV\\sin\\beta$. Squaring $kVT\\sin\\beta=d-VT\\sin\\alpha$ and using $k^2\\sin^2\\beta=k^2-\\cos^2\\alpha$ gives the quadratic for $T$."
+    },
+    {
+     "question": "2020-S2-Q9",
+     "how": "for the first result, watch from a frame falling freely with both particles: each then moves in a straight line at constant velocity. They collide exactly when the velocity of $B$'s particle relative to $A$'s, $(-U\\cos\\theta-V,\\;U\\sin\\theta)$ (with $x$ from $N$ towards $B$), points along $\\overrightarrow{BA}=(-d,\\;h)$. Setting the cross product to zero, $-dU\\sin\\theta+h(U\\cos\\theta+V)=0$, which rearranges to $d\\sin\\theta-h\\cos\\theta=\\frac{Vh}{U}$."
     }
    ]
   },
@@ -444,6 +448,12 @@
    },
    "before": [
     "distributions"
+   ],
+   "alternatives": [
+    {
+     "question": "2021-S2-Q11",
+     "how": "$P_n=\\tfrac12$ for every $n\\geqslant2$, by symmetry. Whenever someone chooses at random, seats $S_1$ and $S_n$ are both still free and equally likely to be chosen. The first time either is taken decides everything: if it is $S_1$, everyone after sits in their own seat and $T_n$ gets $S_n$; if it is $S_n$, $T_n$ does not. So each happens with probability $\\tfrac12$."
+    }
    ]
   },
   {
@@ -464,6 +474,16 @@
    },
    "before": [
     "completing-square"
+   ],
+   "alternatives": [
+    {
+     "question": "2012-S1-Q1",
+     "how": "for the minimum of $p+q$, no calculus (and no assumption about minima) is needed: $p+q=\\big(a+\\frac bm\\big)+(b+ma)=a+b+\\big(ma+\\frac bm\\big)\\geqslant a+b+2\\sqrt{ab}=\\big(a^{\\frac12}+b^{\\frac12}\\big)^2$ by AM-GM, with equality when $ma=\\frac bm$, that is $m=\\sqrt{b/a}$."
+    },
+    {
+     "question": "2019-S1-Q1",
+     "how": "for the least area in (i), $A=\\tfrac12(1+k\\cot\\theta)(k+\\tan\\theta)=k+\\tfrac12\\big(\\tan\\theta+k^2\\cot\\theta\\big)$, and by AM-GM $\\tan\\theta+k^2\\cot\\theta\\geqslant2\\sqrt{k^2}=2k$. So $A\\geqslant2k$, with equality when $\\tan\\theta=k$."
+    }
    ]
   },
   {
@@ -624,6 +644,10 @@
     {
      "question": "2015-S1-Q6",
      "how": "put $O$ at $0$ in the Argand diagram. The same quarter-turn takes $A$ to $B$ and $A'$ to $B'$, so $b=-\\mathrm{i}a$ and $b'=-\\mathrm{i}a'$. Consecutive sides of the midpoint quadrilateral are then $\\tfrac12(a'-a)$ and $\\tfrac12(b'-b)=-\\tfrac{\\mathrm{i}}{2}(a'-a)$: equal in length and at right angles, so it is a square of side $\\tfrac12|a'-a|$. That is greatest when $A$, $O$ and $A'$ are in line, that is when angle $BOA'$ is a right angle."
+    },
+    {
+     "question": "2014-S2-Q6",
+     "how": "for the first sum, $\\cos x+\\dots+\\cos nx$ is the real part of the geometric series $\\sum_{r=1}^n\\mathrm{e}^{\\mathrm{i}rx}=\\frac{\\mathrm{e}^{\\mathrm{i}x}(\\mathrm{e}^{\\mathrm{i}nx}-1)}{\\mathrm{e}^{\\mathrm{i}x}-1}$. Multiplying top and bottom by $\\mathrm{e}^{-\\mathrm{i}x/2}$ gives $\\frac{\\mathrm{e}^{\\mathrm{i}(n+\\frac12)x}-\\mathrm{e}^{\\mathrm{i}x/2}}{2\\mathrm{i}\\sin\\frac12x}$, whose real part is $\\frac{\\sin(n+\\frac12)x-\\sin\\frac12x}{2\\sin\\frac12x}$."
     }
    ]
   },

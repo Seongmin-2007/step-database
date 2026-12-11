@@ -156,8 +156,7 @@ first, and ends with "Now try one without being told the method: Pick one for me
     links to Ideas.
   - *Search engines:* each idea has a static page and is in the sitemap.
 - **"Another way"** is written by hand and each one checked (with sympy where there is
-  algebra), so they are added in small batches: 8 so far, for 2015-S1-Q6, 2013-S1-Q13,
-  2009-S1-Q9, 2015-S2-Q5, 2017-S2-Q6, 2010-S2-Q3, 2023-S3-Q12 and 2015-S2-Q6. Each
+  algebra), so they are added in small batches (13 so far, listed in `data/ideas.json`). Each
   shows on the idea page as "It also works for" and at the end of the question's
   solution. Only routes that are genuinely different from the worked solution count.
 - **Checked by hand.** Every explanation, cue and worked example was proofread and its
